@@ -107,7 +107,7 @@ const guide = [
       )
       .join('\n'),
   '### Proposed semantic aliases',
-  list(roles, (role) => '--ng-' + role.id + ' → --ng-color-' + role.color + ' · ' + role.purpose),
+  list(roles, (role) => '--ng-' + role.id + ' → --' + role.target + ' · ' + role.purpose),
   brand.gradient,
   brand.type,
   brand.license +
@@ -160,7 +160,7 @@ const guide = [
     link('Full training workspace · offline HTML', app.file) +
     ' · ' +
     link('Open Sans license', 'licenses/open-sans.txt'),
-  'The demo uses `--ng-app-bar` for the red navigation bar and `--ng-app-action` for the slate Filter button. Keep `--ng-app-font`, `--ng-app-muted`, `--ng-app-control-height`, `--ng-app-row-height` and `--ng-app-radius` scoped to the workspace. Allow taller entries for long names, translations and zoom.',
+  'The demo uses `--ng-app-header` for the red navigation bar and `--ng-app-action` for the slate Filter button. Keep `--ng-app-font`, `--ng-app-muted`, `--ng-app-control-height` and `--ng-app-button-radius` scoped to the workspace. Allow taller entries for long names, translations and zoom.',
   'Keep Date from, Date to, Phone no., Caller’s name and Note in that order. Apply Filter and update Total, With video, the list and the map together. Each incident link shows a name or number, the time and elapsed time, then the location. Keep every location available as text.',
   'Test with fictional records only. Filter Note by “entrance”. Press Enter on a result, review the caller details, map and chat history, then choose Back to archive. Check focus and scroll recovery. Repeat from a map pin using Go to incident. At 951 px wide, open the filter dialog and check the Caller, Map, Video, Chat and More tabs in the read-only detail.',
   list(

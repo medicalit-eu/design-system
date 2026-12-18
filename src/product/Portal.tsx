@@ -16,6 +16,7 @@ import { useDemoReady } from './useDemoReady'
 import { PortalMap, type Exercise } from './PortalMap'
 import { PortalDetail } from './PortalDetail'
 import { age } from './portalTime'
+import '../generated/tenant.css'
 import './portal.css'
 import './portal-map.css'
 import './portal-detail.css'
@@ -382,7 +383,7 @@ export function Portal({ records = sampleRecords, initial = 'archive' }: PortalP
 
   return (
     <section
-      className="ng-portal"
+      className="ng-portal sample-tenant"
       data-ready={ready}
       aria-label="Training workspace"
       ref={root}

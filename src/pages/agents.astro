@@ -1,0 +1,23 @@
+---
+import Layout from '../layouts/Layout.astro'
+import {to,url} from '../data/site.mjs'
+import {Copy, Download, ArrowRight} from '@lucide/astro'
+import {brand} from '../data/content.mjs'
+const prompt='Prepare a conference roll-up using '+url()+' as the design reference. Read the implementation guide and adapt the editable roll-up. Return the source, a preview and any print details still needed.'
+---
+<Layout title="AI Agents" lead="Give your agent the homepage URL. The implementation guide contains the rules, asset links, tokens and editable examples in one plain-text file. No login, installation or JavaScript is required.">
+  <div class="actions"><a class="action" href={to('design-system.md')}>Read design-system.md <ArrowRight size={17}/></a><a class="action secondary" href={to('llms.txt')}>llms.txt</a><a class="action secondary" href={to('SKILL.md')} download><Download size={17}/> SKILL.md</a></div>
+  <section class="block">
+   <h2>Try a conference roll-up</h2>
+   <div class="panel"><p>{prompt}</p><button class="text-link" data-copy={prompt}><Copy size={17}/><span aria-live="polite">Copy prompt</span></button></div>
+   <p class="notice">Start with the <a href={to('templates/roll-up/')}>roll-up example</a>. Replace the workshop details with confirmed event copy. Keep the result as a review proof until the current supplier confirms the stand, safe zone, bleed and color profile.</p>
+  </section>
+  <section class="block copy"><h2>From brief to handoff</h2>
+    <ol><li>Read <a href={to('llms.txt')}>the index</a> and follow its link to the complete guide.</li>
+    <li>Choose the format and fetch its source. Use the released <a href={to('press/')}>logo files</a> and <a href={to('tokens/')}>design tokens</a>.</li>
+    <li>Check clear space, contrast, keyboard behavior and export settings. Identify missing copy or permissions before release.</li>
+    <li>Return editable files and a rendered preview. Distinguish approved rules from proposed choices.</li></ol>
+    <p>{brand.rights}</p>
+  </section>
+</Layout>
+<style>.panel p{font-size:19px;overflow-wrap:anywhere}button{background:none;border:0;padding:0;margin-top:22px}ol{padding-left:22px;margin-bottom:22px}</style>

@@ -1,0 +1,37 @@
+---
+import Layout from '../../layouts/Layout.astro'
+import Preview from '../../components/Preview.astro'
+import {templates} from '../../templates/index.mjs'
+import {to} from '../../data/site.mjs'
+import {ArrowUpRight} from '@lucide/astro'
+---
+<Layout title="Templates" lead="Choose an example, open the preview and download the editable HTML. Each file works offline. All seven layouts are proposals for review.">
+  <div class="filter" role="group" aria-label="Filter templates">
+    {['All','Screen','Documents & print','Merchandise'].map((name,i)=><button type="button" aria-pressed={i===0} data-group={i}>{name}</button>)}
+  </div>
+  <div class="two gallery">
+    {templates.map((item,i)=><a class="example" data-type={i<2?1:i<5?2:3} href={to('templates/'+item.id+'/')}>
+      <Preview item={item}/>
+      <div class="inline"><h2>{item.title}</h2><ArrowUpRight size={20}/></div>
+      <p class="small">{item.format} · {item.status}</p>
+    </a>)}
+  </div>
+  <p class="notice">For supplier production, use the format-specific guide and obtain a proof. A screen mockup alone cannot specify a printable area, a color match or a cutting path.</p>
+</Layout>
+<script>
+  const filters=document.querySelectorAll<HTMLButtonElement>('[data-group]')
+  filters.forEach(button=>button.onclick=()=>{
+    filters.forEach(b=>b.setAttribute('aria-pressed',String(b===button)))
+    document.querySelectorAll<HTMLElement>('[data-type]').forEach(card=>card.hidden=button.dataset.group!=='0'&&card.dataset.type!==button.dataset.group)
+  })
+</script>
+<style>
+.gallery{gap:34px 20px}
+.filter{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:24px}
+.filter button {border-radius:22px;background:none;border:1px solid var(--line);padding:8px 17px;font-size:14px}
+.filter button[aria-pressed=true]{color:var(--ng-surface);background:var(--ng-text);border-color:var(--ng-text)}
+.filter button:hover{border-color:var(--ng-text)}
+.example .inline {margin:17px 0 6px}
+.example h2 {font-size:22px}
+.example:hover :global(.stage){border-color:var(--ng-accent)}
+</style>

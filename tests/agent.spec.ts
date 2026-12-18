@@ -54,3 +54,46 @@ test('an anonymous reader can discover the guide and adapt a page and a conferen
   }
   await page.close()
 })
+
+test('the public core leads an agent to a separate application guide', async ({ request, baseURL }) => {
+  const read = async (path: string) => {
+    const response = await request.get(new URL(path, baseURL).href)
+    expect(response.ok(), path).toBeTruthy()
+    return response.text()
+  }
+  const index = await read('llms.txt')
+  const guide = await read('design-system.md')
+  const skill = await read('SKILL.md')
+  const template = await read('application-guide.md')
+  for (const path of ['core-and-apps/', 'applications/', 'application-guide.md']) {
+    expect(index).toContain('/' + path)
+    expect(guide).toContain('/' + path)
+    expect(skill).toContain('/' + path)
+    expect((await read(path)).length).toBeGreaterThan(200)
+  }
+  for (const source of [guide, skill, index]) {
+    expect(source).not.toMatch(
+      /500\s*px|762\s*[×x]\s*551\s*px|93\s*px|portal-workspace--|Date from, Date to|For dispatcher tools start/i,
+    )
+  }
+  for (const source of [guide, skill]) {
+    expect(source).toContain('Identify the application')
+    expect(source).toContain('The core governs fixed rules')
+    expect(source).toContain('The application guide governs approved overrides')
+  }
+  for (const heading of ['Core version', 'Overrides', 'Local patterns', 'Exceptions'])
+    expect(template).toContain('## ' + heading)
+  const path = index.match(/\(([^)]+\/tokens\/v[\d.]+\/)app\.json\)/)?.[1]
+  expect(path).toBeTruthy()
+  const directory = 'tokens/' + path!.split('/tokens/')[1]
+  for (const format of ['app.css', '_app.scss', 'app.json', 'app.ts'])
+    expect(await read(directory + format)).toContain('#384951')
+  const source = JSON.parse(await read(directory + 'ng-sos.tokens.json'))
+  for (const [key, token] of Object.entries(source.app)) {
+    if (key.startsWith('$')) continue
+    const level = (token as { $extensions: Record<string, { override: string }> }).$extensions['dev.ng-sos']
+      .override
+    const line = guide.split('\n').find((row) => row.includes('(`' + level + '`)'))
+    expect(line).toContain('`app.' + key + '`')
+  }
+})

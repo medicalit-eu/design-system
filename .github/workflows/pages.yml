@@ -55,7 +55,7 @@ jobs:
         id: deploy
       - name: Check published URLs
         run: |
-          for path in '' 'llms.txt' 'SKILL.md' 'design-system.md' 'press/' \
+          for path in '' 'llms.txt' 'SKILL.md' 'design-system.md' 'application-guide.md' 'press/' \
             'downloads/press/v2.1/ng-sos-press-kit-v2.1.zip' \
             'downloads/press/v2.0/ng-sos-press-kit-v2.0.zip' \
             'downloads/press/v2.0/ng-sos-manual-v2.0.pdf' \

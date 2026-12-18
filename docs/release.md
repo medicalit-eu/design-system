@@ -39,3 +39,9 @@ The automated test in `tests/agent.spec.ts` discovers these resources over HTTP 
 An independent agent received the project homepage and a fictional Open Forum brief for 7 October 2027 at 14:30 in Hall 2. It followed the HTML alternate link to the guide, adapted the downloadable web and conference layouts, and delivered self-contained HTML and rendered proofs. The roll-up was one 850 × 2000 mm page within the browser’s rounding tolerance. The page fit widths of 320, 390, 640, 769, 1024 and 1280 CSS pixels. Tab and Enter activated its print button.
 
 At the time of this first trial, the SVGs were awaiting selection. The agent correctly kept the plain name, retained the illustration, used local Helvetica Neue and Menlo, labeled the call to action as draft copy and requested production specifications. Repeat the asset checks when a master is released. The test did not simulate a supplier or establish a license for an external typeface.
+
+### Second trial on the custom origin
+
+A different agent started at [design.ng-sos.dev](https://design.ng-sos.dev/) with the same fictional brief. It located the Markdown, CSS, templates, logo status and font license without a login. Both templates worked offline. The adapted page fit eight widths from 320 to 1440 CSS pixels and supported keyboard navigation and doubled text size. The agent reduced the headline and illustration after editing the copy to keep the invitation on the single 850 × 2000 mm panel. Always check the rendered result after changing the text.
+
+The second proof used Helvetica Neue and Space Mono. It kept the brand as plain text while the three variants were under review. The event theme and invitation were proposals. The output was a review proof, with supplier specifications and color approval still outstanding.

@@ -9,7 +9,7 @@
 | Area | Release decision | Remaining owner or reviewer action |
 | --- | --- | --- |
 | Identity | Manual 2.0 and documented rules approved | Confirm any minimum sizes and dedicated short brand copy before adding them. |
-| Logo files | Only the entries cleared in the press manifest can ship | Verify usage and attribution against each background. |
+| Logo files | Standalone files and ZIP withheld pending master selection | Confirm the native vector source against the approved manual. |
 | Type | Family and weights documented. Space Mono distributed with OFL | Check Articulat CF licensing for each medium. Proposed system fallbacks need review. |
 | Press | Owner-designated info@ng-sos.com | Keep contact details current through the rebrand. |
 | UI | Examples and semantic mappings proposed | Confirm keyboard and screen reader behavior, labels, transitions and severity with the product team. |
@@ -18,9 +18,11 @@
 
 ## Publication
 
-GitHub Actions runs the checks, creates the static Astro output, builds Storybook inside it and uploads one Pages artifact. Pull request events have read-only permissions. An initial owner-authorized preview can be built from the named release branch while the review remains open. Production deployment should follow main after review.
+GitHub Actions runs the checks, creates the static Astro output, builds Storybook inside it and uploads one Pages artifact. Pull request events have read-only permissions. The owner authorized an initial public preview from the release branch while review remains open. Routine releases use `main` after review.
 
-The project path is `https://medicalit-eu.github.io/design-system/`. The current requested custom address is `https://design.ng-sos.dev/`. The earlier accented request encoded as `xn--design-systm-leb.ng-sos.dev` returned NXDOMAIN. The owner selected the shorter hostname. Do not configure both.
+The [public preview](https://design.ng-sos.dev/) uses the owner's chosen hostname. The earlier request encoded as `xn--design-systm-leb.ng-sos.dev` returned NXDOMAIN. The [project path](https://medicalit-eu.github.io/design-system/) now redirects to the custom origin.
+
+On 18 December 2026, GitHub Pages validated the DNS-only CNAME to `medicalit-eu.github.io`, issued the certificate and confirmed HTTPS enforcement. HTTP redirects to HTTPS. The [first custom-domain release](https://github.com/medicalit-eu/design-system/actions/runs/50247607115) passed after certificate issuance. All 12 browser tests passed anonymously against the HTTPS site, including 21 guide pages, the Storybook interaction, usable offline HTML templates and the manual download. The downloaded PDF matched the supplied SHA-256. At this stage the public tests covered only released files. The logo and ZIP checks also passed in a local rehearsal with the proposed manual variants.
 
 For the custom address, set the Pages domain first, then a DNS-only CNAME from the requested subdomain to `medicalit-eu.github.io`. Set the repository variable `SITE_URL` to the HTTPS origin including the slash and rebuild. Verify domain validation, certificate issuance and enforced HTTPS before announcing the address. Test the final origin using `TEST_URL=https://design.ng-sos.dev/ npm test` with matching generated sources. For project-path tests use the project address including the repository name. Check public assets, Storybook and direct links after every migration. The workflow needs no committed credentials or CNAME file.
 

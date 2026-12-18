@@ -2,6 +2,8 @@
 
 English brand guidance, a versioned press kit, design tokens, editable examples and a static React Storybook. Designed by NG-SOS.
 
+[Open the guide](https://design.ng-sos.dev/) · [Use it with an agent](https://design.ng-sos.dev/design-system.md) · [Browse Storybook](https://design.ng-sos.dev/storybook/) · [Download press resources](https://design.ng-sos.dev/press/)
+
 - [Source inventory, rights and migration order](docs/asset-audit.md)
 - [Product stack and review](docs/product-audit.md)
 - [Templates and supplier evidence](docs/templates-audit.md)

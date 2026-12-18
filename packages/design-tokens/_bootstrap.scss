@@ -1,0 +1,25 @@
+@use 'sass:math';
+@use './_app.scss' as app;
+
+$primary: app.$ng-app-action !default;
+$success: app.$ng-app-success !default;
+$info: app.$ng-app-info !default;
+$warning: app.$ng-app-warning !default;
+$danger: app.$ng-app-danger !default;
+$success-bg-subtle: app.$ng-app-success-subtle !default;
+$info-bg-subtle: app.$ng-app-info-subtle !default;
+$warning-bg-subtle: app.$ng-app-warning-subtle !default;
+// Bootstrap computes its danger tint from $danger without intermediate rounding.
+
+$font-family-base: app.$ng-app-font !default;
+$headings-font-family: $font-family-base !default;
+$font-weight-semibold: app.$ng-app-weight-semibold !default;
+$btn-border-radius: app.$ng-app-button-radius !default;
+$input-border-radius: app.$ng-app-field-radius !default;
+$modal-content-border-radius: app.$ng-app-modal-radius !default;
+
+// Preserve Bootstrap's relative field sizing at a 16px root, 1.5 line height and 1px borders.
+$_field-content: math.div(app.$ng-app-control-height - 2px, 16px);
+$input-padding-y: math.div($_field-content - 1.5, 2) * 1rem !default;
+$btn-line-height: app.$ng-app-button-line-height !default;
+$btn-padding-y: math.div(app.$ng-app-button-height - $btn-line-height - 2px, 2) !default;

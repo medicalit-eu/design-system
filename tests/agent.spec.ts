@@ -33,10 +33,8 @@ test('an anonymous reader can discover the guide and adapt a page and a conferen
   const tokens = JSON.parse(await fetchLink('.tokens.json'))
   const css = await fetchLink('tokens.css')
   expect(css).toContain(tokens.color['primary-red'].$value.hex)
-  if (paths.some((p) => p.endsWith('.svg'))) {
-    expect(await fetchLink('primary-on-light.svg')).toContain('<svg')
-    expect(await fetchLink('white-on-dark.svg')).toContain('<svg')
-  }
+  const vectors = paths.filter((p) => p.endsWith('.svg'))
+  for (const path of vectors) expect(await fetchLink(path)).toContain('<svg')
   const page = await browser.newPage({ javaScriptEnabled: false })
   for (const name of ['web', 'roll-up']) {
     let source = await fetchLink('/' + name + '.html')
@@ -45,7 +43,10 @@ test('an anonymous reader can discover the guide and adapt a page and a conferen
     await expect(page.locator('h1')).toContainText('Open')
     if (name === 'roll-up') await expect(page.locator('main')).toContainText('Hall 2')
     expect(await page.locator('main').evaluate((el) => el.scrollWidth <= el.clientWidth + 1)).toBe(true)
-    if (paths.some((p) => p.endsWith('.svg'))) await expect(page.locator('.mark')).toHaveCount(1)
+    const preferred = name === 'web' ? ['primary-on-light'] : ['white-on-dark', 'primary-on-light']
+    const variant = preferred.find((id) => vectors.some((url) => url.endsWith(id + '.svg')))
+    if (variant) await expect(page.locator('.mark')).toHaveAttribute('data-variant', variant)
+    else await expect(page.locator('.mark')).toHaveCount(0)
     if (name === 'roll-up')
       expect((await page.pdf({ preferCSSPageSize: true, printBackground: true })).length).toBeGreaterThan(
         1000,

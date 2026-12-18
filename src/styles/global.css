@@ -676,9 +676,22 @@ p code {
   width: 103px;
   height: auto;
 }
+/* Keep keyboard outlines outside the N-based clear space. */
+.brand:has(img):focus-visible {
+  outline-offset: 15px;
+}
+.mobile-toggle {
+  margin-right: 4px;
+}
+.mobile-toggle:focus-visible {
+  outline-offset: -3px;
+}
 @media (max-width: 680px) {
   .brand img {
     width: 78px;
+  }
+  .brand:has(img):focus-visible {
+    outline-offset: 11px;
   }
   .brand {
     gap: 12px;
@@ -690,6 +703,9 @@ p code {
 @media (max-width: 360px) {
   .brand img {
     width: 66px;
+  }
+  .brand:has(img):focus-visible {
+    outline-offset: 10px;
   }
   .brand {
     gap: 10px;

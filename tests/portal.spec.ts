@@ -19,6 +19,11 @@ test('navigation exposes each override at its generated permission level and onl
     await row.locator('summary').press('Enter')
   }
   await nav.getByRole('link', { name: 'Applications' }).click()
+  const portal = page
+    .getByRole('article')
+    .filter({ has: page.getByRole('heading', { name: 'NG-SOS Portal', exact: true }) })
+  await expect(portal).toContainText('2.0.0 · Local pilot')
+  await expect(portal.getByRole('link')).toHaveCount(0)
   const published = applications.filter((app) => app.approved === true)
   const cards = page.getByRole('article')
   await expect(cards).toHaveCount(published.length)

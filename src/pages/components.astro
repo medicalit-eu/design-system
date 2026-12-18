@@ -9,10 +9,13 @@ import { ArrowUpRight } from '@lucide/astro'
 
 <Layout
   title="Components"
-  lead="Explore proposed React controls in a working document library. Each Storybook example includes usage guidance, keyboard behavior and sample code."
+  lead="Explore two kinds of work. The Portal uses compact controls for repeated tasks. The document library demonstrates individual controls and forms."
 >
   <div class="actions">
-    <a class="action" href={to('storybook/')}>
+    <a class="action" href={to('portal/')}>
+      Portal workspace <ArrowUpRight size={17} />
+    </a>
+    <a class="action secondary" href={to('storybook/')}>
       Open Storybook <ArrowUpRight size={17} />
     </a>
     <span class="tag">Proposed</span>

@@ -1,10 +1,10 @@
 export const paths = [
   [
     'Design & Development',
-    'Use design tokens, build interfaces and test components.',
+    'Build a public page or a compact workspace for dispatchers.',
     'design/',
     'web',
-    'tokens CSS UI Storybook',
+    'tokens CSS UI Storybook Portal archive dispatcher',
   ],
   [
     'Documents & Print',
@@ -36,6 +36,12 @@ export const chapters = [
   ['Layout & spacing', 'foundations/layout/', 'layout', 'grid dimensions print margins breakpoints radii'],
 ]
 export const tools = [
+  [
+    'Portal & web apps',
+    'portal/',
+    'layout',
+    'dispatcher workspace archive filters map density Open Sans keyboard training',
+  ],
   ['Design tokens', 'tokens/', 'tokens', 'JSON DTCG CSS variables primitives roles'],
   [
     'Components',
@@ -67,8 +73,15 @@ export const brand = {
   source:
     'The NG-SOS visual manual, version 2.0, April 2026, is the reference for this guide. Approved identifies rules from the manual or decisions confirmed by NG-SOS. Proposed identifies implementation choices awaiting review. Legacy identifies earlier work kept for context.',
   naming:
-    'Use NG-SOS in new materials. Company names, addresses and signatures in the original examples reflect the time of publication. Confirm the registered name for the issue date before preparing official correspondence.',
-  logo: 'Use the complete horizontal lockup. Keep the phone symbol to the left of the uppercase NG-SOS lettering. Scale the entire master proportionally. Never reconstruct it from type, a screenshot or the construction grid.',
+    'Use NG-SOS and ng-sos.com in new materials. The transition from Medical Information Technologies to NG-SOS s.r.o. is planned for 1 January 2027. The manual preserves earlier company details. Confirm the registered name for the issue date before preparing official correspondence.',
+  logo: 'Use the complete horizontal NG-SOS logo from the press kit. The phone and lettering form one piece of artwork. Scale it proportionally. Never type the name in place of a logo or reconstruct it from the manual.',
+  logoSource:
+    'The downloadable files use the lettering and phone from the NG-SOS website. The manual illustrates a slightly different drawing. Follow its placement rules and use the website files for new work. The phone alone is an existing application icon. Keep it in that role.',
+  campaign:
+    'NG-SOS brings the caller’s location and live video into the control room so dispatchers can focus on what’s happening at the scene.',
+  app: 'For a dispatcher workspace, preserve the order of navigation and filters, the selected row and the relationship between the list and the map. Keep existing product labels, shortcuts, roles and tenant settings. Use compact controls for repeated work and make keyboard focus easy to find. Reserve the brand gradient for public materials.',
+  appSizing:
+    'Start with the Portal’s Open Sans at 400 and 600, 13 px field labels, 14 px data, 4–8 px gaps and a 16 px workspace inset. The proposed compact mode uses 32 px controls, 36 px rows and 3 px corners. Allow zoom, wrapping and larger touch targets. On narrow screens show the list first and keep location details available in text.',
   clear:
     'Measure the N in the master at its final size. Leave at least one N width on each side and one N height above and below. Keep text, images and the edge of the finished piece outside that zone.',
   minimum:
@@ -97,8 +110,15 @@ export const brand = {
   rights:
     'Usage guidance does not grant reproduction rights. Use only a released master in its permitted context. Never substitute a partner logo, a mark from an older deck or personal contact details. If a rule or permission is missing, leave space and request a decision from the brand owner.',
   product:
-    'These React examples use synthetic document drafts. Product and accessibility review is pending. Never infer operational severity, urgency or incident states from brand colors or these samples.',
+    'The React examples use fictional exercises and document drafts. Product and accessibility review is pending. Never infer operational severity, urgency or incident states from brand colors or these samples.',
 }
+export const portalStates = [
+  ['Archive', 'archive', 'Apply filters, sort records and keep the list and map in sync.'],
+  ['Detail', 'detail', 'Read the selected record, inspect its location and save a local note.'],
+  ['Loading', 'loading', 'Announce progress while keeping the workspace in place.'],
+  ['Empty', 'empty', 'Explain why no records are shown and offer a way back.'],
+  ['Error', 'error', 'Keep the error visible and offer a retry.'],
+]
 export const examples = [
   [
     'Buttons',

@@ -1,7 +1,8 @@
+import { writeWorkspace } from './portal-template.mjs'
 import { mkdir, readFile, rm, writeFile } from 'node:fs/promises'
 import { dirname } from 'node:path'
 import { templates } from '../src/templates/index.mjs'
-import { web, app } from '../src/templates/screens.mjs'
+import { web } from '../src/templates/screens.mjs'
 import { a4, slides, rollUp } from '../src/templates/publications.mjs'
 import { merchandise } from '../src/templates/merchandise.mjs'
 
@@ -15,9 +16,12 @@ async function artwork(masters) {
     const asset = press.logos.find((mark) => mark.id === id)
     if (!asset) continue
     const bytes = await readFile('public/' + asset.svg)
+    const svgData = 'data:image/svg+xml;base64,' + bytes.toString('base64')
     return {
+      svgData,
+      variant: id,
       lightSurface: id === 'primary-on-light',
-      image: `<img class="mark" alt="NG-SOS" data-variant="${id}" src="data:image/svg+xml;base64,${bytes.toString('base64')}">`,
+      image: `<img class="mark" alt="NG-SOS" data-variant="${id}" src="${svgData}">`,
       terms: escapeText(asset.terms),
     }
   }
@@ -25,13 +29,17 @@ async function artwork(masters) {
 }
 
 const tokens = await readFile('src/generated/tokens.css', 'utf8')
-const renderers = { web, app, a4, slides, 'roll-up': rollUp, mug: merchandise, 't-shirt': merchandise }
+const renderers = { web, a4, slides, 'roll-up': rollUp, mug: merchandise, 't-shirt': merchandise }
 
 for (const item of templates) {
   const master = await artwork(item.masters)
-  const { css, html, script } = renderers[item.id](item, master)
   const path = `public/${item.file}`
   await mkdir(dirname(path), { recursive: true })
+  if (item.id === 'app') {
+    await writeWorkspace(path, item, tokens, master)
+    continue
+  }
+  const { css, html, script } = renderers[item.id](item, master)
   const document = `<!doctype html>
 <html lang="en">
 <head>
@@ -50,7 +58,7 @@ ${tokens}
   .mono { font-family: var(--ng-font-mono); text-transform: uppercase; letter-spacing: .06em }
   .row { display: flex; align-items: center; justify-content: space-between; gap: 1em }
   /* The padding is generous layout space for these examples. Recheck one N on every side after edits. */
-  .mark { box-sizing: content-box; flex: none; display: block; width: var(--logo-width); height: auto; padding: calc(var(--logo-width) * .18) }
+  img.mark { box-sizing: content-box; flex: none; display: block; width: var(--logo-width); height: auto; padding: calc(var(--logo-width) * .18) }
   .gradient { color: var(--ng-color-maroon) }
   @supports (background-clip: text) {
     @media screen and (forced-colors: none) {

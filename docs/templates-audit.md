@@ -1,8 +1,12 @@
 # Template review
 
-The seven v1 examples share one fictional conference workshop. Replace the event name, date, time and room before review. The words, CSS, wave illustration and product mockups are new work marked **Proposed**. The wave belongs to this exercise only. It has no role as a logo, icon or product signal. The web page, letterhead, conference display and slide cover can embed unmodified SVG masters cleared for the guide. The app and merchandise use plain credits. No fonts, real contacts, product screenshots, partner artwork, customer material or live records are embedded.
+All seven v1 templates are **Proposed**. The public web page, A4 brief, slides and roll-up introduce a simulated call. “Listen first. See what the caller sees.” connects the caller’s location, live video and shared incident details to the dispatcher’s view. The brand gradient carries across these layouts. Replace the fictional event details (14 May 2027, 10:00, Studio B) before use. The A4 footer uses the owner-confirmed contact info@ng-sos.com.
 
-A template selects only a matching variant from the generated press index. The web page uses primary red on white. Print layouts and the slide cover prefer white on a dark or red field and can switch to a white field for the primary master. The templates use plain text if the matching releases are unavailable. Image padding is a generous layout choice for these examples. Recheck the exclusion space against the actual N after any change.
+The Portal example uses the same workspace component as the product guide and Storybook. It keeps filters, the archive and a linked training map together on desktop. Exercise details, the map and notes use separate panels on small screens. All records are fictional. Notes stay in memory until reload. The standalone HTML includes Open Sans Latin at 400 and 600, Lucide icons, React and license notices.
+
+The mug and T-shirt show the full red master on white. A red interior on the mug and red neck tape on the shirt carry the brand color beyond the print. The reverse sets “Listen first.” in the brand gradient. Check the lettering with licensed Articulat CF at weight 600. The SVG references the font family without embedding the font.
+
+The web page and merchandise use the primary master. The Portal uses white on dark navigation. The A4 header, roll-up and slide cover prefer white on a solid dark or red field and can switch to the primary master on white. Use only the matching release from the press index. If a master is unavailable, the merchandise shows a pending label and disables SVG export. Recheck clear space against the actual N after any change.
 
 ## Evidence and reuse
 
@@ -11,7 +15,7 @@ The short file identifiers below are SHA-256 prefixes for the reviewed copies.
 | Source and version | Findings and reusable decisions | Status and release limits |
 | --- | --- | --- |
 | NG-SOS manual 2.0, April 2026, pp. 6–18, `f67b425bbb90` | Preserve N-based exclusion space. Use the documented palette and type families. A4 takes its top strip and footer structure from p. 17. | **Approved** reference for the rules it states. The mockups are examples. The owner cleared the original manual for this public reference. This does not grant separate font or partner rights. |
-| NG-SOS Slides, December 2026 snapshot, Slidev theme 1.0.0 | The theme uses 960 × 540 and centered cover, two-column and closing layouts. The new deck retains these arrangements. Its Helvetica Neue / Arimo typography, separate red palette, italic headings and partner treatments need review against the manual. | **Legacy** visual conventions for this migration. The existing private theme, component code, background, media and decks have no verified public grant. |
+| NG-SOS Slides, December 2026 snapshot, Slidev theme 1.0.0 | The new deck retains 960 × 540, a two-column comparison and a closing invitation. The cover and invitation now share a left edge. The old theme’s Helvetica Neue / Arimo typography, separate red palette, italic headings and partner treatments need review against the manual. | **Legacy** visual conventions for this migration. The existing private theme, component code, background, media and decks have no verified public grant. |
 | Corresponding PowerPoint template `dc63479c86be` and example `44c39c21d6e6` | The editable masters confirm 16:9 slides and a cover, content and closing sequence. Their paired branding is outside the present scope. | **Legacy** reference. No bundled PowerPoint files or imported objects. |
 | Business card PDF pair, 15 September 2026, `5d6935771e20` and `55a52fd677c3` | Two sides, 90 × 50 mm trim and 3 mm bleed by page boxes. Includes Articulat CF Bold in addition to the documented weights. These dimensions apply only to those cards. | **Legacy** print evidence. Exclude all personal details and QR codes. Review extra weight before reuse. |
 | Roll-up revision PDFs, 24 September 2026, `bee88642f7b5` and `ef260de2083a` | Both pages measure 850 × 2000 mm with coincident effective trim and bleed boxes. The files include Manrope, annotations and campaign material. Retain the visible dimensions and high headline placement. | **Legacy** proofs. No inferred zero bleed, font substitution, claims, QR codes or partner permission. |
@@ -21,12 +25,16 @@ The short file identifiers below are SHA-256 prefixes for the reviewed copies.
 ## Review sequence
 
 1. Verify the selected press release, logo terms, font licenses and fallback stacks. Check the master’s clear space on the final background.
-2. Review screen examples with the product and accessibility teams. Confirm the checklist remains an educational exercise with no operational meaning.
+2. Review the Portal with experienced users and the product and accessibility teams. Compare filter order, row density, selection, map linkage and return focus with the established workflow. Check keyboard navigation and readable text at increased zoom.
 3. Review the brief and slide deck with their document owners. Check branded typography and page breaks on the target machines. Keep historical decks intact.
 4. Get a fresh roll-up dieline and proof. Obtain separate mug and shirt specifications for placement, print method and minimum reproducible detail. Retire superseded artwork only after approved replacements exist.
 
 ## Editing and verification
 
-Edit guidance in `src/templates/index.mjs`, change the relevant renderer in the same directory and rebuild with `npm run generate`. The output under `public/templates/v1/` inlines the generated CSS tokens. The gallery embeds an inert `.preview.html` snapshot from the same source. Choose “Open full preview” to use the controls or download the editable HTML. For a new release, retain prior approved downloads and use a new version path.
+Edit guidance in `src/templates/index.mjs` and change the relevant renderer in that directory. The Portal uses `src/product/Portal.tsx` and `scripts/portal-template.mjs`. Rebuild with `npm run generate`. The files under `public/templates/v1/` inline the generated CSS tokens. The gallery embeds an inert `.preview.html` snapshot from the same source. Choose “Open full preview” to use the controls or download the editable HTML. Retain prior approved downloads under their versioned paths.
+
+In the downloaded Portal HTML, edit only the fictional JSON records in `<script type="application/json" id="sample-exercises">`. Reopen the file with JavaScript enabled. Use the up and down arrows in the archive, Enter to open an exercise and Escape to return. Save a sample note, reopen the exercise and reload the page to check that the note clears.
+
+For either product, select “Flat artwork” and “Save SVG” for the front. Select “Show reverse” and save the back separately. Both proofs use a proportional artboard. Place them on the supplier’s dieline before checking size, placement, ink and material.
 
 Run `npm test -- tests/templates.spec.ts` against the built site. Check the narrow view, keyboard interactions, automated accessibility results and Chromium PDF dimensions. Inspect the printed pages and mockups visually after changing content. The checks cannot certify print color, material behavior, logo clearance after insertion, screen reader usability or permission to distribute.

@@ -5,84 +5,117 @@ export const templates = [
     id: 'web',
     masters: ['primary-on-light'],
     title: 'Web page',
-    summary: 'A responsive workshop landing page with an expandable agenda.',
+    summary: 'A responsive demo page about caller location, live video and sharing data with dispatchers.',
     format: 'Responsive HTML',
-    width: 1200, height: 760,
+    width: 1200,
+    height: 760,
     logo: 'Use the full-color horizontal master in the white header. Keep the N-based clear space when scaling it for mobile.',
-    typography: 'Use a short 600-weight headline and 400 for the description. Keep the time labels in monospace.',
-    spacing: 'Align the header and agenda with the title. Stack the illustration below the text on small screens.',
-    exportGuide: 'Edit the HTML, check the agenda with Tab and Enter, then test at 320 px and at 200% zoom. Serve as a static page.',
+    typography:
+      'Set a short headline at 600 on the dark end of the gradient. Use 400 for body text and monospace for section numbers.',
+    spacing:
+      'Align the logo, headline and section text. Stack the expandable topics below the introduction on small screens.',
+    exportGuide:
+      'Replace the sample event details. Check each expandable topic with Tab and Enter, then test at 320 px and at 200% zoom. Serve as a static page.',
   },
   {
     id: 'app',
+    masters: ['white-on-dark'],
     title: 'App screen',
-    summary: 'A small-screen practice checklist with local progress and fictional exercises.',
+    summary:
+      'A compact Portal workspace with filters, an exercise archive, a linked training map and local notes.',
     format: 'Responsive HTML',
-    width: 420, height: 760,
-    logo: 'Use a plain title in the navigation. Put a full-color logo on white only if its entire clear space fits.',
-    typography: 'Set the screen title at 600, instructions at 400 and progress in monospace. Keep every step legible with larger text.',
-    spacing: 'Use one column with generous touch targets. Keep the checkbox and its label together.',
-    exportGuide: 'Open the HTML, toggle a step and test with keyboard and touch. Progress resets on reload. Review accessibility and state meanings before product use.',
+    width: 1280,
+    height: 800,
+    logo: 'Keep the white master on the solid dark navigation bar. Reserve its clear space even when the navigation wraps.',
+    typography:
+      'Retain the Portal’s Open Sans at 400 and 600 with tabular numbers for times. Keep labels visible at larger text sizes.',
+    spacing:
+      'Use compact controls and rows on desktop. Keep the list and map together. On narrow screens retain the filters and give Data, Map and Notes separate panels.',
+    exportGuide:
+      'Edit the JSON in the script with id="sample-exercises" using fictional records only. Use ↑ and ↓ to select, Enter to open and Escape to return. Notes clear on reload. Have the product team validate the workflow and accessibility before adoption.',
   },
   {
     id: 'a4',
     masters: ['white-on-dark', 'primary-on-light'],
     title: 'A4 document',
-    summary: 'A one-page workshop brief with a letterhead, timed agenda and footer.',
+    summary: 'A one-page demo brief with a letterhead and a timed agenda for a simulated call.',
     format: '210 × 297 mm · portrait',
-    width: 840, height: 1188,
+    width: 840,
+    height: 1188,
     logo: 'The header follows the letterhead on manual p. 17. Use the white variant on red or the primary master on a white header.',
     typography: 'Use 600 for the title and section headings, 400 for body text and monospace for times.',
-    spacing: 'Align body and footer to the same inset. Keep the header clear of the body and leave room for the logo’s N on each side.',
-    exportGuide: 'Print at A4, 100%, with background graphics on and browser headers off. Verify one page in the PDF. Ask the printer for bleed, safe area and color profile.',
+    spacing:
+      'Align body and footer to the same inset. Keep the header clear of the body and leave room for the logo’s N on each side.',
+    exportGuide:
+      'Print at A4, 100%, with background graphics on and browser headers off. Verify one page in the PDF. Ask the printer for bleed, safe area and color profile.',
   },
   {
     id: 'slides',
     masters: ['white-on-dark', 'primary-on-light'],
     title: 'Slide deck',
-    summary: 'Three slides for a workshop, with a cover, two-column exercise and closing question.',
+    summary:
+      'Three slides introducing a simulated call, comparing location and video, and inviting people to the demo.',
     format: '16:9 · HTML slides',
-    width: 960, height: 540,
+    width: 960,
+    height: 540,
     logo: 'Use the white variant on a dark cover or the primary master on white. Keep other organizations’ marks out unless cleared.',
-    typography: 'Use 600 for the main idea and 400 for instructions. Keep each slide to one point.',
-    spacing: 'Center the cover and closing line. Under a single heading, give the two exercises equal columns and a clear gutter.',
-    exportGuide: 'Use the arrow keys or on-screen controls. Print to PDF with backgrounds on and browser headers off. Verify all three slides at 16:9.',
+    typography: 'Use 600 for the headline and 400 for explanations. Keep each slide to one point.',
+    spacing:
+      'Use a shared left edge for the cover and closing invitation. Give location and video equal columns with a clear gutter.',
+    exportGuide:
+      'Use the arrow keys or on-screen controls. Print to PDF with backgrounds on and browser headers off. Verify all three slides at 16:9.',
   },
   {
     id: 'roll-up',
     masters: ['white-on-dark', 'primary-on-light'],
     title: 'Roll-up',
-    summary: 'A conference workshop display with editable event details, an illustration and three prompts.',
+    summary: 'A conference display about location and live video with an editable invitation to a demo.',
     format: '850 × 2000 mm · reference size',
-    width: 850, height: 2000,
-    logo: 'Place the white variant on maroon above the headline. Use a white top band if placing the primary master. Keep the artwork outside the logo’s clear space.',
-    typography: 'Use a short 600-weight headline at the top. Test the smaller instructions at the intended viewing distance.',
-    spacing: 'Stack the three points in one column. Keep critical information high until the supplier confirms the cassette allowance.',
-    exportGuide: 'Replace the sample conference, date, time and room. The file shows the visible panel only. Print a PDF at 100% with backgrounds on for review. A supplier brief dated 7 October 2026 required background extensions above (15 mm) and below (150 mm), giving 850 × 2165 mm trim and 860 × 2175 mm with 5 mm bleed. It specified clearances for text and marks of 50 mm at the visible top and bottom and 15 mm on both sides, plus 1:1 RGB for in-house conversion. Reconfirm every specification before production.',
+    width: 850,
+    height: 2000,
+    logo: 'Place the white variant on the solid maroon area above the headline. Use a white top band if placing the primary master. Keep the gradient outside the logo’s clear space.',
+    typography:
+      'Use a short 600-weight headline at the top. Test the smaller instructions at the intended viewing distance.',
+    spacing:
+      'Keep the headline high and separate the explanation from the invitation. Check the lowest line against the supplier’s cassette allowance.',
+    exportGuide:
+      'Replace the sample conference, date, time and room. The file shows the visible panel only. Print a PDF at 100% with backgrounds on for review. A supplier brief dated 7 October 2026 required background extensions above (15 mm) and below (150 mm), giving 850 × 2165 mm trim and 860 × 2175 mm with 5 mm bleed. It specified clearances for text and marks of 50 mm at the visible top and bottom and 15 mm on both sides, plus 1:1 RGB for in-house conversion. Reconfirm every specification before production.',
   },
   {
     id: 'mug',
+    masters: ['primary-on-light'],
     title: 'Mug',
-    summary: 'A ceramic mockup and an editable front graphic for a workshop giveaway.',
+    summary:
+      'White ceramic with a red interior, the complete NG-SOS logo on the front and “Listen first.” on the reverse.',
     format: 'HTML + inline SVG',
-    width: 1000, height: 800,
-    logo: 'The graphic uses a text credit. If a logo is needed, request the full-color master for white ceramic and check clear space around the curve.',
-    typography: 'Keep the two-line message at 600. Review the small monospace credit on a physical proof.',
-    spacing: 'Center the graphic on the visible face. Confirm handle clearance and the printable area against the chosen blank.',
-    exportGuide: 'Select Flat artwork to inspect the SVG. Transfer only the artwork to the supplier’s dieline. Confirm wrap, bleed, safe area and ink limits on a sample.',
+    width: 1000,
+    height: 800,
+    logo: 'Center the primary red master on the white face. Retain the supplied proportions and check visibility around the curve.',
+    typography:
+      'Set the reverse in Articulat CF 600 with the brand gradient. Check the actual typeface and color transition on ceramic.',
+    spacing:
+      'Keep the N-based clear space on the visible face. Confirm the handle position and printable area for both sides.',
+    exportGuide:
+      'Select Flat artwork, then Save SVG. Select Show reverse and save the other side. Place both files on the supplier’s dieline. Confirm wrap, bleed, safe area, ink limits and glaze color on a physical sample.',
   },
   {
     id: 't-shirt',
+    masters: ['primary-on-light'],
     title: 'T-shirt',
-    summary: 'A garment mockup and a flat chest graphic on a proposed light shirt.',
+    summary:
+      'A white crew neck with a red chest logo, matching neck tape and “Listen first.” across the back.',
     format: 'HTML + inline SVG',
-    width: 1000, height: 800,
-    logo: 'Red shirts are a historical example. For this proposed white shirt, request the full-color master or an approved one-color version for a single ink.',
-    typography: 'Use the same 600-weight headline as the mug. Check the smallest lettering with the chosen printing method.',
-    spacing: 'Center the chest graphic below the collar. Confirm placement on the smallest and largest sizes with the supplier.',
-    exportGuide: 'Select Flat artwork to inspect the SVG. Transfer it to the garment template. Confirm printable area, seams, ink separations and fabric color with a sample.',
+    width: 1000,
+    height: 800,
+    logo: 'Center the complete primary red logo on the white chest. Red shirts are a historical example. Confirm the chosen fabric before selecting the logo variant.',
+    typography:
+      'Use Articulat CF 600 for the gradient line on the back. Check the print method can reproduce the gradient before ordering.',
+    spacing:
+      'Keep the logo clear of the collar and seams. Check the N-based margins and placement on the smallest and largest sizes.',
+    exportGuide:
+      'Choose Flat artwork and Save SVG for the chest. Select Show reverse and save the back separately. Confirm placement, ink separations, fabric color and the red neck tape with the supplier. Approve a physical sample.',
   },
-].map(template => ({
+].map((template) => ({
   status: 'Proposed',
   masters: [],
   ...template,

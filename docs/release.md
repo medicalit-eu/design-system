@@ -9,20 +9,20 @@
 | Area | Release decision | Remaining owner or reviewer action |
 | --- | --- | --- |
 | Identity | Manual 2.0 and documented rules approved | Confirm any minimum sizes and dedicated short brand copy before adding them. |
-| Logo files | Standalone files and ZIP withheld pending master selection | Confirm the native vector source against the approved manual. |
-| Type | Family and weights documented. Space Mono distributed with OFL | Check Articulat CF licensing for each medium. Proposed system fallbacks need review. |
+| Logo files | Website lettering and phone in Primary Red, White and Maroon. SVG, PNG and ZIP cleared for release | Use the [source comparison](asset-audit.md) for the application icon exception. Obtain a proof for black-only print. |
+| Type | Family and weights documented. Space Mono and the Portal’s Open Sans distributed with OFL | Check Articulat CF licensing for each medium. Proposed system fallbacks need review. |
 | Press | Owner-designated info@ng-sos.com | Keep contact details current through the rebrand. |
-| UI | Examples and semantic mappings proposed | Confirm keyboard and screen reader behavior, labels, transitions and severity with the product team. |
+| UI | Five Portal states, seven general component groups and semantic mappings proposed | Confirm keyboard and screen reader behavior, labels, transitions and severity with the product team. |
 | Layouts | Seven editable v1 examples proposed | Check supplier specifications and approve proofs individually. |
 | Third-party content | Excluded | Obtain separate clearance before adding partner marks or images. |
 
 ## Publication
 
-GitHub Actions runs the checks, creates the static Astro output, builds Storybook inside it and uploads one Pages artifact. Pull request events have read-only permissions. The owner authorized an initial public preview from the release branch while review remains open. Routine releases use `main` after review.
+GitHub Actions runs the checks, creates the static Astro output, builds Storybook inside it and uploads one Pages artifact. Pull request events have read-only permissions. The initial public preview came from the release branch. The owner chose direct publication from `main` for the first version. A push to `main` automatically publishes after verification. A manual run on `main` can redeploy it. Pull requests run verification without a preview deployment. Cloudflare serves DNS only.
 
-The [public preview](https://design.ng-sos.dev/) uses the owner's chosen hostname. The earlier request encoded as `xn--design-systm-leb.ng-sos.dev` returned NXDOMAIN. The [project path](https://medicalit-eu.github.io/design-system/) now redirects to the custom origin.
+The [public site](https://design.ng-sos.dev/) uses the owner's chosen hostname. The earlier request encoded as `xn--design-systm-leb.ng-sos.dev` returned NXDOMAIN. The [project path](https://medicalit-eu.github.io/design-system/) now redirects to the custom origin.
 
-On 18 December 2026, GitHub Pages validated the DNS-only CNAME to `medicalit-eu.github.io`, issued the certificate and confirmed HTTPS enforcement. HTTP redirects to HTTPS. The [first custom-domain release](https://github.com/medicalit-eu/design-system/actions/runs/50247607115) passed after certificate issuance. All 12 browser tests passed anonymously against the HTTPS site, including 21 guide pages, the Storybook interaction, usable offline HTML templates and the manual download. The downloaded PDF matched the supplied SHA-256. At this stage the public tests covered only released files. The logo and ZIP checks also passed in a local rehearsal with the proposed manual variants.
+On 18 December 2026, GitHub Pages validated the DNS-only CNAME to `medicalit-eu.github.io`, issued the certificate and confirmed HTTPS enforcement. HTTP redirects to HTTPS. The [first custom-domain release](https://github.com/medicalit-eu/design-system/actions/runs/50247607115) passed after certificate issuance. All 12 browser tests passed anonymously against the HTTPS site, including 21 guide pages, the Storybook interaction, usable offline HTML templates and the manual download. The downloaded PDF matched the supplied SHA-256. This early preview predated release of the website logo.
 
 The [accessibility follow-up](https://github.com/medicalit-eu/design-system/actions/runs/50250522882) keeps keyboard focus in the embedded dialog and makes the disabled Export explanation available to assistive technology. All 16 browser tests passed on the public origin. The [product review scenarios](product-audit.md#product-and-accessibility-review) include the manual checks still needed.
 
@@ -36,14 +36,20 @@ Give a fresh client only the homepage URL. Ask it to prepare a conference roll-u
 
 The automated test in `tests/agent.spec.ts` discovers these resources over HTTP without a login, edits the two examples and renders with JavaScript off. It tests discovery and usability, not the editorial judgment of every AI client. Printed output still requires a proof. The guide, templates and Storybook tests cover direct links, screen widths, keyboard focus, contrast, controls, page sizes, the token source and approved download integrity. Automated checks cannot replace assistive technology or product-team review.
 
-### Independent trial on 18 December 2026
+### Independent trial on 18 December 2026, before logo selection
 
 An independent agent received the project homepage and a fictional Open Forum brief for 7 October 2027 at 14:30 in Hall 2. It followed the HTML alternate link to the guide, adapted the downloadable web and conference layouts, and delivered self-contained HTML and rendered proofs. The roll-up was one 850 × 2000 mm page within the browser’s rounding tolerance. The page fit widths of 320, 390, 640, 769, 1024 and 1280 CSS pixels. Tab and Enter activated its print button.
 
-At the time of this first trial, the SVGs were awaiting selection. The agent correctly kept the plain name, retained the illustration, used local Helvetica Neue and Menlo, labeled the call to action as draft copy and requested production specifications. Repeat the asset checks when a master is released. The test did not simulate a supplier or establish a license for an external typeface.
+At the time of this first trial, the SVGs were awaiting selection. The agent correctly kept the plain name, retained the illustration, used local Helvetica Neue and Menlo, labeled the call to action as draft copy and requested production specifications. The test did not simulate a supplier or establish a license for an external typeface.
 
-### Second trial on the custom origin
+### Second trial on the custom origin, before logo selection
 
 A different agent started at [design.ng-sos.dev](https://design.ng-sos.dev/) with the same fictional brief. It located the Markdown, CSS, templates, logo status and font license without a login. Both templates worked offline. The adapted page fit eight widths from 320 to 1440 CSS pixels and supported keyboard navigation and doubled text size. The agent reduced the headline and illustration after editing the copy to keep the invitation on the single 850 × 2000 mm panel. Always check the rendered result after changing the text.
 
 The second proof used Helvetica Neue and Space Mono. It kept the brand as plain text while the three variants were under review. The event theme and invitation were proposals. The output was a review proof, with supplier specifications and color approval still outstanding.
+
+### Guide 0.2.0 with the website logo
+
+On 18 December 2026 a clean installation, Astro checks, seven Node tests, the combined build and 22 Chromium tests passed against a local preview using the custom origin as canonical. The anonymous workflow adapted both pages from the public guide with JavaScript off. It selected Primary Red for the web page and White for the roll-up. The download checks compared the embedded vectors with the released originals across all seven templates. Visual inspection confirmed one A4 page, a single 850 × 2000 mm visible panel and three 16:9 slides. Both sides of the shirt and mug exported separately.
+
+The Portal archive, detail, loading, empty and error examples use fictional data. Tests cover filtering, arrow-key navigation, opening a selection immediately, focus recovery, local notes, narrow screens and forced colors. Run the same suite against the deployed origin with `SITE_URL=https://design.ng-sos.dev/ TEST_URL=https://design.ng-sos.dev/ npm test`. The [Actions history](https://github.com/medicalit-eu/design-system/actions/workflows/pages.yml) records publication and the subsequent URL checks.

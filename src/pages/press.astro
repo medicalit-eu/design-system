@@ -11,7 +11,7 @@ const terms = Array.from(new Set((press.logos as { terms: string }[]).map((l) =>
 
 <Layout
   title="Press kit"
-  lead="For an article on white, choose the red horizontal logo. Use white on a dark background and the dark version for monochrome reproduction."
+  lead="Choose red on white for articles, white on dark backgrounds and maroon for single-color layouts on white."
 >
   <div class="actions">
     {press.zip && (
@@ -36,6 +36,7 @@ const terms = Array.from(new Set((press.logos as { terms: string }[]).map((l) =>
   </section>
   <section class="block copy">
     <h2>Editorial use</h2>
+    <p>{brand.logoSource}</p>
     {terms.map((s) => (
       <p>{s}</p>
     ))}

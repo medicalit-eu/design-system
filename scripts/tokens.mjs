@@ -1,4 +1,4 @@
-import { readFileSync, mkdirSync, writeFileSync, copyFileSync } from 'node:fs'
+import { readFileSync, mkdirSync, writeFileSync, copyFileSync, cpSync } from 'node:fs'
 import assert from 'node:assert/strict'
 const input = 'tokens/ng-sos.tokens.json'
 const source = JSON.parse(readFileSync(input))
@@ -6,6 +6,8 @@ const info = (token) => token.$extensions['dev.ng-sos']
 const version = info(source).version
 const out = 'public/tokens/v' + version
 for (const path of ['src/generated', out, 'public/licenses']) mkdirSync(path, { recursive: true })
+// Immutable files from previous releases are copied verbatim, never used to define new values.
+cpSync('tokens/releases', 'public/tokens', { recursive: true })
 const declarations = {}
 const define = (name, value) => (declarations['--ng-' + name] = value)
 const ref = (value) => {
@@ -41,6 +43,19 @@ for (const group of ['space', 'radius'])
 for (const [key, token] of tokens(source.type.weight)) define('weight-' + key, token.$value)
 define('font-sans', '"' + source.type.sans.$value + '", "Helvetica Neue", Arial, sans-serif')
 define('font-mono', '"' + source.type.mono.$value + '", ui-monospace, monospace')
+for (const [id, token] of tokens(source.app)) {
+  const key = 'app-' + id
+  const value = token.$value
+  if (token.$type === 'dimension') define(key, value.value + value.unit)
+  else if (token.$type === 'fontFamily')
+    define(key, value.map((name) => (name.includes(' ') ? '"' + name + '"' : name)).join(', '))
+  else if (id === 'muted')
+    define(
+      key,
+      'color-mix(in srgb, ' + ref(value) + ' ' + info(token).foregroundPercent + '%, var(--ng-surface))',
+    )
+  else define(key, ref(value))
+}
 const stops = source.gradient.$value.map((stop) => ref(stop.color) + ' ' + stop.position * 100 + '%')
 define('gradient', 'linear-gradient(' + info(source.gradient).angle + 'deg, ' + stops.join(', ') + ')')
 const css =
@@ -56,4 +71,5 @@ writeFileSync('src/generated/catalog.json', JSON.stringify({ version, colors, ro
 copyFileSync('src/generated/tokens.css', out + '/tokens.css')
 copyFileSync(input, out + '/ng-sos.tokens.json')
 copyFileSync('node_modules/@fontsource/space-mono/LICENSE', 'public/licenses/space-mono.txt')
+copyFileSync('node_modules/@fontsource/open-sans/LICENSE', 'public/licenses/open-sans.txt')
 copyFileSync('node_modules/@lucide/astro/LICENSE', 'public/licenses/lucide.txt')

@@ -98,7 +98,7 @@ import { to, url } from '../data/site.mjs'
         </thead>
         <tbody>
           {Object.entries(declarations)
-            .filter(([id]) => /^--ng-(font-|weight-|gradient|radius-|space-)/.test(id))
+            .filter(([id]) => /^--ng-(font-|weight-|gradient|radius-|space-|app-)/.test(id))
             .map(([id, value]) => (
               <tr>
                 <td>

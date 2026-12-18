@@ -7,6 +7,10 @@ const palette = Object.fromEntries(colors.map((item) => [item.id, item.hex]))
 const role = Object.fromEntries(roles.map((item) => [item.id, palette[item.color]]))
 
 addons.setConfig({
+  layoutCustomisations: {
+    showPanel: (state, defaultValue) =>
+      state.storyId?.startsWith('portal-workspace--') ? false : defaultValue,
+  },
   theme: create({
     base: 'light',
     brandTitle: 'NG-SOS Design System',

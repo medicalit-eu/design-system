@@ -2,7 +2,7 @@
   "$description": "NG-SOS v2.0 foundations and proposed implementation choices",
   "$extensions": {
     "dev.ng-sos": {
-      "version": "1.0.0",
+      "version": "1.1.0",
       "reference": "NG-SOS manual 2.0, April 2026"
     }
   },
@@ -442,6 +442,57 @@
         "page": 11,
         "angle": 90
       }
+    }
+  },
+  "app": {
+    "$description": "Compact Portal settings for review. Keep the existing tenant theme and operational mappings.",
+    "$extensions": {
+      "dev.ng-sos": {
+        "status": "Proposed"
+      }
+    },
+    "bar": {
+      "$type": "color",
+      "$value": "{color.text-primary}"
+    },
+    "muted": {
+      "$type": "color",
+      "$value": "{color.text-primary}",
+      "$description": "Use the foreground with a small surface mix for secondary text.",
+      "$extensions": {
+        "dev.ng-sos": {
+          "foregroundPercent": 76
+        }
+      }
+    },
+    "control-height": {
+      "$type": "dimension",
+      "$value": {
+        "value": 32,
+        "unit": "px"
+      }
+    },
+    "row-height": {
+      "$type": "dimension",
+      "$value": {
+        "value": 36,
+        "unit": "px"
+      }
+    },
+    "radius": {
+      "$type": "dimension",
+      "$value": {
+        "value": 3,
+        "unit": "px"
+      }
+    },
+    "font": {
+      "$type": "fontFamily",
+      "$value": [
+        "Open Sans",
+        "Arial",
+        "sans-serif"
+      ]
     }
   }
 }

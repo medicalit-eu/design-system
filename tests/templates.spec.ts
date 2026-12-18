@@ -39,19 +39,33 @@ test('each embedded logo is the unchanged released variant', async ({ page, requ
   const { logos }: { logos: { id: string; svg: string }[] } = JSON.parse(
     await readFile('src/generated/press.json', 'utf8'),
   )
-  for (const { file, masters } of templates) {
+  for (const { id, file, masters } of templates) {
     await page.goto(file)
     const release = masters.map((id) => logos.find((logo) => logo.id === id)).find(Boolean)
-    const image = page.locator('img.mark')
+    const merchandise = id === 'mug' || id === 't-shirt'
+    const image = page.locator(id === 'app' ? '.portal-head img' : merchandise ? 'image.mark' : 'img.mark')
     await expect(image).toHaveCount(release ? 1 : 0)
     if (!release) continue
     const response = await request.get(release.svg)
     expect(response.ok()).toBe(true)
-    await expect(image).toHaveAttribute('data-variant', release.id)
     await expect(image).toHaveAttribute(
-      'src',
+      merchandise ? 'href' : 'src',
       'data:image/svg+xml;base64,' + (await response.body()).toString('base64'),
     )
+    if (id === 'app') {
+      await expect(image).toHaveAttribute('alt', 'NG-SOS')
+      await expect(image).toBeVisible()
+      continue
+    }
+    await expect(image).toHaveAttribute('data-variant', release.id)
+    if (merchandise) {
+      // The SVG symbol reserves 100 units on every side of the master.
+      await expect(page.locator('#artwork')).toHaveAttribute('viewBox', '0 0 744 340')
+      for (const [name, value] of Object.entries({ x: '100', y: '100', width: '544', height: '140' })) {
+        await expect(image).toHaveAttribute(name, value)
+      }
+      continue
+    }
     const padding = await image.evaluate((element) => {
       const css = getComputedStyle(element)
       return [css.paddingTop, css.paddingBottom, css.paddingLeft, css.paddingRight].map(
@@ -63,25 +77,60 @@ test('each embedded logo is the unchanged released variant', async ({ page, requ
   }
 })
 
-test('workshop examples respond to keyboard input', async ({ page }) => {
+test('the demo page and slides respond to keyboard input', async ({ page }) => {
   await page.goto('templates/v1/web.html')
   await page.keyboard.press('Tab')
   await page.keyboard.press('Enter')
   await expect(page.locator('main details[open]')).toHaveCount(1)
-
-  await page.goto('templates/v1/app.html')
-  await page.keyboard.press('Tab')
-  await page.keyboard.press('Space')
-  await expect(page.getByRole('status')).toHaveText('1 of 4 steps complete')
+  await expect(page.locator('main details[open] summary')).toContainText('Caller location')
 
   await page.goto('templates/v1/slides.html')
   await page.keyboard.press('ArrowRight')
-  await expect(page.getByRole('heading', { name: 'Speaker' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Caller location' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Live video' })).toBeVisible()
   await page.getByRole('button', { name: 'Next' }).click()
   await expect(page.getByRole('status')).toHaveText('3 / 3')
   await page.keyboard.press('ArrowLeft')
   await expect(page.getByRole('status')).toHaveText('2 / 3')
+})
 
+test('standalone Portal reads edited records and keeps notes until reload', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 800 })
+  // Simulate editing only the JSON in a downloaded copy, leaving the static preview unchanged.
+  await page.route('**/templates/v1/app.html', async (route) => {
+    const response = await route.fetch()
+    const body = (await response.text()).replace(/(id="sample-exercises">)([^<]+)/, (_, start, json) => {
+      const records = JSON.parse(json)
+      records[1].id = 'EX-9999'
+      return start + JSON.stringify(records)
+    })
+    await route.fulfill({ response, body })
+  })
+  await page.goto('templates/v1/app.html')
+  const table = page.getByRole('table', { name: 'Exercises' })
+  const edited = table.getByRole('button', { name: 'Open EX-9999' })
+  await expect(edited).toBeVisible()
+  await table
+    .getByRole('button', { name: /^Open EX-/ })
+    .first()
+    .press('ArrowDown')
+  await expect(edited).toBeFocused()
+  await page.keyboard.press('Enter')
+  await expect(page.getByRole('button', { name: 'Back to archive' })).toBeFocused()
+  const note = page.getByRole('textbox', { name: 'Local note' })
+  await note.fill('Review the sample video.')
+  await page.getByRole('button', { name: 'Save note' }).press('Enter')
+  await expect(note).toHaveAccessibleDescription('Saved for this session.')
+  await page.keyboard.press('Escape')
+  await expect(edited).toBeFocused()
+  await page.keyboard.press('Enter')
+  await expect(note).toHaveValue('Review the sample video.')
+  await page.reload()
+  await edited.press('Enter')
+  await expect(note).toHaveValue('')
+})
+
+test('mug and T-shirt show and export each side independently', async ({ page }) => {
   for (const id of ['mug', 't-shirt']) {
     await page.goto(`templates/v1/${id}.html`)
     await page.keyboard.press('Tab')
@@ -89,6 +138,31 @@ test('workshop examples respond to keyboard input', async ({ page }) => {
     await expect(page.getByLabel('Flat artwork')).toBeChecked()
     await expect(page.locator('.flat')).toBeVisible()
     await expect(page.locator('.mockup')).toBeHidden()
+    const save = page.locator('#save')
+    const image = page.locator('#artwork image.mark')
+    if (!(await image.count())) {
+      await expect(save).toHaveCount(0)
+      continue
+    }
+    const master = await image.getAttribute('href')
+    expect(master).toBeTruthy()
+    const proof = async (side: string) => {
+      const [download] = await Promise.all([page.waitForEvent('download'), save.press('Enter')])
+      expect(download.suggestedFilename()).toBe(`ng-sos-${id}-${side}-proof.svg`)
+      const xml = await readFile(await download.path(), 'utf8')
+      expect(xml).not.toContain('var(--')
+      return xml
+    }
+    await expect(page.locator('.flat .front')).toBeVisible()
+    expect(await proof('front')).toContain(master)
+    await page.getByLabel('Show reverse').press('Space')
+    await expect(page.locator('#reverse')).toBeChecked()
+    await expect(page.locator('.flat .front')).toBeHidden()
+    await expect(page.locator('.flat .back')).toBeVisible()
+    const reverse = await proof('reverse')
+    expect(reverse).toContain('Listen first.')
+    expect(reverse).toContain('linearGradient')
+    expect(reverse).not.toContain(master)
   }
 })
 

@@ -13,7 +13,7 @@ const primary = logos.find((logo) => logo.id === 'primary-on-light')
   <h2>Logo variants</h2>
   <Variants />
   <p class="small">
-    Manual pp. 3–4. See the <a href={to('press/')}>press kit</a> for release terms and editorial downloads.
+    {brand.logoSource} See the <a href={to('press/')}>press kit</a> for terms and downloads.
   </p>
   <section class="block">
     <h2>Protective space</h2>
@@ -80,9 +80,9 @@ const primary = logos.find((logo) => logo.id === 'primary-on-light')
   }
   .zone {
     display: grid;
-    /* Manual p. 3 in PDF units. The N is 55.433 × 51.968, half the lockup height. */
-    grid-template-columns: 55.433fr 401.89fr 55.433fr;
-    grid-template-rows: 1fr 2fr 1fr;
+    /* Width and height of the N in the 136 × 35 web master, rounded up. */
+    grid-template-columns: 18.223fr 136fr 18.223fr;
+    grid-template-rows: 16.914fr 35fr 16.914fr;
     max-width: 630px;
     margin: auto;
     text-align: center;
@@ -95,7 +95,7 @@ const primary = logos.find((logo) => logo.id === 'primary-on-light')
     grid-area: 2/2;
     outline: 1px dashed var(--ng-accent);
     background: var(--ng-surface);
-    aspect-ratio: 401.89 / 103.937;
+    aspect-ratio: 136 / 35;
     display: grid;
     place-items: center;
   }

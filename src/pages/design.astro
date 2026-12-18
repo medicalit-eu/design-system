@@ -11,6 +11,15 @@ import { ArrowRight, ArrowUpRight } from '@lucide/astro'
   title="Design & Development"
   lead="Start a page with the shared colors and type, then test components with the content and screen sizes your audience will use."
 >
+  <div class="actions">
+    <a class="action" href={to('portal/')}>
+      Portal & web apps <ArrowRight size={17} />
+    </a>
+    <a class="action secondary" href={to('templates/web/')}>
+      Public website <ArrowRight size={17} />
+    </a>
+  </div>
+  <p class="notice">{brand.app}</p>
   <TokenLinks />
   <section class="block">
     <h2>Build a first screen</h2>
@@ -27,8 +36,8 @@ import { ArrowRight, ArrowUpRight } from '@lucide/astro'
         <h3>02 · Choose a layout</h3>
         <p>
           Adapt the <a href={to('templates/web/')}>web page</a> for a responsive landing page or the{' '}
-          <a href={to('templates/app/')}>app screen</a> for a mobile task. Both have editable HTML and use
-          fictional content.
+          <a href={to('templates/app/')}>training archive</a> for a compact, multi-pane application. Both have
+          editable HTML and use fictional content.
         </p>
       </div>
       <div class="entry">
@@ -43,8 +52,8 @@ import { ArrowRight, ArrowUpRight } from '@lucide/astro'
       <a class="action" href={to('storybook/')}>
         Open Storybook <ArrowUpRight size={17} />
       </a>
-      <a class="action secondary" href={to('templates/web/')}>
-        Web example <ArrowRight size={17} />
+      <a class="action secondary" href={to('components/')}>
+        Component library <ArrowRight size={17} />
       </a>
     </div>
   </section>

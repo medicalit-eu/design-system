@@ -14,22 +14,40 @@
       "id": "primary-on-light",
       "label": "Primary red on white",
       "usage": "Use the full red lockup on a clean white background for an article. The manual also shows red on dark.",
-      "sha256": null,
-      "clearance": null
+      "sha256": "58f08b5675a0532f8345ba5986613912320d90b491d4247bcee1655bf9b4fcd8",
+      "clearance": {
+        "status": "Approved",
+        "reference": "NG-SOS owner release for existing web artwork, 18 December 2026. Web header paths and verified NG-SOS color usage.",
+        "publicRedistribution": true,
+        "pngExport": true,
+        "terms": "Use the supplied mark for NG-SOS materials and editorial coverage of NG-SOS. Preserve its colors, proportions and clear space."
+      }
     },
     {
       "id": "white-on-dark",
       "label": "White on dark",
       "usage": "Use the white version on a solid dark or brand red background.",
-      "sha256": null,
-      "clearance": null
+      "sha256": "73adfc30037fd5d0b164040ee31134e4b203d7d0b52956db0b8b3ad372d4f83e",
+      "clearance": {
+        "status": "Approved",
+        "reference": "NG-SOS owner release for existing web artwork, 18 December 2026. Web header paths and verified NG-SOS color usage.",
+        "publicRedistribution": true,
+        "pngExport": true,
+        "terms": "Use the supplied mark for NG-SOS materials and editorial coverage of NG-SOS. Preserve its colors, proportions and clear space."
+      }
     },
     {
       "id": "dark-on-light",
-      "label": "Dark on white",
-      "usage": "For monochrome reproduction on white, use the dark version. Confirm the ink with the printer.",
-      "sha256": null,
-      "clearance": null
+      "label": "Maroon on white",
+      "usage": "For a single-color layout on white, use the maroon version. For black-only output, ask for a print proof before converting.",
+      "sha256": "b262ae97ea6a508b35e6367fa0eb4ae5f5ba2acdf0ea4e4971be5bd501f4a0c5",
+      "clearance": {
+        "status": "Approved",
+        "reference": "NG-SOS owner release for existing web artwork, 18 December 2026. Web header paths and verified NG-SOS color usage.",
+        "publicRedistribution": true,
+        "pngExport": true,
+        "terms": "Use the supplied mark for NG-SOS materials and editorial coverage of NG-SOS. Preserve its colors, proportions and clear space."
+      }
     }
   ]
 }

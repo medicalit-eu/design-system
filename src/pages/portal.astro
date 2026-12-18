@@ -1,0 +1,106 @@
+---
+import Layout from '../layouts/Layout.astro'
+import { brand, portalStates } from '../data/content.mjs'
+import { to, repo } from '../data/site.mjs'
+import { Portal } from '../product/Portal'
+import '@fontsource/open-sans/latin-400.css'
+import '@fontsource/open-sans/latin-600.css'
+import { ArrowUpRight, Download } from '@lucide/astro'
+---
+
+<Layout
+  title="Portal & web apps"
+  lead="Keep the dispatcher’s familiar workspace. Try filtering a training archive, opening a record and returning to the same place in the list."
+>
+  <div class="actions">
+    <a class="action" href={to('templates/v1/app.html')}>
+      Full workspace <ArrowUpRight size={17} />
+    </a>
+    <a class="action secondary" download href={to('templates/v1/app.html')}>
+      Offline HTML <Download size={17} />
+    </a>
+    <span class="tag">Proposed</span>
+  </div>
+  <div class="demo-portal">
+    <Portal client:load />
+  </div>
+  <p class="small">
+    Fictional exercises and a schematic map. Notes and checklist changes reset on reload. Try the full
+    workspace to see all panes on a desktop.
+  </p>
+  <section class="block">
+    <h2>Work from the keyboard</h2>
+    <div class="entries">
+      <div class="entry">
+        <h3>Filter the archive</h3>
+        <p>
+          Tab to the search field, type “gate” and press Enter. On a small screen open Filters first. The
+          result count updates for screen readers.
+        </p>
+      </div>
+      <div class="entry">
+        <h3>Inspect a record</h3>
+        <p>
+          Tab to a result, move with ↑ or ↓ and press Enter. Compare the selected location with the map. Find
+          the same information in Data without relying on color or a pointer.
+        </p>
+      </div>
+      <div class="entry">
+        <h3>Return to the list</h3>
+        <p>
+          Press Escape to restore focus to the selected record. Check that the search and scroll position
+          still make sense. On narrow screens the detail replaces the list until you return.
+        </p>
+      </div>
+    </div>
+  </section>
+  <section class="block">
+    <h2>Workspace states in Storybook</h2>
+    <div class="entries">
+      {portalStates.map(([label, id, note]) => (
+        <div class="entry">
+          <h3>
+            <a href={to('storybook/?path=/story/portal-workspace--' + id)}>
+              {label} <ArrowUpRight size={16} />
+            </a>
+          </h3>
+          <p>{note}</p>
+        </div>
+      ))}
+    </div>
+    <p>
+      <a href={repo + '/tree/main/src/product'}>React source and scoped CSS</a> ·{' '}
+      <a href={to('templates/app/')}>Edit the sample data</a>
+    </p>
+  </section>
+  <section class="block copy">
+    <h2>Keep the working layout</h2>
+    <p>{brand.app}</p>
+    <p>{brand.appSizing}</p>
+    <p>
+      Use the <a href={to('tokens/')}>app tokens</a> inside the workspace. Keep gradients and large display
+      typography in <a href={to('templates/web/')}>public pages</a>. A selected row needs a visible marker and
+      an accessible state. Keep a text equivalent for each map point.
+    </p>
+    <h2>Before adoption</h2>
+    <p>
+      Compare one workflow at a time with the deployed application. Observe experienced operators finding the
+      same record, switching panes and resuming a task. Check zoom, keyboard order, screen reader
+      announcements and high contrast with the product team before rollout.
+    </p>
+    <p class="notice">{brand.product}</p>
+  </section>
+</Layout>
+<style>
+  .demo-portal {
+    margin: 28px 0 12px;
+  }
+  .entry a {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .copy h2 + p {
+    margin-top: 16px;
+  }
+</style>

@@ -55,6 +55,6 @@ jobs:
         id: deploy
       - name: Check published URLs
         run: |
-          for path in '' 'llms.txt' 'design-system.md' 'press/' 'storybook/index.json' 'templates/v1/roll-up.html'; do
+          for path in '' 'llms.txt' 'design-system.md' 'press/' 'downloads/press/v2.0/ng-sos-press-kit-v2.0.zip' 'portal/' 'storybook/index.json' 'templates/v1/app.html' 'templates/v1/roll-up.html'; do
             curl --fail --silent --show-error --location --retry 18 --retry-delay 15 --retry-all-errors --retry-max-time 300 --output /dev/null "${SITE_URL%/}/$path"
           done

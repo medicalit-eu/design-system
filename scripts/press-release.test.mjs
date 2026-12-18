@@ -47,6 +47,22 @@ test('the published files match the current owner-approved manifest', async (t) 
     const { width, height, hasAlpha } = await sharp(png).metadata()
     assert.equal(width, 1600)
     assert.ok(hasAlpha)
-    assert.ok(Math.abs(width / height - 3.8666) < 0.01, 'Check the manual v2.0 lockup proportions')
+    assert.ok(Math.abs(width / height - 136 / 35) < 0.01, 'Check the website master proportions')
+    const paths = Array.from(svg.toString().matchAll(/ d="([^"]+)"/g), (match) => match[1])
+    assert.equal(paths.length, 15, 'Only the NG-SOS paths from the website header belong in the download')
+    assert.equal(
+      digest(JSON.stringify(paths)),
+      'b8d706301abbaf9b160c3802ed0bd62abb7179618f649314786234bb4455e8a0',
+    )
+    const { data } = await sharp(png).ensureAlpha().raw().toBuffer({ resolveWithObject: true })
+    const offset = data.findIndex((value, i) => i % 4 === 3 && value === 255)
+    assert.ok(offset > 0)
+    assert.equal(
+      data.subarray(offset - 3, offset).toString('hex'),
+      svg
+        .toString()
+        .match(/fill="#(\w+)"/)[1]
+        .toLowerCase(),
+    )
   }
 })

@@ -1,5 +1,5 @@
 import { readFileSync, writeFileSync } from 'node:fs'
-import { brand, examples, chapters, steps } from '../src/data/content.mjs'
+import { brand, examples, portalStates, chapters, steps } from '../src/data/content.mjs'
 import { url, version, contact } from '../src/data/site.mjs'
 import { templates } from '../src/templates/index.mjs'
 import { contrast } from '../src/data/contrast.mjs'
@@ -19,6 +19,7 @@ const keyFiles = [
   ['Color and role tokens · DTCG JSON', tokenBase + 'ng-sos.tokens.json'],
   ['CSS variables', tokenBase + 'tokens.css'],
   ['All editable templates', 'templates/'],
+  ['Portal and compact web applications', 'portal/'],
   ['Component usage', 'components/'],
   ['Interactive Storybook', 'storybook/'],
   ['Changelog', 'changelog/'],
@@ -50,6 +51,7 @@ const guide = [
     '. Preserve the complete mark and its clear space. Substitute the event, headline, time, venue and call to action. Mark unknown details for confirmation. Render at full aspect ratio and check reading order at viewing distance. The visible panel is a review proof only. Reconfirm supplier settings before preparing production artwork.',
   '## Logo and release rights',
   brand.logo,
+  brand.logoSource,
   brand.clear,
   brand.minimum,
   list(brand.avoid, (t) => t),
@@ -115,6 +117,10 @@ const guide = [
   brand.layout,
   brand.print,
   brand.contrast,
+  '## Public websites and events · proposed',
+  '“Listen first.” / “See what the caller sees.” ' +
+    brand.campaign +
+    ' Check product claims against [NG-SOS](https://www.ng-sos.com/). Use the manual gradient without decorative overlays. Keep the slogan separate from the logo.',
   '## Web example · proposed',
   [
     '~~~html',
@@ -126,7 +132,7 @@ const guide = [
     '  a { color: var(--ng-accent); }',
     '  :focus-visible { outline: 3px solid var(--ng-focus); outline-offset: 3px; }',
     '</style>',
-    '<main><h1>Workshop schedule</h1><a href="' + url('templates/') + '">Choose a template</a></main>',
+    '<main><h1>Listen first.</h1><a href="' + url('templates/') + '">Choose a template</a></main>',
     '~~~',
   ].join('\n'),
   '## Template selection and export',
@@ -141,6 +147,19 @@ const guide = [
       t.spacing,
       t.exportGuide,
     ].join('\n\n'),
+  ),
+  '## Portal and compact web apps · proposed',
+  brand.app,
+  brand.appSizing,
+  link('Workspace guide', 'portal/') +
+    ' · ' +
+    link('Offline training workspace', 'templates/v1/app.html') +
+    ' · ' +
+    link('Open Sans license', 'licenses/open-sans.txt'),
+  'Use --ng-app-font, --ng-app-bar, --ng-app-muted, --ng-app-control-height, --ng-app-row-height and --ng-app-radius inside the workspace. Test filters, arrow-key navigation, Enter to inspect and Escape to return. Check focus restoration with screen readers. Use fictional records only.',
+  list(
+    portalStates,
+    ([name, id, note]) => link(name, 'storybook/?path=/story/portal-workspace--' + id) + ' — ' + note,
   ),
   '## Interface references',
   brand.product,
@@ -164,6 +183,12 @@ const skill = [
   'Use ' +
     url('design-system.md') +
     ' as the source of truth. If offline, obtain a copy of that document and the relevant versioned assets. Never invent missing brand rules, product states, print specifications or a replacement logo.',
+  '',
+  'For dispatcher tools start with ' +
+    url('portal/') +
+    '. Preserve existing workflows and keyboard access. For conference materials use ' +
+    url(roll.file) +
+    '.',
   '',
   brand.rights,
 ].join('\n')

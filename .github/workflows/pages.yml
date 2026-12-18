@@ -2,7 +2,7 @@ name: Design System
 
 on:
   push:
-    branches: [main]
+    branches: [main, feat/design-system]
   pull_request:
   workflow_dispatch:
 
@@ -36,12 +36,12 @@ jobs:
       - run: npx playwright install --with-deps chromium
       - run: npm test
       - uses: actions/upload-pages-artifact@v5
-        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        if: github.event_name != 'pull_request'
         with:
           path: ./dist
   publish:
     needs: verify
-    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    if: github.event_name != 'pull_request' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/feat/design-system')
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:

@@ -1,0 +1,188 @@
+---
+import Layout from '../layouts/Layout.astro'
+import { brand } from '../data/content.mjs'
+import { to } from '../data/site.mjs'
+import { permissions, version } from '../generated/catalog.json'
+import { ArrowRight } from '@lucide/astro'
+
+const layers = [
+  ['none', 'Fixed', 'Only a new core release can change the value.'],
+  ['app', 'Application', 'The app can override the default in its versioned theme.'],
+  ['tenant', 'Tenant', 'The app can set a default and accept a customer override through configuration.'],
+]
+const guidance = [
+  ['Logo', brand.logo + ' ' + brand.clear, 'foundations/logo/'],
+  [
+    'App header',
+    'Show the app name beside the application icon in the example. Keep the name accessible when space is limited. The app team owns its title and approved artwork. Ask the brand owner about any alternate mark or hidden title.',
+    'portal/',
+  ],
+  ['Icons', brand.icons, 'foundations/imagery/'],
+  [
+    'Focus',
+    'Keep focus visible and unobscured. Use at least 3:1 contrast for focus and control boundaries against adjacent surfaces, and 4.5:1 for normal text. Check the keyboard path, including focus after closing a detail view.',
+    'components/',
+  ],
+  [
+    'Type',
+    'Use the brand type rules for publications. Load the app UI family separately and check language coverage. Articulat CF requires a license. The token package contains no fonts.',
+    'foundations/typography/',
+  ],
+]
+---
+
+<Layout
+  title="Core and apps"
+  lead="Use the brand theme for public pages, documents and print. Start every application with the app theme, then check which values the app or a customer can change."
+>
+  <div class="inline">
+    <h2>Override permissions</h2>
+    <a class="text-link" href={to('tokens/')}>
+      Tokens v{version} <ArrowRight size={17} />
+    </a>
+  </div>
+  <div class="table-scroll">
+    <table class="guide" aria-label="Override permissions">
+      <thead>
+        <tr>
+          <th scope="col">Layer</th>
+          <th scope="col">Who can change the value</th>
+        </tr>
+      </thead>
+      <tbody>
+        {layers.map(([permission, label, meaning]) => {
+          const tokens = permissions.filter((item) => item.override === permission)
+          return (
+            <tr>
+              <th scope="row">
+                <strong>{label}</strong>
+                <br />
+                <code>{permission}</code>
+              </th>
+              <td>
+                {meaning}
+                <details>
+                  <summary>View {tokens.length} tokens</summary>
+                  <div class="token-list" tabindex="0" role="region" aria-label={label + ' tokens'}>
+                    <dl>
+                      {tokens.map(({ path, description }) => (
+                        <>
+                          <dt>
+                            <code>{path}</code>
+                          </dt>
+                          <dd>{description}</dd>
+                        </>
+                      ))}
+                    </dl>
+                  </div>
+                </details>
+              </td>
+            </tr>
+          )
+        })}
+      </tbody>
+    </table>
+  </div>
+  <p class="notice">
+    Each token declares <code>override</code>. The default is <code>none</code>. Read roles in styles and
+    components. Keep literal values and palette references inside token definitions. Check each foreground
+    against its background after resolving all overrides.
+  </p>
+  <section class="block copy">
+    <h2>From the core to a tenant</h2>
+    <p>
+      The brand owner approves identity changes. The design system maintains role meanings, scales, focus and
+      accessibility rules through pull requests. It sets app defaults with the application teams.
+    </p>
+    <p>
+      Pin a core version. Keep permitted overrides in the app repository and give local tokens their own
+      namespace. For example, a tenant may change the header and its foreground together. Keep the action
+      color independent. Try the <a href={to('portal/')}>app patterns</a> to compare the two headers.
+    </p>
+    <p>
+      Run the validator before accepting a theme. Check unknown references, permission levels and contrast,
+      then verify the app’s actual screens in its own Storybook. See{' '}
+      <a href={to('applications/')}>Applications</a> for public adoption records.
+    </p>
+  </section>
+  <section class="block">
+    <div class="inline">
+      <h2>Beyond tokens</h2>
+      <span class="tag">Proposed app guidance</span>
+    </div>
+    <div class="entries">
+      {guidance.map(([title, detail, path]) => (
+        <div class="entry">
+          <h3>
+            <a href={to(path)} class="link">
+              {title}
+            </a>
+          </h3>
+          <p>{detail}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+  <section class="block copy">
+    <h2>When a rule is missing</h2>
+    <p>
+      Keep a pattern in its first application. When a second app needs the same meaning, propose a shared role
+      with examples from both. The core team reviews the name, defaults, accessibility and override permission
+      before releasing it.
+    </p>
+    <p>
+      For an exception, document the affected role or rule, core version, reason, evidence, owner and review
+      date in the app guide. Ask the core team and the responsible owner to review it. Record unanswered
+      questions and wait for approval. A failing validation check still requires a resolution.
+    </p>
+    <a class="action secondary" href={to('contribute/')}>
+      Contribute a change <ArrowRight size={17} />
+    </a>
+  </section>
+</Layout>
+<style>
+  table.guide {
+    margin-top: var(--ng-space-5);
+    table-layout: fixed;
+  }
+  thead th:first-child {
+    width: 22%;
+  }
+  details {
+    margin-top: var(--ng-space-2);
+  }
+  .token-list {
+    max-block-size: 24rem;
+    overflow: auto;
+  }
+  th,
+  td {
+    overflow-wrap: anywhere;
+  }
+  th strong {
+    color: var(--ng-text);
+    font-size: 1rem;
+  }
+  summary {
+    cursor: pointer;
+    color: var(--ng-accent);
+    font-weight: 600;
+  }
+  dt {
+    margin-top: var(--ng-space-3);
+  }
+  dd {
+    font-size: 0.875rem;
+  }
+  .action {
+    margin-top: var(--ng-space-4);
+  }
+  @media (max-width: 42rem) {
+    thead th:first-child {
+      width: 7rem;
+    }
+    td:last-child {
+      padding-right: 0;
+    }
+  }
+</style>

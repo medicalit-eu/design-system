@@ -7,9 +7,13 @@ import { to, url } from '../data/site.mjs'
 
 <Layout
   title="Design tokens"
-  lead="Use a role for a purpose, such as text or surface. Keep primitives in the theme definition. The guide, templates and Storybook all consume the same generated CSS."
+  lead="Use roles such as text, surface and action in styles and components. The core maps these roles to primitives and provides separate defaults for brand materials and applications."
 >
   <TokenLinks />
+  <p class="notice">
+    See <a href={to('core-and-apps/')}>Core and apps</a> for the override permission on each token.
+    Check <a href={to('applications/')}>Applications</a> for adoption by version.
+  </p>
   <p class="notice">
     Token release v{version} · <a href="https://www.designtokens.org/tr/2025.10/format/">DTCG 2025.10</a>. The
     manual defines the color primitives, gradient sequence, font families and Articulat CF weights. Semantic

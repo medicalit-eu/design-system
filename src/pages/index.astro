@@ -13,7 +13,7 @@ import Layout from '../layouts/Layout.astro'
 import { paths, brand } from '../data/content.mjs'
 import { to } from '../data/site.mjs'
 import press from '../generated/press.json'
-import catalog from '../generated/catalog.json'
+import { swatches } from '../data/swatches'
 const symbols = [CodeXml, Files, Newspaper, Sparkles]
 ---
 
@@ -28,7 +28,7 @@ const symbols = [CodeXml, Files, Newspaper, Sparkles]
         <br />
         Design System
       </h1>
-      <p>Guidance for public websites, dispatcher tools, documents and print.</p>
+      <p>Guidance for public websites, applications, documents and print.</p>
     </div>
   </div>
   <section class="start">
@@ -61,8 +61,8 @@ const symbols = [CodeXml, Files, Newspaper, Sparkles]
     <div class="two samples">
       <a href={to('foundations/color/')}>
         <div class="palette">
-          {catalog.colors.slice(0, 5).map((c) => (
-            <i style={'background:var(--ng-color-' + c.id + ')'}></i>
+          {swatches.slice(0, 5).map((c) => (
+            <i style={'background:' + c.background}></i>
           ))}
         </div>
         <h3>
@@ -83,8 +83,9 @@ const symbols = [CodeXml, Files, Newspaper, Sparkles]
     <h2>Using this guide</h2>
     <p>{brand.source}</p>
     <p>
-      Designing a web app? Try the <a href={to('portal/')}>Portal training workspace</a>. Find a closed
-      incident from the list or preview a pin on the map.
+      Building an application? Read <a href={to('core-and-apps/')}>Core and apps</a> to see which defaults
+      you can change. Try the <a href={to('portal/')}>app patterns</a> or check the{' '}
+      <a href={to('applications/')}>application registry</a>.
     </p>
     <p>
       Preparing for a conference? Open the <a href={to('templates/roll-up/')}>roll-up template</a> or give
@@ -105,8 +106,8 @@ const symbols = [CodeXml, Files, Newspaper, Sparkles]
     position: relative;
     overflow: hidden;
     isolation: isolate;
-    color: var(--ng-color-white);
-    background: var(--ng-color-maroon);
+    color: var(--ng-on-accent);
+    background: var(--ng-emphasis);
     background-image: var(--ng-gradient);
     border-radius: var(--ng-radius-lg);
   }
@@ -173,7 +174,7 @@ const symbols = [CodeXml, Files, Newspaper, Sparkles]
     width: 44px;
     height: 44px;
     color: var(--ng-accent);
-    background: var(--ng-color-pink-light);
+    background: var(--ng-tint);
     border-radius: 50%;
   }
   h3 {
@@ -190,7 +191,7 @@ const symbols = [CodeXml, Files, Newspaper, Sparkles]
   }
   .route:hover {
     border-color: var(--ng-accent);
-    background: color-mix(in srgb, var(--ng-color-pink-light) 30%, transparent);
+    background: color-mix(in srgb, var(--ng-tint) 30%, transparent);
     color: var(--ng-text);
   }
   .route:hover .row {

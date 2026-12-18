@@ -1,5 +1,5 @@
 import { readFileSync, writeFileSync } from 'node:fs'
-import { brand, examples, portalStates, chapters, steps } from '../src/data/content.mjs'
+import { brand, examples, workspaceStates, chapters, steps } from '../src/data/content.mjs'
 import { url, version, contact } from '../src/data/site.mjs'
 import { templates } from '../src/templates/index.mjs'
 import { contrast } from '../src/data/contrast.mjs'
@@ -20,8 +20,10 @@ const keyFiles = [
   ['Color and role tokens · DTCG JSON', tokenBase + 'ng-sos.tokens.json'],
   ['CSS variables', tokenBase + 'tokens.css'],
   ['All editable templates', 'templates/'],
-  ['Portal and web apps', 'portal/'],
-  ['Full Portal training workspace', app.file],
+  ['Core and apps', 'core-and-apps/'],
+  ['Applications', 'applications/'],
+  ['App patterns', 'portal/'],
+  ['App patterns · offline example', app.file],
   ['Component usage', 'components/'],
   ['Interactive Storybook', 'storybook/'],
   ['Changelog', 'changelog/'],
@@ -152,21 +154,20 @@ const guide = [
       t.exportGuide,
     ].join('\n\n'),
   ),
-  '## Portal and web apps · proposed',
+  '## Application patterns · proposed',
   brand.app,
   brand.appSizing,
   link('Workspace guide', 'portal/') +
     ' · ' +
-    link('Full training workspace · offline HTML', app.file) +
+    link('Document library · offline HTML', app.file) +
     ' · ' +
     link('Open Sans license', 'licenses/open-sans.txt'),
-  'The demo uses `--ng-app-header` for the red navigation bar and `--ng-app-action` for the slate Filter button. Keep `--ng-app-font`, `--ng-app-muted`, `--ng-app-control-height` and `--ng-app-button-radius` scoped to the workspace. Allow taller entries for long names, translations and zoom.',
-  'Keep Date from, Date to, Phone no., Caller’s name and Note in that order. Apply Filter and update Total, With video, the list and the map together. Each incident link shows a name or number, the time and elapsed time, then the location. Keep every location available as text.',
-  'Test with fictional records only. Filter Note by “entrance”. Press Enter on a result, review the caller details, map and chat history, then choose Back to archive. Check focus and scroll recovery. Repeat from a map pin using Go to incident. At 951 px wide, open the filter dialog and check the Caller, Map, Video, Chat and More tabs in the read-only detail.',
+  link('Core and apps', 'core-and-apps/') + ' · ' + link('Applications', 'applications/'),
+  'Use fictional data. Apply the tenant theme to the header. Check that the action color stays the same, then open a record and return to the same search and keyboard focus.',
   list(
-    portalStates,
+    workspaceStates,
     ([name, id, note]) =>
-      link(name, 'storybook/?path=/story/portal-workspace--' + id + '&full=1') + ' — ' + note,
+      link(name, 'storybook/?path=/story/patterns-workspace--' + id + '&full=1') + ' — ' + note,
   ),
   '## Interface references',
   brand.product,
@@ -191,9 +192,9 @@ const skill = [
     url('design-system.md') +
     ' as the source of truth. If offline, obtain a copy of that document and the relevant versioned assets. Never invent missing brand rules, product states, print specifications or a replacement logo.',
   '',
-  'For dispatcher tools start with ' +
-    url('portal/') +
-    '. Keep the large desktop map beside the incident list. Preserve the existing filters, direct links to closed incidents and return focus. Use only fictional data in the training workspace. For conference materials use ' +
+  'For application work read ' +
+    url('core-and-apps/') +
+    ' and find the application guide. For conference materials use ' +
     url(roll.file) +
     '.',
   '',

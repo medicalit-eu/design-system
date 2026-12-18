@@ -4,6 +4,8 @@ import {
   Menu,
   X,
   House,
+  Layers,
+  LayoutGrid,
   CodeXml,
   PenTool,
   SwatchBook,
@@ -33,6 +35,8 @@ const primary = logos.find((logo) => logo.id === 'primary-on-light')
 import { templates } from '../templates/index.mjs'
 const icons: Record<string, typeof House> = {
   home: House,
+  layers: Layers,
+  apps: LayoutGrid,
   web: CodeXml,
   logo: PenTool,
   color: SwatchBook,

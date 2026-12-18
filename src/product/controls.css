@@ -90,8 +90,8 @@
 .ng-field input:disabled,
 .ng-button:disabled {
   color: var(--ng-text);
-  background: var(--ng-color-text-light);
-  border-color: var(--ng-color-text-light);
+  background: var(--ng-border);
+  border-color: var(--ng-border);
   cursor: not-allowed;
 }
 
@@ -124,8 +124,8 @@
 }
 
 :is(.ng-alert, .ng-badge)[data-tone='error'] {
-  color: var(--ng-color-maroon);
-  background: var(--ng-color-pink-light);
+  color: var(--ng-status-error);
+  background: var(--ng-tint);
   border-color: var(--ng-status-error);
 }
 

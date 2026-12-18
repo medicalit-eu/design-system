@@ -32,7 +32,7 @@ At 1,000 px logo width the approved hyphen measures about 60 × 26 px. The previ
 
 The [documentation header](https://ng-sos.dev/) and Portal use the same eight phone paths. The [documentation logo](https://ng-sos.dev/img/logo.svg) matches its source file byte for byte. Its red phone is on a transparent ground. The Portal version reverses the phone to white on opaque red. Both use the existing product red `#D82F36` and 48 × 40 frames. The phone extends slightly below those frames. The 48 × 48 documentation favicon fits the full phone and preserves those eight paths. Its SHA-256 starts with `5ba8a5557116`.
 
-The icon is a documented product exception. The Portal example renders the unchanged 48 × 48 favicon in white next to the application name on the demo tenant’s red bar. Keep this tenant color separate from the manual palette. Use the full released logo for editorial and brand applications. The phone is excluded from the press ZIP.
+The icon is a documented product exception. The app example uses the unchanged favicon on a light tile next to the application name. Keep the sample tenant theme separate from the manual palette. Use the full released logo for editorial and brand applications. The phone is excluded from the press ZIP.
 
 ## Source register
 
@@ -49,7 +49,7 @@ The icon is a documented product exception. The Portal example renders the uncha
 ### Fonts and utility icons
 
 - **Approved typeface, restricted binaries.** Acquire [Articulat CF](https://fonts.adobe.com/fonts/articulat-cf) for the intended medium. A designer’s activated desktop copy does not establish self-hosting or app rights. Check the [Adobe licensing FAQ](https://helpx.adobe.com/fonts/web/font-licensing/font-licensing.html) or obtain terms from the foundry. Helvetica Neue, Arial and generic sans-serif are proposed local fallbacks.
-- **Licensed packages.** The guide uses the manual’s Space Mono and the Portal examples use Open Sans. Both Fontsource 5.3.1 packages carry the SIL Open Font License 1.1. Preserve their copyright and license notices, copied by the build to `licenses/space-mono.txt` and `licenses/open-sans.txt`.
+- **Licensed packages.** The guide uses the manual’s Space Mono and the app patterns use Open Sans. Both Fontsource 5.3.1 packages carry the SIL Open Font License 1.1. Preserve their copyright and license notices, copied by the build to `licenses/space-mono.txt` and `licenses/open-sans.txt`.
 - **Proposed utility icons.** Lucide Astro and Lucide React 1.94.0 supply interface icons. Keep their ISC and Feather MIT notices in `licenses/lucide.txt`. The manual’s own icon drawings remain distinct.
 
 ## Release a verified file

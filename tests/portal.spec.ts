@@ -1,197 +1,112 @@
 import { AxeBuilder } from '@axe-core/playwright'
 import { expect, test } from '@playwright/test'
+import { applications } from '../src/data/applications'
+import catalog from '../src/generated/catalog.json' with { type: 'json' }
 
-const portal = (state: string) =>
-  'storybook/iframe.html?viewMode=story&globals=a11y.manual:!true&id=portal-workspace--' + state
-const app = 'templates/v1/app.html'
-
-test('the archive preserves the operator layout and the full map surface', async ({ page }) => {
-  await page.setViewportSize({ width: 1280, height: 720 })
-  await page.goto(app)
-  const list = page.getByRole('region', { name: 'Incident results' })
-  const canvas = page.locator('.portal-map-area .portal-canvas')
-  const entries = list.getByRole('link')
-  await expect(page.getByRole('table')).toHaveCount(0)
-  await expect(entries).toHaveCount(12)
-  await expect(entries.nth(1)).toContainText('+1 202 555 0141')
-  await expect(entries.nth(1)).toContainText(/10:37\s*AM, 23 minutes ago/)
-  await expect(entries.nth(1)).toContainText('Workshop B, Campus')
-  await expect(list.locator('.portal-counts strong')).toHaveText(['12', '5'])
-  await page.evaluate(() => document.fonts.ready)
-  await expect(list).toHaveCSS('width', '500px')
-  await expect(entries.first()).toHaveCSS('height', '93px')
-  await expect(entries.nth(4)).toBeInViewport({ ratio: 1 })
-  await expect(canvas).toBeVisible()
-  expect(await canvas.boundingBox()).toMatchObject({ width: 762, height: 551 })
-  await list.evaluate((e) => (e.scrollTop = 515))
-  expect(await canvas.boundingBox()).toMatchObject({ width: 762, height: 551 })
-  await page.setViewportSize({ width: 1920, height: 1080 })
-  expect(await canvas.boundingBox()).toMatchObject({ width: 1402, height: 911 })
-  await page.setViewportSize({ width: 992, height: 720 })
-  await expect(canvas).toBeVisible()
-  await page.setViewportSize({ width: 991, height: 720 })
-  await expect(canvas).toBeHidden()
-  await expect(list).toHaveCSS('width', '991px')
-})
-
-test('filters, keyboard navigation and a closed record preserve the operator’s place', async ({ page }) => {
-  await page.setViewportSize({ width: 1280, height: 720 })
-  await page.goto(portal('archive'))
-  const results = page.getByRole('region', { name: 'Incident results' })
-  const links = results.getByRole('link')
-  await expect(links).toHaveCount(12)
-  const audit = await new AxeBuilder({ page }).include('.ng-portal').analyze()
-  expect(audit.violations).toEqual([])
-  const phone = page.getByRole('textbox', { name: 'Phone no.' })
-  await phone.fill('555 01')
-  await phone.press('Enter')
-  await links.last().focus()
-  const position = await results.evaluate((el) => el.scrollTop)
-  expect(position).toBeGreaterThan(0)
-  await page.keyboard.press('Enter')
-  await expect(page.getByRole('link', { name: 'Back to archive' })).toBeFocused()
-  await page.keyboard.press('Escape')
-  await expect(links.last()).toBeFocused()
-  expect(await results.evaluate((el) => el.scrollTop)).toBe(position)
-  await expect(phone).toHaveValue('555 01')
-  await phone.fill('')
-  const note = page.getByRole('textbox', { name: 'Note' })
-  await note.fill('entrance')
-  await note.press('Enter')
-  await expect(links).toHaveCount(2)
-  await expect(page.locator('.portal-marker')).toHaveCount(2)
-  await links.last().press('ArrowUp')
-  await page.keyboard.press('Enter')
-  await expect(page.getByText('Incident closed')).toBeVisible()
-  await expect(page.getByText('EX-1041 · Workshop B').first()).toBeVisible()
-  await expect(page.getByRole('region', { name: 'Chat history' })).toContainText('I am outside Workshop B.')
-  await expect(page.getByRole('button', { name: 'Send message' })).toBeDisabled()
-  await expect(page.getByRole('region', { name: 'Caller details' })).toContainText(
-    'Caller confirmed the east entrance',
-  )
-  await expect(page.getByRole('region', { name: 'Training map' }).locator('.portal-canvas')).toHaveCSS(
-    'width',
-    '458px',
-  )
-  expect((await new AxeBuilder({ page }).include('.ng-portal').analyze()).violations).toEqual([])
-  await page.getByRole('button', { name: 'Share with crew' }).click()
-  await expect(page.getByRole('dialog', { name: 'Share with crew' }).getByRole('textbox')).toHaveValue(
-    /incident=EX-1041/,
-  )
-  await page.keyboard.press('Escape')
-  await expect(page.getByText('Incident closed')).toBeVisible()
-  await page.keyboard.press('Escape')
-  await expect(links.first()).toBeFocused()
-  await expect(note).toHaveValue('entrance')
-  await note.fill('')
-  const name = page.getByRole('textbox', { name: "Caller's name" })
-  await name.fill('alex')
-  await name.press('Enter')
-  await expect(links).toHaveCount(1)
-  await expect(links).toContainText('Workshop A')
-})
-
-test('map pins preview in place, restore focus and retain zoom and layers', async ({ page }) => {
-  await page.setViewportSize({ width: 1280, height: 720 })
-  await page.goto(app)
-  const map = page.getByRole('region', { name: 'Training map' })
-  const pin = map.getByRole('button', { name: 'Preview EX-1041 at Workshop B' })
-  await pin.click()
-  await expect(map.getByRole('dialog')).toContainText('0141')
-  await expect(page.getByRole('region', { name: 'Incident results' })).toBeVisible()
-  await page.keyboard.press('Escape')
-  await expect(pin).toBeFocused()
-  await map.getByRole('button', { name: 'Map layers' }).click()
-  await map.getByRole('checkbox', { name: 'Place names' }).check()
-  await page.keyboard.press('Escape')
-  await map.getByRole('button', { name: 'Zoom in' }).click()
-  await pin.press('Enter')
-  const link = map.getByRole('link', { name: 'Go to incident' })
-  await expect(link).toHaveAttribute('href', /incident=EX-1041/)
-  await link.press('Enter')
-  await expect(page.getByRole('link', { name: 'Back to archive' })).toBeFocused()
-  await page.goBack()
-  await expect(pin).toBeFocused()
-  await expect(map.getByText('Campus', { exact: true })).toBeVisible()
-  await expect(map.getByRole('button', { name: 'Zoom out' })).toBeEnabled()
-  await page.goForward()
-  await page.getByRole('link', { name: 'Back to archive' }).click()
-  await expect(pin).toBeFocused()
-})
-
-test('narrow archive keeps the filter dialog and five detail panels', async ({ page }) => {
-  await page.setViewportSize({ width: 951, height: 1035 })
-  await page.goto(portal('archive'))
-  const toggle = page.getByRole('button', { name: /Incidents from/ })
-  await expect(page.getByRole('region', { name: 'Training map' })).toHaveCount(0)
-  await toggle.press('Enter')
-  const dialog = page.getByRole('dialog', { name: 'Filter' })
-  await dialog.getByLabel('Date to').fill('2026-09-21')
-  await dialog.getByRole('button', { name: 'Filter', exact: true }).press('Enter')
-  await expect(toggle).toBeFocused()
-  const results = page.getByRole('region', { name: 'Incident results' })
-  await expect(results.getByRole('link')).toHaveCount(4)
-  await page.setViewportSize({ width: 320, height: 760 })
-  await page.emulateMedia({ forcedColors: 'active' })
-  await toggle.press('Enter')
-  await dialog.getByLabel('Phone no.').fill('0131')
-  await dialog.getByLabel('Phone no.').press('Enter')
-  await expect(results.getByRole('link')).toHaveCount(1)
-  await results.getByRole('link').press('Enter')
-  const panels = page.getByRole('group', { name: 'Incident panels' })
-  await expect(panels.getByRole('button')).toHaveCount(5)
-  await panels.getByRole('button', { name: 'Map' }).press('Enter')
-  await page.getByRole('button', { name: 'Zoom in' }).press('Enter')
-  const sources = page.getByRole('switch', { name: 'Location sources' })
-  await sources.press('Space')
-  await expect(sources).toBeChecked()
-  await panels.getByRole('button', { name: 'Chat' }).press('Enter')
-  await expect(page.getByRole('region', { name: 'Chat history' })).toBeVisible()
-  await panels.getByRole('button', { name: 'More' }).press('Enter')
-  await expect(page.getByRole('button', { name: 'Share with crew' })).toBeVisible()
-  await page.keyboard.press('Escape')
-  await expect(results.getByRole('link')).toBeFocused()
-  await page.getByRole('button', { name: 'Open menu' }).click()
-  await page.getByRole('button', { name: 'Checklists' }).press('Enter')
-  await page.getByRole('checkbox', { name: 'Inspect a pin on the map' }).press('Space')
-  await expect(page.getByRole('status')).toHaveText('1 of 4 complete')
-  await page.getByRole('button', { name: 'Reset checklist' }).press('Enter')
-  await expect(page.getByRole('status')).toHaveText('0 of 4 complete')
-  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320)
-})
-
-test('archive shows a recovery action for each non-data state', async ({ page }) => {
-  for (const [phase, role, message, action] of [
-    ['loading', 'status', 'Loading sample incidents…', 'Finish loading'],
-    ['empty', 'status', 'No incidents match these filters.', 'Clear filters'],
-    ['error', 'alert', 'Could not load the sample archive.', 'Retry'],
-  ] as const) {
-    await page.goto(portal(phase))
-    const results = page.getByRole('region', { name: 'Incident results' })
-    await expect(results.getByRole(role)).toHaveText(message)
-    await results.getByRole('button', { name: action }).press('Enter')
-    await expect(results.getByRole('link')).toHaveCount(12)
+test('navigation exposes each override at its generated permission level and only approved listings', async ({
+  page,
+}) => {
+  await page.goto('./')
+  const nav = page.getByRole('navigation', { name: 'Guide' })
+  await nav.getByRole('link', { name: 'Core and apps' }).click()
+  const table = page.getByRole('table', { name: 'Override permissions' })
+  for (const permission of ['none', 'app', 'tenant']) {
+    const row = table.getByRole('row').filter({ has: page.getByText(permission, { exact: true }) })
+    await row.locator('summary').press('Enter')
+    const expected = catalog.permissions.filter((item) => item.override === permission)
+    expect(expected.length).toBeGreaterThan(0)
+    await expect(row.locator('dt')).toHaveText(expected.map((item) => item.path))
+    await row.locator('summary').press('Enter')
+  }
+  await nav.getByRole('link', { name: 'Applications' }).click()
+  const published = applications.filter((app) => app.approved === true)
+  const cards = page.getByRole('article')
+  await expect(cards).toHaveCount(published.length)
+  if (published.length === 0) await expect(page.getByText('No public entries yet')).toBeVisible()
+  for (const [index, app] of published.entries()) {
+    const card = cards.nth(index)
+    for (const value of [
+      app.name,
+      app.description,
+      app.technology,
+      app.coreVersion,
+      ...app.overrides,
+      ...app.exceptions,
+    ])
+      await expect(card).toContainText(value)
+    const link = card.getByRole('link')
+    if (app.storybook?.public === true) await expect(link).toHaveAttribute('href', app.storybook.url)
+    else await expect(link).toHaveCount(0)
   }
 })
 
-test('the embedded guide keeps the archive and map together at desktop width', async ({ page }) => {
-  await page.setViewportSize({ width: 1280, height: 896 })
+for (const path of ['portal/', 'templates/v1/app.html']) {
+  test(path + ' preserves search and keyboard focus across layout changes', async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 })
+    await page.goto(path)
+    const search = page.getByRole('searchbox', { name: 'Search documents' })
+    const detail = page.getByRole('article', { name: 'Document detail' })
+    await expect(detail).toBeVisible()
+    await search.fill('guide')
+    await expect(page.getByRole('status')).toHaveText('2 documents')
+    const result = page.getByRole('button', { name: /Venue guide/ })
+    await result.press('Enter')
+    await expect(detail.getByRole('heading', { name: 'Venue guide' })).toBeVisible()
+    const back = page.getByRole('button', { name: 'Back to list' })
+    await expect(back).toBeFocused()
+    await page.setViewportSize({ width: 320, height: 720 })
+    await expect(search).toBeHidden()
+    await page.keyboard.press('Escape')
+    await expect(detail).toBeHidden()
+    await expect(search).toHaveValue('guide')
+    await expect(result).toBeFocused()
+    await result.press('Space')
+    await back.click()
+    await expect(result).toBeFocused()
+  })
+}
+
+test('the sample tenant changes the header without changing actions or feedback', async ({ page }) => {
   await page.goto('portal/')
-  const workspace = page.getByRole('region', { name: 'Training workspace' })
-  await expect(workspace.getByRole('region', { name: 'Training map' })).toBeVisible()
-  const phone = workspace.getByRole('textbox', { name: 'Phone no.' })
-  await phone.fill('0141')
-  await phone.press('Enter')
-  const match = workspace.getByRole('link', { name: /Workshop B/ })
-  await match.press('Enter')
-  await expect(workspace.getByRole('link', { name: 'Back to archive' })).toBeFocused()
-  await page.keyboard.press('Escape')
-  await expect(match).toBeFocused()
-  await expect(phone).toHaveValue('0141')
+  await page.getByLabel('Example state').selectOption('error')
+  const header = page.locator('.work-header')
+  const retry = page.getByRole('button', { name: 'Try again' })
+  const background = (el: HTMLElement | SVGElement) => getComputedStyle(el).backgroundColor
+  const initial = await header.evaluate(background)
+  const action = await retry.evaluate(background)
+  const alert = await page.getByRole('alert').evaluate(background)
+  const tenant = page.getByLabel('Sample tenant header')
+  await tenant.check()
+  await expect(header).not.toHaveCSS('background-color', initial)
+  await expect(retry).toHaveCSS('background-color', action)
+  await expect(page.getByRole('alert')).toHaveCSS('background-color', alert)
+  await tenant.uncheck()
+  await expect(header).toHaveCSS('background-color', initial)
 })
 
-test('the initial filter stays disabled until the interactive workspace is ready', async ({ page }) => {
-  await page.setViewportSize({ width: 1440, height: 900 })
+test('recovery from loading, no matches and failure returns focus to search', async ({ page }) => {
+  await page.emulateMedia({ forcedColors: 'active', reducedMotion: 'reduce' })
+  await page.setViewportSize({ width: 320, height: 720 })
+  await page.goto('templates/v1/app.html')
+  const search = page.getByLabel('Search documents')
+  for (const [view, role, message, action] of [
+    ['loading', 'status', 'Loading documents', 'Finish loading'],
+    ['empty', 'status', 'No documents match', 'Clear search'],
+    ['error', 'alert', 'Documents could not be loaded', 'Try again'],
+  ] as const) {
+    await page.getByLabel('Example state').selectOption(view)
+    await expect(page.getByRole(role)).toContainText(message)
+    await page.getByRole('button', { name: action }).press('Enter')
+    await expect(search).toBeFocused()
+    await expect(search).toHaveValue('')
+    await expect(page.getByRole('status')).toHaveText('4 documents')
+  }
+  await search.fill('zzzz')
+  await page.getByRole('button', { name: 'Clear search' }).click()
+  await expect(search).toBeFocused()
+})
+
+test('the initial search stays disabled until the workspace is ready', async ({ page }) => {
   let resume!: () => void
   const allowed = new Promise<void>((resolve) => {
     resume = resolve
@@ -201,7 +116,7 @@ test('the initial filter stays disabled until the interactive workspace is ready
     await route.continue()
   })
   await page.goto('portal/', { waitUntil: 'commit' })
-  const search = page.getByRole('textbox', { name: 'Note' })
+  const search = page.getByLabel('Search documents')
   try {
     await expect(search).toBeVisible()
     await expect(search).toBeDisabled()
@@ -209,41 +124,26 @@ test('the initial filter stays disabled until the interactive workspace is ready
     resume()
   }
   await expect(search).toBeEnabled()
-  await search.fill('entrance')
-  await search.press('Enter')
-  await expect(page.getByRole('region', { name: 'Incident results' }).getByRole('link')).toHaveCount(2)
-  await expect(page).toHaveURL(/\/portal\/$/)
 })
 
-test('pre-rendered lists and tables remain scrollable before scripts load', async ({ page }) => {
+test('the pre-rendered table and list stay readable before scripts load', async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 680 })
   await page.route('**/_astro/*.js', (route) => route.abort())
-  for (const [path, name] of [
-    ['components/', 'Drafts'],
-    ['portal/', 'Incident results'],
-  ]) {
+  for (const path of ['components/', 'portal/']) {
     await page.goto(path)
-    const area = page.getByRole('region', { name, exact: true })
-    await area.focus()
-    await expect(area).toBeFocused()
+    if (path === 'components/') {
+      const table = page.getByRole('region', { name: 'Drafts', exact: true })
+      await table.focus()
+      await expect(table).toBeFocused()
+    } else await expect(page.getByRole('button', { name: /Field guide/ })).toBeVisible()
     const result = await new AxeBuilder({ page }).analyze()
     expect(result.violations).toEqual([])
   }
 })
 
-test('the guide opens the full Storybook canvas and the training inbox leads to the archive', async ({
-  page,
-}) => {
-  await page.setViewportSize({ width: 1280, height: 720 })
+test('the guide links to the generic Storybook detail', async ({ page }) => {
   await page.goto('portal/')
-  await page.locator('a[href*="portal-workspace--archive"]').click()
+  await page.locator('a[href*="patterns-workspace--detail"]').click()
   const frame = page.frameLocator('#storybook-preview-iframe')
-  await expect(frame.getByRole('region', { name: 'Training map' })).toBeVisible({ timeout: 15000 })
-  await page.goto(app)
-  await page.setViewportSize({ width: 951, height: 1035 })
-  await page.getByRole('button', { name: 'NG-SOS Portal' }).click()
-  await expect(page.getByText('There are currently no open incidents.')).toBeVisible()
-  await expect(page.getByRole('button', { name: 'New incident' })).toBeDisabled()
-  await page.getByRole('button', { name: 'Go to the incident archive' }).click()
-  await expect(page.getByRole('region', { name: 'Incident results' }).getByRole('link')).toHaveCount(12)
+  await expect(frame.getByRole('button', { name: 'Back to list' })).toBeVisible({ timeout: 15000 })
 })

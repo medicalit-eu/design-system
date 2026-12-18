@@ -61,6 +61,10 @@ test('dialog supports keyboard entry, dismissal, confirmation and focus return',
   const opener = page.getByRole('button', { name: 'Open dialog' })
   await opener.focus()
   await opener.press('Enter')
+  const dialog = page.getByRole('dialog', { name: 'Archive this draft?' })
+  await expect(dialog).toHaveAccessibleDescription(
+    'Move the sample draft to the archive. You can restore it later.',
+  )
   await expect(page.getByRole('button', { name: 'Cancel' })).toBeFocused()
   await page.keyboard.press('Tab')
   await expect(page.getByRole('button', { name: 'Confirm' })).toBeFocused()
@@ -71,6 +75,102 @@ test('dialog supports keyboard entry, dismissal, confirmation and focus return',
   await page.getByRole('button', { name: 'Confirm' }).click()
   await expect(page.getByRole('status')).toHaveText('Draft archived.')
   await expect(opener).toBeFocused()
+})
+
+test('the open dialog keeps Tab and Shift+Tab in the embedded Storybook example', async ({ page }) => {
+  await page.goto('storybook/?path=/story/reference-dialogs--example')
+  const frame = page.frameLocator('#storybook-preview-iframe')
+  const opener = frame.getByRole('button', { name: 'Open dialog' })
+  const cancel = frame.getByRole('button', { name: 'Cancel' })
+  const confirm = frame.getByRole('button', { name: 'Confirm' })
+  await opener.press('Enter')
+  await expect(cancel).toBeFocused()
+  await page.keyboard.press('Shift+Tab')
+  await expect(confirm).toBeFocused()
+  await page.keyboard.press('Tab')
+  await expect(cancel).toBeFocused()
+  await page.keyboard.press('Escape')
+  await expect(opener).toBeFocused()
+})
+
+test('busy controls stay reachable and disabled controls are skipped with forced colors', async ({
+  page,
+}) => {
+  await page.emulateMedia({ forcedColors: 'active', reducedMotion: 'reduce' })
+  await page.setViewportSize({ width: 320, height: 720 })
+  await page.goto(story('buttons--states'))
+  const progress = page.getByRole('button', { name: 'Saving…' })
+  await page.getByRole('button', { name: 'Cancel' }).focus()
+  await page.keyboard.press('Tab')
+  await expect(progress).toBeFocused()
+  await expect(progress).toHaveAttribute('aria-busy', 'true')
+  await expect(progress).toHaveAttribute('aria-disabled', 'true')
+  await expect(progress).toHaveCSS('outline-style', 'solid')
+  await expect(progress).toHaveCSS('outline-width', '3px')
+  await expect(progress.locator('.ng-spinner')).toHaveCSS('animation-name', 'none')
+  const exportButton = page.getByRole('button', { name: 'Export' })
+  await expect(exportButton).toBeDisabled()
+  await expect(exportButton).toHaveAccessibleDescription('Export becomes available after review.')
+  await page.keyboard.press('Tab')
+  await expect(page.locator('.story-code summary')).toBeFocused()
+  await page.goto(story('inputs--states'))
+  const author = page.getByLabel('Author')
+  await expect(author).toHaveAccessibleDescription('Use a public display name.')
+  await author.focus()
+  await page.keyboard.press('Tab')
+  const title = page.getByLabel('Title', { exact: true })
+  await expect(title).toBeFocused()
+  await expect(title).toHaveAccessibleDescription('Error: Enter a title.')
+  await expect(page.getByLabel('Format', { exact: true })).toBeDisabled()
+  await page.keyboard.press('Tab')
+  await expect(page.locator('.story-code summary')).toBeFocused()
+})
+
+test('correction restores the field hint and retry changes alert to polite status', async ({ page }) => {
+  await page.goto(story('inputs--example'))
+  const name = page.getByRole('textbox', { name: 'Document name' })
+  await page.getByRole('button', { name: 'Check name' }).press('Enter')
+  await expect(name).toBeFocused()
+  await expect(name).toHaveAttribute('aria-invalid', 'true')
+  await expect(name).toHaveAccessibleDescription('Error: Enter a name.')
+  await name.fill('Conference brief')
+  await expect(name).not.toHaveAttribute('aria-invalid', 'true')
+  await expect(name).toHaveAccessibleDescription('Use up to 60 characters.')
+  await name.press('Enter')
+  await expect(page.getByRole('status')).toHaveText('Name accepted.')
+  await page.goto(story('feedback--example'))
+  const feedback = page.getByRole('region', { name: 'Interactive example' })
+  await expect(feedback.getByRole('alert')).toHaveText('Preview failed. Check the file and try again.')
+  await feedback.getByRole('button', { name: 'Retry preview' }).press('Space')
+  await expect(feedback.getByRole('alert')).toHaveCount(0)
+  await expect(feedback.getByRole('status')).toHaveText('Your draft is ready to preview.')
+  await expect(feedback.getByRole('button', { name: 'Simulate error' })).toBeFocused()
+})
+
+test('cards toggle from the keyboard and tables preserve headers in all three states', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 720 })
+  await page.goto(story('cards--example'))
+  const summary = page.getByText('Field guide', { exact: true })
+  const detail = page.getByText('Two pages for print review.', { exact: true })
+  await expect(detail).toBeHidden()
+  await summary.press('Enter')
+  await expect(detail).toBeVisible()
+  await summary.press('Space')
+  await expect(detail).toBeHidden()
+  await expect(summary).toBeFocused()
+  await page.goto(story('tables--states'))
+  for (const [caption, role, message] of [
+    ['Loading', 'status', 'Loading…'],
+    ['Empty results', 'status', 'No matches. Try a shorter search.'],
+    ['Error', 'alert', 'Files could not be loaded. Refresh to try again.'],
+  ] as const) {
+    const region = page.getByRole('region', { name: caption })
+    const table = region.getByRole('table', { name: caption })
+    await expect(table.getByRole('columnheader')).toHaveText(['Document', 'Format', 'Status'])
+    await expect(table.getByRole(role)).toHaveText(message)
+    await region.focus()
+    await expect(region).toBeFocused()
+  }
 })
 
 test('filter, validate a rename and return to the changed row', async ({ page }) => {

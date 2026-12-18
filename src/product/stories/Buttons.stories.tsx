@@ -53,16 +53,20 @@ export const States: Story = {
       use="Use a progress label during work. Explain why an action is unavailable nearby."
       keys="Tab reveals the focus ring and skips the disabled action. Buttons wrap onto another line on small screens."
       code={
-        '<Button variant="secondary">Cancel</Button>\n<Button busy>Saving…</Button>\n<Button disabled>Export</Button>'
+        '<Button variant="secondary">Cancel</Button>\n<Button busy>Saving…</Button>\n<Button disabled aria-describedby="export-help">Export</Button>\n<span id="export-help">Export becomes available after review.</span>'
       }
     >
       <div className="ng-actions">
         <Button>Save</Button>
         <Button variant="secondary">Cancel</Button>
         <Button busy>Saving…</Button>
-        <Button disabled>Export</Button>
+        <Button disabled aria-describedby="export-help">
+          Export
+        </Button>
       </div>
-      <span className="ng-note">Export becomes available after review.</span>
+      <span id="export-help" className="ng-note">
+        Export becomes available after review.
+      </span>
     </Frame>
   ),
 }

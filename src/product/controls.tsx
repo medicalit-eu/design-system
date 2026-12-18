@@ -1,5 +1,5 @@
 import { useId, useRef } from 'react'
-import type { ComponentProps, ReactNode } from 'react'
+import type { ComponentProps, KeyboardEvent, ReactNode } from 'react'
 
 type ButtonProps = ComponentProps<'button'> & {
   variant?: 'primary' | 'secondary'
@@ -153,6 +153,26 @@ export function Table({
   )
 }
 
+// showModal makes the document inert, but an embedded story can still tab into
+// the parent frame. Keep the two boundaries inside the open dialog.
+function wrapDialogFocus(event: KeyboardEvent<HTMLDialogElement>) {
+  if (event.key !== 'Tab' || event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey) return
+  const controls = Array.from(event.currentTarget.querySelectorAll<HTMLElement>('*')).filter(
+    (node) =>
+      node.tabIndex >= 0 &&
+      !node.matches(':disabled') &&
+      !node.closest('[inert]') &&
+      node.getClientRects().length > 0 &&
+      getComputedStyle(node).visibility === 'visible',
+  )
+  const first = controls[0]
+  const last = controls.at(-1)
+  if (!first || !last || event.target !== (event.shiftKey ? first : last)) return
+  event.preventDefault()
+  const target = event.shiftKey ? last : first
+  target.focus()
+}
+
 export function Dialog({
   trigger,
   title,
@@ -180,6 +200,7 @@ export function Dialog({
         className="ng-dialog"
         aria-labelledby={titleId}
         aria-describedby={bodyId}
+        onKeyDown={wrapDialogFocus}
         onClose={() => opener.current?.focus()}
       >
         <h2 id={titleId}>{title}</h2>

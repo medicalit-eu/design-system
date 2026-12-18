@@ -1,6 +1,6 @@
 import {readFileSync,writeFileSync} from 'node:fs'
 import {brand,examples,chapters,steps} from '../src/data/content.mjs'
-import {url,version,company} from '../src/data/site.mjs'
+import {url,version,contact} from '../src/data/site.mjs'
 import {templates} from '../src/templates/index.mjs'
 import {contrast} from '../src/data/contrast.mjs'
 
@@ -48,7 +48,7 @@ const guide=[
       :'No released file. Use the plain name NG-SOS and reserve space for artwork.')
   }).join('\n\n'),
   [press.zip&&link('Press ZIP',press.zip),link('Usage notes',press.readme),press.manual&&link('Original manual v'+press.version+' (Czech PDF)',press.manual)].filter(Boolean).join(' · '),
-  brand.rights+' See [NG-SOS company contact]('+company+').',
+  brand.rights+' Press contact: '+contact+'.',
   '## Colors, typography and spacing',
   'Use '+link('DTCG JSON v'+tokenVersion,tokenBase+'ng-sos.tokens.json')+' and '+link('generated CSS',tokenBase+'tokens.css')+'. Approved palette below. CMYK values are manual percentages. The manual specifies no output profile. RGB values derive from the given HEX colors.',
   '| Name | CSS | HEX | RGB | CMYK | On White |\n|---|---|---|---|---|---|\n'+colors.map(c=>'| '+[c.name,'--ng-color-'+c.id,c.hex,c.rgb.join(' '),c.cmyk.join(' '),contrast(c,white).toFixed(2)+':1'].join(' | ')+' |').join('\n'),

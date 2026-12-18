@@ -47,7 +47,7 @@ const symbols=[CodeXml,Files,Newspaper,Sparkles]
 <style>
   .cover {position:relative;overflow:hidden;isolation:isolate;color:var(--ng-color-white);background:var(--ng-color-maroon);background-image:linear-gradient(110deg,var(--ng-color-maroon) 0%,var(--ng-color-dark-red) 61%,var(--ng-color-primary-red) 85%,var(--ng-color-dark-red));border-radius:var(--ng-radius-lg)}
   .cover-body {position:relative;padding:clamp(35px,3.8vw,60px);background:linear-gradient(90deg,transparent 0%,color-mix(in srgb,var(--ng-color-maroon) 18%,transparent) 34%,transparent 65%)}
-  .wave {position:absolute;width:70%;right:-9%;top:-4%;bottom:-10%;z-index:-1;transform:rotate(-9deg)}
+  .wave {position:absolute;width:70%;right:-12%;top:-4%;bottom:-10%;z-index:-1;transform:rotate(-9deg)}
   .wave :global(svg){height:100%;width:100%;overflow:visible}
   .edition {display:flex;align-items:center;gap:12px;font-size:12px;letter-spacing:.1em;color:var(--ng-surface)}
   .edition span {width:27px;height:1px;background:currentColor}
@@ -70,7 +70,8 @@ const symbols=[CodeXml,Files,Newspaper,Sparkles]
   .specimen {background:var(--ng-surface-subtle);font-size:78px;font-weight:600;align-items:center;justify-content:center;letter-spacing:-.055em;gap:34px}
   .specimen span {font-size:56px;color:var(--ng-accent);text-transform:none;letter-spacing:-.06em}
   @media(min-width:1450px){.routes{gap:20px}.route{padding:28px 30px}}
-  @media(max-width:1100px){.wave {right:-15%}.cover-body {padding:36px}.cover p{max-width:335px}}
+  @media(max-width:1100px){.wave {right:-20%}.cover-body {padding:36px}.cover p{max-width:335px}}
+  @media(min-width:681px) and (max-width:990px){.wave {right:-22%} h1{font-size:48px}.cover p{max-width:300px}}
   @media(max-width:680px){
     .cover-body {padding:29px 24px 106px;background:linear-gradient(135deg,var(--ng-color-maroon),transparent 90%)}
     .cover {border-radius:16px}

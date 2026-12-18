@@ -98,5 +98,5 @@ ${script ? `<script>\n${script}\n</script>` : ''}
   // A fragment in an iframe can scroll the parent page on first load.
   // Build its noninteractive view from the exact same source without a hash.
   const snapshot = path.replace('.html', '.preview.html')
-  await writeFile(snapshot, document.replaceAll('#preview:target', '#preview').replace(/<script>[\s\S]*?<\/script>/g, ''))
+  await writeFile(snapshot, document.replace('<body id="preview">', '<body id="preview" class="snapshot">').replaceAll(':target', '.snapshot').replace(/<script>[\s\S]*?<\/script>/g, ''))
 }

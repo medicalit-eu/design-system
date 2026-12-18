@@ -138,3 +138,7 @@ p code {font-size:.875em;overflow-wrap:anywhere}
   .guide td,.guide th {font-size:14px}
 }
 @media(max-width:360px){.brand span{font-size:14px}.top-inner{gap:3px;padding:0 6px}}
+
+.brand img {display:block;width:103px;height:auto}
+@media (max-width:680px){.brand img{width:78px}.brand{gap:12px}.top-inner{gap:9px}}
+@media (max-width:360px){.brand img{width:66px}.brand{gap:10px}.top-inner{gap:6px}}

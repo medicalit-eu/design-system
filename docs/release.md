@@ -11,7 +11,7 @@
 | Identity | Manual 2.0 and documented rules approved | Confirm any minimum sizes and dedicated short brand copy before adding them. |
 | Logo files | Only the entries cleared in the press manifest can ship | Verify usage and attribution against each background. |
 | Type | Family and weights documented. Space Mono distributed with OFL | Check Articulat CF licensing for each medium. Proposed system fallbacks need review. |
-| Press | Use the public company route unless a press contact is designated | Keep contact details current through the rebrand. |
+| Press | Owner-designated info@ng-sos.com | Keep contact details current through the rebrand. |
 | UI | Examples and semantic mappings proposed | Confirm keyboard and screen reader behavior, labels, transitions and severity with the product team. |
 | Layouts | Seven editable v1 examples proposed | Check supplier specifications and approve proofs individually. |
 | Third-party content | Excluded | Obtain separate clearance before adding partner marks or images. |

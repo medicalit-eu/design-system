@@ -5,6 +5,9 @@ import '../generated/tokens.css'
 import '../styles/global.css'
 import { menu } from '../data/content.mjs'
 import { to, url, version, repo } from '../data/site.mjs'
+import press from '../generated/press.json'
+const logos: { id: string, svg: string }[] = press.logos
+const primary = logos.find(logo => logo.id === 'primary-on-light')
 import { templates } from '../templates/index.mjs'
 const icons:Record<string,typeof House> = { home:House, web:CodeXml, logo:PenTool, color:SwatchBook, type:Type, icons:Shapes, layout:PanelsTopLeft, tokens:Braces, components:Component, templates:Files, press:Newspaper, agents:Sparkles, history:Clock3, contribute:GitPullRequest }
 interface Props { title:string; lead?:string; group?:string; home?:boolean; path?:string }
@@ -30,7 +33,7 @@ const description=lead ?? 'The English guide to the NG-SOS visual identity, with
 <header class="top">
   <div class="top-inner">
     <button class="plain mobile-toggle" aria-label="Toggle navigation" aria-controls="sidebar" aria-expanded="false"><Menu size={23}/></button>
-    <a class="brand" href={to()}><b>NG-SOS</b><span>Design System</span></a>
+    <a class="brand" href={to()}>{primary ? <img src={to(primary.svg)} width="103" height="27" alt="NG-SOS"/> : <b>NG-SOS</b>}<span>Design System</span></a>
     <div class="top-right">
       <button class="search" aria-label="Search the guide" aria-haspopup="dialog"><Search size={18}/><span>Search…</span><kbd><Command size={12}/> K</kbd></button>
       <a class="storybook" href={to('storybook/')}><BookOpen size={18}/>Storybook<ArrowUpRight size={15}/></a>

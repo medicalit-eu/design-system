@@ -21,7 +21,7 @@ test('standalone templates fit narrow screens and gallery frames', async ({ page
       // The gallery uses an inert, proportional iframe for each example.
       const frameHeight = Math.round(320 * height / width)
       await page.setViewportSize({ width: 320, height: frameHeight })
-      await page.goto(file + '#preview')
+      await page.goto(file.replace('.html','.preview.html'))
       await page.evaluate(() => { document.documentElement.style.fontSize = '' })
       await expect(page.locator('.guide')).toBeHidden()
       expect(await page.evaluate(() => document.documentElement.scrollHeight)).toBeLessThanOrEqual(frameHeight + 1)

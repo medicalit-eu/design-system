@@ -3,7 +3,7 @@ import { Download, ArrowRight } from '@lucide/astro'
 import Layout from '../layouts/Layout.astro'
 import Variants from '../components/Variants.astro'
 import Manual from '../components/Manual.astro'
-import {to, company} from '../data/site.mjs'
+import {to, contact} from '../data/site.mjs'
 import {brand} from '../data/content.mjs'
 import press from '../generated/press.json'
 const terms=Array.from(new Set((press.logos as {terms:string}[]).map(l=>l.terms)))
@@ -29,6 +29,6 @@ const terms=Array.from(new Set((press.logos as {terms:string}[]).map(l=>l.terms)
   <Manual/>
   <section class="block copy">
     <h2>Media enquiries</h2>
-    <p>For a press request, use the general contact on the <a href={company}>NG-SOS company page</a>. Include your publication, deadline and intended use.</p>
+    <p>For a press request, email <a href={'mailto:'+contact}>{contact}</a>. Include your publication, deadline and intended use.</p>
   </section>
 </Layout>

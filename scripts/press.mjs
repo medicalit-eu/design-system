@@ -5,7 +5,7 @@ import { zipSync } from 'fflate'
 import { SaxesParser } from 'saxes'
 import sharp from 'sharp'
 import { brand } from '../src/data/content.mjs'
-import { company, site } from '../src/data/site.mjs'
+import { contact, site } from '../src/data/site.mjs'
 
 // Only accept self-contained vector masters. Keep the approved bytes intact.
 // Unsupported artwork goes back to the owner for a new export.
@@ -93,8 +93,8 @@ ${brand.rights}
 Logo rules
 ${rulesUrl}
 
-General company contact
-${company}
+Press contact
+${contact}
 `
 }
 

@@ -4,4 +4,4 @@ export const url = (path='') => new URL(path,site).href
 export const to = (path='') => site.pathname + path
 export const version = '0.1.0'
 export const repo = 'https://github.com/medicalit-eu/design-system'
-export const company = 'https://www.ng-sos.com/company-vision'
+export const contact = 'info@ng-sos.com'

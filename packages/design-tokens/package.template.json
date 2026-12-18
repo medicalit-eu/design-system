@@ -1,0 +1,39 @@
+{
+  "name": "@ng-sos/design-tokens",
+  "description": "NG-SOS core tokens, app theme, Bootstrap 5.3 Sass bridge and override validator",
+  "license": "UNLICENSED",
+  "type": "module",
+  "main": "./tokens.cjs",
+  "module": "./tokens.js",
+  "types": "./tokens.d.ts",
+  "style": "./tokens.css",
+  "sass": "./_tokens.scss",
+  "exports": {
+    ".": {
+      "sass": "./_tokens.scss",
+      "import": { "types": "./tokens.d.ts", "default": "./tokens.js" },
+      "require": { "types": "./tokens.d.cts", "default": "./tokens.cjs" },
+      "default": "./tokens.js"
+    },
+    "./app": {
+      "sass": "./_app.scss",
+      "import": { "types": "./app.d.ts", "default": "./app.js" },
+      "require": { "types": "./app.d.cts", "default": "./app.cjs" },
+      "default": "./app.js"
+    },
+    "./validate": "./scripts/token-model.mjs",
+    "./tokens.css": "./tokens.css",
+    "./app.css": "./app.css",
+    "./bootstrap": { "sass": "./_bootstrap.scss" },
+    "./tokens.scss": "./_tokens.scss",
+    "./app.scss": "./_app.scss",
+    "./bootstrap.scss": "./_bootstrap.scss",
+    "./tokens.json": "./tokens.json",
+    "./app.json": "./app.json",
+    "./ng-sos.tokens.json": "./tokens/ng-sos.tokens.json",
+    "./app.tokens.json": "./tokens/app.tokens.json"
+  },
+  "bin": {
+    "ng-sos-validate": "./scripts/validate.mjs"
+  }
+}

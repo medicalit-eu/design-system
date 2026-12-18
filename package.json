@@ -1,6 +1,6 @@
 {
   "name": "design-system",
-  "version": "0.5.0",
+  "version": "0.5.1",
   "private": true,
   "type": "module",
   "dependencies": {
@@ -45,7 +45,9 @@
     "build": "npm run build:site && npm run build:storybook",
     "preview": "astro preview",
     "check": "npm run generate && astro check && node --test scripts/*.test.mjs",
-    "test": "playwright test"
+    "test": "playwright test",
+    "pack:tokens": "npm run generate && node scripts/package.mjs && npm pack ./output/design-tokens --pack-destination output",
+    "test:package": "npm run generate && node --test scripts/package.test.mjs"
   },
   "overrides": {
     "css-what": "8.1.0",

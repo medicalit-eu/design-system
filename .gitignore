@@ -1,0 +1,17 @@
+node_modules/
+dist/
+.astro/
+tmp/
+.env*
+.DS_Store
+storybook-static/
+*.log
+test-results/
+playwright-report/
+src/generated/
+public/downloads/
+public/templates/
+public/tokens/
+public/llms.txt
+public/design-system.md
+public/SKILL.md

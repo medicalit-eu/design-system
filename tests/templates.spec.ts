@@ -63,7 +63,8 @@ test('each embedded logo is the unchanged released variant', async ({ page, requ
     }
     await expect(image).toHaveAttribute('data-variant', release.id)
     if (merchandise) {
-      // The SVG symbol reserves 100 units on every side of the master.
+      // Fit the whole master without distortion inside the original print area.
+      await expect(image).toHaveAttribute('preserveAspectRatio', 'xMidYMid meet')
       await expect(page.locator('#artwork')).toHaveAttribute('viewBox', '0 0 744 340')
       for (const [name, value] of Object.entries({ x: '100', y: '100', width: '544', height: '140' })) {
         await expect(image).toHaveAttribute(name, value)

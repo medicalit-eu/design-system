@@ -79,7 +79,7 @@ const guide = [
   [
     press.zip && link('Press ZIP', press.zip),
     link('Usage notes', press.readme),
-    press.manual && link('Original manual v' + press.version + ' (Czech PDF)', press.manual),
+    press.manual && link('Original manual v' + press.manualVersion + ' (Czech PDF)', press.manual),
   ]
     .filter(Boolean)
     .join(' · '),

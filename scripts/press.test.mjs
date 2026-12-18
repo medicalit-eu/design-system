@@ -30,6 +30,7 @@ async function setup(t) {
   const manifest = { version: '2.0', logos: [logo], manual }
   return {
     source,
+    manifest,
     logo,
     manual,
     read: (file) => readFile(join(root, 'public', file)),
@@ -94,6 +95,48 @@ test('verified vectors pass through, PNGs have transparency and ZIP contents mat
   manual.sha256 = hash('another file')
   await assert.rejects(build(), /SHA-256/)
   await assert.rejects(read(updated.manual), /ENOENT/)
+})
+
+test('a new logo release keeps the manual URL and refreshes the 2.0 downloads', async (t) => {
+  const { allowLogo, build, read, logo, manual, manifest, source } = await setup(t)
+  await allowLogo()
+  manual.version = '2.0'
+  manual.clearance = approval
+  await writeFile(join(source, 'ng-sos-manual-v2.0.pdf'), pdf)
+  const previous = await build()
+
+  manifest.version = '2.1'
+  const replacement = svg.replace('#222', '#777')
+  await allowLogo(replacement)
+  const current = await build()
+  assert.equal(current.zip, 'downloads/press/v2.1/ng-sos-press-kit-v2.1.zip')
+  assert.equal(current.manualVersion, '2.0')
+  assert.equal(current.manual, previous.manual)
+  assert.equal((await read(current.manual)).toString(), pdf)
+  await assert.rejects(read('downloads/press/v2.1/ng-sos-manual-v2.1.pdf'), /ENOENT/)
+  assert.equal((await read(current.logos[0].svg)).toString(), replacement)
+  for (const key of ['readme', 'zip']) assert.deepEqual(await read(previous[key]), await read(current[key]))
+  for (const key of ['svg', 'png']) {
+    assert.deepEqual(await read(previous.logos[0][key]), await read(current.logos[0][key]))
+  }
+
+  logo.clearance = null
+  await rm(join(source, 'ng-sos-dot-on-light.svg'))
+  await build()
+  for (const release of [previous, current]) {
+    for (const file of [release.zip, release.logos[0].svg, release.logos[0].png]) {
+      await assert.rejects(read(file), /ENOENT/)
+    }
+  }
+})
+
+test('press and manual versions must be version numbers', async (t) => {
+  const { build, manual, manifest } = await setup(t)
+  manual.version = '../manual'
+  await assert.rejects(build(), /Invalid press release version/)
+  manual.version = '2.0'
+  manifest.version = '../press'
+  await assert.rejects(build(), /Invalid press release version/)
 })
 
 test('each approval condition and the exact file identity are required', async (t) => {

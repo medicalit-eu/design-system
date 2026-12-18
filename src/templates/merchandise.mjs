@@ -3,10 +3,10 @@
 function artwork({ svgData, variant }) {
   const logo = svgData && variant === 'primary-on-light'
   return `<symbol id="artwork" viewBox="0 0 744 340">
-      <!-- Keep the released file intact. The artboard reserves 100 units around a 544-unit mark. -->
+      <!-- Keep the released file intact. Fit the complete logo inside the 100-unit margins. -->
       ${
         logo
-          ? `<image class="mark" data-variant="${variant}" href="${svgData}" x="100" y="100" width="544" height="140"/>`
+          ? `<image class="mark" data-variant="${variant}" href="${svgData}" x="100" y="100" width="544" height="140" preserveAspectRatio="xMidYMid meet"/>`
           : '<text x="372" y="180" text-anchor="middle" fill="var(--ng-text)" font-size="31">Artwork pending</text>'
       }
     </symbol>

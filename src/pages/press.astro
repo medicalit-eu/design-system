@@ -11,12 +11,12 @@ const terms = Array.from(new Set((press.logos as { terms: string }[]).map((l) =>
 
 <Layout
   title="Press kit"
-  lead="Choose red on white for articles, white on dark backgrounds and maroon for single-color layouts on white."
+  lead="Choose red on white for articles, white on dark backgrounds and the dark version for single-color layouts on white."
 >
   <div class="actions">
     {press.zip && (
       <a class="action" download href={to(press.zip)}>
-        <Download size={18} /> Download press kit · ZIP
+        <Download size={18} /> Download press kit v{press.version} · ZIP
       </a>
     )}
     <a class="action secondary" download href={to(press.readme)}>

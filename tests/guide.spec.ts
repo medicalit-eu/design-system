@@ -103,6 +103,27 @@ test('keyboard search, focus recovery and mobile navigation', async ({ page }) =
   await expect(menuButton).toHaveAttribute('aria-expanded', 'false')
 })
 
+test('logo guidance uses the released artwork and the N from manual v2.0', async ({ page }) => {
+  const logo = press.logos.find((item) => item.id === 'primary-on-light')
+  if (!logo) return
+  await page.goto('foundations/logo/')
+  await expect(page.locator('.lockup img')).toHaveAttribute('src', new RegExp(logo.svg + '$'))
+  await expect(page.locator('main')).toContainText('Version ' + manifest.manual.version + ', April 2026')
+  for (const width of [360, 1280]) {
+    await page.setViewportSize({ width, height: 900 })
+    const zone = (await page.locator('.zone').boundingBox())!
+    const mark = (await page.locator('.lockup img').boundingBox())!
+    const scale = mark.width / 401.891
+    expect(Math.abs(mark.height - scale * 103.938)).toBeLessThan(1)
+    for (const margin of [mark.x - zone.x, zone.x + zone.width - mark.x - mark.width]) {
+      expect(Math.abs(margin - scale * 55.433)).toBeLessThan(1)
+    }
+    for (const margin of [mark.y - zone.y, zone.y + zone.height - mark.y - mark.height]) {
+      expect(Math.abs(margin - scale * 51.968)).toBeLessThan(1)
+    }
+  }
+})
+
 test('press and token links serve the released files directly', async ({ page, request, baseURL }) => {
   await page.setViewportSize({ width: 360, height: 740 })
   await page.goto('./')

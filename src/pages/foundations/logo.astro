@@ -80,9 +80,9 @@ const primary = logos.find((logo) => logo.id === 'primary-on-light')
   }
   .zone {
     display: grid;
-    /* Width and height of the N in the 136 × 35 web master, rounded up. */
-    grid-template-columns: 18.223fr 136fr 18.223fr;
-    grid-template-rows: 16.914fr 35fr 16.914fr;
+    /* N and artwork bounds in the coordinate system of the manual’s primary SVG. */
+    grid-template-columns: 55.433fr 401.891fr 55.433fr;
+    grid-template-rows: 51.968fr 103.938fr 51.968fr;
     max-width: 630px;
     margin: auto;
     text-align: center;
@@ -95,7 +95,7 @@ const primary = logos.find((logo) => logo.id === 'primary-on-light')
     grid-area: 2/2;
     outline: 1px dashed var(--ng-accent);
     background: var(--ng-surface);
-    aspect-ratio: 136 / 35;
+    aspect-ratio: 401.891 / 103.938;
     display: grid;
     place-items: center;
   }

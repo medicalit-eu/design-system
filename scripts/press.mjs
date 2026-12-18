@@ -123,6 +123,8 @@ Placement
 ---------
 ${brand.logo}
 
+${brand.logoSource}
+
 ${brand.clear}
 
 ${brand.minimum}
@@ -142,6 +144,13 @@ ${contact}
 `
 }
 
+function releasePath(version) {
+  if (typeof version !== 'string' || !/^\d+\.\d+(?:\.\d+)?$/.test(version)) {
+    throw new Error('Invalid press release version')
+  }
+  return `downloads/press/v${version}/`
+}
+
 // These two generated paths are disposable. Clear stale permissions even when validation fails.
 export async function buildPress(root = process.cwd(), siteUrl = site.href) {
   const output = join(root, 'public/downloads/press')
@@ -154,14 +163,16 @@ export async function buildPress(root = process.cwd(), siteUrl = site.href) {
   if (entries.some((entry) => !entry.isFile())) throw new Error('Expected only regular files in assets/press')
   const manifest = JSON.parse(await readFile(join(source, 'manifest.json'), 'utf8'))
   const { version, manual, logos } = manifest
-  if (!/^\d+\.\d+(?:\.\d+)?$/.test(version)) throw new Error('Invalid press release version')
-  const base = `downloads/press/v${version}/`
+  const base = releasePath(version)
+  const manualVersion = manual.version ?? version
+  const manualBase = releasePath(manualVersion)
   const variants = logos.map(({ id, label, usage }) => ({ id, label, usage }))
   const ids = new Set()
   const files = {}
   const expected = new Set(['manifest.json'])
   const result = {
     version,
+    manualVersion,
     variants,
     logos: [],
     readme: base + 'README.txt',
@@ -183,26 +194,33 @@ export async function buildPress(root = process.cwd(), siteUrl = site.href) {
   }
   const rules = new URL('foundations/logo/', siteUrl.endsWith('/') ? siteUrl : siteUrl + '/')
   files['README.txt'] = Buffer.from(usageText(manifest, rules.href))
-  if (result.logos.length) {
-    const zip = `ng-sos-press-kit-v${version}.zip`
-    files[zip] = zipSync(files, { mtime: new Date(2000, 0, 1) })
-    result.zip = base + zip
-  }
+  const zip = result.logos.length ? zipSync(files, { mtime: new Date(2000, 0, 1) }) : null
+  if (zip) result.zip = base + `ng-sos-press-kit-v${version}.zip`
+  let manualBytes
   if (manual.clearance !== null) {
-    const pdf = `ng-sos-manual-v${version}.pdf`
+    const pdf = `ng-sos-manual-v${manualVersion}.pdf`
     expected.add(pdf)
-    files[pdf] = await verifiedFile(source, pdf, manual)
-    if (!files[pdf].subarray(0, 5).equals(Buffer.from('%PDF-'))) throw new Error('Invalid manual')
-    result.manual = base + pdf
+    manualBytes = await verifiedFile(source, pdf, manual)
+    if (!manualBytes.subarray(0, 5).equals(Buffer.from('%PDF-'))) throw new Error('Invalid manual')
+    result.manual = manualBase + pdf
     result.manualTerms = manual.clearance.terms
   }
 
   for (const entry of entries) {
     if (!expected.has(entry.name)) throw new Error(`Uncleared source in assets/press: ${entry.name}`)
   }
-  const target = join(root, 'public', base)
-  await mkdir(target, { recursive: true })
-  for (const [name, data] of Object.entries(files)) await writeFile(join(target, name), data)
+  // Previously shared 2.0 links serve the current approved artwork, never a retired copy.
+  for (const kitVersion of new Set([version, '2.0'])) {
+    const target = join(root, 'public', releasePath(kitVersion))
+    await mkdir(target, { recursive: true })
+    for (const [name, data] of Object.entries(files)) await writeFile(join(target, name), data)
+    if (zip) await writeFile(join(target, `ng-sos-press-kit-v${kitVersion}.zip`), zip)
+  }
+  if (manualBytes) {
+    const target = join(root, 'public', result.manual)
+    await mkdir(dirname(target), { recursive: true })
+    await writeFile(target, manualBytes)
+  }
   await mkdir(dirname(index), { recursive: true })
   await writeFile(index, JSON.stringify(result, null, 2) + '\n')
   return result

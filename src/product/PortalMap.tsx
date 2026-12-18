@@ -62,12 +62,13 @@ const Campus = memo(function Campus() {
 })
 
 type MapProps = {
+  ready?: boolean
   items: Exercise[]
   selected?: Exercise
   onOpen?: (item: Exercise) => void
 }
 
-export function PortalMap({ items, selected, onOpen }: MapProps) {
+export function PortalMap({ items, selected, onOpen, ready = true }: MapProps) {
   const [zoom, setZoom] = useState(1)
   const offset = (point: number) => Math.min(0, Math.max((1 - zoom) * 100, 50 - point * zoom))
   const left = offset(selected?.x ?? 50)
@@ -94,6 +95,7 @@ export function PortalMap({ items, selected, onOpen }: MapProps) {
             <button
               type="button"
               className="portal-marker"
+              disabled={!ready}
               key={item.id}
               style={position}
               data-current={item.id === selected?.id}
@@ -111,13 +113,23 @@ export function PortalMap({ items, selected, onOpen }: MapProps) {
           )
         })}
         <div className="portal-zoom">
-          <button type="button" disabled={zoom === 3} aria-label="Zoom in" onClick={() => setZoom(zoom + 1)}>
+          <button
+            type="button"
+            disabled={!ready || zoom === 3}
+            aria-label="Zoom in"
+            onClick={() => setZoom(zoom + 1)}
+          >
             <Plus />
           </button>
-          <button type="button" disabled={zoom === 1} aria-label="Zoom out" onClick={() => setZoom(zoom - 1)}>
+          <button
+            type="button"
+            disabled={!ready || zoom === 1}
+            aria-label="Zoom out"
+            onClick={() => setZoom(zoom - 1)}
+          >
             <Minus />
           </button>
-          <button type="button" aria-label="Fit map" onClick={() => setZoom(1)}>
+          <button type="button" aria-label="Fit map" disabled={!ready} onClick={() => setZoom(1)}>
             <Crosshair />
           </button>
         </div>
@@ -127,7 +139,7 @@ export function PortalMap({ items, selected, onOpen }: MapProps) {
         <div className="portal-map-caption">
           <strong>{selected.id}</strong> {selected.place}
           {onOpen && (
-            <button type="button" onClick={() => onOpen(selected)}>
+            <button type="button" disabled={!ready} onClick={() => onOpen(selected)}>
               Open details
             </button>
           )}

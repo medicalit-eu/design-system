@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { InteractiveExample } from './InteractiveExample'
+import { useDemoReady } from './useDemoReady'
 import { Badge, Button, Input, Table } from './controls'
 
 const drafts = [
@@ -9,14 +9,7 @@ const drafts = [
 ]
 
 export function Patterns() {
-  return (
-    <InteractiveExample>
-      <Library />
-    </InteractiveExample>
-  )
-}
-
-function Library() {
+  const ready = useDemoReady()
   const [query, setQuery] = useState('')
   const [editing, setEditing] = useState('')
   const [name, setName] = useState('')
@@ -40,6 +33,7 @@ function Library() {
         <Button
           variant="secondary"
           ref={returning === file.id ? trigger : undefined}
+          disabled={!ready}
           aria-label={`Rename ${file.title}`}
           onClick={() => {
             setReturning(file.id)
@@ -104,6 +98,7 @@ function Library() {
         <>
           <Input
             label="Search drafts"
+            disabled={!ready}
             type="search"
             value={query}
             onChange={(event) => {

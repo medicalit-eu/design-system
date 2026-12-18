@@ -70,7 +70,7 @@
   font-weight: var(--ng-weight-demi);
   border-radius: var(--ng-app-radius);
 }
-.ng-portal button[disabled] {
+.ng-portal[data-ready='true'] button[disabled] {
   color: var(--ng-app-muted);
   background: var(--panel);
   border-color: var(--ng-border);

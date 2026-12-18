@@ -135,3 +135,19 @@ test('the initial filter stays disabled until the interactive workspace is ready
   await expect(page.getByRole('rowheader')).toHaveCount(2)
   await expect(page).toHaveURL(/\/portal\/$/)
 })
+
+test('pre-rendered tables remain keyboard scrollable before scripts load', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 680 })
+  await page.route('**/_astro/*.js', (route) => route.abort())
+  for (const [path, name] of [
+    ['components/', 'Drafts'],
+    ['portal/', 'Exercise results'],
+  ]) {
+    await page.goto(path)
+    const table = page.getByRole('region', { name, exact: true })
+    await table.focus()
+    await expect(table).toBeFocused()
+    const result = await new AxeBuilder({ page }).analyze()
+    expect(result.violations).toEqual([])
+  }
+})

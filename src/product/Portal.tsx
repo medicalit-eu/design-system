@@ -17,7 +17,7 @@ import {
   Video,
 } from 'lucide-react'
 import logo from '../generated/portal-logo.json'
-import { InteractiveExample } from './InteractiveExample'
+import { useDemoReady } from './useDemoReady'
 import { PortalMap } from './PortalMap'
 import type { Exercise } from './PortalMap'
 import './portal.css'
@@ -60,15 +60,8 @@ const day = (date: string) =>
     month: 'short',
   })
 
-export function Portal(props: PortalProps) {
-  return (
-    <InteractiveExample>
-      <Workspace {...props} />
-    </InteractiveExample>
-  )
-}
-
-function Workspace({ records = sampleRecords, initial = 'archive' }: PortalProps) {
+export function Portal({ records = sampleRecords, initial = 'archive' }: PortalProps) {
+  const ready = useDemoReady()
   const titleId = useId()
   const keysId = useId()
   const dates = records.map((item) => item.date).sort()
@@ -145,6 +138,7 @@ function Workspace({ records = sampleRecords, initial = 'archive' }: PortalProps
   return (
     <section
       className="ng-portal"
+      data-ready={ready}
       aria-label="Training workspace"
       onKeyDown={(event) => {
         if (event.key === 'Escape' && active && !event.defaultPrevented) close()
@@ -155,6 +149,7 @@ function Workspace({ records = sampleRecords, initial = 'archive' }: PortalProps
         <div className="portal-nav" role="group" aria-label="Workspace views">
           {views.map((name) => (
             <button
+              disabled={!ready}
               key={name}
               type="button"
               aria-pressed={name === view}
@@ -182,6 +177,7 @@ function Workspace({ records = sampleRecords, initial = 'archive' }: PortalProps
           {tasks.map((task) => (
             <label key={task}>
               <input
+                disabled={!ready}
                 type="checkbox"
                 checked={checked.includes(task)}
                 onChange={(event) =>
@@ -200,7 +196,7 @@ function Workspace({ records = sampleRecords, initial = 'archive' }: PortalProps
       ) : active ? (
         <>
           <div className="portal-subhead">
-            <button type="button" ref={back} onClick={close}>
+            <button disabled={!ready} type="button" ref={back} onClick={close}>
               <ArrowLeft /> Back to {workspace}
             </button>
             <strong>{active.id}</strong>
@@ -217,6 +213,7 @@ function Workspace({ records = sampleRecords, initial = 'archive' }: PortalProps
       ) : (
         <>
           <button
+            disabled={!ready}
             className="portal-toggle"
             type="button"
             ref={filterToggle}
@@ -244,6 +241,7 @@ function Workspace({ records = sampleRecords, initial = 'archive' }: PortalProps
                 <label>
                   From
                   <input
+                    disabled={!ready}
                     type="date"
                     max={filters.to}
                     value={filters.from}
@@ -253,6 +251,7 @@ function Workspace({ records = sampleRecords, initial = 'archive' }: PortalProps
                 <label>
                   To
                   <input
+                    disabled={!ready}
                     type="date"
                     min={filters.from}
                     value={filters.to}
@@ -264,6 +263,7 @@ function Workspace({ records = sampleRecords, initial = 'archive' }: PortalProps
             <label className="portal-keywords">
               Exercise or location
               <input
+                disabled={!ready}
                 type="search"
                 value={filters.search}
                 placeholder="Search exercises"
@@ -273,6 +273,7 @@ function Workspace({ records = sampleRecords, initial = 'archive' }: PortalProps
             <label>
               Channel
               <select
+                disabled={!ready}
                 value={filters.channel}
                 onChange={(event) => setFilters({ ...filters, channel: event.target.value })}
               >
@@ -283,11 +284,11 @@ function Workspace({ records = sampleRecords, initial = 'archive' }: PortalProps
               </select>
             </label>
             <div className="portal-tools">
-              <button type="submit" className="portal-submit" disabled={phase === 'loading'}>
+              <button type="submit" className="portal-submit" disabled={!ready || phase === 'loading'}>
                 <Search />
                 Filter
               </button>
-              <button type="button" onClick={() => apply(defaults)}>
+              <button disabled={!ready} type="button" onClick={() => apply(defaults)}>
                 <RotateCcw />
                 Reset
               </button>
@@ -314,7 +315,7 @@ function Workspace({ records = sampleRecords, initial = 'archive' }: PortalProps
                   <thead>
                     <tr>
                       <th scope="col" aria-sort={reversed ? 'ascending' : 'descending'}>
-                        <button type="button" onClick={() => setReversed(!reversed)}>
+                        <button disabled={!ready} type="button" onClick={() => setReversed(!reversed)}>
                           Time {reversed ? <ArrowUp /> : <ArrowDown />}
                         </button>
                       </th>
@@ -339,6 +340,7 @@ function Workspace({ records = sampleRecords, initial = 'archive' }: PortalProps
                           </td>
                           <th scope="row">
                             <button
+                              disabled={!ready}
                               type="button"
                               ref={focused ? rowFocus : undefined}
                               tabIndex={focused ? 0 : -1}
@@ -385,21 +387,21 @@ function Workspace({ records = sampleRecords, initial = 'archive' }: PortalProps
                     {phase === 'loading' ? (
                       <>
                         <span role="status">Loading sample exercises…</span>
-                        <button type="button" onClick={() => apply(defaults)}>
+                        <button disabled={!ready} type="button" onClick={() => apply(defaults)}>
                           Finish loading
                         </button>
                       </>
                     ) : phase === 'error' ? (
                       <>
                         <span role="alert">Could not load the sample archive.</span>
-                        <button type="button" onClick={() => apply(applied)}>
+                        <button disabled={!ready} type="button" onClick={() => apply(applied)}>
                           Retry
                         </button>
                       </>
                     ) : (
                       <>
                         <span role="status">No exercises match these filters.</span>
-                        <button type="button" onClick={() => apply(defaults)}>
+                        <button disabled={!ready} type="button" onClick={() => apply(defaults)}>
                           Clear filters
                         </button>
                       </>
@@ -413,7 +415,7 @@ function Workspace({ records = sampleRecords, initial = 'archive' }: PortalProps
                 </div>
               )}
             </section>
-            <PortalMap items={rows} selected={current} onOpen={open} />
+            <PortalMap ready={ready} items={rows} selected={current} onOpen={open} />
           </div>
         </>
       )}

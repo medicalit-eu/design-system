@@ -2,6 +2,7 @@
 import { Download } from '@lucide/astro'
 import press from '../generated/press.json'
 import { to } from '../data/site.mjs'
+import { brand } from '../data/content.mjs'
 ---
 
 <section class="block copy">
@@ -10,6 +11,7 @@ import { to } from '../data/site.mjs'
     Designed by NG-SOS. Version {press.version}, April 2026. The original 19-page Czech PDF preserves its
     historical credits and examples.
   </p>
+  <p>{brand.naming}</p>
   {press.manual ? (
     <div class="actions">
       <a class="action secondary" href={to(press.manual)} download>

@@ -42,6 +42,7 @@ const guide = [
     ' · ' +
     link('Changelog', 'changelog/'),
   brand.source,
+  brand.naming,
   '## A brief to a finished example',
   instructions,
   'For a conference roll-up, start with the ' +

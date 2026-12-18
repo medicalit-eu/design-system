@@ -25,12 +25,17 @@ const primary = logos.find((logo) => logo.id === 'primary-on-light')
         </div>
         <span class="north">N height</span>
         <span class="south">N height</span>
-        <span class="west">N width</span>
-        <span class="east">N width</span>
+        <span class="west">
+          N<span> width</span>
+        </span>
+        <span class="east">
+          N<span> width</span>
+        </span>
       </div>
     </figure>
     <p class="small">
-      Schematic view of the four margins, manual p. 6. Measure the actual artwork for production.
+      The pink area shows the space to keep clear on all four sides (manual p. 6). Measure the master again
+      after resizing it.
     </p>
   </section>
   <section class="block">
@@ -71,10 +76,12 @@ const primary = logos.find((logo) => logo.id === 'primary-on-light')
     padding: clamp(12px, 4vw, 48px);
     border: 1px solid var(--line);
     border-radius: 16px;
+    container-type: inline-size;
   }
   .zone {
     display: grid;
-    grid-template-columns: 17% 66% 17%;
+    /* Manual p. 3 in PDF units. The N is 55.433 × 51.968, half the lockup height. */
+    grid-template-columns: 55.433fr 401.89fr 55.433fr;
     grid-template-rows: 1fr 2fr 1fr;
     max-width: 630px;
     margin: auto;
@@ -88,7 +95,7 @@ const primary = logos.find((logo) => logo.id === 'primary-on-light')
     grid-area: 2/2;
     outline: 1px dashed var(--ng-accent);
     background: var(--ng-surface);
-    aspect-ratio: 3.85;
+    aspect-ratio: 401.89 / 103.937;
     display: grid;
     place-items: center;
   }
@@ -107,5 +114,11 @@ const primary = logos.find((logo) => logo.id === 'primary-on-light')
   }
   .east {
     grid-area: 2/3;
+  }
+  @container (max-width: 550px) {
+    .west span,
+    .east span {
+      display: none;
+    }
   }
 </style>

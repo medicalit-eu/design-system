@@ -65,7 +65,9 @@ export const menu = [
 ]
 export const brand = {
   source:
-    'The NG-SOS visual manual, version 2.0, April 2026, is the reference for this guide. Approved identifies rules explicitly documented there. Proposed identifies implementation choices awaiting review. Legacy identifies earlier work kept for context.',
+    'The NG-SOS visual manual, version 2.0, April 2026, is the reference for this guide. Approved identifies rules from the manual or decisions confirmed by NG-SOS. Proposed identifies implementation choices awaiting review. Legacy identifies earlier work kept for context.',
+  naming:
+    'Use NG-SOS in new materials. Company names, addresses and signatures in the original examples reflect the time of publication. Confirm the registered name for the issue date before preparing official correspondence.',
   logo: 'Use the complete horizontal lockup. Keep the phone symbol to the left of the uppercase NG-SOS lettering. Scale the entire master proportionally. Never reconstruct it from type, a screenshot or the construction grid.',
   clear:
     'Measure the N in the master at its final size. Leave at least one N width on each side and one N height above and below. Keep text, images and the edge of the finished piece outside that zone.',

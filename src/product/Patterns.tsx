@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { InteractiveExample } from './InteractiveExample'
 import { Badge, Button, Input, Table } from './controls'
 
 const drafts = [
@@ -8,6 +9,14 @@ const drafts = [
 ]
 
 export function Patterns() {
+  return (
+    <InteractiveExample>
+      <Library />
+    </InteractiveExample>
+  )
+}
+
+function Library() {
   const [query, setQuery] = useState('')
   const [editing, setEditing] = useState('')
   const [name, setName] = useState('')

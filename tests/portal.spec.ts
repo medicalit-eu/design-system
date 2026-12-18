@@ -110,3 +110,28 @@ test('the guide keeps the archive and map together at desktop width', async ({ p
   await expect(rows.last()).toBeFocused()
   await expect(search).toHaveValue('gate')
 })
+
+test('the initial filter stays disabled until the interactive workspace is ready', async ({ page }) => {
+  let resume!: () => void
+  const allowed = new Promise<void>((resolve) => {
+    resume = resolve
+  })
+  await page.route('**/_astro/*.js', async (route) => {
+    await allowed
+    await route.continue()
+  })
+  const load = page.goto('portal/', { waitUntil: 'commit' })
+  await load
+  const search = page.getByRole('searchbox', { name: 'Exercise or location' })
+  try {
+    await expect(search).toBeVisible()
+    await expect(search).toBeDisabled()
+  } finally {
+    resume()
+  }
+  await expect(search).toBeEnabled()
+  await search.fill('gate')
+  await search.press('Enter')
+  await expect(page.getByRole('rowheader')).toHaveCount(2)
+  await expect(page).toHaveURL(/\/portal\/$/)
+})

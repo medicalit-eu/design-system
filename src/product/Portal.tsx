@@ -17,6 +17,7 @@ import {
   Video,
 } from 'lucide-react'
 import logo from '../generated/portal-logo.json'
+import { InteractiveExample } from './InteractiveExample'
 import { PortalMap } from './PortalMap'
 import type { Exercise } from './PortalMap'
 import './portal.css'
@@ -59,7 +60,15 @@ const day = (date: string) =>
     month: 'short',
   })
 
-export function Portal({ records = sampleRecords, initial = 'archive' }: PortalProps) {
+export function Portal(props: PortalProps) {
+  return (
+    <InteractiveExample>
+      <Workspace {...props} />
+    </InteractiveExample>
+  )
+}
+
+function Workspace({ records = sampleRecords, initial = 'archive' }: PortalProps) {
   const titleId = useId()
   const keysId = useId()
   const dates = records.map((item) => item.date).sort()

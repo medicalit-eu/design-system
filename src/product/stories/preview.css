@@ -36,6 +36,7 @@ body.sb-show-main {
   padding: clamp(1rem, 4vw, 2rem);
 }
 
+.story-preview:has(> .ng-workspace),
 .story-preview:has(> .ng-library) { background: transparent; padding: 0; border: 0; }
 .story-preview > .ng-button { justify-self: start; }
 .story-guidance strong { margin-inline-end: var(--ng-space-2); }
@@ -45,3 +46,5 @@ body.sb-show-main {
 .story-code code { font: var(--ng-weight-regular) 0.875rem/1.6 var(--ng-font-mono); white-space: pre-wrap; }
 .story-layout footer { margin-block-start: var(--ng-space-4); font-size: 0.875rem; }
 .story-layout footer a { color: inherit; }
+
+.story-layout:has(.ng-workspace) { max-width: 62rem; }

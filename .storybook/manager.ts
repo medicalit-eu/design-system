@@ -6,10 +6,6 @@ import { roles, declarations } from '../src/generated/catalog.json'
 const role = Object.fromEntries(roles.map((item) => [item.id, item.hex]))
 
 addons.setConfig({
-  layoutCustomisations: {
-    showPanel: (state, defaultValue) =>
-      state.storyId?.startsWith('portal-workspace--') ? false : defaultValue,
-  },
   theme: create({
     base: 'light',
     brandTitle: 'NG-SOS Design System',

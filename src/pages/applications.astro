@@ -1,0 +1,105 @@
+---
+import Layout from '../layouts/Layout.astro'
+import { applications } from '../data/applications'
+import { to } from '../data/site.mjs'
+import { ArrowRight, ArrowUpRight, LayoutGrid } from '@lucide/astro'
+
+const published = applications.filter((app) => app.approved === true)
+---
+
+<Layout
+  title="Applications"
+  lead="Check which core version an application uses, which roles it overrides and which exceptions its team has documented."
+>
+  {published.length === 0 && (
+    <section class="panel">
+      <LayoutGrid aria-hidden="true" size={28} />
+      <h2>No public entries yet</h2>
+      <p>
+        Each team confirms its installed version and clears the listing for publication. Only public
+        Storybooks are linked here.
+      </p>
+      <a class="text-link" href={to('contribute/')}>
+        Propose a listing <ArrowRight size={17} />
+      </a>
+    </section>
+  )}
+  {published.map((app) => (
+    <article class="panel">
+      <h2>{app.name}</h2>
+      <p>{app.description}</p>
+      <dl>
+        <div class="entry">
+          <dt>Technology</dt>
+          <dd>{app.technology}</dd>
+        </div>
+        <div class="entry">
+          <dt>Core version</dt>
+          <dd>{app.coreVersion}</dd>
+        </div>
+        <div class="entry">
+          <dt>Token overrides</dt>
+          <dd>{app.overrides.length ? app.overrides.map((path) => <code>{path}</code>) : 'None'}</dd>
+        </div>
+        <div class="entry">
+          <dt>Exceptions</dt>
+          <dd>
+            {app.exceptions.length ? (
+              <ul>
+                {app.exceptions.map((reason) => (
+                  <li>{reason}</li>
+                ))}
+              </ul>
+            ) : (
+              'None'
+            )}
+          </dd>
+        </div>
+      </dl>
+      {app.storybook?.public === true && (
+        <a class="text-link" href={app.storybook.url}>
+          {app.name} Storybook <ArrowUpRight size={17} />
+        </a>
+      )}
+    </article>
+  ))}
+  <section class="block copy">
+    <h2>Where to find a screen</h2>
+    <p>
+      Each team maintains its application’s screens and interactions in its own Storybook. The core provides{' '}
+      <a href={to('portal/')}>general app patterns</a> you can try with fictional content.
+    </p>
+    <p>
+      See <a href={to('core-and-apps/')}>Core and apps</a> for override permissions and the exception process.{' '}
+      <a href={to('contribute/')}>Update a listing</a> when adoption changes.
+    </p>
+  </section>
+</Layout>
+<style>
+  .panel {
+    overflow-wrap: anywhere;
+  }
+  .panel + .panel,
+  dl {
+    margin-top: var(--ng-space-6);
+  }
+  section.panel {
+    background: var(--ng-surface-subtle);
+  }
+  section.panel h2 {
+    margin-top: var(--ng-space-4);
+  }
+  .panel p {
+    color: var(--muted);
+    max-width: 58ch;
+  }
+  .text-link {
+    margin-top: var(--ng-space-4);
+  }
+  dt {
+    font-weight: 600;
+  }
+  code {
+    display: block;
+  }
+</style>

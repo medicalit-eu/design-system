@@ -14,6 +14,14 @@ import catalog from '../generated/catalog.json'
   <section class="block copy">
     <h2>Guide v{version} · 18 December 2026</h2>
     <p>
+      Added Core and apps, the Applications register and shared app patterns. The previous workspace URL and
+      offline template now open a fictional library with a list, detail and recovery states. Each application
+      documents its own screens. The register lists NG-SOS Portal as a local pilot of core 2.0.0.
+    </p>
+  </section>
+  <section class="block copy">
+    <h2>Guide v0.5.1 · 18 December 2026</h2>
+    <p>
       Added a standalone token package with typed exports, a Bootstrap 5.3 Sass bridge and an offline
       validation command. A manual workflow prepares an archive for review. Registry distribution and
       licensing still need approval.
@@ -46,16 +54,15 @@ import catalog from '../generated/catalog.json'
     <h2>Guide v0.3.0 · 18 December 2026</h2>
     <ul>
       <li>
-        Restored the <a href={to('templates/v1/app.html')}>Portal archive</a> with three lines per incident,
-        five familiar filters and a 500 px list. The map fills the remaining space. Select a pin for a preview
-        or open a record from the list.
+        Restored a historical archive example with filtering and a flexible map. The original workspace has
+        since been retired.
       </li>
       <li>
         Restored closed incident details and the five narrow-screen panels. Return to the same list position
         with the filters and keyboard focus intact.
       </li>
       <li>
-        Updated the <a href={to('portal/')}>Portal guide</a>, Storybook and offline example together.{' '}
+        Updated the former Portal guide, Storybook and offline example together.{' '}
         <a href={to('tokens/v1.2.0/ng-sos.tokens.json')}>Tokens v1.2.0</a> include the demo tenant’s header
         and action colors. Production themes remain independent.
       </li>
@@ -65,8 +72,8 @@ import catalog from '../generated/catalog.json'
     <h2>Guide v0.2.0 · 18 December 2026</h2>
     <ul>
       <li>
-        Added the <a href={to('portal/')}>Portal training workspace</a> and five Storybook states. The app
-        tokens retain Open Sans and support compact controls.
+        Added the original Portal training workspace and five Storybook states. The app tokens retain Open
+        Sans and support compact controls.
       </li>
       <li>
         This release used the earlier website logo with a smaller hyphen and a Maroon variant. Press kit v2.1

@@ -30,8 +30,8 @@ test('each story fits a narrow screen and passes automated checks in the example
   const index = await request.get('storybook/index.json')
   expect(index.ok()).toBe(true)
   const ids = Object.keys((await index.json()).entries)
-  for (const state of ['archive', 'detail', 'loading', 'empty', 'error']) {
-    expect(ids).toContain('portal-workspace--' + state)
+  for (const state of ['list', 'detail', 'loading', 'empty', 'error']) {
+    expect(ids).toContain('patterns-workspace--' + state)
   }
   const groups = ['buttons', 'inputs', 'feedback', 'cards', 'tables', 'dialogs', 'patterns']
   expect(ids).toEqual(expect.arrayContaining(groups.map((name) => 'reference-' + name + '--example')))

@@ -45,8 +45,8 @@ export function a4({ status }, { image, lightSurface }) {
   .brief h2 { font-size: 1.45em; margin: 5cqw 0 1.5cqw }
   .brief dl { display: grid; grid-template-columns: 15% 1fr; margin: .25em 0 0 }
   .brief dl > * { margin: 0; border-top: 1px solid var(--ng-border); padding: 1.7cqw 0 }
-  .brief dt { color: var(--ng-color-maroon) }
-  .brief aside { margin-top: 3cqw; background: var(--ng-color-pink-light); border-left: .5cqw solid var(--ng-accent); padding: 2cqw 3cqw }
+  .brief dt { color: var(--ng-emphasis) }
+  .brief aside { margin-top: 3cqw; background: var(--ng-tint); border-left: .5cqw solid var(--ng-accent); padding: 2cqw 3cqw }
   .brief footer { margin-top: auto; padding-top: 1.6cqw; border-top: 1px solid var(--ng-accent); font-size: .9em }
   .brief footer strong { color: var(--ng-accent) }`,
   }
@@ -75,7 +75,7 @@ export function rollUp({ status }, { image, lightSurface }) {
       page('850mm 2000mm', '36rem') +
       `
   .stand { display: flex; flex-direction: column; font-size: 4cqw; line-height: 1.25 }
-  .stand header { background: var(--ng-color-maroon) var(--ng-gradient) right / 60% 100% no-repeat; color: var(--ng-on-accent); padding: 0 7cqw 11cqw }
+  .stand header { background: var(--ng-emphasis) var(--ng-gradient) right / 60% 100% no-repeat; color: var(--ng-on-accent); padding: 0 7cqw 11cqw }
   .stand .row { --logo-width: 29cqw; margin-inline: -7cqw; padding: 2.4cqw 7cqw 0 1.8cqw }
   .stand .row.light { background: var(--ng-surface); color: var(--ng-text) }
   .stand .mono { font-size: .76em }
@@ -84,7 +84,7 @@ export function rollUp({ status }, { image, lightSurface }) {
   .stand section { padding: 11cqw 7cqw 7cqw }
   .stand h2 { font-size: 7.3cqw; line-height: 1.07; letter-spacing: -.035em }
   .stand section p { font-size: 4.65cqw; margin-top: 4cqw; line-height: 1.3; letter-spacing: -.013em }
-  .stand footer { margin-top:auto; padding: 8cqw 7cqw; background: var(--ng-color-pink-light); color: var(--ng-color-maroon) }
+  .stand footer { margin-top:auto; padding: 8cqw 7cqw; background: var(--ng-tint); color: var(--ng-emphasis) }
   .stand footer .mono { margin: 2cqw 0 8cqw; font-size: 3.8cqw; letter-spacing: .03em }
   .stand footer strong { font-size: 5.2cqw; letter-spacing: -.035em }`,
   }
@@ -134,24 +134,24 @@ export function slides({ status }, { image, lightSurface }) {
       `
   .sheet { position: relative; display: flex; flex-direction: column; padding: 4cqw 6cqw; font-size: 2.55cqw }
   .sheet .mono { font-size: 1.5cqw }
-  .cover { color: var(--ng-on-accent); background: var(--ng-color-maroon) var(--ng-gradient) right / 72% 100% no-repeat }
+  .cover { color: var(--ng-on-accent); background: var(--ng-emphasis) var(--ng-gradient) right / 72% 100% no-repeat }
   .cover:has(.mark) { --logo-width: 15cqw; padding-top: 1.5cqw }
   .cover.light { background: var(--ng-surface); color: var(--ng-text) }
   .cover .mark { margin-left: -2.7cqw }
   .cover h1 { margin: 5.2cqw 0 1.1cqw; font-size: 12.2cqw; letter-spacing: -.035em }
   .cover h1 + p { font-size: 3.7cqw; line-height:1.08; letter-spacing: -.025em }
   .sheet footer { margin-top: auto; width: 100% }
-  .cover footer span:last-child { background: var(--ng-color-maroon); color: var(--ng-on-accent); padding: .25em .6em; border-radius: .25em }
+  .cover footer span:last-child { background: var(--ng-emphasis); color: var(--ng-on-accent); padding: .25em .6em; border-radius: .25em }
   .content h2 { font-size: 5.45cqw; margin: 6cqw 0 5cqw; letter-spacing: -.032em }
   .pair { display: grid; gap: 5cqw; grid-template-columns: 1fr 1fr }
   .pair div { border-top: .16cqw solid var(--ng-accent); padding-top: 2.4cqw }
   .pair h3 { margin-bottom: 1cqw; font-size: 3.6cqw }
   .pair p { line-height: 1.35; font-size: 2.32cqw }
-  .closing { background: var(--ng-color-maroon); color: var(--ng-on-accent) }
+  .closing { background: var(--ng-emphasis); color: var(--ng-on-accent) }
   .closing h2 { margin: 5cqw 0 2cqw; font-size: 8cqw; line-height: .98; letter-spacing: -.04em }
   .closing .contact { margin-top: 2cqw; font-weight: var(--ng-weight-demi) }
   nav:not([hidden]) { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 1rem; padding: 1rem 0 }
-  button { padding: .6rem 1rem; border: 0; background: var(--ng-color-maroon); color: var(--ng-on-accent); border-radius: var(--ng-radius-sm) }
+  button { padding: .6rem 1rem; border: 0; background: var(--ng-emphasis); color: var(--ng-on-accent); border-radius: var(--ng-radius-sm) }
   @media screen {
     .sheet[hidden], #preview:target .sheet:not(:first-child) { display: none }
     .frame { max-width: min(90rem, max(30rem, calc((100dvh - 5rem) * 16 / 9))) }

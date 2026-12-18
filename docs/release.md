@@ -10,9 +10,9 @@
 | --- | --- | --- |
 | Identity | Manual 2.0 and documented rules approved | Confirm any minimum sizes and dedicated short brand copy before adding them. |
 | Logo files | Manual v2.0 artwork with the larger hyphen. Primary Red, White and Text Primary variants approved for SVG, PNG and ZIP release in kit v2.1 | Use the [source comparison](asset-audit.md) for the application icon exception. Obtain a proof for black-only print. |
-| Type | Family and weights documented. Space Mono and the Portal’s Open Sans distributed with OFL | Check Articulat CF licensing for each medium. Proposed system fallbacks need review. |
+| Type | Family and weights documented. Space Mono and Open Sans distributed with OFL | Check Articulat CF licensing for each medium. Proposed system fallbacks need review. |
 | Press | Owner-designated info@ng-sos.com | Keep contact details current through the rebrand. |
-| UI | Five Portal states, seven general component groups and semantic mappings proposed | Confirm keyboard and screen reader behavior, labels, transitions and severity with the product team. |
+| UI | Five generic app states, seven general component groups and semantic mappings proposed | Confirm keyboard and screen reader behavior, labels, transitions and severity with the product team. |
 | Layouts | Seven editable v1 examples proposed | Check supplier specifications and approve proofs individually. |
 | Third-party content | Excluded | Obtain separate clearance before adding partner marks or images. |
 
@@ -52,7 +52,7 @@ The second proof used Helvetica Neue and Space Mono. It kept the brand as plain 
 
 On 18 December 2026 a clean installation, Astro checks, seven Node tests, the combined build and 22 Chromium tests passed against a local preview using the custom origin as canonical. The anonymous workflow adapted both pages from the public guide with JavaScript off. It selected Primary Red for the web page and White for the roll-up. The download checks compared the embedded vectors with the released originals across all seven templates. Visual inspection confirmed one A4 page, a single 850 × 2000 mm visible panel and three 16:9 slides. Both sides of the shirt and mug exported separately.
 
-The Portal archive, detail, loading, empty and error examples use fictional data. Tests cover filtering, arrow-key navigation, opening a selection immediately, focus recovery, local notes, narrow screens and forced colors. Run the same suite against the deployed origin with `SITE_URL=https://design.ng-sos.dev/ TEST_URL=https://design.ng-sos.dev/ npm test`. The [Actions history](https://github.com/medicalit-eu/design-system/actions/workflows/pages.yml) records publication and the subsequent URL checks.
+This historical release included a fictional product example. The current [app patterns](https://design.ng-sos.dev/portal/) cover search, list and detail, focus recovery, narrow screens, forced colors and tenant changes. Run the same suite against the deployed origin with `SITE_URL=https://design.ng-sos.dev/ TEST_URL=https://design.ng-sos.dev/ npm test`. The [Actions history](https://github.com/medicalit-eu/design-system/actions/workflows/pages.yml) records publication and the subsequent URL checks.
 
 ### Anonymous trial on the released origin
 
@@ -60,10 +60,10 @@ A fresh client received only [the homepage](https://design.ng-sos.dev/) and a fi
 
 On a cold public load, the archive initially allowed a native form submission while its interactive code was still downloading. The pre-rendered examples now disable form controls until ready. The extra browser test holds the JavaScript requests, checks that the filter is unavailable and then releases them to verify a search without navigation.
 
-The loading guard applies to individual controls so that table regions remain keyboard accessible. The 24th test blocks client modules, focuses both scrollable regions at 320 px and checks the pre-rendered pages with axe.
+The loading guard applies to individual controls so that table regions remain keyboard accessible. The suite blocks client modules, focuses the scrollable table at 320 px and checks the pre-rendered pages with axe.
 
 ### Guide 0.3.0 with the Portal archive
 
 Operator feedback led us to restore the multi-line list and give the map the rest of the workspace. The Portal example uses the released application icon and the demo tenant’s theme. App tokens are versioned separately from the press kit. Token exports for v1.1.0 remain available.
 
-Compare the [full training workspace](https://design.ng-sos.dev/templates/v1/app.html) at 1280 × 720 with the existing Portal at the same size. A 500 px list and a 762 × 551 px map surface leave five complete items visible. Verify a pin preview, the read-only chat for Workshop B, the return position and narrow layout at 951 px. Only synthetic records and the locally drawn map are included. Continue product and assistive-technology review before adoption.
+The public reconstruction has since been retired. The [full example](https://design.ng-sos.dev/templates/v1/app.html) now shows a fictional document library. Product-specific layouts and acceptance checks belong to each application's own team.

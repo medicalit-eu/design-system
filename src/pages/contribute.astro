@@ -19,6 +19,24 @@ import { ArrowUpRight } from '@lucide/astro'
     </a>
   </div>
   <section class="block">
+    <h2>Choose where the change belongs</h2>
+    <p>
+      Check the <a href={to('core-and-apps/')}>override table</a> first. Keep permitted overrides in the
+      application and pass tenant settings through its configuration. Run the core validator against the
+      resolved values. Keep a single app’s patterns in its own guide.
+    </p>
+    <p>
+      If a second app needs the same role, open a core proposal with its meaning, current uses, default pair,
+      contrast results and requested override permission. For an exception, record the reason, affected
+      version, owner, evidence and review date in the app guide. Wait for a decision before migration.
+    </p>
+    <p>
+      For an <a href={to('applications/')}>application listing</a>, request publication approval before
+      submitting any metadata. Confirm the installed core version, list overrides and approved exceptions,
+      and include a Storybook link only after public access and publication rights are verified.
+    </p>
+  </section>
+  <section class="block">
     <h2>One source per change</h2>
     <dl class="entries">
       {steps.map(([name, detail]) => (

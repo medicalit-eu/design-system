@@ -1,11 +1,11 @@
 import { readFileSync, writeFileSync } from 'node:fs'
-import { brand, examples, workspaceStates, chapters, steps } from '../src/data/content.mjs'
+import { appGuide, brand, examples, workspaceStates, chapters, steps } from '../src/data/content.mjs'
 import { url, version, contact } from '../src/data/site.mjs'
 import { templates } from '../src/templates/index.mjs'
 import { contrast } from '../src/data/contrast.mjs'
 
 const read = (name) => JSON.parse(readFileSync('src/generated/' + name + '.json', 'utf8'))
-const { colors, roles, version: tokenVersion } = read('catalog')
+const { colors, roles, permissions, version: tokenVersion } = read('catalog')
 const press = read('press')
 const white = colors.find((c) => c.id === 'white')
 const tokenBase = 'tokens/v' + tokenVersion + '/'
@@ -22,6 +22,9 @@ const keyFiles = [
   ['All editable templates', 'templates/'],
   ['Core and apps', 'core-and-apps/'],
   ['Applications', 'applications/'],
+  ['Application guide template', 'application-guide.md'],
+  ['Application theme CSS', tokenBase + 'app.css'],
+  ['Application roles · JSON', tokenBase + 'app.json'],
   ['App patterns', 'portal/'],
   ['App patterns · offline example', app.file],
   ['Component usage', 'components/'],
@@ -30,7 +33,7 @@ const keyFiles = [
   ['Optional agent skill', 'SKILL.md'],
 ]
 const instructions =
-  'Fetch the implementation guide first. Choose a matching template and retain its approved assets. Confirm event copy before publication. Use only fictional records for product examples. Return editable source, a rendered preview and any unresolved permissions or production settings. No login, JavaScript or skill is needed to read the guide.'
+  'Read the core guide first. For app work, identify the application and read its own guide too. For publications, choose a matching template and retain its approved assets. Confirm event copy before publication. Use only fictional records for product examples. Return editable source, a rendered preview and any unresolved permissions or production settings. No login, JavaScript or skill is needed to read the guide.'
 const index = [
   '# NG-SOS Design System',
   '> ' + instructions,
@@ -154,6 +157,42 @@ const guide = [
       t.exportGuide,
     ].join('\n\n'),
   ),
+  '## Core and application layers',
+  appGuide.start,
+  appGuide.authority,
+  appGuide.process,
+  'Check the override field under $extensions["dev.ng-sos"] on each token. Unspecified permissions default to fixed. The proposed core version is ' +
+    tokenVersion +
+    '.',
+  list(
+    [
+      ['none', 'Fixed by the core'],
+      ['app', 'An application can override these defaults'],
+      ['tenant', 'An application or its customer can override these defaults'],
+    ],
+    ([level, label]) =>
+      label +
+      ' (`' +
+      level +
+      '`) — ' +
+      permissions
+        .filter((t) => t.override === level)
+        .map((t) => '`' + t.path + '`')
+        .join(', '),
+  ),
+  'Take application defaults from the ' +
+    link('standalone CSS', tokenBase + 'app.css') +
+    ', ' +
+    link('Sass variables', tokenBase + '_app.scss') +
+    ', ' +
+    link('JSON values', tokenBase + 'app.json') +
+    ' or ' +
+    link('TypeScript values', tokenBase + 'app.ts') +
+    '.',
+  appGuide.review,
+  'For an exception, record the reason, affected rule, evidence, owner and review date in your ' +
+    link('application guide', 'application-guide.md') +
+    '. Obtain approval before relying on the exception.',
   '## Application patterns · proposed',
   brand.app,
   brand.appSizing,
@@ -192,15 +231,41 @@ const skill = [
     url('design-system.md') +
     ' as the source of truth. If offline, obtain a copy of that document and the relevant versioned assets. Never invent missing brand rules, product states, print specifications or a replacement logo.',
   '',
-  'For application work read ' +
+  appGuide.start,
+  appGuide.authority,
+  appGuide.review,
+  'Check ' +
     url('core-and-apps/') +
-    ' and find the application guide. For conference materials use ' +
+    ' and ' +
+    url('applications/') +
+    '. Use ' +
+    url('application-guide.md') +
+    ' to document missing local guidance with its owner. For conference materials use ' +
     url(roll.file) +
     '.',
   '',
   brand.rights,
 ].join('\n')
+const application = [
+  '# [Application name] · design guide',
+  'Keep this file with the application. Replace each prompt with reviewed information and remove any unused rows.',
+  '## Core version',
+  'Record the platform, exact installed package version, lockfile, app theme, guide version, owner and review date. Link to the ' +
+    link('core guide', 'design-system.md') +
+    ' and to the application’s own Storybook where access permits.',
+  '## Overrides',
+  '| Token path | Layer | Core value | Local value | Reason and test |\n|---|---|---|---|---|\n| [role] | [app or tenant] | [default] | [override] | [evidence] |',
+  'List the customer configuration boundary and verified color pairs. Keep customer-specific values private. Document the validator command and the CI check.',
+  '## Local patterns',
+  'List application-specific tokens, layout behavior, keyboard paths, responsive states and translations. Link to relevant stories and journey tests. Include loading, empty, error and recovery behavior.',
+  '## Exceptions',
+  '| Rule | Reason and scope | Evidence | Owner | Approval and review date |\n|---|---|---|---|---|\n| [rule] | [reason] | [test] | [team] | [decision] |',
+  'Record missing decisions as open questions and identify the owner. Describe how to retire each exception.',
+  '## Verification',
+  appGuide.review,
+].join('\n\n')
 for (const [file, text] of [
+  ['application-guide.md', application],
   ['design-system.md', guide],
   ['llms.txt', index],
   ['SKILL.md', skill],

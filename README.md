@@ -46,3 +46,7 @@ Run `npm run generate` after changing inputs. Never edit generated public files 
 ## Use and attribution
 
 The manual and approved artwork belong to NG-SOS. Follow the published usage notes with each version. The site gives no license for external fonts, partner marks, customer material or unrelated photographs. The dependency notices for Space Mono, Open Sans, Nunito Sans and Lucide are distributed with their respective assets.
+
+## Application guides
+
+Read the [core guide](https://design.ng-sos.dev/design-system.md) and the target application’s own guide. Keep the completed [guide template](https://design.ng-sos.dev/application-guide.md) with the application. Update public metadata only after the owner clears it. Edit `src/data/content.mjs` and `scripts/guides.mjs`, then run `npm run generate`.

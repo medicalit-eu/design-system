@@ -2,7 +2,7 @@
 import Layout from '../layouts/Layout.astro'
 import { to, url } from '../data/site.mjs'
 import { Copy, Download, ArrowRight } from '@lucide/astro'
-import { brand } from '../data/content.mjs'
+import { appGuide, brand } from '../data/content.mjs'
 const prompt =
   'Prepare a conference roll-up using ' +
   url() +
@@ -24,6 +24,18 @@ const prompt =
       <Download size={17} /> SKILL.md
     </a>
   </div>
+  <section class="block copy">
+    <h2>Work on an application</h2>
+    <p>{appGuide.start}</p>
+    <p>{appGuide.authority}</p>
+    <p>
+      Check <a href={to('applications/')}>Applications</a> for public adoption records. Use the{' '}
+      <a href={to('application-guide.md')} download>
+        application guide template
+      </a>
+      to record local choices in the application repository.
+    </p>
+  </section>
   <section class="block">
     <h2>Try a conference roll-up</h2>
     <div class="panel">

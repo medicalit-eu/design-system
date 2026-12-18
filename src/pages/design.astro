@@ -1,0 +1,24 @@
+---
+import Layout from '../layouts/Layout.astro'
+import TokenLinks from '../components/TokenLinks.astro'
+import {chapters,brand} from '../data/content.mjs'
+import {to} from '../data/site.mjs'
+import {ArrowRight,ArrowUpRight} from '@lucide/astro'
+---
+<Layout group="Start here" title="Design & Development" lead="Start a page with the shared colors and type, then test components with the content and screen sizes your audience will use.">
+ <TokenLinks/>
+ <section class="block">
+  <h2>Build a first screen</h2>
+  <div class="entries">
+    <div class="entry"><h3>01 · Set the foundation</h3><p>Load the <a href={to('tokens/')}>token CSS</a> first. Set the page to <code>--ng-surface</code> and body copy to <code>--ng-text</code>. Use <code>--ng-accent</code> for a primary action and underline links in prose.</p></div>
+    <div class="entry"><h3>02 · Choose a layout</h3><p>Adapt the <a href={to('templates/web/')}>web page</a> for a responsive landing page or the <a href={to('templates/app/')}>app screen</a> for a mobile task. Both have editable HTML and use fictional content.</p></div>
+    <div class="entry"><h3>03 · Test interactions</h3><p>Try the <a href={to('components/')}>reference components</a>. Review the loading, empty, error and disabled states. Tab through the controls, zoom to 200% and test a narrow viewport.</p></div>
+  </div>
+  <div class="actions"><a class="action" href={to('storybook/')}>Open Storybook <ArrowUpRight size={17}/></a><a class="action secondary" href={to('templates/web/')}>Web example <ArrowRight size={17}/></a></div>
+ </section>
+ <section class="block"><h2>Foundation guides</h2>
+  {chapters.map(([label,href])=><a class="inline item" href={to(href)}>{label}<ArrowRight size={20}/></a>)}
+  <p class="notice">{brand.contrast}</p>
+ </section>
+</Layout>
+<style>.item{padding:18px 0;border-bottom:1px solid var(--line);font-size:19px;font-weight:500}</style>

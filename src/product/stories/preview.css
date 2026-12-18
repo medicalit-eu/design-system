@@ -1,0 +1,47 @@
+@import '@fontsource/space-mono/latin-400.css';
+
+body.sb-show-main {
+  background: var(--ng-surface-subtle);
+  color: var(--ng-text);
+  font: var(--ng-weight-regular) 1rem/1.5 var(--ng-font-sans);
+}
+
+.story-layout {
+  margin-inline: auto;
+  max-width: 46rem;
+  padding: clamp(1rem, 5vw, 4rem);
+  overflow-wrap: anywhere;
+}
+
+.story-layout h1 {
+  margin: var(--ng-space-2) 0;
+  font-size: clamp(2rem, 5vw, 3rem);
+  font-weight: var(--ng-weight-demi);
+  line-height: 1.15;
+  letter-spacing: -0.035em;
+}
+
+.story-kicker {
+  color: var(--ng-accent);
+  font: var(--ng-weight-regular) 0.8rem/1.4 var(--ng-font-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.story-preview {
+  background: var(--ng-surface);
+  border: 1px solid var(--ng-border);
+  border-radius: var(--ng-radius-md);
+  margin-block: var(--ng-space-6);
+  padding: clamp(1rem, 4vw, 2rem);
+}
+
+.story-preview:has(> .ng-library) { background: transparent; padding: 0; border: 0; }
+.story-preview > .ng-button { justify-self: start; }
+.story-guidance strong { margin-inline-end: var(--ng-space-2); }
+.story-code { border-block: 1px solid var(--ng-border); padding-block: var(--ng-space-3); }
+.story-code summary { cursor: pointer; font-weight: var(--ng-weight-demi); }
+.story-code summary:focus-visible { outline: 3px solid var(--ng-focus); outline-offset: 3px; }
+.story-code code { font: var(--ng-weight-regular) 0.875rem/1.6 var(--ng-font-mono); white-space: pre-wrap; }
+.story-layout footer { margin-block-start: var(--ng-space-4); font-size: 0.875rem; }
+.story-layout footer a { color: inherit; }

@@ -1,0 +1,203 @@
+import { useId, useRef } from 'react'
+import type { ComponentProps, ReactNode } from 'react'
+
+type ButtonProps = ComponentProps<'button'> & {
+  variant?: 'primary' | 'secondary'
+  busy?: boolean
+}
+
+export function Button({
+  variant = 'primary',
+  busy,
+  type = 'button',
+  children,
+  onClick,
+  className = '',
+  ...props
+}: ButtonProps) {
+  // A busy action stays in the focus order. Disable repeated activation, including submit.
+  return (
+    <button
+      {...props}
+      className={`ng-button ng-button--${variant} ${className}`.trim()}
+      type={type}
+      aria-busy={busy || props['aria-busy']}
+      aria-disabled={busy || props['aria-disabled']}
+      onClick={(event) => (busy ? event.preventDefault() : onClick?.(event))}
+    >
+      {busy && <span className="ng-spinner" aria-hidden="true" />}
+      {children}
+    </button>
+  )
+}
+
+type InputProps = ComponentProps<'input'> & {
+  label: string
+  hint?: string
+  error?: string
+}
+
+export function Input({ label, hint, error, id, ...props }: InputProps) {
+  const localId = useId()
+  const field = id ?? localId
+  return (
+    <div className="ng-field">
+      <label htmlFor={field}>{label}</label>
+      <input
+        {...props}
+        id={field}
+        aria-invalid={error ? true : props['aria-invalid']}
+        aria-describedby={
+          [props['aria-describedby'], (error || hint) && `${field}-help`].filter(Boolean).join(' ') ||
+          undefined
+        }
+      />
+      <span id={`${field}-help`} aria-live="polite">
+        {error ? `Error: ${error}` : hint}
+      </span>
+    </div>
+  )
+}
+
+type FeedbackProps = { children: ReactNode; tone?: 'info' | 'error' }
+
+export function Badge({ children, tone = 'info' }: FeedbackProps) {
+  return (
+    <span className="ng-badge" data-tone={tone}>
+      {children}
+    </span>
+  )
+}
+
+export function Alert({ children, tone = 'info' }: FeedbackProps) {
+  return (
+    <div className="ng-alert" data-tone={tone} role={tone === 'error' ? 'alert' : 'status'}>
+      {children}
+    </div>
+  )
+}
+
+export function Card({
+  title,
+  children,
+  expanded = true,
+}: {
+  title: string
+  children: ReactNode
+  expanded?: boolean
+}) {
+  return (
+    <details className="ng-card" open={expanded}>
+      <summary>{title}</summary>
+      <div>{children}</div>
+    </details>
+  )
+}
+
+export type TableRow = { id: string; cells: ReactNode[] }
+
+export function Table({
+  caption,
+  columns,
+  rows,
+  loading = false,
+  error,
+  empty = 'No results.',
+}: {
+  caption: string
+  columns: string[]
+  rows: TableRow[]
+  loading?: boolean
+  error?: string
+  empty?: ReactNode
+}) {
+  const message = loading ? 'Loading…' : error || (!rows.length && empty)
+  return (
+    <div className="ng-table" role="region" aria-label={caption} tabIndex={0}>
+      <table>
+        <caption>{caption}</caption>
+        <thead>
+          <tr>
+            {columns.map((column) => (
+              <th key={column} scope="col">
+                {column}
+              </th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {message ? (
+            <tr>
+              <td colSpan={columns.length}>
+                <span role={error && !loading ? 'alert' : 'status'}>{message}</span>
+              </td>
+            </tr>
+          ) : (
+            rows.map((row) => (
+              <tr key={row.id}>
+                {row.cells.map((cell, index) =>
+                  index === 0 ? (
+                    <th key={columns[index]} scope="row">
+                      {cell}
+                    </th>
+                  ) : (
+                    <td key={columns[index]}>{cell}</td>
+                  ),
+                )}
+              </tr>
+            ))
+          )}
+        </tbody>
+      </table>
+    </div>
+  )
+}
+
+export function Dialog({
+  trigger,
+  title,
+  children,
+  confirm,
+  onConfirm,
+}: {
+  trigger: string
+  title: string
+  children: ReactNode
+  confirm: string
+  onConfirm: () => void
+}) {
+  const ref = useRef<HTMLDialogElement>(null)
+  const opener = useRef<HTMLButtonElement>(null)
+  const titleId = useId()
+  const bodyId = useId()
+  return (
+    <>
+      <Button ref={opener} aria-haspopup="dialog" onClick={() => ref.current?.showModal()}>
+        {trigger}
+      </Button>
+      <dialog
+        ref={ref}
+        className="ng-dialog"
+        aria-labelledby={titleId}
+        aria-describedby={bodyId}
+        onClose={() => opener.current?.focus()}
+      >
+        <h2 id={titleId}>{title}</h2>
+        <div id={bodyId}>{children}</div>
+        <div className="ng-actions">
+          <Button variant="secondary" onClick={() => ref.current?.close()}>
+            Cancel
+          </Button>
+          <Button
+            onClick={() => {
+              ref.current?.close()
+              onConfirm()
+            }}
+          >
+            {confirm}
+          </Button>
+        </div>
+      </dialog>
+    </>
+  )
+}

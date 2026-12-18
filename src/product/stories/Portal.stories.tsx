@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
+import { portalStates } from '../../data/content.mjs'
 import { Portal } from '../Portal'
 
 const meta = {
@@ -10,20 +11,27 @@ const meta = {
       <Portal {...args} />
       <div className="portal-guide">
         <h1>Portal workspace · Proposed</h1>
-        <p>
-          These are fictional exercises. Filter by date, channel or location. Select a row with ↑ or ↓ and
-          open it with Enter. Escape returns to the list. At narrow widths open Filters or switch between
-          Data, Map and Notes.
-        </p>
+        <p>{portalStates.find(([, id]) => id === args.initial)?.[2]}</p>
+        {args.initial === 'archive' && (
+          <p>
+            On narrow screens, open the date range first. Enter “entrance” in Note and choose Filter. Press
+            Enter on a result to open it directly. On desktop, select a pin to preview the caller, then choose
+            Go to incident.
+          </p>
+        )}
+        {args.initial === 'detail' && (
+          <p>
+            The record is read-only. Below 992 px, switch between Caller, Map, Video, Chat and More using the
+            bottom tabs. Return to the archive and check the keyboard focus.
+          </p>
+        )}
         <details className="story-code">
           <summary>React example</summary>
           <pre>
             <code>{`import { Portal, sampleRecords } from './product/Portal'\n\n<Portal records={sampleRecords} initial="${args.initial}" />`}</code>
           </pre>
         </details>
-        <footer>
-          All notes and checklist changes reset on reload. Product and accessibility review pending.
-        </footer>
+        <footer>Fictional training data only. Product and accessibility review pending.</footer>
       </div>
     </main>
   ),

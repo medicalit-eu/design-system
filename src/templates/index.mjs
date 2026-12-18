@@ -19,20 +19,20 @@ export const templates = [
   },
   {
     id: 'app',
-    masters: ['white-on-dark'],
+    masters: [],
     title: 'App screen',
     summary:
-      'A compact Portal workspace with filters, an exercise archive, a linked training map and local notes.',
+      'A Portal training archive with a scrollable incident list, a large map and read-only details for closed incidents.',
     format: 'Responsive HTML',
     width: 1280,
-    height: 800,
-    logo: 'Keep the white master on the solid dark navigation bar. Reserve its clear space even when the navigation wraps.',
+    height: 720,
+    logo: 'Keep the white phone icon beside the NG-SOS Portal name in the red navigation bar. Reserve the standalone phone for application icons.',
     typography:
-      'Retain the Portal’s Open Sans at 400 and 600 with tabular numbers for times. Keep labels visible at larger text sizes.',
+      'Use Open Sans at 400 and 600. Keep labels and supporting text at 13 px. Let long names and locations wrap when users zoom in.',
     spacing:
-      'Use compact controls and rows on desktop. Keep the list and map together. On narrow screens retain the filters and give Data, Map and Notes separate panels.',
+      'Allow 500 px including padding for the list and give the map the remaining width. Below 992 px, open filters in a dialog and use bottom tabs in the incident detail.',
     exportGuide:
-      'Edit the JSON in the script with id="sample-exercises" using fictional records only. Use ↑ and ↓ to select, Enter to open and Escape to return. Notes clear on reload. Have the product team validate the workflow and accessibility before adoption.',
+      'Edit the JSON in the script with id="sample-exercises" using fictional records only. Reopen the file with JavaScript enabled. Open a record from the list, then from a map pin. Check that the archive restores filters, scroll position and keyboard focus on return.',
   },
   {
     id: 'a4',

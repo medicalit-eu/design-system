@@ -99,11 +99,16 @@ const description =
           <span>Design System</span>
         </a>
         <div class="top-right">
-          <button class="search" aria-label="Search the guide" aria-haspopup="dialog">
+          <button
+            class="search"
+            aria-keyshortcuts="Meta+k Control+k"
+            aria-label="Search the guide"
+            aria-haspopup="dialog"
+          >
             <Search size={18} />
-            <span>Search…</span>
-            <kbd>
-              <Command size={12} /> K
+            <span>Search</span>
+            <kbd aria-hidden="true">
+              <Command size={12} />
             </kbd>
           </button>
           <a class="storybook" href={to('storybook/')}>

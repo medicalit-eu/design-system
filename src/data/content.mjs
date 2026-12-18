@@ -1,7 +1,7 @@
 export const paths = [
   [
     'Design & Development',
-    'Build a public page or a compact workspace for dispatchers.',
+    'Build a public page or a workspace for dispatchers.',
     'design/',
     'web',
     'tokens CSS UI Storybook Portal archive dispatcher',
@@ -31,7 +31,7 @@ export const paths = [
 export const chapters = [
   ['Logo', 'foundations/logo/', 'logo', 'clear space backgrounds variants minimum size monochrome'],
   ['Color', 'foundations/color/', 'color', 'palette swatches gradients contrast HEX RGB CMYK'],
-  ['Typography', 'foundations/typography/', 'type', 'Articulat CF Space Mono licensing fonts'],
+  ['Typography', 'foundations/typography/', 'type', 'Articulat CF Space Mono Open Sans licensing fonts'],
   ['Icons & imagery', 'foundations/imagery/', 'icons', 'photos circular check photography illustration'],
   ['Layout & spacing', 'foundations/layout/', 'layout', 'grid dimensions print margins breakpoints radii'],
 ]
@@ -40,7 +40,7 @@ export const tools = [
     'Portal & web apps',
     'portal/',
     'layout',
-    'dispatcher workspace archive filters map density Open Sans keyboard training',
+    'dispatcher workspace incident archive filters phone caller note map pin detail video chat Open Sans keyboard training',
   ],
   ['Design tokens', 'tokens/', 'tokens', 'JSON DTCG CSS variables primitives roles'],
   [
@@ -79,9 +79,9 @@ export const brand = {
     'The downloadable files use the lettering and phone from the NG-SOS website. The manual illustrates a slightly different drawing. Follow its placement rules and use the website files for new work. The phone alone is an existing application icon. Keep it in that role.',
   campaign:
     'NG-SOS brings the caller’s location and live video into the control room so dispatchers can focus on what’s happening at the scene.',
-  app: 'For a dispatcher workspace, preserve the order of navigation and filters, the selected row and the relationship between the list and the map. Keep existing product labels, shortcuts, roles and tenant settings. Use compact controls for repeated work and make keyboard focus easy to find. Reserve the brand gradient for public materials.',
+  app: 'Keep the Portal navigation and filters in their familiar order. Dispatchers can open an incident directly from the list or preview a pin on the map. On return, restore the filters, scroll position and keyboard focus. Preserve product labels, shortcuts, roles and tenant settings.',
   appSizing:
-    'Start with the Portal’s Open Sans at 400 and 600, 13 px field labels, 14 px data, 4–8 px gaps and a 16 px workspace inset. The proposed compact mode uses 32 px controls, 36 px rows and 3 px corners. Allow zoom, wrapping and larger touch targets. On narrow screens show the list first and keep location details available in text.',
+    'At 1280 × 720, reserve 500 px including padding for the archive list. Keep the full 762 × 551 px map surface beside the list at that size. On larger displays, let the map fill the remaining space. Use a 50 px navigation bar, 38 px fields and a 42 px Filter button. Give each incident at least 93 px for the caller, time and location. Below 992 px of workspace width, show the list first and open filters in a dialog.',
   clear:
     'Measure the N in the master at its final size. Leave at least one N width on each side and one N height above and below. Keep text, images and the edge of the finished piece outside that zone.',
   minimum:
@@ -113,11 +113,11 @@ export const brand = {
     'The React examples use fictional exercises and document drafts. Product and accessibility review is pending. Never infer operational severity, urgency or incident states from brand colors or these samples.',
 }
 export const portalStates = [
-  ['Archive', 'archive', 'Apply filters, sort records and keep the list and map in sync.'],
-  ['Detail', 'detail', 'Read the selected record, inspect its location and save a local note.'],
-  ['Loading', 'loading', 'Announce progress while keeping the workspace in place.'],
-  ['Empty', 'empty', 'Explain why no records are shown and offer a way back.'],
-  ['Error', 'error', 'Keep the error visible and offer a retry.'],
+  ['Archive', 'archive', 'Filter incidents and compare the totals, list and map pins.'],
+  ['Detail', 'detail', 'Review the caller, map and message history for a closed incident.'],
+  ['Loading', 'loading', 'Announce progress and keep the workspace in place.'],
+  ['Empty', 'empty', 'Explain that no incidents match and offer to clear the filters.'],
+  ['Error', 'error', 'Keep the error visible and offer to retry loading the archive.'],
 ]
 export const examples = [
   [

@@ -32,7 +32,7 @@ The manual illustrates a different drawing. Its phone is slightly wider relative
 
 The [documentation header](https://ng-sos.dev/) and Portal use the same eight phone paths. The [documentation logo](https://ng-sos.dev/img/logo.svg) matches its source file byte for byte. Its red phone is on a transparent ground. The Portal version reverses the phone to white on opaque red. Both use the existing product red `#D82F36` and 48 × 40 frames. The phone extends slightly below those frames. The 48 × 48 documentation favicon fits the full phone and preserves those eight paths. Its SHA-256 starts with `5ba8a5557116`.
 
-The application and website phone silhouettes overlap by about 99.6% at equal width. The icon is a documented product exception. Keep its original color local to that artwork. Use the full released logo for editorial and brand applications. The phone is excluded from the press ZIP.
+The application and website phone silhouettes overlap by about 99.6% at equal width. The icon is a documented product exception. The Portal example renders the unchanged 48 × 48 favicon in white next to the application name on the demo tenant’s red bar. Keep this tenant color separate from the manual palette. Use the full released logo for editorial and brand applications. The phone is excluded from the press ZIP.
 
 ## Source register
 
@@ -44,7 +44,7 @@ The application and website phone silhouettes overlap by about 99.6% at equal wi
 | Communications library red, white and black SVG/PNG pairs, revision 1.0, 10 September 2025 | Legacy | The 161.3 × 41.2 files have a thinner hyphen and a different red. Exclude all three pairs. |
 | WebApp, Identity and Admin snapshot, 16 November 2026, and historical archive, September 2024 | Legacy | Older artwork omits the hyphen or adds a product label. Keep these versions out of new materials. |
 | Print examples and presentation sources, 2026 | Legacy references and Proposed templates | See the [template review](templates-audit.md). Historical slides, client images, headshots, roll-ups, co-branded and personalized artwork have no separate public release. |
-| Portal, November 2026 snapshot, and guide v0.2.0 | Existing product conventions and Proposed examples | See the [product review](product-audit.md). Preserve compact working layouts, tenant settings and operational behavior. Private UI code, case data and domain-specific illustrations remain outside this distribution. |
+| Portal, December 2026 review, and guide v0.3.0 | Existing product conventions and Proposed examples | See the [product review](product-audit.md). Preserve compact working layouts, tenant settings and operational behavior. Private UI code, case data and domain-specific illustrations remain outside this distribution. |
 
 ### Fonts and utility icons
 

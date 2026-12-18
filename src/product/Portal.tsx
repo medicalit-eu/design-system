@@ -1,138 +1,383 @@
-import { useId, useLayoutEffect, useRef, useState } from 'react'
-import type { SubmitEvent } from 'react'
+import { useLayoutEffect, useRef, useState } from 'react'
 import {
-  ArrowDown,
-  ArrowLeft,
-  ArrowUp,
   ChevronDown,
   ChevronRight,
-  ClipboardList,
-  Filter,
-  MapPin,
-  MessageSquare,
-  Phone,
-  RotateCcw,
-  Save,
-  Search,
-  Video,
+  Clock,
+  CirclePlus,
+  Funnel,
+  LocateFixed,
+  Menu,
+  PhoneCall,
+  UserRound,
+  X,
 } from 'lucide-react'
 import logo from '../generated/portal-logo.json'
 import { useDemoReady } from './useDemoReady'
-import { PortalMap } from './PortalMap'
-import type { Exercise } from './PortalMap'
+import { PortalMap, type Exercise } from './PortalMap'
+import { PortalDetail } from './PortalDetail'
+import { age } from './portalTime'
 import './portal.css'
+import './portal-map.css'
+import './portal-detail.css'
 
 export const sampleRecords: Exercise[] = [
-  { id: 'EX-1042', date: '2026-09-22', time: '10:42', place: 'North gate', channel: 'Video', x: 38, y: 13 },
-  { id: 'EX-1041', date: '2026-09-22', time: '10:37', place: 'Workshop B', channel: 'Message', x: 70, y: 30 },
-  { id: 'EX-1040', date: '2026-09-22', time: '10:25', place: 'West entrance', channel: 'Call', x: 12, y: 47 },
-  { id: 'EX-1039', date: '2026-09-22', time: '10:12', place: 'Library', channel: 'Video', x: 54, y: 52 },
-  { id: 'EX-1038', date: '2026-09-22', time: '09:56', place: 'Main hall', channel: 'Call', x: 39, y: 36 },
-  { id: 'EX-1037', date: '2026-09-22', time: '09:48', place: 'South gate', channel: 'Message', x: 52, y: 86 },
-  { id: 'EX-1036', date: '2026-09-22', time: '09:30', place: 'East court', channel: 'Video', x: 88, y: 55 },
-  { id: 'EX-1035', date: '2026-09-22', time: '09:15', place: 'Cafeteria', channel: 'Call', x: 34, y: 59 },
-  { id: 'EX-1034', date: '2026-09-21', time: '16:20', place: 'Workshop A', channel: 'Message', x: 77, y: 14 },
-  { id: 'EX-1033', date: '2026-09-21', time: '16:01', place: 'Atrium', channel: 'Call', x: 62, y: 68 },
-  { id: 'EX-1032', date: '2026-09-21', time: '15:42', place: 'Sports hall', channel: 'Video', x: 24, y: 77 },
-  { id: 'EX-1031', date: '2026-09-21', time: '15:15', place: 'West park', channel: 'Video', x: 20, y: 21 },
-]
+  {
+    id: 'EX-1042',
+    date: '2026-09-22',
+    time: '10:42',
+    place: 'North gate',
+    channel: 'Video',
+    x: 38,
+    y: 13,
+    note: 'Gate visible on video.',
+  },
+  {
+    id: 'EX-1041',
+    date: '2026-09-22',
+    time: '10:37',
+    place: 'Workshop B',
+    channel: 'Message',
+    x: 70,
+    y: 30,
+    note: 'Caller confirmed the east entrance by message.',
+  },
+  {
+    id: 'EX-1040',
+    date: '2026-09-22',
+    time: '10:25',
+    place: 'West entrance',
+    channel: 'Call',
+    x: 12,
+    y: 47,
+    note: 'Meeting at west entrance.',
+  },
+  {
+    id: 'EX-1039',
+    date: '2026-09-22',
+    time: '10:12',
+    place: 'Library',
+    channel: 'Video',
+    x: 54,
+    y: 52,
+    note: 'Library steps.',
+  },
+  {
+    id: 'EX-1038',
+    date: '2026-09-22',
+    time: '09:56',
+    place: 'Main hall',
+    channel: 'Call',
+    x: 39,
+    y: 36,
+    note: 'Main hall, ground floor.',
+  },
+  {
+    id: 'EX-1037',
+    date: '2026-09-22',
+    time: '09:48',
+    place: 'South gate',
+    channel: 'Message',
+    x: 52,
+    y: 86,
+    note: 'South gate confirmed.',
+  },
+  {
+    id: 'EX-1036',
+    date: '2026-09-22',
+    time: '09:30',
+    place: 'East court',
+    channel: 'Video',
+    x: 88,
+    y: 55,
+    note: 'Beside the courts.',
+  },
+  {
+    id: 'EX-1035',
+    date: '2026-09-22',
+    time: '09:15',
+    place: 'Cafeteria',
+    channel: 'Call',
+    x: 34,
+    y: 59,
+    note: 'Next to the stairs.',
+  },
+  {
+    id: 'EX-1034',
+    date: '2026-09-21',
+    time: '16:20',
+    place: 'Workshop A',
+    channel: 'Message',
+    x: 77,
+    y: 14,
+    name: 'Alex Taylor',
+    note: 'Workshop A, loading bay.',
+  },
+  {
+    id: 'EX-1033',
+    date: '2026-09-21',
+    time: '16:01',
+    place: 'Atrium',
+    channel: 'Call',
+    x: 62,
+    y: 68,
+    note: 'Opposite reception.',
+  },
+  {
+    id: 'EX-1032',
+    date: '2026-09-21',
+    time: '15:42',
+    place: 'Sports hall',
+    channel: 'Video',
+    x: 24,
+    y: 77,
+    note: 'Main doors.',
+  },
+  {
+    id: 'EX-1031',
+    date: '2026-09-21',
+    time: '15:15',
+    place: 'West park',
+    channel: 'Video',
+    x: 20,
+    y: 21,
+    note: 'West park by the river.',
+  },
+].map((item) => ({
+  ...item,
+  name: item.name ?? '',
+  phone: '+1 202 555 01' + item.id.slice(-2),
+  hasVideo: item.channel === 'Video',
+}))
 
-type View = 'Exercise list' | 'Archive' | 'Checklists'
-type Phase = 'ready' | 'loading' | 'error'
-type Filters = { from: string; to: string; search: string; channel: string }
+const views = { list: 'List of Incidents', archive: 'Incident Archive', checks: 'Checklists' } as const
+type View = keyof typeof views
+type Filters = { from: string; to: string; phone: string; name: string; note: string }
 type PortalProps = {
   records?: Exercise[]
   initial?: 'archive' | 'detail' | 'empty' | 'loading' | 'error'
 }
-
-const views: View[] = ['Exercise list', 'Archive', 'Checklists']
 const tasks = [
-  'Review the exercise list',
-  'Find one video exercise',
-  'Open its training map',
-  'Add a local note',
+  'Review the incident list',
+  'Find a call by phone number',
+  'Inspect a pin on the map',
+  'Read the closed incident history',
 ]
-const channelIcons: Record<string, typeof Phone> = { Call: Phone, Video, Message: MessageSquare }
-const day = (date: string) =>
-  new Date(date + 'T12:00:00Z').toLocaleDateString('en-GB', {
-    timeZone: 'UTC',
-    day: 'numeric',
-    month: 'short',
-  })
+const digits = (value: string) => value.replace(/\D/g, '')
+const contains = (value: string, query: string) => value.toLowerCase().includes(query.trim().toLowerCase())
+const day = (date: string) => new Date(date + 'T12:00:00Z').toLocaleDateString('en-US', { timeZone: 'UTC' })
+const clock = (timestamp: string) =>
+  new Date(timestamp).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', timeZone: 'UTC' })
+
+// Local downloads can only change the fragment. Keep filters and caller information out of all URLs.
+function route(view: View, id?: string) {
+  const local = typeof window !== 'undefined' && location.protocol === 'file:'
+  const params = new URLSearchParams(typeof window === 'undefined' || local ? '' : location.search)
+  params.delete('view')
+  params.delete('incident')
+  if (view !== 'archive') params.set('view', view)
+  if (id) params.set('incident', id)
+  return (local ? '#' : '?') + params.toString()
+}
+
+function IncidentList({ onArchive }: { onArchive: () => void }) {
+  const [incoming, setIncoming] = useState(false)
+  return (
+    <div className="portal-inbox">
+      <div className="portal-inbox-content">
+        <div role="group" aria-label="Incident lists" className="portal-inbox-views">
+          <button type="button" aria-pressed={!incoming} onClick={() => setIncoming(false)}>
+            Incidents <strong>0</strong>
+            <strong>0</strong>
+          </button>
+          <button type="button" aria-pressed={incoming} onClick={() => setIncoming(true)}>
+            Incoming calls <strong>0</strong>
+          </button>
+        </div>
+        {incoming ? (
+          <div className="portal-inbox-block">
+            <strong>Incoming calls</strong>
+            <p>There are currently no incoming calls.</p>
+          </div>
+        ) : (
+          <>
+            <div className="portal-inbox-block portal-open">
+              <strong>Open incidents</strong>
+              <p>There are currently no open incidents.</p>
+            </div>
+            <div className="portal-inbox-block">
+              <strong>Recent incidents</strong>
+              <p>There are no recent incidents in this exercise.</p>
+              <button type="button" onClick={onArchive}>
+                Go to the incident archive
+              </button>
+            </div>
+          </>
+        )}
+      </div>
+      <div className="portal-create">
+        <button type="button" className="portal-action" disabled title="Unavailable in training">
+          <CirclePlus size={22} /> New incident
+        </button>
+      </div>
+    </div>
+  )
+}
 
 export function Portal({ records = sampleRecords, initial = 'archive' }: PortalProps) {
   const ready = useDemoReady()
-  const titleId = useId()
-  const keysId = useId()
-  const dates = records.map((item) => item.date).sort()
-  const defaults = { from: dates[0] ?? '', to: dates.at(-1) ?? '', search: '', channel: '' }
-  const start = initial === 'empty' ? { ...defaults, search: 'Annex' } : defaults
-  const [filters, setFilters] = useState<Filters>(start)
+  const dates = records.map((r) => r.date).sort()
+  const defaults = { from: dates[0] ?? '', to: dates.at(-1) ?? '', phone: '', name: '', note: '' }
+  const start = initial === 'empty' ? { ...defaults, note: 'Annex' } : defaults
+  const [values, setValues] = useState<Filters>(start)
   const [applied, setApplied] = useState<Filters>(start)
-  const [showFilters, setShowFilters] = useState(false)
-  const [view, setView] = useState<View>('Archive')
-  const [phase, setPhase] = useState<Phase>(initial === 'loading' || initial === 'error' ? initial : 'ready')
-  const [selected, setSelected] = useState(records[0]?.id)
-  const [active, setActive] = useState(initial === 'detail' ? records[0] : undefined)
-  const [reversed, setReversed] = useState(false)
-  const [notes, setNotes] = useState<Record<string, string>>({})
-  const [checked, setChecked] = useState<string[]>([])
-  const rowFocus = useRef<HTMLButtonElement>(null)
-  const back = useRef<HTMLButtonElement>(null)
-  const filterToggle = useRef<HTMLButtonElement>(null)
-  const scrollArea = useRef<HTMLDivElement>(null)
-  const savedScroll = useRef(0)
-  const nextFocus = useRef<'back' | 'row' | 'return' | null>(null)
-  // Move focus as soon as the selected row commits. Waiting for the next frame
-  // lets a fast Enter key activate the previously focused record.
-  useLayoutEffect(() => {
-    const target = nextFocus.current
-    nextFocus.current = null
-    if (target === 'return' && scrollArea.current) scrollArea.current.scrollTop = savedScroll.current
-    if (target === 'back') back.current?.focus()
-    if (target === 'row' || target === 'return') rowFocus.current?.focus()
-  })
-
-  const matches = records.filter(
-    (record) =>
-      (view === 'Exercise list'
-        ? record.date === defaults.to
-        : (!applied.from || record.date >= applied.from) && (!applied.to || record.date <= applied.to)) &&
-      (!applied.channel || record.channel === applied.channel) &&
-      (record.place + ' ' + record.id).toLowerCase().includes(applied.search.trim().toLowerCase()),
+  const [phase, setPhase] = useState(initial === 'loading' || initial === 'error' ? initial : 'ready')
+  const [view, setView] = useState<View>('archive')
+  const [active, setActive] = useState<Exercise | undefined>(
+    initial === 'detail' ? (records[1] ?? records[0]) : undefined,
   )
-  matches.sort((a, b) => (a.date + a.time).localeCompare(b.date + b.time) * (reversed ? 1 : -1))
+  const [returnPin, setReturnPin] = useState<string>()
+  const [checked, setChecked] = useState<string[]>([])
+  const root = useRef<HTMLElement>(null)
+  const list = useRef<HTMLDivElement>(null)
+  const filterDialog = useRef<HTMLDialogElement>(null)
+  const mobileNav = useRef<HTMLDialogElement>(null)
+  const origin = useRef<{ id: string; pin: boolean } | undefined>(undefined)
+  const focus = useRef<'back' | 'item' | null>(null)
+  const incidentHref = (item: Exercise) => route(view, item.id)
+  const matches = records
+    .filter(
+      (item) =>
+        (!applied.from || item.date >= applied.from) &&
+        (!applied.to || item.date <= applied.to) &&
+        (!applied.phone.trim() ||
+          (!!digits(applied.phone) && digits(item.phone).includes(digits(applied.phone)))) &&
+        contains(item.name, applied.name) &&
+        contains(item.note, applied.note),
+    )
+    .sort((a, b) => (b.date + b.time).localeCompare(a.date + a.time))
   const rows = phase === 'ready' ? matches : []
-  const current = rows.find((item) => item.id === selected) ?? rows[0]
 
-  function apply(values: Filters) {
-    setFilters(values)
-    setApplied(values)
-    setPhase('ready')
-    setSelected('')
-    setShowFilters(false)
-    if (showFilters) filterToggle.current?.focus()
-  }
-
-  function open(item: Exercise) {
-    savedScroll.current = scrollArea.current?.scrollTop ?? 0
-    nextFocus.current = 'back'
-    setSelected(item.id)
-    setActive(item)
-  }
-
-  function close() {
-    nextFocus.current = 'return'
+  function restore() {
+    focus.current = 'item'
+    setReturnPin(origin.current?.pin ? origin.current.id : undefined)
     setActive(undefined)
   }
+  useLayoutEffect(() => {
+    function readRoute() {
+      const params = new URLSearchParams(
+        location.protocol === 'file:' ? location.hash.slice(1) : location.search,
+      )
+      const subpage = params.get('view')
+      setView(subpage === 'list' || subpage === 'checks' ? subpage : 'archive')
+      const target = records.find((item) => item.id === params.get('incident'))
+      if (target) {
+        focus.current = 'back'
+        origin.current ??= { id: target.id, pin: false }
+        setReturnPin(undefined)
+        setActive(target)
+      } else if (origin.current) restore()
+    }
+    readRoute()
+    window.addEventListener('popstate', readRoute)
+    return () => window.removeEventListener('popstate', readRoute)
+  }, [records])
 
-  const workspace = view === 'Archive' ? 'archive' : 'exercise list'
-  function dateSummary() {
-    if (view === 'Exercise list') return 'Latest day'
-    const { from, to } = applied
-    if (from === defaults.from && to === defaults.to) return ''
-    if (from && from === to) return day(from)
-    return [from && 'From ' + day(from), to && 'To ' + day(to)].filter(Boolean).join(' · ')
+  useLayoutEffect(() => {
+    if (!ready || !focus.current) return
+    if (focus.current === 'back') root.current?.querySelector<HTMLElement>('.portal-back')?.focus()
+    else if (!returnPin || !root.current?.querySelector('.portal-map-area')?.getClientRects().length) {
+      const links = Array.from(list.current?.querySelectorAll<HTMLAnchorElement>('.portal-record') ?? [])
+      const item = links.find((el) => el.dataset.id === origin.current?.id)
+      const target = item ?? list.current
+      target?.focus()
+    }
+    focus.current = null
+  })
+
+  function open(item: Exercise, trigger: HTMLElement) {
+    origin.current = { id: item.id, pin: !!trigger.closest('.portal-map') }
+    focus.current = 'back'
+    setReturnPin(undefined)
+    history.pushState({ portalDetail: true }, '', incidentHref(item))
+    setActive(item)
+  }
+  function close() {
+    if (history.state?.portalDetail) history.back()
+    else {
+      history.replaceState(null, '', route(view))
+      restore()
+    }
+  }
+  function apply(next: Filters) {
+    setReturnPin(undefined)
+    setValues(next)
+    setApplied(next)
+    setPhase('ready')
+    filterDialog.current?.close()
+    if (list.current) list.current.scrollTop = 0
+  }
+  function navigate(next: View) {
+    mobileNav.current?.close()
+    if (next === view && active) {
+      close()
+      return
+    }
+    if (next === view) return
+    history.replaceState(null, '', route(next))
+    origin.current = undefined
+    setReturnPin(undefined)
+    setActive(undefined)
+    setView(next)
+    apply(defaults)
+  }
+
+  const nav = (Object.keys(views) as View[]).map((key) => (
+    <button
+      type="button"
+      key={key}
+      disabled={!ready}
+      aria-current={key === view ? 'page' : undefined}
+      onClick={() => navigate(key)}
+    >
+      {views[key]}
+    </button>
+  ))
+  function filters() {
+    return (
+      <form
+        className="portal-filters"
+        autoComplete="off"
+        onSubmit={(event) => {
+          event.preventDefault()
+          if (ready) apply(values)
+        }}
+      >
+        {(
+          [
+            ['from', 'Date from', 'date'],
+            ['to', 'Date to', 'date'],
+            ['phone', 'Phone no.', 'tel'],
+            ['name', "Caller's name", 'text'],
+            ['note', 'Note', 'text'],
+          ] as const
+        ).map(([field, label, type]) => (
+          <label key={field}>
+            {label}
+            <input
+              disabled={!ready}
+              type={type}
+              value={values[field]}
+              min={field === 'to' ? values.from : undefined}
+              max={field === 'from' ? values.to : undefined}
+              onChange={(event) => setValues({ ...values, [field]: event.target.value })}
+            />
+          </label>
+        ))}
+        <button className="portal-action" disabled={!ready} type="submit">
+          Filter
+        </button>
+      </form>
+    )
   }
 
   return (
@@ -140,397 +385,240 @@ export function Portal({ records = sampleRecords, initial = 'archive' }: PortalP
       className="ng-portal"
       data-ready={ready}
       aria-label="Training workspace"
+      ref={root}
       onKeyDown={(event) => {
-        if (event.key === 'Escape' && active && !event.defaultPrevented) close()
+        if (
+          event.key === 'Escape' &&
+          active &&
+          !event.defaultPrevented &&
+          !root.current?.querySelector('dialog[open]')
+        )
+          close()
       }}
     >
       <div className="portal-head">
-        {logo.src ? <img src={logo.src} width="136" height="35" alt="NG-SOS" /> : <strong>NG-SOS</strong>}
+        <button type="button" className="portal-home" disabled={!ready} onClick={() => navigate('list')}>
+          <img alt="" src={logo.src} width="48" height="48" />
+          <strong>NG-SOS Portal</strong>
+        </button>
         <div className="portal-nav" role="group" aria-label="Workspace views">
-          {views.map((name) => (
-            <button
-              disabled={!ready}
-              key={name}
-              type="button"
-              aria-pressed={name === view}
-              onClick={() => {
-                setActive(undefined)
-                setView(name)
-                apply(defaults)
-              }}
-            >
-              {name}
-            </button>
-          ))}
+          {nav}
         </div>
-        <span className="portal-sample">Training · Sample data</span>
-      </div>
-      {view === 'Checklists' ? (
-        <div className="portal-checks">
-          <div className="portal-section">
-            <ClipboardList />
-            Practice checklist
+        <span className="portal-sample">
+          <UserRound size={18} />
+          Training
+        </span>
+        <button
+          type="button"
+          disabled={!ready}
+          className="portal-menu"
+          aria-label="Open menu"
+          aria-haspopup="dialog"
+          onClick={() => mobileNav.current?.showModal()}
+        >
+          <Menu size={26} />
+        </button>
+        <dialog className="portal-navigation" ref={mobileNav} aria-label="Workspace views">
+          <div>
+            <strong>NG-SOS Portal · Training</strong>
+            <button type="button" aria-label="Close menu" onClick={() => mobileNav.current?.close()}>
+              <X />
+            </button>
           </div>
+          {nav}
+        </dialog>
+      </div>
+      {view === 'list' && !active ? (
+        <IncidentList onArchive={() => navigate('archive')} />
+      ) : view === 'checks' ? (
+        <div className="portal-checks">
+          <strong>Practice checklist</strong>
           <div role="status">
             {checked.length} of {tasks.length} complete
           </div>
           {tasks.map((task) => (
             <label key={task}>
               <input
-                disabled={!ready}
                 type="checkbox"
                 checked={checked.includes(task)}
-                onChange={(event) =>
+                onChange={(e) =>
                   setChecked(
-                    event.target.checked ? [...checked, task] : checked.filter((value) => value !== task),
+                    e.target.checked ? [...checked, task] : checked.filter((value) => value !== task),
                   )
                 }
               />
               {task}
             </label>
           ))}
-          <button type="button" disabled={!checked.length} onClick={() => setChecked([])}>
-            <RotateCcw /> Reset checklist
+          <button
+            type="button"
+            className="portal-action"
+            disabled={!checked.length}
+            onClick={() => setChecked([])}
+          >
+            Reset checklist
           </button>
         </div>
-      ) : active ? (
-        <>
-          <div className="portal-subhead">
-            <button disabled={!ready} type="button" ref={back} onClick={close}>
-              <ArrowLeft /> Back to {workspace}
-            </button>
-            <strong>{active.id}</strong>
-            <span>
-              {day(active.date)} · {active.time}
-            </span>
-          </div>
-          <ExerciseDetail
-            item={active}
-            saved={notes[active.id] ?? ''}
-            onSave={(text) => setNotes({ ...notes, [active.id]: text })}
-          />
-        </>
       ) : (
         <>
-          <button
-            disabled={!ready}
-            className="portal-toggle"
-            type="button"
-            ref={filterToggle}
-            aria-expanded={showFilters}
-            onClick={() => setShowFilters(!showFilters)}
-          >
-            <Filter /> Filters
-            <span>
-              {[dateSummary(), applied.search, applied.channel].filter(Boolean).join(' · ') ||
-                'All exercises'}
-            </span>
-            <ChevronDown />
-          </button>
-          <form
-            className="portal-filters"
-            data-open={showFilters}
-            aria-label="Exercise filters"
-            onSubmit={(event) => {
-              event.preventDefault()
-              apply(filters)
-            }}
-          >
-            {view === 'Archive' && (
-              <>
-                <label>
-                  From
-                  <input
-                    disabled={!ready}
-                    type="date"
-                    max={filters.to}
-                    value={filters.from}
-                    onChange={(event) => setFilters({ ...filters, from: event.target.value })}
-                  />
-                </label>
-                <label>
-                  To
-                  <input
-                    disabled={!ready}
-                    type="date"
-                    min={filters.from}
-                    value={filters.to}
-                    onChange={(event) => setFilters({ ...filters, to: event.target.value })}
-                  />
-                </label>
-              </>
-            )}
-            <label className="portal-keywords">
-              Exercise or location
-              <input
-                disabled={!ready}
-                type="search"
-                value={filters.search}
-                placeholder="Search exercises"
-                onChange={(event) => setFilters({ ...filters, search: event.target.value })}
-              />
-            </label>
-            <label>
-              Channel
-              <select
-                disabled={!ready}
-                value={filters.channel}
-                onChange={(event) => setFilters({ ...filters, channel: event.target.value })}
-              >
-                <option value="">All channels</option>
-                {[...new Set(records.map((item) => item.channel))].sort().map((channel) => (
-                  <option key={channel}>{channel}</option>
+          <div className="portal-archive" hidden={!!active}>
+            <div className="portal-desktop-filters">{filters()}</div>
+            <button
+              type="button"
+              className="portal-filter-toggle"
+              aria-haspopup="dialog"
+              disabled={!ready}
+              onClick={() => filterDialog.current?.showModal()}
+            >
+              <Funnel size={17} />
+              <span>
+                Incidents{' '}
+                {applied.from && (
+                  <>
+                    from <strong>{day(applied.from)}</strong>
+                  </>
+                )}{' '}
+                {applied.to && (
+                  <>
+                    to <strong>{day(applied.to)}</strong>
+                  </>
+                )}
+                {[applied.phone, applied.name, applied.note].filter(Boolean).map((text, index) => (
+                  <span key={index}> · {text}</span>
                 ))}
-              </select>
-            </label>
-            <div className="portal-tools">
-              <button type="submit" className="portal-submit" disabled={!ready || phase === 'loading'}>
-                <Search />
-                Filter
-              </button>
-              <button disabled={!ready} type="button" onClick={() => apply(defaults)}>
-                <RotateCcw />
-                Reset
-              </button>
-            </div>
-          </form>
-          <div className="portal-split">
-            <section className="portal-list" aria-labelledby={titleId}>
-              <div className="portal-section">
-                <strong id={titleId}>{view === 'Archive' ? 'Exercise archive' : 'Latest exercises'}</strong>
-                <span role="status">
-                  {phase === 'ready'
-                    ? `${rows.length} total · ${rows.filter((item) => item.channel === 'Video').length} with video`
-                    : ''}
+              </span>
+              <ChevronDown size={18} />
+            </button>
+            <dialog
+              ref={filterDialog}
+              className="portal-filter-dialog"
+              aria-label="Filter"
+              onCancel={() => setValues(applied)}
+            >
+              <div>
+                <strong>Filter</strong>
+                <button
+                  type="button"
+                  aria-label="Close filters"
+                  onClick={() => {
+                    setValues(applied)
+                    filterDialog.current?.close()
+                  }}
+                >
+                  <X />
+                </button>
+              </div>
+              {filters()}
+            </dialog>
+            <div
+              role="region"
+              aria-label="Incident results"
+              className="portal-list"
+              tabIndex={ready ? -1 : 0}
+              ref={list}
+            >
+              <div className="portal-counts" aria-live="polite" aria-atomic="true">
+                <span>
+                  Total <strong>{rows.length}</strong>
+                </span>
+                <span>
+                  With video <strong>{rows.filter((item) => item.hasVideo).length}</strong>
                 </span>
               </div>
-              <div
-                ref={scrollArea}
-                className="portal-scroll"
-                role="region"
-                aria-label="Exercise results"
-                tabIndex={0}
-              >
-                <table aria-label="Exercises">
-                  <thead>
-                    <tr>
-                      <th scope="col" aria-sort={reversed ? 'ascending' : 'descending'}>
-                        <button disabled={!ready} type="button" onClick={() => setReversed(!reversed)}>
-                          Time {reversed ? <ArrowUp /> : <ArrowDown />}
-                        </button>
-                      </th>
-                      <th scope="col">Exercise</th>
-                      <th scope="col">Location</th>
-                      <th scope="col" className="portal-channel">
-                        Channel
-                      </th>
-                      <th scope="col">
-                        <span className="portal-hidden">Details</span>
-                      </th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {rows.map((row, index) => {
-                      const Icon = channelIcons[row.channel] ?? MessageSquare
-                      const focused = current?.id === row.id
-                      return (
-                        <tr key={row.id} data-current={focused} onClick={() => open(row)}>
-                          <td>
-                            <span>{day(row.date)}</span> {row.time}
-                          </td>
-                          <th scope="row">
-                            <button
-                              disabled={!ready}
-                              type="button"
-                              ref={focused ? rowFocus : undefined}
-                              tabIndex={focused ? 0 : -1}
-                              aria-label={`Open ${row.id}`}
-                              aria-describedby={keysId}
-                              aria-current={focused || undefined}
-                              onFocus={() => setSelected(row.id)}
-                              onKeyDown={(event) => {
-                                const target = (
-                                  {
-                                    ArrowUp: index - 1,
-                                    ArrowDown: index + 1,
-                                    Home: 0,
-                                    End: rows.length - 1,
-                                  } as Record<string, number>
-                                )[event.key]
-                                if (target === undefined) return
-                                event.preventDefault()
-                                if (rows[target] && target !== index) {
-                                  nextFocus.current = 'row'
-                                  setSelected(rows[target].id)
-                                }
-                              }}
-                            >
-                              {row.id}
-                            </button>
-                            <span className="portal-mobile-channel">{row.channel}</span>
-                          </th>
-                          <td>{row.place}</td>
-                          <td className="portal-channel">
-                            <Icon />
-                            {row.channel}
-                          </td>
-                          <td>
-                            <ChevronRight />
-                          </td>
-                        </tr>
-                      )
-                    })}
-                  </tbody>
-                </table>
-                {!rows.length && (
-                  <div className="portal-notice">
-                    {phase === 'loading' ? (
-                      <>
-                        <span role="status">Loading sample exercises…</span>
-                        <button disabled={!ready} type="button" onClick={() => apply(defaults)}>
-                          Finish loading
-                        </button>
-                      </>
-                    ) : phase === 'error' ? (
-                      <>
-                        <span role="alert">Could not load the sample archive.</span>
-                        <button disabled={!ready} type="button" onClick={() => apply(applied)}>
-                          Retry
-                        </button>
-                      </>
-                    ) : (
-                      <>
-                        <span role="status">No exercises match these filters.</span>
-                        <button disabled={!ready} type="button" onClick={() => apply(defaults)}>
-                          Clear filters
-                        </button>
-                      </>
-                    )}
-                  </div>
-                )}
-              </div>
-              {rows.length > 0 && (
-                <div className="portal-hint" id={keysId}>
-                  ↑ ↓ Select · Enter Open · Esc Back
+              {rows.length ? (
+                <ul>
+                  {rows.map((item) => {
+                    const timestamp = item.date + 'T' + item.time + ':00Z'
+                    return (
+                      <li key={item.id}>
+                        <a
+                          className="portal-record"
+                          data-id={item.id}
+                          href={ready ? incidentHref(item) : undefined}
+                          onClick={(event) => {
+                            if (
+                              !ready ||
+                              event.defaultPrevented ||
+                              event.button !== 0 ||
+                              event.altKey ||
+                              event.metaKey ||
+                              event.ctrlKey ||
+                              event.shiftKey
+                            )
+                              return
+                            event.preventDefault()
+                            open(item, event.currentTarget)
+                          }}
+                          onKeyDown={(event) => {
+                            if (event.key !== 'ArrowDown' && event.key !== 'ArrowUp') return
+                            event.preventDefault()
+                            const entry = event.currentTarget.parentElement
+                            const sibling =
+                              event.key === 'ArrowDown'
+                                ? entry?.nextElementSibling
+                                : entry?.previousElementSibling
+                            sibling?.querySelector('a')?.focus()
+                          }}
+                        >
+                          <strong>
+                            <PhoneCall />
+                            {item.name || item.phone}
+                          </strong>
+                          <span>
+                            <Clock />
+                            <time dateTime={timestamp} title={day(item.date)}>
+                              {clock(timestamp)}, {age(Date.parse(timestamp))}
+                            </time>
+                          </span>
+                          <span>
+                            <LocateFixed />
+                            {item.place}, Campus
+                          </span>
+                          <ChevronRight className="portal-next" />
+                        </a>
+                      </li>
+                    )
+                  })}
+                </ul>
+              ) : (
+                <div className="portal-recovery">
+                  <p role={phase === 'error' ? 'alert' : 'status'}>
+                    {phase === 'loading'
+                      ? 'Loading sample incidents…'
+                      : phase === 'error'
+                        ? 'Could not load the sample archive.'
+                        : 'No incidents match these filters.'}
+                  </p>
+                  <button
+                    type="button"
+                    className="portal-action"
+                    disabled={!ready}
+                    onClick={() => {
+                      apply(defaults)
+                      list.current?.focus()
+                    }}
+                  >
+                    {phase === 'loading' ? 'Finish loading' : phase === 'error' ? 'Retry' : 'Clear filters'}
+                  </button>
                 </div>
               )}
-            </section>
-            <PortalMap ready={ready} items={rows} selected={current} onOpen={open} />
+            </div>
+            <div className="portal-map-area">
+              <PortalMap
+                key={JSON.stringify(applied)}
+                items={rows}
+                ready={ready}
+                onOpen={open}
+                hrefFor={incidentHref}
+                returnPin={returnPin}
+              />
+            </div>
           </div>
+          {active && (
+            <PortalDetail key={active.id} item={active} ready={ready} onBack={close} backHref={route(view)} />
+          )}
         </>
       )}
     </section>
-  )
-}
-
-function ExerciseDetail({
-  item,
-  saved,
-  onSave,
-}: {
-  item: Exercise
-  saved: string
-  onSave: (text: string) => void
-}) {
-  const [panel, setPanel] = useState('Data')
-  const [note, setNote] = useState(saved)
-  const [error, setError] = useState(false)
-  const [success, setSuccess] = useState(false)
-  const hintId = useId()
-
-  function submit(event: SubmitEvent<HTMLFormElement>) {
-    event.preventDefault()
-    if (!note.trim()) {
-      setError(true)
-      event.currentTarget.querySelector('textarea')?.focus()
-      return
-    }
-    onSave(note.trim())
-    setNote(note.trim())
-    setSuccess(true)
-  }
-  return (
-    <>
-      <div className="portal-panels" role="group" aria-label="Exercise panels">
-        {['Data', 'Map', 'Notes'].map((name) => (
-          <button type="button" key={name} aria-pressed={panel === name} onClick={() => setPanel(name)}>
-            {name}
-          </button>
-        ))}
-      </div>
-      <div className="portal-detail" data-panel={panel}>
-        <div className="portal-data">
-          <details open>
-            <summary>Exercise data</summary>
-            <dl>
-              <dt>Exercise</dt>
-              <dd>{item.id}</dd>
-              <dt>Date</dt>
-              <dd>
-                {day(item.date)} {item.date.slice(0, 4)}
-              </dd>
-              <dt>Time</dt>
-              <dd>{item.time}</dd>
-              <dt>Channel</dt>
-              <dd>{item.channel}</dd>
-            </dl>
-          </details>
-          <details open>
-            <summary>Location</summary>
-            <div className="portal-place">
-              <MapPin />
-              <strong>{item.place}</strong>
-            </div>
-            <dl>
-              <dt>Site</dt>
-              <dd>Training campus</dd>
-              <dt>Map pin</dt>
-              <dd>{item.id.slice(-2)}</dd>
-            </dl>
-          </details>
-        </div>
-        <PortalMap items={[item]} selected={item} />
-        <div className="portal-notes">
-          <div className="portal-section">Activity</div>
-          <div className="portal-event">
-            <time>{item.time}</time> {item.channel} exercise created
-          </div>
-          {saved && (
-            <div className="portal-saved">
-              <strong>Session note</strong>
-              <p>{saved}</p>
-            </div>
-          )}
-          <form onSubmit={submit}>
-            <label>
-              Local note
-              <textarea
-                rows={4}
-                maxLength={300}
-                value={note}
-                aria-describedby={hintId}
-                aria-invalid={error}
-                onChange={(event) => {
-                  setNote(event.target.value)
-                  setError(false)
-                  setSuccess(false)
-                }}
-              />
-            </label>
-            <span id={hintId} role="status">
-              {error
-                ? 'Enter a note before saving.'
-                : success
-                  ? 'Saved for this session.'
-                  : 'Use sample text only. Reload to clear.'}
-            </span>
-            <button type="submit" className="portal-submit">
-              <Save />
-              Save note
-            </button>
-          </form>
-        </div>
-      </div>
-    </>
   )
 }

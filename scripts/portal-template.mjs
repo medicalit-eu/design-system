@@ -5,6 +5,12 @@ import { renderToString } from 'react-dom/server'
 
 // The guide, downloadable workspace and Storybook all render the same component.
 export async function writeWorkspace(path, item, tokens, master) {
+  // Use the Portal phone glyph with a visible app name. Press marks are distributed separately.
+  const glyph = await readFile('public/favicon.svg')
+  await writeFile(
+    'src/generated/portal-logo.json',
+    JSON.stringify({ src: 'data:image/svg+xml;base64,' + glyph.toString('base64') }),
+  )
   const options = { bundle: true, jsx: 'automatic', loader: { '.css': 'empty' } }
   await build({
     ...options,
@@ -46,7 +52,13 @@ export async function writeWorkspace(path, item, tokens, master) {
       async (name) => name + '\n' + (await readFile('node_modules/' + name + '/LICENSE', 'utf8')),
     ),
   )
-  const styles = await readFile('src/product/portal.css', 'utf8')
+  const styles = (
+    await Promise.all(
+      ['portal', 'portal-map', 'portal-detail'].map((name) =>
+        readFile('src/product/' + name + '.css', 'utf8'),
+      ),
+    )
+  ).join('\n')
   function document(preview) {
     return `<!doctype html>
 <html lang="en">
@@ -59,7 +71,8 @@ ${
   preview
     ? ''
     : `<!-- EDIT HERE. Change only fictional exercises. Use unique IDs, ISO dates, HH:MM,
-     a place, the channel Video, Call or Message and x/y as map percentages. -->
+     a place, channel (Video, Call or Message), fictional phone, name, note,
+     hasVideo (true or false) and x/y as map percentages. The sample clock is 22 Sep 2026 at 11 AM. -->
 <script type="application/json" id="sample-exercises">
 ${JSON.stringify(sampleRecords, null, 2).replaceAll('<', '\\u003c')}
 </script>`
@@ -70,14 +83,14 @@ ${fonts.join('\n')}
 body { margin: 0; font: 1rem/1.5 var(--ng-app-font); color: var(--ng-text); background: var(--ng-surface) }
 h1 { position:absolute; width:1px; height:1px; margin:0; clip-path:inset(50%); overflow:hidden }
 .guide { padding:1rem; max-width:50rem; margin:auto; overflow-wrap:anywhere }
-summary { color:var(--ng-color-maroon); font-weight:600; cursor:pointer }
-summary:focus-visible { outline:3px solid var(--ng-focus); outline-offset:3px }
+.guide summary { color:var(--ng-color-maroon); font-weight:600; cursor:pointer }
+.guide summary:focus-visible { outline:3px solid var(--ng-focus); outline-offset:3px }
 ${styles}
 ${
   preview
     ? `body { overflow:hidden; position:fixed; inset:0 }
 main { width:${item.width}px; transform-origin:top left; transform:scale(calc(100vw / ${item.width}px)) }
-.ng-portal .portal-split { height: 35.5rem }
+.ng-portal { height: ${item.height}px }
 .guide { display:none }`
     : ''
 }
@@ -87,7 +100,7 @@ main { width:${item.width}px; transform-origin:top left; transform:scale(calc(10
 <main><h1>NG-SOS Portal · Proposed training workspace</h1><div id="workspace">${markup}</div></main>
 <footer class="guide">
 <details><summary>Proposed · Edit this workspace</summary>
-<p>Save this file, open it in a text editor and find “EDIT HERE”. Edit the sample exercises in JSON and reopen the file with JavaScript enabled. Without scripts you see the original example. Notes stay in memory until you reload. Never enter real incident data.</p>
+<p>Save this file, open it in a text editor and find “EDIT HERE”. Edit the sample exercises in JSON and reopen the file with JavaScript enabled. Without scripts you see the original example. The archive is read-only. Checklist changes reset on reload. Never enter real incident data.</p>
 <p>${item.logo} ${item.typography} ${item.spacing}</p>
 <p>${master.terms ?? ''} ${item.exportGuide}</p>
 <p>Open Sans Latin, Lucide and React are included. License notices are in the HTML source.</p>

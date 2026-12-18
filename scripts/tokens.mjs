@@ -54,7 +54,17 @@ for (const [id, token] of tokens(source.app)) {
       key,
       'color-mix(in srgb, ' + ref(value) + ' ' + info(token).foregroundPercent + '%, var(--ng-surface))',
     )
-  else define(key, ref(value))
+  else if (token.$type === 'color' && typeof value === 'object') {
+    assert.equal(value.colorSpace, 'srgb')
+    assert.deepEqual(
+      value.components.map((c) => Math.round(c * 255)),
+      value.hex
+        .slice(1)
+        .match(/../g)
+        .map((c) => parseInt(c, 16)),
+    )
+    define(key, value.hex)
+  } else define(key, ref(value))
 }
 const stops = source.gradient.$value.map((stop) => ref(stop.color) + ' ' + stop.position * 100 + '%')
 define('gradient', 'linear-gradient(' + info(source.gradient).angle + 'deg, ' + stops.join(', ') + ')')

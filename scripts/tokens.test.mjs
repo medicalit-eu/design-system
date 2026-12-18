@@ -36,3 +36,17 @@ test('semantic text, action and focus pairs meet AA thresholds without rounding'
   check('on-accent', 'accent', 4.5)
   check('on-accent', 'accent-hover', 4.5)
 })
+
+test('Portal tenant colors stay scoped and support white text', () => {
+  for (const id of ['bar', 'action']) {
+    const { hex, components } = source.app[id].$value
+    assert.equal(declarations['--ng-app-' + id], hex)
+    const rgb = components.map((c) => Math.round(c * 255))
+    assert.ok(
+      contrast(
+        { rgb },
+        colors.find((c) => c.id === 'white'),
+      ) >= 4.5,
+    )
+  }
+})

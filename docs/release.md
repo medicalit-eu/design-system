@@ -61,3 +61,9 @@ A fresh client received only [the homepage](https://design.ng-sos.dev/) and a fi
 On a cold public load, the archive initially allowed a native form submission while its interactive code was still downloading. The pre-rendered examples now disable form controls until ready. The extra browser test holds the JavaScript requests, checks that the filter is unavailable and then releases them to verify a search without navigation.
 
 The loading guard applies to individual controls so that table regions remain keyboard accessible. The 24th test blocks client modules, focuses both scrollable regions at 320 px and checks the pre-rendered pages with axe.
+
+### Guide 0.3.0 with the Portal archive
+
+Operator feedback led us to restore the multi-line list and give the map the rest of the workspace. The Portal example uses the released application icon and the demo tenant’s theme. App tokens are versioned separately from the press kit. Token exports for v1.1.0 remain available.
+
+Compare the [full training workspace](https://design.ng-sos.dev/templates/v1/app.html) at 1280 × 720 with the existing Portal at the same size. A 500 px list and a 762 × 551 px map surface leave five complete items visible. Verify a pin preview, the read-only chat for Workshop B, the return position and narrow layout at 951 px. Only synthetic records and the locally drawn map are included. Continue product and assistive-technology review before adoption.

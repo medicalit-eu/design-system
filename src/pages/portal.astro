@@ -10,7 +10,7 @@ import { ArrowUpRight, Download } from '@lucide/astro'
 
 <Layout
   title="Portal & web apps"
-  lead="Keep the dispatcher’s familiar workspace. Try filtering a training archive, opening a record and returning to the same place in the list."
+  lead="Find a closed incident in the training archive, check the caller’s location and return to the same place in the list."
 >
   <div class="actions">
     <a class="action" href={to('templates/v1/app.html')}>
@@ -25,31 +25,46 @@ import { ArrowUpRight, Download } from '@lucide/astro'
     <Portal client:load />
   </div>
   <p class="small">
-    Fictional exercises and a schematic map. Notes and checklist changes reset on reload. Try the full
-    workspace to see all panes on a desktop.
+    This example uses fictional incidents and a schematic map. Open the full workspace at 1280 × 720 to review
+    the desktop layout.
   </p>
   <section class="block">
-    <h2>Work from the keyboard</h2>
+    <h2>Try the archive</h2>
     <div class="entries">
       <div class="entry">
         <h3>Filter the archive</h3>
         <p>
-          Tab to the search field, type “gate” and press Enter. On a small screen open Filters first. The
-          result count updates for screen readers.
+          On a narrow screen, open the filter dialog from the date range above the list. Enter “entrance” in{' '}
+          <strong>Note</strong> and choose <strong>Filter</strong>. The counters should show 2 under{' '}
+          <strong>Total</strong> and 0 under <strong>With video</strong>.
         </p>
       </div>
       <div class="entry">
-        <h3>Inspect a record</h3>
+        <h3>Open from the list</h3>
         <p>
-          Tab to a result, move with ↑ or ↓ and press Enter. Compare the selected location with the map. Find
-          the same information in Data without relying on color or a pointer.
+          Each link shows the caller’s name or phone number, the call time, elapsed time and location. Click
+          to open the incident directly. With a keyboard, Tab to a result, move with ↑ or ↓ and press Enter.
+        </p>
+      </div>
+      <div class="entry">
+        <h3>Open from the map</h3>
+        <p>
+          On desktop, select a pin to preview the caller and time. Choose <strong>Go to incident</strong>
+          to open the same detail view. Use the zoom controls and map layers to check the location.
+        </p>
+      </div>
+      <div class="entry">
+        <h3>Review a closed incident</h3>
+        <p>
+          Read the caller details, map and message history side by side. The record is read-only. On narrow
+          screens, use the bottom tabs to switch between Caller, Map, Video, Chat and More.
         </p>
       </div>
       <div class="entry">
         <h3>Return to the list</h3>
         <p>
-          Press Escape to restore focus to the selected record. Check that the search and scroll position
-          still make sense. On narrow screens the detail replaces the list until you return.
+          Choose <strong>Back to archive</strong> or press Escape. Check that the “entrance” filter and scroll
+          position are preserved. Focus returns to the link or pin you used.
         </p>
       </div>
     </div>
@@ -60,7 +75,7 @@ import { ArrowUpRight, Download } from '@lucide/astro'
       {portalStates.map(([label, id, note]) => (
         <div class="entry">
           <h3>
-            <a href={to('storybook/?path=/story/portal-workspace--' + id)}>
+            <a href={to('storybook/?path=/story/portal-workspace--' + id + '&full=1')}>
               {label} <ArrowUpRight size={16} />
             </a>
           </h3>
@@ -78,9 +93,10 @@ import { ArrowUpRight, Download } from '@lucide/astro'
     <p>{brand.app}</p>
     <p>{brand.appSizing}</p>
     <p>
-      Use the <a href={to('tokens/')}>app tokens</a> inside the workspace. Keep gradients and large display
-      typography in <a href={to('templates/web/')}>public pages</a>. A selected row needs a visible marker and
-      an accessible state. Keep a text equivalent for each map point.
+      Use the <a href={to('tokens/')}>app tokens</a> for the Portal theme. The demo pairs a red navigation bar
+      (<code>--ng-app-bar</code>) with a slate Filter button (<code>--ng-app-action</code>). Set
+      <a href={to('foundations/typography/')}>Open Sans</a> at 13 px for labels and supporting text. Keep a
+      text location available for every map pin.
     </p>
     <h2>Before adoption</h2>
     <p>
@@ -94,6 +110,14 @@ import { ArrowUpRight, Download } from '@lucide/astro'
 <style>
   .demo-portal {
     margin: 28px 0 12px;
+  }
+  .demo-portal :global(.ng-portal) {
+    height: calc(100dvh - var(--bar) - 24px);
+  }
+  @media (min-width: 901px) {
+    .demo-portal {
+      margin-inline: calc(12px - var(--gutter));
+    }
   }
   .entry a {
     display: inline-flex;

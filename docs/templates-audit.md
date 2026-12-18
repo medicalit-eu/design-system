@@ -2,11 +2,11 @@
 
 All seven v1 templates are **Proposed**. The public web page, A4 brief, slides and roll-up introduce a simulated call. “Listen first. See what the caller sees.” connects the caller’s location, live video and shared incident details to the dispatcher’s view. The brand gradient carries across these layouts. Replace the fictional event details (14 May 2027, 10:00, Studio B) before use. The A4 footer uses the owner-confirmed contact info@ng-sos.com.
 
-The Portal example uses the same workspace component as the product guide and Storybook. It keeps filters, the archive and a linked training map together on desktop. Exercise details, the map and notes use separate panels on small screens. All records are fictional. Notes stay in memory until reload. The standalone HTML includes Open Sans Latin at 400 and 600, Lucide icons, React and license notices.
+The Portal example uses the same workspace component as the product guide and Storybook. Its 1280 × 720 preview keeps the filters above a 500 px list and a large map. Each incident link opens a closed record directly. A map pin opens a preview first. Below 992 px the filters move into a dialog and the incident detail uses five bottom tabs. The archive is read-only and all records are fictional. The standalone HTML includes Open Sans Latin at 400 and 600, Lucide icons, React and license notices.
 
 The mug and T-shirt show the full red master on white. A red interior on the mug and red neck tape on the shirt carry the brand color beyond the print. The reverse sets “Listen first.” in the brand gradient. Check the lettering with licensed Articulat CF at weight 600. The SVG references the font family without embedding the font.
 
-The web page and merchandise use the primary master. The Portal uses white on dark navigation. The A4 header, roll-up and slide cover prefer white on a solid dark or red field and can switch to the primary master on white. Use only the matching release from the press index. If a master is unavailable, the merchandise shows a pending label and disables SVG export. Recheck clear space against the actual N after any change.
+The web page and merchandise use the primary master. The Portal uses the white phone from the public favicon as an application icon beside the product name on the red bar. Its catalogue entry therefore has no press master. The A4 header, roll-up and slide cover prefer white on a solid dark or red field and can switch to the primary master on white. Use only the matching release from the press index. If a master is unavailable, the merchandise shows a pending label and disables SVG export. Recheck clear space against the actual N after any change.
 
 ## Evidence and reuse
 
@@ -25,7 +25,7 @@ The short file identifiers below are SHA-256 prefixes for the reviewed copies.
 ## Review sequence
 
 1. Verify the selected press release, logo terms, font licenses and fallback stacks. Check the master’s clear space on the final background.
-2. Review the Portal with experienced users and the product and accessibility teams. Compare filter order, row density, selection, map linkage and return focus with the established workflow. Check keyboard navigation and readable text at increased zoom.
+2. Review the Portal with experienced users and the product and accessibility teams. Compare filter order, incident links, map size, pin previews and return focus with the established workflow. Check keyboard navigation and readable text at increased zoom.
 3. Review the brief and slide deck with their document owners. Check branded typography and page breaks on the target machines. Keep historical decks intact.
 4. Get a fresh roll-up dieline and proof. Obtain separate mug and shirt specifications for placement, print method and minimum reproducible detail. Retire superseded artwork only after approved replacements exist.
 
@@ -33,7 +33,7 @@ The short file identifiers below are SHA-256 prefixes for the reviewed copies.
 
 Edit guidance in `src/templates/index.mjs` and change the relevant renderer in that directory. The Portal uses `src/product/Portal.tsx` and `scripts/portal-template.mjs`. Rebuild with `npm run generate`. The files under `public/templates/v1/` inline the generated CSS tokens. The gallery embeds an inert `.preview.html` snapshot from the same source. Choose “Open full preview” to use the controls or download the editable HTML. Retain prior approved downloads under their versioned paths.
 
-In the downloaded Portal HTML, edit only the fictional JSON records in `<script type="application/json" id="sample-exercises">`. Reopen the file with JavaScript enabled. Use the up and down arrows in the archive, Enter to open an exercise and Escape to return. Save a sample note, reopen the exercise and reload the page to check that the note clears.
+In the downloaded Portal HTML, edit only the fictional JSON records in `<script type="application/json" id="sample-exercises">`. Keep IDs unique and use percentages for the map coordinates. The sample clock is fixed at 11 AM on 22 September 2026. Reopen the file with JavaScript enabled. Filter by the fictional phone number and press Enter on a result. Review the caller details, map and chat history. Choose Back to archive and verify that the filter, scroll position and keyboard focus are restored. Repeat from a map pin using Go to incident.
 
 For either product, select “Flat artwork” and “Save SVG” for the front. Select “Show reverse” and save the back separately. Both proofs use a proportional artboard. Place them on the supplier’s dieline before checking size, placement, ink and material.
 

@@ -1,0 +1,447 @@
+.ng-portal .portal-detail {
+  display: grid;
+  grid-template: auto minmax(0, 1fr) / 420px minmax(0, 1fr) 400px;
+  min-width: 0;
+  min-height: 0;
+  font: 1rem/1.5 var(--ng-app-font);
+  overflow-wrap: anywhere;
+}
+
+.ng-portal .portal-closed {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  min-height: 44px;
+  background: var(--ng-text);
+  color: var(--ng-surface);
+}
+.ng-portal .portal-back {
+  display: flex;
+  align-items: center;
+  gap: var(--ng-space-2);
+  justify-self: start;
+  min-height: 44px;
+  padding-inline: var(--ng-space-4);
+  color: inherit;
+  font-size: 0.875rem;
+  text-decoration: none;
+}
+.ng-portal .portal-back:hover {
+  text-decoration: underline;
+}
+.ng-portal .portal-panel-switch,
+.ng-portal .portal-more,
+.ng-portal .portal-video[data-recorded='false'] {
+  display: none;
+}
+.ng-portal .portal-back:focus-visible,
+.ng-portal .portal-panel-switch button:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: -4px;
+}
+
+/* Preserve the caller's independent scroll position while the map stays in view. */
+.ng-portal .portal-caller {
+  padding: var(--ng-space-4);
+  overflow: auto;
+  font-size: 0.875rem;
+}
+.ng-portal .portal-caller:focus-visible,
+.ng-portal .portal-caller summary:focus-visible,
+.ng-portal .portal-chat ol:focus-visible {
+  outline-offset: -2px;
+}
+.ng-portal .portal-caller details + details {
+  margin-top: var(--ng-space-5);
+}
+.ng-portal .portal-caller summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--ng-space-2);
+  cursor: pointer;
+  padding: 5px 10px;
+  font-size: 1.25rem;
+  font-weight: var(--ng-weight-demi);
+  line-height: 1.2;
+  background: #f8f9fa;
+  border-radius: var(--ng-app-radius);
+}
+.ng-portal .portal-caller summary::-webkit-details-marker {
+  display: none;
+}
+.ng-portal .portal-caller summary:hover {
+  background: color-mix(in srgb, var(--ng-border) 40%, var(--ng-surface));
+}
+.ng-portal .portal-caller summary svg {
+  width: 1.25rem;
+  height: 1.25rem;
+  stroke-width: 1.5;
+}
+.ng-portal .portal-caller details:not([open]) summary svg {
+  transform: rotate(180deg);
+}
+.ng-portal .portal-caller dl,
+.ng-portal .portal-caller dd {
+  margin: 0;
+}
+.ng-portal .portal-caller dl > div {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--ng-space-2);
+  min-height: 36px;
+  padding: 7px 5px;
+}
+.ng-portal .portal-caller dt {
+  font-size: 0.8125rem;
+  color: var(--ng-app-muted);
+  flex: none;
+  max-width: 45%;
+}
+.ng-portal .portal-caller dd {
+  text-align: end;
+}
+.ng-portal .portal-caller .portal-copy {
+  min-height: 28px;
+  width: 24px;
+  vertical-align: middle;
+  margin-block: -5px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: var(--ng-app-action);
+}
+.ng-portal .portal-copy:hover:enabled {
+  background: var(--ng-border);
+}
+.ng-portal .portal-copy-result {
+  display: block;
+  font-size: 0.8125rem;
+}
+.ng-portal .portal-source {
+  display: flex;
+  gap: 5px;
+  align-items: center;
+  padding: 5px 5px 10px;
+  font-size: 1rem;
+}
+.ng-portal .portal-source svg {
+  background: #102229;
+  color: var(--ng-surface);
+  border-radius: 50%;
+  width: 28px;
+  height: 28px;
+  padding: 6px;
+}
+.ng-portal .portal-caller .portal-accuracy {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--ng-space-1);
+  padding-block: 5px;
+}
+.ng-portal .portal-caller .portal-accuracy > div {
+  display: block;
+  padding: 0 5px;
+  text-align: end;
+}
+.ng-portal .portal-accuracy dt {
+  max-width: none;
+}
+.ng-portal .portal-caller .portal-accuracy > div:first-child {
+  background: #e4ffd0;
+  border-radius: var(--ng-radius-sm);
+  text-align: start;
+}
+.ng-portal .portal-accuracy dd {
+  text-align: inherit;
+}
+
+.ng-portal .portal-geo {
+  display: grid;
+  grid-template: max-content minmax(210px, 1fr) / minmax(0, 1fr);
+  overflow: auto;
+  padding-block: var(--ng-space-4);
+  gap: 10px;
+}
+.ng-portal .portal-detail .portal-share {
+  display: inline-flex;
+  align-items: center;
+  justify-self: end;
+  min-height: 42px;
+  padding: var(--ng-space-2) 15px;
+  gap: var(--ng-space-2);
+  border: 1px solid currentColor;
+  border-radius: var(--ng-app-radius);
+  background: var(--ng-surface);
+  color: var(--ng-app-action);
+  font-weight: var(--ng-weight-regular);
+}
+.ng-portal .portal-share svg {
+  width: 22px;
+  height: 22px;
+  stroke-width: 1.5;
+}
+.ng-portal .portal-share:enabled:hover,
+.ng-portal .portal-crew button:last-child {
+  background: var(--ng-app-action);
+  color: var(--ng-surface);
+  border-color: var(--ng-app-action);
+}
+.ng-portal .portal-crew {
+  width: min(28rem, calc(100% - 2rem));
+  padding: var(--ng-space-5);
+  background: var(--ng-surface);
+  border: 1px solid var(--ng-border);
+  border-radius: var(--ng-app-radius);
+  color: var(--ng-text);
+}
+.ng-portal .portal-crew::backdrop {
+  background: rgb(0 0 0 / 45%);
+}
+.ng-portal .portal-crew input {
+  width: 100%;
+  min-height: var(--ng-app-control-height);
+  border: 1px solid var(--ng-app-muted);
+  padding: 4px 8px;
+}
+.ng-portal .portal-crew button {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ng-space-2);
+  min-height: 42px;
+  padding: 8px 15px;
+  border: 1px solid var(--ng-app-action);
+  border-radius: var(--ng-app-radius);
+}
+.ng-portal .portal-crew button:hover {
+  text-decoration: underline;
+}
+.ng-portal .portal-crew > div {
+  display: flex;
+  gap: var(--ng-space-2);
+  justify-content: end;
+  flex-wrap: wrap;
+}
+.ng-portal .portal-crew p,
+.ng-portal .portal-more p {
+  margin-block: var(--ng-space-3);
+}
+
+.ng-portal .portal-communications,
+.ng-portal .portal-chat {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+.ng-portal .portal-communications,
+.ng-portal .portal-more {
+  padding: var(--ng-space-4);
+  overflow: auto;
+}
+.ng-portal .portal-video {
+  padding-bottom: var(--ng-space-3);
+}
+.ng-portal .portal-video p {
+  margin: var(--ng-space-1) 0;
+  font-size: 0.875rem;
+}
+.ng-portal .portal-chat,
+.ng-portal .portal-chat ol {
+  flex: 1;
+}
+.ng-portal .portal-chat ol {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  overflow: auto;
+  min-height: 6rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.ng-portal .portal-chat li {
+  width: 75%;
+  padding: 5px;
+  background: #f9f9f9;
+  border-radius: 8px 8px 8px 0;
+}
+.ng-portal .portal-chat li:first-child {
+  margin-top: auto;
+}
+.ng-portal .portal-chat li:nth-child(even) {
+  margin-inline-start: auto;
+  background: #d3f4ff;
+  border-radius: 8px 8px 0 8px;
+}
+.ng-portal .portal-chat time {
+  display: block;
+  color: var(--ng-app-muted);
+  font-size: 0.6875rem;
+}
+.ng-portal .portal-chat time span {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  clip-path: inset(50%);
+  overflow: hidden;
+}
+.ng-portal .portal-composer {
+  display: grid;
+  gap: 5px;
+  margin-top: 5px;
+}
+.ng-portal .portal-composer label,
+.ng-portal .portal-composer > div {
+  display: flex;
+  gap: 5px;
+  align-items: center;
+}
+.ng-portal .portal-composer label {
+  justify-self: end;
+}
+.ng-portal .portal-composer input[type='checkbox'] {
+  appearance: none;
+  margin: 0;
+  padding: 2px;
+  min-height: 0;
+  width: 38px;
+  height: 20px;
+  border: 1px solid var(--ng-app-muted);
+  border-radius: 10px;
+}
+.ng-portal .portal-composer input[type='checkbox']::after {
+  content: '';
+  display: block;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--ng-app-muted);
+}
+.ng-portal .portal-composer input[type='text'] {
+  width: 100%;
+  min-height: var(--ng-app-control-height);
+  background: #e9ecef;
+  border: 1px solid var(--ng-border);
+}
+.ng-portal .portal-composer button:disabled {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  padding: 5px 10px;
+  background: #f9f9f9;
+  color: var(--ng-app-muted);
+  border: none;
+}
+.ng-portal .portal-composer button:last-child {
+  margin-inline-start: auto;
+}
+
+@container portal (width < 1200px) {
+  .ng-portal .portal-detail {
+    grid-template-columns: 300px minmax(0, 1fr) 300px;
+  }
+}
+@container portal (width < 992px) {
+  .ng-portal .portal-detail {
+    grid-template: auto minmax(0, 1fr) auto / minmax(0, 1fr);
+  }
+  .ng-portal .portal-detail:not([data-panel='Caller']) .portal-caller,
+  .ng-portal .portal-detail:not([data-panel='Map']) .portal-geo,
+  .ng-portal .portal-detail:not([data-panel='Chat'], [data-panel='Video']) .portal-communications,
+  .ng-portal .portal-detail:not([data-panel='Video']) .portal-video,
+  .ng-portal .portal-detail:not([data-panel='Chat']) .portal-chat {
+    display: none;
+  }
+  .ng-portal .portal-detail[data-panel='More'] .portal-more,
+  .ng-portal .portal-detail[data-panel='Video'] .portal-video {
+    display: block;
+  }
+  .ng-portal .portal-geo {
+    padding-inline: var(--ng-space-4);
+  }
+  .ng-portal .portal-panel-switch {
+    grid-area: 3 / 1;
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    background: var(--ng-app-bar);
+    color: var(--ng-surface);
+  }
+  .ng-portal .portal-panel-switch button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    flex-direction: column;
+    min-height: 63px;
+    padding: 7px 1px 5px;
+    border: 0;
+    border-radius: 0;
+    gap: 2px;
+    font-weight: var(--ng-weight-regular);
+    font-size: clamp(0.65rem, 5.75cqi, 0.8125rem);
+    color: inherit;
+    background: transparent;
+  }
+  .ng-portal .portal-panel-switch button[aria-pressed='true'],
+  .ng-portal .portal-panel-switch button:enabled:hover {
+    color: inherit;
+    background: color-mix(in srgb, var(--ng-app-bar) 84%, var(--ng-text));
+  }
+  .ng-portal .portal-panel-switch button[aria-pressed='true']::before {
+    content: '';
+    position: absolute;
+    top: 3px;
+    width: min(70%, 46px);
+    border-top: 3px solid currentColor;
+  }
+  .ng-portal .portal-panel-switch svg {
+    width: 26px;
+    height: 26px;
+    stroke-width: 1.5;
+  }
+}
+@container portal (width < 30rem) {
+  .ng-portal .portal-back span {
+    display: none;
+  }
+  .ng-portal .portal-caller dl:not(.portal-accuracy) > div {
+    flex-wrap: wrap;
+    gap: 0 var(--ng-space-2);
+  }
+  .ng-portal .portal-caller dt {
+    max-width: none;
+  }
+  .ng-portal .portal-caller dl:not(.portal-accuracy) dd {
+    margin-inline-start: auto;
+  }
+  .ng-portal .portal-chat li {
+    width: 90%;
+  }
+}
+
+/* On short screens, keep crew sharing in More and give the map the full pane. */
+@media (height < 500px) {
+  @container portal (width < 992px) {
+    .ng-portal .portal-geo {
+      grid-template-rows: minmax(210px, 1fr);
+      padding-block: 0;
+    }
+    .ng-portal .portal-geo .portal-share {
+      display: none;
+    }
+  }
+}
+@media (forced-colors: active) {
+  .ng-portal .portal-composer input[type='checkbox']::after {
+    border: 7px solid GrayText;
+  }
+  .ng-portal .portal-chat li {
+    border: 1px solid CanvasText;
+  }
+  .ng-portal .portal-chat time span {
+    position: static;
+    clip-path: none;
+  }
+}

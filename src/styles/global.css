@@ -162,6 +162,9 @@ footer a,
 .action.secondary:hover {
   border-color: var(--ng-color-text-muted);
 }
+.search kbd::after {
+  content: 'K';
+}
 kbd {
   line-height: 1;
   gap: 4px;

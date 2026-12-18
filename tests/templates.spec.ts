@@ -41,7 +41,10 @@ test('each embedded logo is the unchanged released variant', async ({ page, requ
   )
   for (const { id, file, masters } of templates) {
     await page.goto(file)
-    const release = masters.map((id) => logos.find((logo) => logo.id === id)).find(Boolean)
+    const release =
+      id === 'app'
+        ? { id: 'portal', svg: 'favicon.svg' }
+        : masters.map((id) => logos.find((logo) => logo.id === id)).find(Boolean)
     const merchandise = id === 'mug' || id === 't-shirt'
     const image = page.locator(id === 'app' ? '.portal-head img' : merchandise ? 'image.mark' : 'img.mark')
     await expect(image).toHaveCount(release ? 1 : 0)
@@ -53,7 +56,8 @@ test('each embedded logo is the unchanged released variant', async ({ page, requ
       'data:image/svg+xml;base64,' + (await response.body()).toString('base64'),
     )
     if (id === 'app') {
-      await expect(image).toHaveAttribute('alt', 'NG-SOS')
+      await expect(image).toHaveAttribute('alt', '')
+      await expect(page.locator('.portal-home')).toHaveAccessibleName('NG-SOS Portal')
       await expect(image).toBeVisible()
       continue
     }
@@ -94,40 +98,34 @@ test('the demo page and slides respond to keyboard input', async ({ page }) => {
   await expect(page.getByRole('status')).toHaveText('2 / 3')
 })
 
-test('standalone Portal reads edited records and keeps notes until reload', async ({ page }) => {
+test('standalone Portal reads edited records and deep-links to the archived note', async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 800 })
   // Simulate editing only the JSON in a downloaded copy, leaving the static preview unchanged.
-  await page.route('**/templates/v1/app.html', async (route) => {
+  await page.route('**/templates/v1/app.html*', async (route) => {
     const response = await route.fetch()
     const body = (await response.text()).replace(/(id="sample-exercises">)([^<]+)/, (_, start, json) => {
       const records = JSON.parse(json)
       records[1].id = 'EX-9999'
+      records[1].note = 'Reviewed at the north gate.'
       return start + JSON.stringify(records)
     })
     await route.fulfill({ response, body })
   })
   await page.goto('templates/v1/app.html')
-  const table = page.getByRole('table', { name: 'Exercises' })
-  const edited = table.getByRole('button', { name: 'Open EX-9999' })
-  await expect(edited).toBeVisible()
-  await table
-    .getByRole('button', { name: /^Open EX-/ })
-    .first()
-    .press('ArrowDown')
+  const links = page.getByRole('region', { name: 'Incident results' }).getByRole('link')
+  const edited = links.nth(1)
+  await expect(edited).toHaveAttribute('href', /incident=EX-9999/)
+  await links.first().press('ArrowDown')
   await expect(edited).toBeFocused()
   await page.keyboard.press('Enter')
-  await expect(page.getByRole('button', { name: 'Back to archive' })).toBeFocused()
-  const note = page.getByRole('textbox', { name: 'Local note' })
-  await note.fill('Review the sample video.')
-  await page.getByRole('button', { name: 'Save note' }).press('Enter')
-  await expect(note).toHaveAccessibleDescription('Saved for this session.')
+  await expect(page.getByRole('link', { name: 'Back to archive' })).toBeFocused()
+  await expect(page).toHaveURL(/incident=EX-9999/)
+  await page.reload()
+  await expect(page.getByRole('region', { name: 'Caller details' })).toContainText(
+    'Reviewed at the north gate.',
+  )
   await page.keyboard.press('Escape')
   await expect(edited).toBeFocused()
-  await page.keyboard.press('Enter')
-  await expect(note).toHaveValue('Review the sample video.')
-  await page.reload()
-  await edited.press('Enter')
-  await expect(note).toHaveValue('')
 })
 
 test('mug and T-shirt show and export each side independently', async ({ page }) => {

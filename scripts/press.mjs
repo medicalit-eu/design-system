@@ -146,10 +146,8 @@ ${contact}
 export async function buildPress(root = process.cwd(), siteUrl = site.href) {
   const output = join(root, 'public/downloads/press')
   const index = join(root, 'src/generated/press.json')
-  const portal = join(root, 'src/generated/portal-logo.json')
   await rm(output, { recursive: true, force: true })
   await rm(index, { force: true })
-  await rm(portal, { force: true })
 
   const source = join(root, 'assets/press')
   const entries = await readdir(source, { withFileTypes: true })
@@ -206,11 +204,6 @@ export async function buildPress(root = process.cwd(), siteUrl = site.href) {
   await mkdir(target, { recursive: true })
   for (const [name, data] of Object.entries(files)) await writeFile(join(target, name), data)
   await mkdir(dirname(index), { recursive: true })
-  const white = files['ng-sos-white-on-dark.svg']
-  await writeFile(
-    portal,
-    JSON.stringify({ src: white ? 'data:image/svg+xml;base64,' + white.toString('base64') : '' }),
-  )
   await writeFile(index, JSON.stringify(result, null, 2) + '\n')
   return result
 }

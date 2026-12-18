@@ -15,6 +15,25 @@ import catalog from '../generated/catalog.json'
     <h2>Guide v{version} · 18 December 2026</h2>
     <ul>
       <li>
+        Restored the <a href={to('templates/v1/app.html')}>Portal archive</a> with three lines per incident,
+        five familiar filters and a 500 px list. The map fills the remaining space. Select a pin for a preview
+        or open a record from the list.
+      </li>
+      <li>
+        Restored closed incident details and the five narrow-screen panels. Return to the same list position
+        with the filters and keyboard focus intact.
+      </li>
+      <li>
+        Updated the <a href={to('portal/')}>Portal guide</a>, Storybook and offline example together.{' '}
+        <a href={to('tokens/')}>Tokens v{catalog.version}</a> include the demo tenant’s header and action
+        colors. Production themes remain independent.
+      </li>
+    </ul>
+  </section>
+  <section class="block copy">
+    <h2>Guide v0.2.0 · 18 December 2026</h2>
+    <ul>
+      <li>
         Added the <a href={to('portal/')}>Portal training workspace</a> and five Storybook states. The app
         tokens retain Open Sans and support compact controls.
       </li>
@@ -31,8 +50,8 @@ import catalog from '../generated/catalog.json'
         imagery and layout examples.
       </li>
       <li>
-        Published <a href={to('tokens/')}>tokens v{catalog.version}</a> with approved color primitives and
-        proposed semantic roles.
+        Published <a href={to('tokens/')}>tokens v1.1.0</a> with approved color primitives and proposed
+        semantic roles.
       </li>
       <li>
         Added <a href={to('press/')}>press resources v{press.version}</a> with {press.logos.length} released

@@ -1,657 +1,358 @@
 .ng-portal {
   container: portal / inline-size;
-  --pad: var(--ng-space-4);
-  --gap: var(--ng-space-2);
-  --hairline: 1px solid var(--ng-border);
-  --panel: color-mix(in srgb, var(--ng-border) 26%, var(--ng-surface));
-  font: var(--ng-weight-regular) 0.875rem/1.4 var(--ng-app-font);
-  font-variant-numeric: tabular-nums;
+  height: 100dvh;
+  min-height: 360px;
+  min-width: 0;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr);
+  font: var(--ng-weight-regular) 0.8125rem/1.5 var(--ng-app-font);
   color: var(--ng-text);
   background: var(--ng-surface);
-  border: var(--hairline);
   overflow-wrap: anywhere;
-  min-width: 0;
 }
+.ng-portal,
 .ng-portal *,
-.ng-portal {
+.ng-portal *::after,
+.ng-portal *::before {
   box-sizing: border-box;
 }
-.ng-portal strong,
-.ng-portal th {
-  font-weight: var(--ng-weight-demi);
-}
-.ng-portal svg {
-  display: inline-block;
-  width: 1rem;
-  height: 1rem;
-  flex: none;
-  vertical-align: middle;
+.ng-portal [hidden] {
+  display: none !important;
 }
 .ng-portal :is(button, input, select, textarea) {
   font: inherit;
   color: inherit;
-  background: var(--ng-surface);
-  border: 1px solid var(--ng-app-muted);
-  min-height: var(--ng-app-control-height);
+  padding: 0;
+  margin: 0;
+  border: 0;
   min-width: 0;
-  padding: var(--ng-space-1) var(--gap);
-  border-radius: 0;
+  background: transparent;
 }
-.ng-portal :is(input, textarea) {
-  cursor: text;
-}
-.ng-portal textarea {
-  resize: vertical;
-}
-.ng-portal label {
-  display: grid;
-  gap: var(--ng-space-1);
-  color: var(--ng-app-muted);
-  font-size: 0.8125rem;
+.ng-portal strong {
   font-weight: var(--ng-weight-demi);
-  min-width: 0;
 }
-.ng-portal label :is(input, select, textarea) {
-  color: var(--ng-text);
-  font-weight: var(--ng-weight-regular);
-  font-size: 0.875rem;
-  width: 100%;
-}
-.ng-portal input::placeholder {
-  color: var(--ng-app-muted);
-}
-.ng-portal button,
-.ng-portal summary {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: var(--ng-space-1);
+.ng-portal :is(a, button:enabled, summary) {
   cursor: pointer;
-  font-weight: var(--ng-weight-demi);
-  border-radius: var(--ng-app-radius);
 }
-.ng-portal[data-ready='true'] button[disabled] {
-  color: var(--ng-app-muted);
-  background: var(--panel);
-  border-color: var(--ng-border);
-  cursor: not-allowed;
+.ng-portal a {
+  color: inherit;
+  text-decoration: none;
 }
-.ng-portal button:hover:enabled {
-  color: var(--ng-color-maroon);
-  background: var(--ng-color-pink-light);
+.ng-portal svg {
+  flex: none;
+  vertical-align: middle;
 }
-.ng-portal .portal-submit {
-  color: var(--ng-on-accent);
-  background: var(--ng-accent);
-  border-color: var(--ng-accent);
-}
-.ng-portal .portal-submit:enabled:hover {
-  color: var(--ng-on-accent);
-  background: var(--ng-accent-hover);
-  border-color: var(--ng-accent-hover);
-}
-.ng-portal :is(button, input, textarea, select, summary, [tabindex]):focus-visible {
-  outline: 2px solid var(--ng-focus);
+.ng-portal :focus-visible {
+  outline: 3px solid var(--ng-focus);
   outline-offset: 2px;
-  position: relative;
-  z-index: 3;
+}
+.ng-portal :is(button:disabled, input:disabled) {
+  cursor: default;
+}
+.ng-portal dialog {
+  color: var(--ng-text);
+  background: var(--ng-surface);
+  border: 0;
+}
+.ng-portal dialog::backdrop {
+  background: rgb(0 0 0 / 50%);
 }
 .ng-portal .portal-head {
   display: flex;
   align-items: center;
-  flex-wrap: wrap;
-  gap: 0 var(--pad);
-  padding-inline: var(--pad);
+  gap: 20px;
+  min-height: 50px;
+  padding-inline: 12px 20px;
+  color: var(--ng-on-accent);
   background: var(--ng-app-bar);
-  color: var(--ng-surface);
+}
+.ng-portal .portal-head > .portal-home,
+.ng-portal .portal-sample {
+  display: flex;
+  align-items: center;
+  gap: 10px;
 }
 .ng-portal .portal-head img {
-  width: 5.5rem;
-  height: auto;
-  margin: 0.9rem 1rem 0.9rem 0.25rem;
-}
-.ng-portal .portal-head > strong {
-  font-size: 1.1rem;
-}
-.ng-portal .portal-nav,
-.ng-portal .portal-panels {
-  display: flex;
-}
-.ng-portal .portal-nav button {
-  position: relative;
-  background: transparent;
-  border: none;
-  border-radius: 0;
-  padding: 0.875rem 0.8rem;
-  min-height: 3.25rem;
-  font-weight: var(--ng-weight-regular);
-}
-.ng-portal .portal-nav button[aria-pressed='true'],
-.ng-portal .portal-nav button:hover {
-  color: inherit;
-  background: color-mix(in srgb, var(--ng-app-bar) 84%, var(--ng-surface));
-}
-.ng-portal .portal-nav button[aria-pressed='true'] {
-  box-shadow: inset 0 -3px var(--ng-color-primary-red);
-  font-weight: var(--ng-weight-demi);
-}
-.ng-portal .portal-nav button:focus-visible {
-  outline-color: var(--ng-surface);
-  outline-offset: -4px;
+  width: 48px;
+  height: 48px;
+  filter: brightness(0) invert(1);
+  flex: none;
 }
 .ng-portal .portal-sample {
-  margin-inline-start: auto;
-  font-size: 0.8125rem;
+  margin-left: auto;
+  font-size: 1rem;
 }
-.ng-portal .portal-toggle,
-.ng-portal .portal-panels,
-.ng-portal .portal-mobile-channel {
+.ng-portal .portal-nav {
+  display: flex;
+  align-self: stretch;
+}
+.ng-portal .portal-nav button {
+  padding: 0 8px;
+  font-size: 1rem;
+}
+.ng-portal .portal-nav button:hover {
+  background: rgb(0 0 0 / 14%);
+}
+.ng-portal .portal-head button:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: -4px;
+}
+.ng-portal .portal-menu,
+.ng-portal .portal-filter-toggle {
   display: none;
 }
-.ng-portal .portal-hidden {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-}
-.ng-portal .portal-filters {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: end;
-  gap: var(--gap);
-  padding: var(--pad) var(--pad) 0;
-}
-.ng-portal .portal-keywords {
-  flex: 1 1 11rem;
-  max-width: 22rem;
-}
-.ng-portal .portal-tools {
-  display: flex;
-  gap: var(--gap);
-}
-.ng-portal .portal-tools button {
-  padding-inline: var(--ng-space-3);
-}
-.ng-portal .portal-split,
-.ng-portal .portal-detail {
-  display: grid;
-  grid-template-columns: minmax(30rem, 34rem) minmax(20rem, 1fr);
-  padding: var(--pad);
-  gap: var(--pad);
-  height: clamp(23rem, calc(100dvh - 10rem), 35.5rem);
-}
-.ng-portal .portal-list {
-  border: var(--hairline);
-  min-height: 0;
-  display: flex;
-  flex-direction: column;
-}
-.ng-portal .portal-section,
-.ng-portal summary,
-.ng-portal .portal-subhead,
-.ng-portal .portal-map-caption {
-  display: flex;
-  align-items: center;
-  gap: var(--gap);
-  min-height: var(--ng-app-row-height);
-  padding: var(--ng-space-1) var(--ng-space-3);
-}
-.ng-portal .portal-section,
-.ng-portal summary {
-  background: var(--panel);
-  font-weight: var(--ng-weight-demi);
-}
-.ng-portal .portal-section {
-  justify-content: space-between;
-  flex-wrap: wrap;
-}
-.ng-portal .portal-section span,
-.ng-portal .portal-hint,
-.ng-portal .portal-notes span {
-  color: var(--ng-app-muted);
-  font-size: 0.8125rem;
-  font-weight: var(--ng-weight-regular);
-}
-.ng-portal .portal-hint {
-  padding: var(--ng-space-1) var(--gap);
-  border-top: var(--hairline);
-}
-.ng-portal .portal-scroll {
-  overflow: auto;
-  flex: auto;
-  scroll-padding-top: 2.5rem;
-}
-.ng-portal .portal-scroll:focus-visible {
-  outline-offset: -2px;
-  z-index: 1;
-}
-.ng-portal table {
-  width: 100%;
-  border-spacing: 0;
-  text-align: left;
-  table-layout: auto;
-  font: inherit;
-}
-.ng-portal table :is(th, td) {
-  text-align: start;
-  padding: 0 var(--gap);
-  border-bottom: var(--hairline);
-  height: var(--ng-app-row-height);
-  white-space: nowrap;
-}
-.ng-portal thead th {
-  position: sticky;
-  top: 0;
-  z-index: 2;
-  color: var(--ng-app-muted);
-  background: var(--ng-surface-subtle);
-  font-size: 0.8125rem;
-}
-.ng-portal table button {
-  padding: 0;
-  background: transparent;
-  border: none;
-}
-.ng-portal table button:focus-visible {
-  outline-offset: 0;
-  z-index: 1;
-}
-.ng-portal table tr > :last-child {
-  width: 1%;
-  color: var(--ng-app-muted);
-}
-.ng-portal .portal-channel svg {
-  margin-inline-end: var(--ng-space-1);
-  color: var(--ng-app-muted);
-}
-.ng-portal tbody tr {
-  cursor: pointer;
-}
-.ng-portal tbody tr:hover {
-  background: var(--panel);
-}
-.ng-portal tbody tr[data-current='true'] {
-  background: var(--ng-color-pink-light);
-  box-shadow: inset 3px 0 var(--ng-accent);
-}
-.ng-portal tbody tr[data-current='true'] th {
-  color: var(--ng-color-maroon);
-}
-.ng-portal tbody td span {
-  color: var(--ng-app-muted);
-  font-size: 0.8125rem;
-}
-.ng-portal .portal-notice {
-  display: grid;
-  place-items: center;
-  gap: var(--gap);
-  padding: var(--pad);
-  text-align: center;
-}
-.ng-portal .portal-map {
-  display: flex;
-  flex-direction: column;
-  border: var(--hairline);
-  min-width: 0;
-}
-.ng-portal .portal-canvas {
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
-  flex: 1;
-  background: var(--panel);
-}
-.ng-portal .portal-plan,
-.ng-portal .portal-plan span,
-.ng-portal .portal-marker,
-.ng-portal .portal-zoom,
-.ng-portal .portal-map-label {
-  position: absolute;
-}
-.ng-portal .portal-plan svg {
+.ng-portal .portal-navigation {
+  position: fixed;
+  inset: 0;
   width: 100%;
   height: 100%;
-  display: block;
-}
-.ng-portal .portal-park {
-  fill: color-mix(in srgb, var(--ng-border) 85%, var(--ng-surface));
-}
-.ng-portal .portal-blocks {
-  fill: color-mix(in srgb, var(--ng-border) 67%, var(--ng-surface));
-}
-.ng-portal .portal-water {
-  stroke: var(--ng-color-text-muted);
-  stroke-width: 35;
-  fill: none;
-  opacity: 0.72;
-}
-.ng-portal .portal-roads {
-  fill: none;
-  stroke-linejoin: round;
-}
-.ng-portal .portal-roads .outer {
-  stroke: var(--ng-border);
-}
-.ng-portal .portal-roads .inner {
-  stroke: var(--ng-surface);
-}
-.ng-portal .portal-plan span {
-  font-size: 0.8125rem;
-  font-weight: var(--ng-weight-demi);
-  color: var(--ng-app-muted);
-  text-shadow:
-    0 0 3px var(--ng-surface),
-    0 0 3px var(--ng-surface);
-  transform: translate(-50%, -50%);
-  white-space: nowrap;
-}
-.ng-portal .portal-marker {
-  display: grid;
-  place-items: center;
-  transform: translate(-50%, -50%);
-  font-size: 0.8125rem;
-  font-weight: var(--ng-weight-demi);
-  width: 1.9rem;
-  height: 1.9rem;
-  min-height: 0;
+  max-width: none;
+  max-height: none;
   padding: 0;
-  border: 2px solid var(--ng-surface);
-  border-radius: 50%;
-  color: var(--ng-surface);
-  background: var(--ng-app-bar);
-  box-shadow: 0 1px 5px color-mix(in srgb, var(--ng-text) 35%, transparent);
 }
-.ng-portal .portal-marker[data-current='true'] {
-  color: var(--ng-on-accent);
-  background: var(--ng-accent);
-  box-shadow: 0 0 0 5px color-mix(in srgb, var(--ng-accent) 20%, transparent);
-  z-index: 1;
-}
-.ng-portal .portal-marker:focus-visible {
-  position: absolute;
-}
-.ng-portal .portal-zoom {
-  display: grid;
-  gap: 1px;
-  background: var(--ng-border);
-  top: var(--ng-space-3);
-  left: var(--ng-space-3);
-  border: var(--hairline);
-}
-.ng-portal .portal-zoom button {
-  border: none;
-  border-radius: 0;
-}
-.ng-portal .portal-map-label {
-  bottom: 0;
-  right: 0;
-  font-size: 0.75rem;
-  color: var(--ng-app-muted);
-  background: var(--ng-surface);
-  padding: 2px var(--gap);
-}
-.ng-portal .portal-map-caption {
-  font-size: 0.875rem;
-  border-top: var(--hairline);
-  flex-wrap: wrap;
-}
-.ng-portal .portal-map-caption button {
-  margin-left: auto;
-  background: none;
-  border: none;
-  text-decoration: underline;
-}
-.ng-portal .portal-subhead {
-  padding: var(--gap) var(--pad);
-  flex-wrap: wrap;
-  border-bottom: var(--hairline);
-}
-.ng-portal .portal-subhead span {
-  color: var(--ng-app-muted);
-  margin-left: auto;
-}
-.ng-portal .portal-detail {
-  grid-template-columns: minmax(13rem, 25%) minmax(16rem, 1fr) minmax(13rem, 26%);
-}
-.ng-portal .portal-data,
-.ng-portal .portal-notes {
-  min-width: 0;
-  overflow: auto;
-}
-.ng-portal summary {
-  justify-content: start;
-  display: list-item;
-  padding: var(--gap);
-  border-radius: 0;
-}
-.ng-portal summary:focus-visible {
-  outline-offset: -2px;
-}
-.ng-portal dl {
-  display: grid;
-  grid-template-columns: auto 1fr;
-  margin: 0 0 var(--pad);
-}
-.ng-portal dt,
-.ng-portal dd {
-  margin: 0;
-  padding: var(--gap);
-  border-bottom: var(--hairline);
-}
-.ng-portal dt {
-  color: var(--ng-app-muted);
-}
-.ng-portal dd {
-  font-weight: var(--ng-weight-demi);
-  text-align: end;
-}
-.ng-portal .portal-place,
-.ng-portal .portal-event {
+.ng-portal .portal-navigation > div {
   display: flex;
   align-items: center;
-  gap: var(--gap);
-  padding: var(--gap);
-  border-bottom: var(--hairline);
+  justify-content: space-between;
+  min-height: 52px;
+  padding-inline: 16px;
+  background: var(--ng-app-bar);
+  color: var(--ng-on-accent);
 }
-.ng-portal .portal-event time {
-  color: var(--ng-app-muted);
-}
-.ng-portal .portal-notes form,
-.ng-portal .portal-checks,
-.ng-portal .portal-saved {
-  display: grid;
-  justify-items: start;
-  gap: var(--gap);
-  padding: var(--pad) var(--ng-space-1);
-}
-.ng-portal .portal-notes label,
-.ng-portal .portal-saved {
+.ng-portal .portal-navigation > button {
+  display: block;
+  text-align: left;
   width: 100%;
+  padding: 14px 20px;
+  font-size: 1rem;
+  border-bottom: 1px solid var(--ng-border);
 }
-.ng-portal .portal-saved {
-  padding: var(--gap);
+.ng-portal .portal-navigation > button[aria-current] {
+  font-weight: 600;
   background: var(--ng-surface-subtle);
 }
-.ng-portal .portal-saved p {
-  margin: 0;
-  white-space: pre-wrap;
+.ng-portal .portal-archive {
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 500px minmax(0, 1fr);
+  grid-template-rows: auto minmax(0, 1fr);
 }
-.ng-portal .portal-checks {
-  padding: var(--pad);
-  max-width: 36rem;
+.ng-portal .portal-desktop-filters {
+  grid-column: 1/-1;
+  display: grid;
+  min-height: 85px;
+  align-items: end;
+  padding: 16px 16px 0;
 }
-.ng-portal .portal-checks .portal-section {
+.ng-portal .portal-filters {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1.28fr)) repeat(3, minmax(0, 1fr)) auto;
+  align-items: end;
+  gap: 10px;
+}
+.ng-portal .portal-filters label {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px;
+  line-height: 1.5;
+  font-weight: var(--ng-weight-demi);
+}
+.ng-portal .portal-filters input {
+  display: block;
+  appearance: none;
   width: 100%;
-  justify-content: start;
+  min-height: var(--ng-app-control-height);
+  border: 1px solid color-mix(in srgb, var(--ng-app-muted) 72%, var(--ng-surface));
+  font: 400 1rem/1.375 var(--ng-app-font);
+  padding: 5px 12px;
+  border-radius: 0;
+}
+.ng-portal .portal-action {
+  min-height: 42px;
+  padding: 6px 16px;
+  color: var(--ng-on-accent);
+  background: var(--ng-app-action);
+  border-radius: var(--ng-app-radius);
+  font-size: 1rem;
+}
+.ng-portal .portal-action:enabled:hover {
+  background: var(--ng-text);
+}
+.ng-portal .portal-action:disabled {
+  background: var(--ng-app-muted);
+}
+.ng-portal .portal-filter-dialog {
+  width: min(398px, calc(100% - 24px));
+  margin: min(30px, 5vh) auto auto;
+  padding: 26px min(32px, 5vw) 32px;
+  max-height: 90dvh;
+}
+.ng-portal .portal-filter-dialog > div {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  font-size: 1.5rem;
+  margin-bottom: 36px;
+}
+.ng-portal .portal-filter-dialog > div button {
+  position: absolute;
+  right: -8px;
+  width: 40px;
+  height: 40px;
+}
+.ng-portal .portal-filter-dialog form {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
+}
+.ng-portal .portal-filter-dialog .portal-action {
+  margin-top: 16px;
+}
+.ng-portal .portal-list {
+  overflow: auto;
+  padding: 16px;
+  min-height: 0;
+}
+.ng-portal .portal-list:focus-visible {
+  outline-offset: -3px;
+}
+.ng-portal .portal-map-area {
+  min-height: 0;
+  min-width: 0;
+  padding: 16px 16px 16px 0;
+}
+.ng-portal .portal-counts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  padding: 5px;
+  margin: 0 auto 10px;
+  max-width: 720px;
+  font-size: 0.625rem;
+  text-align: center;
+  border-radius: 8px;
+  background: var(--ng-surface-subtle);
+}
+.ng-portal .portal-counts strong {
+  display: block;
+  font-size: 1.5rem;
+  font-weight: 400;
+}
+.ng-portal .portal-list :is(ul, li) {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.ng-portal .portal-record {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 24px;
+  align-content: center;
+  align-items: center;
+  padding: 10px 4px 10px 12px;
+  min-height: var(--ng-app-row-height);
+  border-bottom: 1px solid color-mix(in srgb, var(--ng-text) 24%, var(--ng-surface));
+}
+.ng-portal .portal-record > :is(span, strong) {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 24px;
+}
+.ng-portal .portal-record > strong {
+  font-size: 1rem;
+}
+.ng-portal .portal-record svg {
+  width: 21px;
+  height: 21px;
+  stroke-width: 1.5;
+}
+.ng-portal .portal-record .portal-next {
+  grid-column: 2;
+  grid-row: 1/4;
+  justify-self: center;
+  width: 24px;
+  height: 24px;
+  stroke-width: 1.25;
+}
+@media (hover: hover) {
+  .ng-portal .portal-record:hover {
+    background: var(--ng-app-action);
+    color: var(--ng-on-accent);
+  }
+}
+.ng-portal .portal-record:focus-visible {
+  outline-offset: -3px;
+}
+.ng-portal .portal-record:hover:focus-visible {
+  outline-color: currentColor;
+}
+.ng-portal .portal-recovery,
+.ng-portal .portal-checks {
+  display: grid;
+  align-content: start;
+  justify-items: start;
+  gap: 12px;
+  padding: 16px;
+  overflow: auto;
+}
+.ng-portal .portal-recovery {
+  justify-items: center;
+}
+.ng-portal .portal-checks strong {
+  font-size: 1.5rem;
 }
 .ng-portal .portal-checks label {
   display: flex;
   align-items: center;
-  gap: var(--gap);
-  font-size: 0.875rem;
-  color: inherit;
-  cursor: pointer;
+  gap: 8px;
+  min-height: 36px;
+  font-size: 1rem;
 }
 .ng-portal .portal-checks input {
-  width: 1rem;
-  margin: 0;
-  accent-color: var(--ng-accent);
+  width: 20px;
+  height: 20px;
+  accent-color: var(--ng-app-action);
 }
-@container portal (width < 64rem) {
-  .ng-portal .portal-plan span {
+@container portal (width < 992px) {
+  .ng-portal .portal-head {
+    min-height: 52px;
+    padding-right: 16px;
+    justify-content: space-between;
+  }
+  .ng-portal :is(.portal-nav, .portal-sample, .portal-map-area, .portal-desktop-filters) {
     display: none;
   }
-}
-@container portal (width < 55rem) {
-  .ng-portal .portal-split,
-  .ng-portal .portal-detail {
+  .ng-portal .portal-menu {
+    display: grid;
+    place-items: center;
+    min-width: 40px;
+    min-height: 40px;
+  }
+  .ng-portal .portal-archive {
     grid-template-columns: minmax(0, 1fr);
   }
-  .ng-portal .portal-split > .portal-map,
-  .ng-portal .portal-detail:not([data-panel='Map']) > .portal-map,
-  .ng-portal .portal-detail:not([data-panel='Data']) > .portal-data,
-  .ng-portal .portal-detail:not([data-panel='Notes']) > .portal-notes {
-    display: none;
-  }
-  .ng-portal .portal-panels {
+  .ng-portal .portal-filter-toggle {
     display: flex;
-    gap: var(--gap);
-    padding: var(--gap) var(--pad) 0;
-  }
-  .ng-portal .portal-panels button {
-    flex: 1;
-  }
-  .ng-portal .portal-panels button[aria-pressed='true'] {
-    background: var(--ng-app-bar);
-    color: var(--ng-surface);
-  }
-  .ng-portal .portal-filters {
-    display: none;
-  }
-  .ng-portal .portal-filters[data-open='true'] {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  .ng-portal .portal-keywords {
-    max-width: none;
-    grid-column: 1/-1;
-  }
-  .ng-portal .portal-tools {
-    flex-wrap: wrap;
-  }
-  .ng-portal .portal-toggle {
-    display: flex;
-    width: 100%;
-    border: none;
-    border-radius: 0;
-    background: var(--panel);
-    min-height: 44px;
-    gap: var(--gap);
-  }
-  .ng-portal .portal-toggle span {
-    margin-inline-start: auto;
-    font-weight: var(--ng-weight-regular);
-    overflow-wrap: anywhere;
-  }
-  .ng-portal .portal-toggle:focus-visible {
-    outline-offset: -3px;
-  }
-}
-@container portal (width < 40rem) {
-  .ng-portal .portal-head {
-    gap: 0 var(--gap);
-    padding-inline: var(--ng-space-3);
-  }
-  .ng-portal .portal-nav {
-    order: 1;
-    width: 100%;
-  }
-  .ng-portal .portal-nav button {
-    flex: auto;
-    padding: 0.45rem 0.25rem;
-    min-height: 2.75rem;
-    font-size: 0.8125rem;
-  }
-  .ng-portal .portal-split,
-  .ng-portal .portal-detail,
-  .ng-portal .portal-filters {
-    padding: var(--gap);
-  }
-  .ng-portal .portal-tools {
-    grid-column: 1/-1;
-  }
-  .ng-portal .portal-tools button {
-    flex: 1;
-  }
-  .ng-portal .portal-channel {
-    display: none;
-  }
-  .ng-portal .portal-mobile-channel {
-    display: block;
-    color: var(--ng-app-muted);
-    font-size: 0.8125rem;
-    font-weight: var(--ng-weight-regular);
-  }
-  .ng-portal tbody th {
-    position: relative;
-  }
-  .ng-portal tbody th button::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-  }
-  .ng-portal thead th:last-child {
-    width: 1%;
-  }
-  .ng-portal table :is(th, td) {
-    padding: 0 var(--ng-space-1);
-    height: 44px;
-    white-space: normal;
-  }
-  .ng-portal table tr > :first-child {
-    padding-inline-start: var(--gap);
-  }
-  .ng-portal tbody td span {
-    display: block;
-  }
-  .ng-portal tbody th button {
-    white-space: nowrap;
-    min-height: 1.35rem;
-  }
-  .ng-portal .portal-head img {
-    width: 4.75rem;
-    margin: 0.75rem 0.4rem;
-  }
-  .ng-portal .portal-section {
-    gap: var(--ng-space-1);
-    padding-inline: var(--gap);
-  }
-  .ng-portal .portal-section strong {
-    font-size: 0.8125rem;
-  }
-  .ng-portal .portal-subhead {
-    padding: var(--gap);
-  }
-  .ng-portal .portal-subhead span {
-    margin-left: 0;
-  }
-  .ng-portal .portal-filters label,
-  .ng-portal .portal-tools {
-    grid-column: 1/-1;
-  }
-  .ng-portal .portal-filters :is(input, select),
-  .ng-portal .portal-tools button {
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
     min-height: 42px;
-    font-size: 1rem;
+    padding: 6px 10px;
+    background: var(--ng-surface-subtle);
+  }
+  .ng-portal .portal-filter-toggle:focus-visible {
+    outline-offset: -3px;
   }
 }
 @media (forced-colors: active) {
-  .ng-portal .portal-nav button[aria-pressed='true'],
-  .ng-portal tbody tr[data-current='true'],
-  .ng-portal .portal-marker[data-current='true'] {
-    outline: 2px solid Highlight;
-    outline-offset: -3px;
+  .ng-portal :focus-visible {
+    outline-color: Highlight;
+  }
+  .ng-portal .portal-action {
+    border: 1px solid ButtonText;
+  }
+  .ng-portal .portal-head img {
+    filter: none;
   }
 }
 .story-layout.portal-story {
@@ -666,4 +367,88 @@
 }
 .portal-story .portal-guide p {
   margin: var(--ng-space-2) 0;
+}
+
+/* The training inbox has no live feeds. The archive is the only source of sample records. */
+.ng-portal .portal-inbox {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  background: var(--ng-surface-subtle);
+}
+.ng-portal .portal-inbox-content {
+  overflow: auto;
+  padding: 16px;
+}
+.ng-portal .portal-inbox-views {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.ng-portal .portal-inbox-views button {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding-block: 10px 6px;
+  color: var(--ng-app-action);
+  font-size: 1rem;
+  border-bottom: 4px solid transparent;
+}
+.ng-portal .portal-inbox-views [aria-pressed='true'] {
+  border-bottom-color: var(--ng-text);
+}
+.ng-portal .portal-inbox-views strong {
+  font-size: 0.75rem;
+  min-width: 21px;
+  padding: 2px;
+  color: var(--ng-surface);
+  background: var(--ng-text);
+  border-radius: var(--ng-radius-sm);
+}
+.ng-portal .portal-inbox-views button:first-child strong {
+  background: #0077a3;
+}
+.ng-portal .portal-inbox-views button:first-child strong + strong {
+  background: #935700;
+}
+.ng-portal .portal-inbox-block {
+  padding: 10px;
+  text-align: center;
+  margin-bottom: 10px;
+}
+.ng-portal .portal-inbox-block > strong {
+  display: block;
+  text-align: left;
+  font-size: 1.5rem;
+  line-height: 1.2;
+}
+.ng-portal .portal-inbox-block p {
+  margin: 30px 0 20px;
+}
+.ng-portal .portal-open {
+  background: #f8edcc;
+}
+.ng-portal .portal-inbox-block button {
+  font-size: 1rem;
+  border: 1px solid currentColor;
+  border-radius: var(--ng-app-radius);
+  color: var(--ng-app-action);
+  padding: 8px 14px;
+}
+.ng-portal .portal-inbox-block button:hover {
+  color: var(--ng-surface);
+  background: var(--ng-app-action);
+}
+.ng-portal .portal-create {
+  background: var(--ng-app-bar);
+  padding: 7px 16px;
+}
+.ng-portal .portal-create button:disabled {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  background: var(--ng-app-action);
+  cursor: not-allowed;
 }

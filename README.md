@@ -1,4 +1,41 @@
 # NG-SOS Design System
 
-English brand guidance, design tokens and implementation examples for NG-SOS.
-Logo artwork and third-party material require separate permission.
+English brand guidance, a versioned press kit, design tokens, editable examples and a static React Storybook. Designed by NG-SOS.
+
+- [Source inventory, rights and migration order](docs/asset-audit.md)
+- [Product stack and review](docs/product-audit.md)
+- [Templates and supplier evidence](docs/templates-audit.md)
+- [Release and verification](docs/release.md)
+
+## Local development
+
+Use Node 24.24.0 and npm. The default preview uses the same project path as GitHub Pages.
+
+```sh
+nvm use
+npm ci
+npx playwright install chromium
+npm run check
+npm run build
+npm test
+npm run preview
+```
+
+Open [the local preview](http://localhost:4321/design-system/). For a root deployment set `SITE_URL` to the complete HTTPS origin with a trailing slash before generating, building and testing. Run `npm run dev` for Astro or `npm run storybook` for interactive story editing. Use the complete build and preview to test them together. No account or environment secret is needed.
+
+## Where to change things
+
+| Source | Output |
+| --- | --- |
+| `tokens/ng-sos.tokens.json` | DTCG reference, CSS, visual palette and Storybook theme. Bump the token version when changing public values. |
+| `assets/press/manifest.json` and approved originals | Versioned manual, SVGs, PNG exports, usage notes and ZIP. See the asset register before adding a file. |
+| `src/data/content.mjs`, `src/data/site.mjs` | Shared rules, routes and canonical URLs. Output includes plain Markdown, llms.txt and an optional SKILL.md. |
+| `src/product/` | Shared React controls and stories. Keep examples fictional and test all states. |
+| `src/templates/` | Catalogue, editable offline HTML, inline art and previews. Keep media-specific production details in the catalogue. |
+| `src/pages/` | Routes, release status and changelog. |
+
+Run `npm run generate` after changing inputs. Never edit generated public files or `src/generated` directly. Keep each pull request focused. Record evidence, compare old and new examples, document approvals and bump the relevant release. Keep private records out of the repository.
+
+## Use and attribution
+
+The manual and approved artwork belong to NG-SOS. Follow the published usage notes with each version. The site gives no license for external fonts, partner marks, customer material or unrelated photographs. The dependency notices for Space Mono, Nunito Sans and Lucide are distributed with their respective assets.

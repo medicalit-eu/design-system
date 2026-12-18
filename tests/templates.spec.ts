@@ -14,41 +14,52 @@ test('standalone templates fit narrow screens and gallery frames', async ({ page
 
       await page.locator('.guide summary').click()
       for (const size of ['100%', '200%']) {
-        await page.evaluate(value => { document.documentElement.style.fontSize = value }, size)
+        await page.evaluate((value) => {
+          document.documentElement.style.fontSize = value
+        }, size)
         expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320)
       }
 
       // The gallery uses an inert, proportional iframe for each example.
-      const frameHeight = Math.round(320 * height / width)
+      const frameHeight = Math.round((320 * height) / width)
       await page.setViewportSize({ width: 320, height: frameHeight })
-      await page.goto(file.replace('.html','.preview.html'))
-      await page.evaluate(() => { document.documentElement.style.fontSize = '' })
+      await page.goto(file.replace('.html', '.preview.html'))
+      await page.evaluate(() => {
+        document.documentElement.style.fontSize = ''
+      })
       await expect(page.locator('.guide')).toBeHidden()
-      expect(await page.evaluate(() => document.documentElement.scrollHeight)).toBeLessThanOrEqual(frameHeight + 1)
+      expect(await page.evaluate(() => document.documentElement.scrollHeight)).toBeLessThanOrEqual(
+        frameHeight + 1,
+      )
     })
   }
 })
 
 test('each embedded logo is the unchanged released variant', async ({ page, request }) => {
-  const { logos }: { logos: { id: string, svg: string }[] } =
-    JSON.parse(await readFile('src/generated/press.json', 'utf8'))
+  const { logos }: { logos: { id: string; svg: string }[] } = JSON.parse(
+    await readFile('src/generated/press.json', 'utf8'),
+  )
   for (const { file, masters } of templates) {
     await page.goto(file)
-    const release = masters.map(id => logos.find(logo => logo.id === id)).find(Boolean)
+    const release = masters.map((id) => logos.find((logo) => logo.id === id)).find(Boolean)
     const image = page.locator('img.mark')
     await expect(image).toHaveCount(release ? 1 : 0)
     if (!release) continue
     const response = await request.get(release.svg)
     expect(response.ok()).toBe(true)
     await expect(image).toHaveAttribute('data-variant', release.id)
-    await expect(image).toHaveAttribute('src', 'data:image/svg+xml;base64,' + (await response.body()).toString('base64'))
-    const padding = await image.evaluate(element => {
+    await expect(image).toHaveAttribute(
+      'src',
+      'data:image/svg+xml;base64,' + (await response.body()).toString('base64'),
+    )
+    const padding = await image.evaluate((element) => {
       const css = getComputedStyle(element)
-      return [css.paddingTop, css.paddingBottom, css.paddingLeft, css.paddingRight]
-        .map(p => parseFloat(p) / parseFloat(css.width))
+      return [css.paddingTop, css.paddingBottom, css.paddingLeft, css.paddingRight].map(
+        (p) => parseFloat(p) / parseFloat(css.width),
+      )
     })
     // Regression check for these layouts. The N still needs a visual check after master changes.
-    expect(Math.min(...padding)).toBeCloseTo(.18)
+    expect(Math.min(...padding)).toBeCloseTo(0.18)
   }
 })
 

@@ -1,71 +1,174 @@
-import {readFileSync,writeFileSync} from 'node:fs'
-import {brand,examples,chapters,steps} from '../src/data/content.mjs'
-import {url,version,contact} from '../src/data/site.mjs'
-import {templates} from '../src/templates/index.mjs'
-import {contrast} from '../src/data/contrast.mjs'
+import { readFileSync, writeFileSync } from 'node:fs'
+import { brand, examples, chapters, steps } from '../src/data/content.mjs'
+import { url, version, contact } from '../src/data/site.mjs'
+import { templates } from '../src/templates/index.mjs'
+import { contrast } from '../src/data/contrast.mjs'
 
-const read = name=>JSON.parse(readFileSync('src/generated/'+name+'.json','utf8'))
-const {colors,roles,version:tokenVersion}=read('catalog')
-const press=read('press')
-const white=colors.find(c=>c.id==='white')
-const tokenBase='tokens/v'+tokenVersion+'/'
-const link=(text,path)=>'['+text+']('+url(path)+')'
-const list=(items,render)=>items.map(item=>'- '+render(item)).join('\n')
-const roll=templates.find(t=>t.id==='roll-up')
-const keyFiles=[
-  ['Implementation guide','design-system.md'],
-  ['Conference roll-up · editable HTML',roll.file],
-  ['Press kit and variant selection','press/'],
-  ['Color and role tokens · DTCG JSON',tokenBase+'ng-sos.tokens.json'],
-  ['CSS variables',tokenBase+'tokens.css'],
-  ['All editable templates','templates/'],
-  ['Component usage','components/'],
-  ['Interactive Storybook','storybook/'],
-  ['Changelog','changelog/'],
-  ['Optional agent skill','SKILL.md'],
+const read = (name) => JSON.parse(readFileSync('src/generated/' + name + '.json', 'utf8'))
+const { colors, roles, version: tokenVersion } = read('catalog')
+const press = read('press')
+const white = colors.find((c) => c.id === 'white')
+const tokenBase = 'tokens/v' + tokenVersion + '/'
+const link = (text, path) => '[' + text + '](' + url(path) + ')'
+const list = (items, render) => items.map((item) => '- ' + render(item)).join('\n')
+const roll = templates.find((t) => t.id === 'roll-up')
+const keyFiles = [
+  ['Implementation guide', 'design-system.md'],
+  ['Conference roll-up · editable HTML', roll.file],
+  ['Press kit and variant selection', 'press/'],
+  ['Color and role tokens · DTCG JSON', tokenBase + 'ng-sos.tokens.json'],
+  ['CSS variables', tokenBase + 'tokens.css'],
+  ['All editable templates', 'templates/'],
+  ['Component usage', 'components/'],
+  ['Interactive Storybook', 'storybook/'],
+  ['Changelog', 'changelog/'],
+  ['Optional agent skill', 'SKILL.md'],
 ]
-const instructions='Fetch the implementation guide first. Choose a matching template, retain its approved assets and replace fictional copy with confirmed facts. Return editable source, a rendered preview and any unresolved permissions or production settings. No login, JavaScript or skill is needed to read the guide.'
-const index=[
+const instructions =
+  'Fetch the implementation guide first. Choose a matching template, retain its approved assets and replace fictional copy with confirmed facts. Return editable source, a rendered preview and any unresolved permissions or production settings. No login, JavaScript or skill is needed to read the guide.'
+const index = [
   '# NG-SOS Design System',
-  '> '+instructions,
-  '## Start here\n\n'+list(keyFiles,([title,path])=>link(title,path)),
-  '## Foundations\n\n'+list(chapters,([title,path])=>link(title,path)),
-  '## Editable examples (proposed)\n\n'+list(templates,t=>link(t.title,t.file)+' — '+t.format),
+  '> ' + instructions,
+  '## Start here\n\n' + list(keyFiles, ([title, path]) => link(title, path)),
+  '## Foundations\n\n' + list(chapters, ([title, path]) => link(title, path)),
+  '## Editable examples (proposed)\n\n' + list(templates, (t) => link(t.title, t.file) + ' — ' + t.format),
 ].join('\n\n')
-const guide=[
-  '# NG-SOS Design System · v'+version,
-  'Designed by NG-SOS. '+link('Home','')+' · '+link('Index','llms.txt')+' · '+link('Changelog','changelog/'),
+const guide = [
+  '# NG-SOS Design System · v' + version,
+  'Designed by NG-SOS. ' +
+    link('Home', '') +
+    ' · ' +
+    link('Index', 'llms.txt') +
+    ' · ' +
+    link('Changelog', 'changelog/'),
   brand.source,
   '## A brief to a finished example',
   instructions,
-  'For a conference roll-up, start with the '+link('editable roll-up',roll.file)+'. Preserve the complete mark and its clear space. Substitute the event, headline, time, venue and call to action. Mark unknown details for confirmation. Render at full aspect ratio and check reading order at viewing distance. The visible panel is a review proof only. Reconfirm supplier settings before preparing production artwork.',
+  'For a conference roll-up, start with the ' +
+    link('editable roll-up', roll.file) +
+    '. Preserve the complete mark and its clear space. Substitute the event, headline, time, venue and call to action. Mark unknown details for confirmation. Render at full aspect ratio and check reading order at viewing distance. The visible panel is a review proof only. Reconfirm supplier settings before preparing production artwork.',
   '## Logo and release rights',
-  brand.logo,brand.clear,brand.minimum,list(brand.avoid,t=>t),
-  press.variants.map(item=>{
-    const released=press.logos.find(l=>l.id===item.id)
-    return '### '+item.label+'\n\n'+item.usage+'\n\n'+(released
-      ?link('SVG',released.svg)+' · '+link('Transparent PNG',released.png)+'\n\n'+released.terms
-      :'No released file. Use the plain name NG-SOS and reserve space for artwork.')
-  }).join('\n\n'),
-  [press.zip&&link('Press ZIP',press.zip),link('Usage notes',press.readme),press.manual&&link('Original manual v'+press.version+' (Czech PDF)',press.manual)].filter(Boolean).join(' · '),
-  brand.rights+' Press contact: '+contact+'.',
+  brand.logo,
+  brand.clear,
+  brand.minimum,
+  list(brand.avoid, (t) => t),
+  press.variants
+    .map((item) => {
+      const released = press.logos.find((l) => l.id === item.id)
+      return (
+        '### ' +
+        item.label +
+        '\n\n' +
+        item.usage +
+        '\n\n' +
+        (released
+          ? link('SVG', released.svg) +
+            ' · ' +
+            link('Transparent PNG', released.png) +
+            '\n\n' +
+            released.terms
+          : 'No released file. Use the plain name NG-SOS and reserve space for artwork.')
+      )
+    })
+    .join('\n\n'),
+  [
+    press.zip && link('Press ZIP', press.zip),
+    link('Usage notes', press.readme),
+    press.manual && link('Original manual v' + press.version + ' (Czech PDF)', press.manual),
+  ]
+    .filter(Boolean)
+    .join(' · '),
+  brand.rights + ' Press contact: ' + contact + '.',
   '## Colors, typography and spacing',
-  'Use '+link('DTCG JSON v'+tokenVersion,tokenBase+'ng-sos.tokens.json')+' and '+link('generated CSS',tokenBase+'tokens.css')+'. Approved palette below. CMYK values are manual percentages. The manual specifies no output profile. RGB values derive from the given HEX colors.',
-  '| Name | CSS | HEX | RGB | CMYK | On White |\n|---|---|---|---|---|---|\n'+colors.map(c=>'| '+[c.name,'--ng-color-'+c.id,c.hex,c.rgb.join(' '),c.cmyk.join(' '),contrast(c,white).toFixed(2)+':1'].join(' | ')+' |').join('\n'),
+  'Use ' +
+    link('DTCG JSON v' + tokenVersion, tokenBase + 'ng-sos.tokens.json') +
+    ' and ' +
+    link('generated CSS', tokenBase + 'tokens.css') +
+    '. Approved palette below. CMYK values are manual percentages. The manual specifies no output profile. RGB values derive from the given HEX colors.',
+  '| Name | CSS | HEX | RGB | CMYK | On White |\n|---|---|---|---|---|---|\n' +
+    colors
+      .map(
+        (c) =>
+          '| ' +
+          [
+            c.name,
+            '--ng-color-' + c.id,
+            c.hex,
+            c.rgb.join(' '),
+            c.cmyk.join(' '),
+            contrast(c, white).toFixed(2) + ':1',
+          ].join(' | ') +
+          ' |',
+      )
+      .join('\n'),
   '### Proposed semantic aliases',
-  list(roles,role=>'--ng-'+role.id+' → --ng-color-'+role.color+' · '+role.purpose),
-  brand.gradient,brand.type,brand.license+' [Get Articulat CF](https://fonts.adobe.com/fonts/articulat-cf) · '+link('Space Mono license','licenses/space-mono.txt'),
+  list(roles, (role) => '--ng-' + role.id + ' → --ng-color-' + role.color + ' · ' + role.purpose),
+  brand.gradient,
+  brand.type,
+  brand.license +
+    ' [Get Articulat CF](https://fonts.adobe.com/fonts/articulat-cf) · ' +
+    link('Space Mono license', 'licenses/space-mono.txt'),
   'Proposed hierarchy: Articulat CF 600 for display and section titles, 500 for labels, 400 for text. Use Space Mono for short metadata. Use --ng-font-sans and --ng-font-mono. Allow text resizing, long translations and a single column on mobile.',
-  brand.icons,brand.photos,brand.layout,brand.print,brand.contrast,
+  brand.icons,
+  brand.photos,
+  brand.layout,
+  brand.print,
+  brand.contrast,
   '## Web example · proposed',
-  ['~~~html','<link rel="stylesheet" href="'+url(tokenBase+'tokens.css')+'">','<style>','  body { font: 1rem/1.5 var(--ng-font-sans); color: var(--ng-text); background: var(--ng-surface); }','  main { padding: var(--ng-space-6); max-width: 42rem; }','  h1 { font-weight: var(--ng-weight-demi); }','  a { color: var(--ng-accent); }','  :focus-visible { outline: 3px solid var(--ng-focus); outline-offset: 3px; }','</style>','<main><h1>Workshop schedule</h1><a href="'+url('templates/')+'">Choose a template</a></main>','~~~'].join('\n'),
+  [
+    '~~~html',
+    '<link rel="stylesheet" href="' + url(tokenBase + 'tokens.css') + '">',
+    '<style>',
+    '  body { font: 1rem/1.5 var(--ng-font-sans); color: var(--ng-text); background: var(--ng-surface); }',
+    '  main { padding: var(--ng-space-6); max-width: 42rem; }',
+    '  h1 { font-weight: var(--ng-weight-demi); }',
+    '  a { color: var(--ng-accent); }',
+    '  :focus-visible { outline: 3px solid var(--ng-focus); outline-offset: 3px; }',
+    '</style>',
+    '<main><h1>Workshop schedule</h1><a href="' + url('templates/') + '">Choose a template</a></main>',
+    '~~~',
+  ].join('\n'),
   '## Template selection and export',
   'Each example is editable HTML with a built-in preview. Download the source and edit the text directly. For local output, preserve inline styles, vector bytes and rights notes. HTML print layouts are screen and review examples. Ask the supplier before treating any value as a production requirement.',
-  ...templates.map(t=>['### '+t.title+' · '+t.status+' · '+t.format,link('Editable HTML',t.file)+' · '+link('Production guide','templates/'+t.id+'/'),t.summary,t.logo,t.typography,t.spacing,t.exportGuide].join('\n\n')),
+  ...templates.map((t) =>
+    [
+      '### ' + t.title + ' · ' + t.status + ' · ' + t.format,
+      link('Editable HTML', t.file) + ' · ' + link('Production guide', 'templates/' + t.id + '/'),
+      t.summary,
+      t.logo,
+      t.typography,
+      t.spacing,
+      t.exportGuide,
+    ].join('\n\n'),
+  ),
   '## Interface references',
   brand.product,
-  list(examples,([name,id,usage])=>link(name,'storybook/?path=/story/reference-'+id+'--example')+' — '+usage),
-  '## Changes and review',list(steps,([kind,text])=>kind+' — '+text),
+  list(
+    examples,
+    ([name, id, usage]) => link(name, 'storybook/?path=/story/reference-' + id + '--example') + ' — ' + usage,
+  ),
+  '## Changes and review',
+  list(steps, ([kind, text]) => kind + ' — ' + text),
 ].join('\n\n')
-const skill=['---','name: ng-sos-design','description: Apply the NG-SOS visual identity to web pages, app screens, printed materials, slide decks and merchandise using the public versioned reference.','---','','# NG-SOS design','',instructions,'','Use '+url('design-system.md')+' as the source of truth. If offline, obtain a copy of that document and the relevant versioned assets. Never invent missing brand rules, product states, print specifications or a replacement logo.','',brand.rights].join('\n')
-for(const [file,text] of [['design-system.md',guide],['llms.txt',index],['SKILL.md',skill]])writeFileSync('public/'+file,text+'\n')
+const skill = [
+  '---',
+  'name: ng-sos-design',
+  'description: Apply the NG-SOS visual identity to web pages, app screens, printed materials, slide decks and merchandise using the public versioned reference.',
+  '---',
+  '',
+  '# NG-SOS design',
+  '',
+  instructions,
+  '',
+  'Use ' +
+    url('design-system.md') +
+    ' as the source of truth. If offline, obtain a copy of that document and the relevant versioned assets. Never invent missing brand rules, product states, print specifications or a replacement logo.',
+  '',
+  brand.rights,
+].join('\n')
+for (const [file, text] of [
+  ['design-system.md', guide],
+  ['llms.txt', index],
+  ['SKILL.md', skill],
+])
+  writeFileSync('public/' + file, text + '\n')

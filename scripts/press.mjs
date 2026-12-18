@@ -10,13 +10,52 @@ import { contact, site } from '../src/data/site.mjs'
 // Only accept self-contained vector masters. Keep the approved bytes intact.
 // Unsupported artwork goes back to the owner for a new export.
 function checkSvg(bytes) {
-  const elements = new Set(['svg', 'g', 'path', 'rect', 'circle', 'ellipse', 'polygon', 'polyline', 'line', 'title', 'desc'])
-  const attributes = new Set([
-    'xmlns', 'version', 'id', 'width', 'height', 'viewBox', 'transform', 'preserveAspectRatio',
-    'x', 'y', 'x1', 'y1', 'x2', 'y2', 'cx', 'cy', 'r', 'rx', 'ry', 'points', 'd',
-    'fill', 'fill-rule', 'clip-rule', 'stroke', 'stroke-width', 'stroke-linecap', 'stroke-linejoin',
+  const elements = new Set([
+    'svg',
+    'g',
+    'path',
+    'rect',
+    'circle',
+    'ellipse',
+    'polygon',
+    'polyline',
+    'line',
+    'title',
+    'desc',
   ])
-  const reject = () => { throw new Error('Expected a self-contained SVG master with outlined artwork') }
+  const attributes = new Set([
+    'xmlns',
+    'version',
+    'id',
+    'width',
+    'height',
+    'viewBox',
+    'transform',
+    'preserveAspectRatio',
+    'x',
+    'y',
+    'x1',
+    'y1',
+    'x2',
+    'y2',
+    'cx',
+    'cy',
+    'r',
+    'rx',
+    'ry',
+    'points',
+    'd',
+    'fill',
+    'fill-rule',
+    'clip-rule',
+    'stroke',
+    'stroke-width',
+    'stroke-linecap',
+    'stroke-linejoin',
+  ])
+  const reject = () => {
+    throw new Error('Expected a self-contained SVG master with outlined artwork')
+  }
   const parser = new SaxesParser()
   for (const event of ['doctype', 'processinginstruction', 'cdata']) parser.on(event, reject)
   parser.on('xmldecl', ({ encoding }) => {
@@ -41,7 +80,7 @@ async function makePng(svg) {
   checkSvg(svg)
   // Rasterize narrow viewBoxes at export size so small source units never blur the PNG.
   const { width } = await sharp(svg).metadata()
-  const density = Math.max(72, Math.ceil(72 * 1600 / width))
+  const density = Math.max(72, Math.ceil((72 * 1600) / width))
   const image = sharp(svg, { density }).resize({ width: 1600 }).ensureAlpha()
   const png = await image.png().toBuffer()
   const { min, max } = (await sharp(png).stats()).channels[3]
@@ -51,8 +90,13 @@ async function makePng(svg) {
 
 async function verifiedFile(directory, file, { sha256, clearance }) {
   const { status, reference, publicRedistribution, pngExport, terms } = clearance
-  if (status !== 'Approved' || publicRedistribution !== true || !reference?.trim() || !terms?.trim()
-      || (file.endsWith('.svg') && pngExport !== true)) {
+  if (
+    status !== 'Approved' ||
+    publicRedistribution !== true ||
+    !reference?.trim() ||
+    !terms?.trim() ||
+    (file.endsWith('.svg') && pngExport !== true)
+  ) {
     throw new Error(`Missing release clearance for ${file}`)
   }
   const bytes = await readFile(join(directory, file))
@@ -107,7 +151,7 @@ export async function buildPress(root = process.cwd(), siteUrl = site.href) {
 
   const source = join(root, 'assets/press')
   const entries = await readdir(source, { withFileTypes: true })
-  if (entries.some(entry => !entry.isFile())) throw new Error('Expected only regular files in assets/press')
+  if (entries.some((entry) => !entry.isFile())) throw new Error('Expected only regular files in assets/press')
   const manifest = JSON.parse(await readFile(join(source, 'manifest.json'), 'utf8'))
   const { version, manual, logos } = manifest
   if (!/^\d+\.\d+(?:\.\d+)?$/.test(version)) throw new Error('Invalid press release version')
@@ -116,7 +160,15 @@ export async function buildPress(root = process.cwd(), siteUrl = site.href) {
   const ids = new Set()
   const files = {}
   const expected = new Set(['manifest.json'])
-  const result = { version, variants, logos: [], readme: base + 'README.txt', manual: null, manualTerms: null, zip: null }
+  const result = {
+    version,
+    variants,
+    logos: [],
+    readme: base + 'README.txt',
+    manual: null,
+    manualTerms: null,
+    zip: null,
+  }
   for (const logo of logos) {
     const { id, label, usage } = logo
     if (!/^[a-z]+-on-[a-z]+$/.test(id) || ids.has(id)) throw new Error(`Invalid or duplicate variant ${id}`)

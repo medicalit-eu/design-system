@@ -8,14 +8,14 @@ import { unzipSync } from 'fflate'
 import sharp from 'sharp'
 import { buildPress } from './press.mjs'
 
-test('the published files match the current owner-approved manifest', async t => {
+test('the published files match the current owner-approved manifest', async (t) => {
   const root = await mkdtemp(join(tmpdir(), 'press-release-'))
   t.after(() => rm(root, { force: true, recursive: true }))
   await cp('assets/press', join(root, 'assets/press'), { recursive: true })
   const manifest = JSON.parse(await readFile('assets/press/manifest.json', 'utf8'))
   const release = await buildPress(root)
-  const read = file => readFile(join(root, 'public', file))
-  const digest = bytes => createHash('sha256').update(bytes).digest('hex')
+  const read = (file) => readFile(join(root, 'public', file))
+  const digest = (bytes) => createHash('sha256').update(bytes).digest('hex')
 
   if (manifest.manual.clearance) {
     const pdf = await read(release.manual)
@@ -26,8 +26,11 @@ test('the published files match the current owner-approved manifest', async t =>
     assert.equal(release.manual, null)
   }
 
-  const cleared = manifest.logos.filter(logo => logo.clearance)
-  assert.deepEqual(release.logos.map(logo => logo.id), cleared.map(logo => logo.id))
+  const cleared = manifest.logos.filter((logo) => logo.clearance)
+  assert.deepEqual(
+    release.logos.map((logo) => logo.id),
+    cleared.map((logo) => logo.id),
+  )
   if (!cleared.length) {
     assert.equal(release.zip, null)
     return

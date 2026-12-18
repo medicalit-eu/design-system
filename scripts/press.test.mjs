@@ -9,10 +9,16 @@ import sharp from 'sharp'
 import { buildPress } from './press.mjs'
 
 // Entirely synthetic. Never read or copy actual brand assets in these tests.
-const svg = '<svg xmlns="http://www.w3.org/2000/svg" width="80" height="20" viewBox="0 0 80 20"><circle cx="40" cy="10" r="7" fill="#222"/></svg>'
+const svg =
+  '<svg xmlns="http://www.w3.org/2000/svg" width="80" height="20" viewBox="0 0 80 20"><circle cx="40" cy="10" r="7" fill="#222"/></svg>'
 const pdf = '%PDF-1.6\n% synthetic bytes for pass-through verification\n%%EOF'
-const approval = { status: 'Approved', reference: 'TEST', publicRedistribution: true, terms: 'For test use only.' }
-const hash = data => createHash('sha256').update(data).digest('hex')
+const approval = {
+  status: 'Approved',
+  reference: 'TEST',
+  publicRedistribution: true,
+  terms: 'For test use only.',
+}
+const hash = (data) => createHash('sha256').update(data).digest('hex')
 
 async function setup(t) {
   const root = await mkdtemp(join(tmpdir(), 'press-test-'))
@@ -23,8 +29,10 @@ async function setup(t) {
   const manual = { sha256: hash(pdf), clearance: null }
   const manifest = { version: '2.0', logos: [logo], manual }
   return {
-    source, logo, manual,
-    read: file => readFile(join(root, 'public', file)),
+    source,
+    logo,
+    manual,
+    read: (file) => readFile(join(root, 'public', file)),
     async allowLogo(bytes = svg) {
       logo.clearance = { ...approval, pngExport: true }
       logo.sha256 = hash(bytes)
@@ -37,7 +45,7 @@ async function setup(t) {
   }
 }
 
-test('uncleared files stay out and the guide works on a project path', async t => {
+test('uncleared files stay out and the guide works on a project path', async (t) => {
   const { build, read, source } = await setup(t)
   const data = await build()
   assert.equal(data.manual, null)
@@ -50,7 +58,7 @@ test('uncleared files stay out and the guide works on a project path', async t =
   await assert.rejects(build(), /Uncleared source/)
 })
 
-test('verified vectors pass through, PNGs have transparency and ZIP contents match', async t => {
+test('verified vectors pass through, PNGs have transparency and ZIP contents match', async (t) => {
   const { allowLogo, build, read, logo, manual, source } = await setup(t)
   await allowLogo()
   const data = await build()
@@ -63,7 +71,11 @@ test('verified vectors pass through, PNGs have transparency and ZIP contents mat
   const { min, max } = (await sharp(png).stats()).channels[3]
   assert.deepEqual([min, max], [0, 255])
   const zip = unzipSync(await read(data.zip))
-  assert.deepEqual(Object.keys(zip).sort(), ['README.txt', 'ng-sos-dot-on-light.png', 'ng-sos-dot-on-light.svg'])
+  assert.deepEqual(Object.keys(zip).sort(), [
+    'README.txt',
+    'ng-sos-dot-on-light.png',
+    'ng-sos-dot-on-light.svg',
+  ])
   assert.deepEqual(Buffer.from(zip['ng-sos-dot-on-light.png']), png)
   assert.equal(Buffer.from(zip['ng-sos-dot-on-light.svg']).toString(), svg)
   assert.deepEqual(Buffer.from(zip['README.txt']), await read(data.readme))
@@ -84,9 +96,15 @@ test('verified vectors pass through, PNGs have transparency and ZIP contents mat
   await assert.rejects(read(updated.manual), /ENOENT/)
 })
 
-test('each approval condition and the exact file identity are required', async t => {
+test('each approval condition and the exact file identity are required', async (t) => {
   const { allowLogo, build, logo } = await setup(t)
-  for (const overrides of [{ status: 'Proposed' }, { publicRedistribution: false }, { pngExport: false }, { reference: '' }, { terms: '' }]) {
+  for (const overrides of [
+    { status: 'Proposed' },
+    { publicRedistribution: false },
+    { pngExport: false },
+    { reference: '' },
+    { terms: '' },
+  ]) {
     await allowLogo()
     Object.assign(logo.clearance, overrides)
     await assert.rejects(build(), /clearance/)
@@ -96,9 +114,14 @@ test('each approval condition and the exact file identity are required', async t
   await assert.rejects(build(), /SHA-256/)
 })
 
-test('rejects active content, linked graphics and nontransparent artwork', async t => {
+test('rejects active content, linked graphics and nontransparent artwork', async (t) => {
   const { allowLogo, build } = await setup(t)
-  for (const change of ['<script/>', '<image href="https://example.org/test"/>', '<g onload="test"/>', '<path fill="url(#external)"/>']) {
+  for (const change of [
+    '<script/>',
+    '<image href="https://example.org/test"/>',
+    '<g onload="test"/>',
+    '<path fill="url(#external)"/>',
+  ]) {
     await allowLogo(svg.replace('</svg>', change + '</svg>'))
     await assert.rejects(build(), /self-contained/)
   }

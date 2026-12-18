@@ -1,26 +1,82 @@
 ---
 import Layout from '../../layouts/Layout.astro'
-import {brand} from '../../data/content.mjs'
-import {to} from '../../data/site.mjs'
-import {declarations} from '../../generated/catalog.json'
+import { brand } from '../../data/content.mjs'
+import { to } from '../../data/site.mjs'
+import { declarations } from '../../generated/catalog.json'
 ---
+
 <Layout title="Layout & spacing" group="Foundations" lead={brand.layout}>
   <div class="panel">
-    <div class="inline"><h2>Spacing scale</h2><span class="tag">Proposed</span></div>
-    <div class="scale">{Object.entries(declarations).filter(([key])=>key.startsWith('--ng-space-')).map(([name,value])=>
-      <div><code>{name}</code><span>{value}</span><i style={'width:var('+name+')'}></i></div>)}</div>
+    <div class="inline">
+      <h2>Spacing scale</h2>
+      <span class="tag">Proposed</span>
+    </div>
+    <div class="scale">
+      {Object.entries(declarations)
+        .filter(([key]) => key.startsWith('--ng-space-'))
+        .map(([name, value]) => (
+          <div>
+            <code>{name}</code>
+            <span>{value}</span>
+            <i style={'width:var(' + name + ')'}></i>
+          </div>
+        ))}
+    </div>
   </div>
-  <section class="block copy"><h2>From columns to a single stack</h2>
-    <p>Group a heading with its content. Use a smaller gap within each group than between sections. In this example the two columns stack when the content area runs out of space.</p>
-    <div class="example" aria-hidden="true"><div></div><div></div></div>
-    <pre class="code" tabindex="0"><code>{'.section {\n  display: grid;\n  gap: var(--ng-space-6);\n  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));\n}'}</code></pre>
+  <section class="block copy">
+    <h2>From columns to a single stack</h2>
+    <p>
+      Group a heading with its content. Use a smaller gap within each group than between sections. In this
+      example the two columns stack when the content area runs out of space.
+    </p>
+    <div class="example" aria-hidden="true">
+      <div></div>
+      <div></div>
+    </div>
+    <pre
+      class="code"
+      tabindex="0"
+    ><code>{'.section {\n  display: grid;\n  gap: var(--ng-space-6);\n  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));\n}'}</code></pre>
   </section>
-  <section class="block"><h2>Print and email</h2><p>{brand.print}</p><p>Start from the <a href={to('templates/a4/')}>A4 letterhead</a> or the <a href={to('templates/roll-up/')}>roll-up</a> for medium-specific settings.</p></section>
+  <section class="block">
+    <h2>Print and email</h2>
+    <p>{brand.print}</p>
+    <p>
+      Start from the <a href={to('templates/a4/')}>A4 letterhead</a> or the{' '}
+      <a href={to('templates/roll-up/')}>roll-up</a> for medium-specific settings.
+    </p>
+  </section>
 </Layout>
 <style>
-.scale{display:grid;gap:14px;margin-top:24px}
-.scale>div {display:grid;grid-template-columns:minmax(105px,155px) 57px 1fr;align-items:center;font-size:13px}
-.scale i {height:17px;background:var(--ng-accent);border-radius:3px}
-.example{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,18rem),1fr));gap:var(--ng-space-6);padding:var(--ng-space-6);margin-top:22px;border-radius:14px;background:var(--ng-color-pink-light)}
-.example div {height:110px;border:1px solid var(--ng-accent);border-radius:8px;background:var(--ng-color-pink)}
+  .scale {
+    display: grid;
+    gap: 14px;
+    margin-top: 24px;
+  }
+  .scale > div {
+    display: grid;
+    grid-template-columns: minmax(105px, 155px) 57px 1fr;
+    align-items: center;
+    font-size: 13px;
+  }
+  .scale i {
+    height: 17px;
+    background: var(--ng-accent);
+    border-radius: 3px;
+  }
+  .example {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+    gap: var(--ng-space-6);
+    padding: var(--ng-space-6);
+    margin-top: 22px;
+    border-radius: 14px;
+    background: var(--ng-color-pink-light);
+  }
+  .example div {
+    height: 110px;
+    border: 1px solid var(--ng-accent);
+    border-radius: 8px;
+    background: var(--ng-color-pink);
+  }
 </style>

@@ -1,145 +1,272 @@
 ---
-import { Search, Menu, X, House, CodeXml, PenTool, SwatchBook, Type, Shapes, PanelsTopLeft, Braces, Component, Files, Newspaper, Sparkles, Clock3, GitPullRequest, ArrowUpRight, ArrowRight, BookOpen, Command } from '@lucide/astro'
+import {
+  Search,
+  Menu,
+  X,
+  House,
+  CodeXml,
+  PenTool,
+  SwatchBook,
+  Type,
+  Shapes,
+  PanelsTopLeft,
+  Braces,
+  Component,
+  Files,
+  Newspaper,
+  Sparkles,
+  Clock3,
+  GitPullRequest,
+  ArrowUpRight,
+  ArrowRight,
+  BookOpen,
+  Command,
+} from '@lucide/astro'
 import '@fontsource/space-mono/latin-400.css'
 import '../generated/tokens.css'
 import '../styles/global.css'
 import { menu } from '../data/content.mjs'
 import { to, url, version, repo } from '../data/site.mjs'
 import press from '../generated/press.json'
-const logos: { id: string, svg: string }[] = press.logos
-const primary = logos.find(logo => logo.id === 'primary-on-light')
+const logos: { id: string; svg: string }[] = press.logos
+const primary = logos.find((logo) => logo.id === 'primary-on-light')
 import { templates } from '../templates/index.mjs'
-const icons:Record<string,typeof House> = { home:House, web:CodeXml, logo:PenTool, color:SwatchBook, type:Type, icons:Shapes, layout:PanelsTopLeft, tokens:Braces, components:Component, templates:Files, press:Newspaper, agents:Sparkles, history:Clock3, contribute:GitPullRequest }
-interface Props { title:string; lead?:string; group?:string; home?:boolean; path?:string }
-const { title, lead, group, home, path }=Astro.props
-const nav=menu.flatMap(section=>section.items)
-const current = path ?? (Astro.url.pathname.replace(to(),'').replace(/^\//,''))
-const search=[...nav,...templates.map(t=>[t.title,'templates/'+t.id+'/','templates',t.summary]),['Storybook','storybook/','components','UI stories controls'],['Implementation guide','design-system.md','tokens','Markdown'],['Logo usage notes','press/','press','README']]
-const description=lead ?? 'The English guide to the NG-SOS visual identity, with design tokens, interface examples, templates and logo guidance.'
+const icons: Record<string, typeof House> = {
+  home: House,
+  web: CodeXml,
+  logo: PenTool,
+  color: SwatchBook,
+  type: Type,
+  icons: Shapes,
+  layout: PanelsTopLeft,
+  tokens: Braces,
+  components: Component,
+  templates: Files,
+  press: Newspaper,
+  agents: Sparkles,
+  history: Clock3,
+  contribute: GitPullRequest,
+}
+interface Props {
+  title: string
+  lead?: string
+  group?: string
+  home?: boolean
+  path?: string
+}
+const { title, lead, group, home, path } = Astro.props
+const nav = menu.flatMap((section) => section.items)
+const current = path ?? Astro.url.pathname.replace(to(), '').replace(/^\//, '')
+const search = [
+  ...nav,
+  ...templates.map((t) => [t.title, 'templates/' + t.id + '/', 'templates', t.summary]),
+  ['Storybook', 'storybook/', 'components', 'UI stories controls'],
+  ['Implementation guide', 'design-system.md', 'tokens', 'Markdown'],
+  ['Logo usage notes', 'press/', 'press', 'README'],
+]
+const description =
+  lead ??
+  'The English guide to the NG-SOS visual identity, with design tokens, interface examples, templates and logo guidance.'
 ---
+
 <!doctype html>
 <html lang="en">
-<head>
-  <meta charset="utf-8"/>
-  <meta name="viewport" content="width=device-width, initial-scale=1"/>
-  <title>{home ? 'NG-SOS Design System' : title+' · NG-SOS Design System'}</title>
-  <meta name="description" content={description}/>
-  <link rel="canonical" href={url(current)}/>
-  <link rel="alternate" type="text/markdown" href={to('design-system.md')} title="Implementation guide"/>
-  <link rel="icon" href="data:,"/>
-</head>
-<body>
-<a class="skip" href="#content">Skip to content</a>
-<header class="top">
-  <div class="top-inner">
-    <button class="plain mobile-toggle" aria-label="Toggle navigation" aria-controls="sidebar" aria-expanded="false"><Menu size={23}/></button>
-    <a class="brand" href={to()}>{primary ? <img src={to(primary.svg)} width="103" height="27" alt="NG-SOS"/> : <b>NG-SOS</b>}<span>Design System</span></a>
-    <div class="top-right">
-      <button class="search" aria-label="Search the guide" aria-haspopup="dialog"><Search size={18}/><span>Search…</span><kbd><Command size={12}/> K</kbd></button>
-      <a class="storybook" href={to('storybook/')}><BookOpen size={18}/>Storybook<ArrowUpRight size={15}/></a>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{home ? 'NG-SOS Design System' : title+' · NG-SOS Design System'}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={url(current)} />
+    <link rel="alternate" type="text/markdown" href={to('design-system.md')} title="Implementation guide" />
+    <link rel="icon" href="data:," />
+  </head>
+  <body>
+    <a class="skip" href="#content">
+      Skip to content
+    </a>
+    <header class="top">
+      <div class="top-inner">
+        <button
+          class="plain mobile-toggle"
+          aria-label="Toggle navigation"
+          aria-controls="sidebar"
+          aria-expanded="false"
+        >
+          <Menu size={23} />
+        </button>
+        <a class="brand" href={to()}>
+          {primary ? <img src={to(primary.svg)} width="103" height="27" alt="NG-SOS" /> : <b>NG-SOS</b>}
+          <span>Design System</span>
+        </a>
+        <div class="top-right">
+          <button class="search" aria-label="Search the guide" aria-haspopup="dialog">
+            <Search size={18} />
+            <span>Search…</span>
+            <kbd>
+              <Command size={12} /> K
+            </kbd>
+          </button>
+          <a class="storybook" href={to('storybook/')}>
+            <BookOpen size={18} />
+            Storybook
+            <ArrowUpRight size={15} />
+          </a>
+        </div>
+      </div>
+    </header>
+    <div class="shell">
+      <aside id="sidebar">
+        <nav aria-label="Guide">
+          {menu.map(({ group, items }) => (
+            <div>
+              {group && <div class="nav-group mono">{group}</div>}
+              {items.map(([label, href, key]) => {
+                const Icon = icons[key]
+                return (
+                  <a href={to(href)} aria-current={current === href ? 'page' : undefined}>
+                    <Icon size={18} stroke-width={1.75} />
+                    {label}
+                  </a>
+                )
+              })}
+            </div>
+          ))}
+          <a class="mobile-story" href={to('storybook/')}>
+            <BookOpen size={18} />
+            Storybook <ArrowUpRight size={15} />
+          </a>
+        </nav>
+      </aside>
+      <div class="shade"></div>
+      <div class="workspace">
+        <main id="content" tabindex="-1">
+          {!home && (
+            <header class="page-head">
+              <div class="crumb mono">
+                <a href={to()}>Start here</a>
+                <span>/</span>
+                {group ?? 'Resources'}
+              </div>
+              <h1>{title}</h1>
+              {lead && <p class="lead">{lead}</p>}
+            </header>
+          )}
+          <slot />
+        </main>
+        <footer>
+          <span>NG-SOS Design System · v{version}</span>
+          <a href={to('design-system.md')}>Markdown</a>
+          <a href={to('contribute/')}>Contribute</a>
+          <a href={repo}>
+            GitHub <ArrowUpRight size={15} />
+          </a>
+        </footer>
+      </div>
     </div>
-  </div>
-</header>
-<div class="shell">
-  <aside id="sidebar">
-    <nav aria-label="Guide">
-      {menu.map(({group,items})=><div>
-        {group && <div class="nav-group mono">{group}</div>}
-        {items.map(([label,href,key])=>{
-          const Icon=icons[key]
-          return <a href={to(href)} aria-current={current===href?'page':undefined}><Icon size={18} stroke-width={1.75}/>{label}</a>
+    <dialog id="find" aria-label="Search the guide">
+      <form method="dialog">
+        <Search size={20} />
+        <input autofocus type="search" aria-label="Search pages" placeholder="Search pages and resources…" />
+        <button class="plain" aria-label="Close search">
+          <X size={20} />
+        </button>
+      </form>
+      <div class="results">
+        {search.map(([label, href, key, terms]) => {
+          const Icon = icons[key]
+          return (
+            <a href={to(href)} data-terms={(label + ' ' + href + ' ' + terms).toLowerCase()}>
+              <Icon size={18} />
+              {label}
+              <ArrowRight size={16} />
+            </a>
+          )
         })}
-      </div>)}
-      <a class="mobile-story" href={to('storybook/')}><BookOpen size={18}/>Storybook <ArrowUpRight size={15}/></a>
-    </nav>
-  </aside>
-  <div class="shade"></div>
-  <div class="workspace">
-    <main id="content" tabindex="-1">
-      {!home && <header class="page-head">
-        <div class="crumb mono"><a href={to()}>Start here</a><span>/</span>{group??'Resources'}</div>
-        <h1>{title}</h1>
-        {lead && <p class="lead">{lead}</p>}
-      </header>}
-      <slot/>
-    </main>
-    <footer><span>NG-SOS Design System · v{version}</span>
-      <a href={to('design-system.md')}>Markdown</a>
-      <a href={to('contribute/')}>Contribute</a>
-      <a href={repo}>GitHub <ArrowUpRight size={15}/></a>
-    </footer>
-  </div>
-</div>
-<dialog id="find" aria-label="Search the guide">
-  <form method="dialog"><Search size={20}/><input autofocus type="search" aria-label="Search pages" placeholder="Search pages and resources…"/><button class="plain" aria-label="Close search"><X size={20}/></button></form>
-  <div class="results">
-    {search.map(([label,href,key,terms])=>{
-      const Icon=icons[key]
-      return <a href={to(href)} data-terms={(label+' '+href+' '+terms).toLowerCase()}><Icon size={18}/>{label}<ArrowRight size={16}/></a>
-    })}
-    <p hidden role="status">No matches. Try “logo”, “color” or “slides”.</p>
-  </div>
-</dialog>
-<script>
-  const dialog=document.querySelector<HTMLDialogElement>('#find')!
-  const input=dialog.querySelector('input')!
-  const results=Array.from(dialog.querySelectorAll<HTMLAnchorElement>('[data-terms]'))
-  const toggle=document.querySelector<HTMLButtonElement>('.mobile-toggle')!
-  const sidebar=document.querySelector<HTMLElement>('#sidebar')!
-  function nav(open:boolean) {
-    document.body.classList.toggle('open',open)
-    toggle.setAttribute('aria-expanded',String(open))
-    if (open) sidebar.querySelector('a')?.focus()
-  }
-  toggle.addEventListener('click',()=>nav(!document.body.classList.contains('open')))
-  document.querySelector('.shade')!.addEventListener('click',()=>nav(false))
-  document.addEventListener('focusin',event=>{
-    if(document.body.classList.contains('open') && event.target instanceof Node && !sidebar.contains(event.target)&&!toggle.contains(event.target)) nav(false)
-  })
-  function filter(){
-    const terms=input.value.toLowerCase().trim().split(/\s+/)
-    results.forEach(a=>a.hidden=!terms.every(term=>a.dataset.terms?.includes(term)))
-    dialog.querySelector('p')!.hidden=results.some(a=>!a.hidden)
-  }
-  function show(){
-    nav(false)
-    input.value=''
-    filter()
-    dialog.showModal()
-    input.focus()
-  }
-  document.querySelector('.search')!.addEventListener('click',show)
-  dialog.addEventListener('click',event=>{if(event.target===dialog)dialog.close()})
-  dialog.querySelector('form')!.addEventListener('submit',e=>{ e.preventDefault(); dialog.close() })
-  input.addEventListener('input',filter)
-  input.addEventListener('keydown',e=>{
-    if(e.key==='Enter'){e.preventDefault();results.find(a=>!a.hidden)?.click()}
-  })
-  dialog.addEventListener('keydown',e=>{
-    if(!['ArrowDown','ArrowUp'].includes(e.key))return
-    const list=results.filter(a=>!a.hidden)
-    const active=list.findIndex(a=>a===document.activeElement)
-    e.preventDefault()
-    if (e.key==='ArrowDown') (list[active+1]??input).focus()
-    else (active===-1?list.at(-1):list[active-1]??input)?.focus()
-  })
-  document.addEventListener('keydown',e=>{
-    if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){e.preventDefault();show()}
-    if(e.key==='Escape'&&document.body.classList.contains('open')){ nav(false); toggle.focus() }
-  })
-  for(const button of document.querySelectorAll<HTMLButtonElement>('button[data-copy]')) {
-    button.addEventListener('click',async()=>{
-      const label=button.querySelector('span')!
-      const initial=label.textContent
-      try {
-        await navigator.clipboard.writeText(button.dataset.copy!)
-        label.textContent='Copied'
-      } catch {
-        label.textContent='Select value to copy'
+        <p hidden role="status">
+          No matches. Try “logo”, “color” or “slides”.
+        </p>
+      </div>
+    </dialog>
+    <script>
+      const dialog = document.querySelector<HTMLDialogElement>('#find')!
+      const input = dialog.querySelector('input')!
+      const results = Array.from(dialog.querySelectorAll<HTMLAnchorElement>('[data-terms]'))
+      const toggle = document.querySelector<HTMLButtonElement>('.mobile-toggle')!
+      const sidebar = document.querySelector<HTMLElement>('#sidebar')!
+      function nav(open: boolean) {
+        document.body.classList.toggle('open', open)
+        toggle.setAttribute('aria-expanded', String(open))
+        if (open) sidebar.querySelector('a')?.focus()
       }
-      window.setTimeout(()=>label.textContent=initial,1800)
-    })
-  }
-</script>
-</body>
+      toggle.addEventListener('click', () => nav(!document.body.classList.contains('open')))
+      document.querySelector('.shade')!.addEventListener('click', () => nav(false))
+      document.addEventListener('focusin', (event) => {
+        if (
+          document.body.classList.contains('open') &&
+          event.target instanceof Node &&
+          !sidebar.contains(event.target) &&
+          !toggle.contains(event.target)
+        )
+          nav(false)
+      })
+      function filter() {
+        const terms = input.value.toLowerCase().trim().split(/\s+/)
+        results.forEach((a) => (a.hidden = !terms.every((term) => a.dataset.terms?.includes(term))))
+        dialog.querySelector('p')!.hidden = results.some((a) => !a.hidden)
+      }
+      function show() {
+        nav(false)
+        input.value = ''
+        filter()
+        dialog.showModal()
+        input.focus()
+      }
+      document.querySelector('.search')!.addEventListener('click', show)
+      dialog.addEventListener('click', (event) => {
+        if (event.target === dialog) dialog.close()
+      })
+      dialog.querySelector('form')!.addEventListener('submit', (e) => {
+        e.preventDefault()
+        dialog.close()
+      })
+      input.addEventListener('input', filter)
+      input.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+          e.preventDefault()
+          results.find((a) => !a.hidden)?.click()
+        }
+      })
+      dialog.addEventListener('keydown', (e) => {
+        if (!['ArrowDown', 'ArrowUp'].includes(e.key)) return
+        const list = results.filter((a) => !a.hidden)
+        const active = list.findIndex((a) => a === document.activeElement)
+        e.preventDefault()
+        if (e.key === 'ArrowDown') (list[active + 1] ?? input).focus()
+        else (active === -1 ? list.at(-1) : (list[active - 1] ?? input))?.focus()
+      })
+      document.addEventListener('keydown', (e) => {
+        if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+          e.preventDefault()
+          show()
+        }
+        if (e.key === 'Escape' && document.body.classList.contains('open')) {
+          nav(false)
+          toggle.focus()
+        }
+      })
+      for (const button of document.querySelectorAll<HTMLButtonElement>('button[data-copy]')) {
+        button.addEventListener('click', async () => {
+          const label = button.querySelector('span')!
+          const initial = label.textContent
+          try {
+            await navigator.clipboard.writeText(button.dataset.copy!)
+            label.textContent = 'Copied'
+          } catch {
+            label.textContent = 'Select value to copy'
+          }
+          window.setTimeout(() => (label.textContent = initial), 1800)
+        })
+      }
+    </script>
+  </body>
 </html>

@@ -8,11 +8,11 @@ import { merchandise } from '../src/templates/merchandise.mjs'
 // Only embed approved, unmodified files from the verified public release.
 await rm('public/templates/v1', { recursive: true, force: true })
 const press = JSON.parse(await readFile('src/generated/press.json', 'utf8'))
-const escapeText = text => text.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;')
+const escapeText = (text) => text.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;')
 
 async function artwork(masters) {
   for (const id of masters) {
-    const asset = press.logos.find(mark => mark.id === id)
+    const asset = press.logos.find((mark) => mark.id === id)
     if (!asset) continue
     const bytes = await readFile('public/' + asset.svg)
     return {
@@ -98,5 +98,11 @@ ${script ? `<script>\n${script}\n</script>` : ''}
   // A fragment in an iframe can scroll the parent page on first load.
   // Build its noninteractive view from the exact same source without a hash.
   const snapshot = path.replace('.html', '.preview.html')
-  await writeFile(snapshot, document.replace('<body id="preview">', '<body id="preview" class="snapshot">').replaceAll(':target', '.snapshot').replace(/<script>[\s\S]*?<\/script>/g, ''))
+  await writeFile(
+    snapshot,
+    document
+      .replace('<body id="preview">', '<body id="preview" class="snapshot">')
+      .replaceAll(':target', '.snapshot')
+      .replace(/<script>[\s\S]*?<\/script>/g, ''),
+  )
 }

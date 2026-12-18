@@ -1,27 +1,61 @@
 ---
 import Layout from '../../layouts/Layout.astro'
 import Preview from '../../components/Preview.astro'
-import {templates} from '../../templates/index.mjs'
-import {to} from '../../data/site.mjs'
-import {Download, ArrowUpRight, ArrowLeft} from '@lucide/astro'
-export function getStaticPaths(){ return templates.map(item=>({params:{id:item.id},props:{item}})) }
-const {item}=Astro.props
+import { templates } from '../../templates/index.mjs'
+import { to } from '../../data/site.mjs'
+import { Download, ArrowUpRight, ArrowLeft } from '@lucide/astro'
+export function getStaticPaths() {
+  return templates.map((item) => ({ params: { id: item.id }, props: { item } }))
+}
+const { item } = Astro.props
 ---
-<Layout title={item.title} group="Templates" lead={item.summary} path={'templates/'+item.id+'/'}>
-  <div class="inline"><span class="tag">{item.status} · v1</span><strong>{item.format}</strong></div>
-  <div class="actions">
-    <a class="action" download href={to(item.file)}><Download size={18}/> Download editable HTML</a>
-    <a class="action secondary" href={to(item.file)}>Open full preview <ArrowUpRight size={18}/></a>
+
+<Layout title={item.title} group="Templates" lead={item.summary} path={'templates/' + item.id + '/'}>
+  <div class="inline">
+    <span class="tag">{item.status} · v1</span>
+    <strong>{item.format}</strong>
   </div>
-  <Preview item={item} large/>
+  <div class="actions">
+    <a class="action" download href={to(item.file)}>
+      <Download size={18} /> Download editable HTML
+    </a>
+    <a class="action secondary" href={to(item.file)}>
+      Open full preview <ArrowUpRight size={18} />
+    </a>
+  </div>
+  <Preview item={item} large />
   <section class="block">
     <h2>Adapt this example</h2>
-    <p>Open the downloaded file in a text editor, replace the fictional copy and view it in a browser. Keep the approved artwork intact. The CSS variables are included in the file.</p>
+    <p>
+      Open the downloaded file in a text editor, replace the fictional copy and view it in a browser. Keep the
+      approved artwork intact. The CSS variables are included in the file.
+    </p>
     <dl class="entries">
-      {[['Logo',item.logo],['Typography',item.typography],['Spacing',item.spacing],['Export',item.exportGuide]].map(([label,text])=>
-        <div class="entry"><dt>{label}</dt><dd>{text}</dd></div>)}
+      {[
+        ['Logo', item.logo],
+        ['Typography', item.typography],
+        ['Spacing', item.spacing],
+        ['Export', item.exportGuide],
+      ].map(([label, text]) => (
+        <div class="entry">
+          <dt>{label}</dt>
+          <dd>{text}</dd>
+        </div>
+      ))}
     </dl>
-    <div class="actions"><a class="text-link" href={to('templates/')}><ArrowLeft size={17}/> All templates</a></div>
+    <div class="actions">
+      <a class="text-link" href={to('templates/')}>
+        <ArrowLeft size={17} /> All templates
+      </a>
+    </div>
   </section>
 </Layout>
-<style>.actions{margin-bottom:26px}dt{font-weight:600;font-size:18px}</style>
+<style>
+  .actions {
+    margin-bottom: 26px;
+  }
+  dt {
+    font-weight: 600;
+    font-size: 18px;
+  }
+</style>

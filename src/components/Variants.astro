@@ -1,35 +1,107 @@
 ---
-import {Download} from '@lucide/astro'
+import { Download } from '@lucide/astro'
 import press from '../generated/press.json'
-import {to} from '../data/site.mjs'
-interface Master {id:string;svg:string;png:string;terms:string}
-const masters:Master[]=press.logos
+import { to } from '../data/site.mjs'
+interface Master {
+  id: string
+  svg: string
+  png: string
+  terms: string
+}
+const masters: Master[] = press.logos
 ---
+
 <div class="variants">
- {press.variants.map(({id,label,usage})=>{
-   const master=masters.find(item=>item.id===id)
-   return <article>
-     <div class:list={['art',id]}>
-       {master ? <img alt={label+' NG-SOS logo'} src={to(master.svg)}/> : <span class="mono">Artwork pending</span>}
-     </div>
-     <h3>{label}</h3>
-     <p>{usage}</p>
-     {master && <div class="actions">
-       <a download class="action secondary" aria-label={'Download '+label+' SVG'} href={to(master.svg)}><Download size={16}/> SVG</a>
-       <a download class="action secondary" aria-label={'Download '+label+' PNG'} href={to(master.png)}><Download size={16}/> PNG</a>
-     </div>}
-   </article>
- })}
+  {press.variants.map(({ id, label, usage }) => {
+    const master = masters.find((item) => item.id === id)
+    return (
+      <article>
+        <div class:list={['art', id]}>
+          {master ? (
+            <img alt={label + ' NG-SOS logo'} src={to(master.svg)} />
+          ) : (
+            <span class="mono">Artwork pending</span>
+          )}
+        </div>
+        <h3>{label}</h3>
+        <p>{usage}</p>
+        {master && (
+          <div class="actions">
+            <a
+              download
+              class="action secondary"
+              aria-label={'Download ' + label + ' SVG'}
+              href={to(master.svg)}
+            >
+              <Download size={16} /> SVG
+            </a>
+            <a
+              download
+              class="action secondary"
+              aria-label={'Download ' + label + ' PNG'}
+              href={to(master.png)}
+            >
+              <Download size={16} /> PNG
+            </a>
+          </div>
+        )}
+      </article>
+    )
+  })}
 </div>
 <style>
-.variants {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:25px}
-.art {background:var(--ng-surface);border:1px solid var(--line);border-radius:14px;aspect-ratio:1.75;display:grid;place-items:center}
-.art.white-on-dark {background:var(--ng-text);color:var(--ng-surface);border-color:transparent}
-.art img {width:65%;height:auto;max-height:56%}
-article {display:flex;flex-direction:column}
-article h3 {margin-top:19px;font-size:19px}
-article p {margin:8px 0 18px;font-size:15px;color:var(--muted)}
-article .actions {margin-top:auto;gap:8px}
-.action {padding:10px 14px}
-@media(max-width:1050px) and (min-width:901px),(max-width:740px){.variants{grid-template-columns:1fr;gap:28px}.art{max-width:420px;aspect-ratio:2.4}}
+  .variants {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+    margin-top: 25px;
+  }
+  .art {
+    background: var(--ng-surface);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    aspect-ratio: 1.75;
+    display: grid;
+    place-items: center;
+  }
+  .art.white-on-dark {
+    background: var(--ng-text);
+    color: var(--ng-surface);
+    border-color: transparent;
+  }
+  .art img {
+    width: 65%;
+    height: auto;
+    max-height: 56%;
+  }
+  article {
+    display: flex;
+    flex-direction: column;
+  }
+  article h3 {
+    margin-top: 19px;
+    font-size: 19px;
+  }
+  article p {
+    margin: 8px 0 18px;
+    font-size: 15px;
+    color: var(--muted);
+  }
+  article .actions {
+    margin-top: auto;
+    gap: 8px;
+  }
+  .action {
+    padding: 10px 14px;
+  }
+  @media (max-width: 1050px) and (min-width: 901px), (max-width: 740px) {
+    .variants {
+      grid-template-columns: 1fr;
+      gap: 28px;
+    }
+    .art {
+      max-width: 420px;
+      aspect-ratio: 2.4;
+    }
+  }
 </style>

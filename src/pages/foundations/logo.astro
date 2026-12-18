@@ -2,43 +2,110 @@
 import Layout from '../../layouts/Layout.astro'
 import Variants from '../../components/Variants.astro'
 import Manual from '../../components/Manual.astro'
-import {brand} from '../../data/content.mjs'
-import {to} from '../../data/site.mjs'
+import { brand } from '../../data/content.mjs'
+import { to } from '../../data/site.mjs'
 import press from '../../generated/press.json'
-const logos:{id:string,svg:string}[]=press.logos
-const primary=logos.find(logo=>logo.id==='primary-on-light')
+const logos: { id: string; svg: string }[] = press.logos
+const primary = logos.find((logo) => logo.id === 'primary-on-light')
 ---
+
 <Layout group="Foundations" title="Logo" lead={brand.logo}>
-  <h2>Logo variants</h2><Variants/>
-  <p class="small">Manual pp. 3–4. See the <a href={to('press/')}>press kit</a> for release terms and editorial downloads.</p>
+  <h2>Logo variants</h2>
+  <Variants />
+  <p class="small">
+    Manual pp. 3–4. See the <a href={to('press/')}>press kit</a> for release terms and editorial downloads.
+  </p>
   <section class="block">
     <h2>Protective space</h2>
     <p>{brand.clear}</p>
     <figure>
       <div class="zone">
-        <div class="lockup">{primary?<img alt="NG-SOS" src={to(primary.svg)}/>:<span>Logo area</span>}</div>
-        <span class="north">N height</span><span class="south">N height</span><span class="west">N width</span><span class="east">N width</span>
+        <div class="lockup">
+          {primary ? <img alt="NG-SOS" src={to(primary.svg)} /> : <span>Logo area</span>}
+        </div>
+        <span class="north">N height</span>
+        <span class="south">N height</span>
+        <span class="west">N width</span>
+        <span class="east">N width</span>
       </div>
     </figure>
-    <p class="small">Schematic view of the four margins, manual p. 6. Measure the actual artwork for production.</p>
+    <p class="small">
+      Schematic view of the four margins, manual p. 6. Measure the actual artwork for production.
+    </p>
   </section>
   <section class="block">
-    <h2>Minimum size</h2><p>{brand.minimum}</p>
+    <h2>Minimum size</h2>
+    <p>{brand.minimum}</p>
   </section>
   <section class="block copy">
     <h2>Correct and incorrect use</h2>
     <div class="two">
-      <div class="panel"><h3>Keep the original</h3><ul><li>Use one intact, approved file.</li><li>Choose a solid background shown in the manual.</li><li>Maintain the aspect ratio and clear space on every side.</li></ul></div>
-      <div class="panel"><h3>Avoid these changes</h3><ul>{brand.avoid.map(item=><li>{item}</li>)}</ul></div>
+      <div class="panel">
+        <h3>Keep the original</h3>
+        <ul>
+          <li>Use one intact, approved file.</li>
+          <li>Choose a solid background shown in the manual.</li>
+          <li>Maintain the aspect ratio and clear space on every side.</li>
+        </ul>
+      </div>
+      <div class="panel">
+        <h3>Avoid these changes</h3>
+        <ul>
+          {brand.avoid.map((item) => (
+            <li>{item}</li>
+          ))}
+        </ul>
+      </div>
     </div>
-    <p class="notice">The manual illustrates red on dark as an exception. Prefer the white version there for clearer contrast. For a linked logo, use “NG-SOS” as the accessible name. Use empty alt text if nearby text already names the brand.</p>
+    <p class="notice">
+      The manual illustrates red on dark as an exception. Prefer the white version there for clearer contrast.
+      For a linked logo, use “NG-SOS” as the accessible name. Use empty alt text if nearby text already names
+      the brand.
+    </p>
   </section>
-  <Manual/>
+  <Manual />
 </Layout>
 <style>
-  figure{margin:24px 0 10px;padding:clamp(12px,4vw,48px);border:1px solid var(--line);border-radius:16px}
-  .zone{display:grid;grid-template-columns:17% 66% 17%;grid-template-rows:1fr 2fr 1fr;max-width:630px;margin:auto;text-align:center;align-items:center;background:var(--ng-color-pink-light);color:var(--ng-color-maroon);font:clamp(10px,1vw,13px) var(--ng-font-mono)}
-  .lockup{grid-area:2/2;outline:1px dashed var(--ng-accent);background:var(--ng-surface);aspect-ratio:3.85;display:grid;place-items:center}
-  .lockup img{width:100%;height:auto}
-  .north{grid-area:1/2}.south{grid-area:3/2}.west{grid-area:2/1}.east{grid-area:2/3}
+  figure {
+    margin: 24px 0 10px;
+    padding: clamp(12px, 4vw, 48px);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+  }
+  .zone {
+    display: grid;
+    grid-template-columns: 17% 66% 17%;
+    grid-template-rows: 1fr 2fr 1fr;
+    max-width: 630px;
+    margin: auto;
+    text-align: center;
+    align-items: center;
+    background: var(--ng-color-pink-light);
+    color: var(--ng-color-maroon);
+    font: clamp(10px, 1vw, 13px) var(--ng-font-mono);
+  }
+  .lockup {
+    grid-area: 2/2;
+    outline: 1px dashed var(--ng-accent);
+    background: var(--ng-surface);
+    aspect-ratio: 3.85;
+    display: grid;
+    place-items: center;
+  }
+  .lockup img {
+    width: 100%;
+    height: auto;
+  }
+  .north {
+    grid-area: 1/2;
+  }
+  .south {
+    grid-area: 3/2;
+  }
+  .west {
+    grid-area: 2/1;
+  }
+  .east {
+    grid-area: 2/3;
+  }
 </style>

@@ -1,42 +1,131 @@
 ---
 import Layout from '../../layouts/Layout.astro'
-import {brand} from '../../data/content.mjs'
-import {to} from '../../data/site.mjs'
+import { brand } from '../../data/content.mjs'
+import { to } from '../../data/site.mjs'
 ---
+
 <Layout title="Typography" group="Foundations" lead={brand.type}>
   <div class="panel faces">
     <strong>Articulat CF</strong>
-    <div class="inline"><span>Regular 400</span><span>Medium 500</span><span>Demi Bold 600</span></div>
-    <p>ABCDEFGHIJKLMNOPQRSTUVWXYZ<br/>abcdefghijklmnopqrstuvwxyz<br/>ÁČĎÉĚÍŇŘŠŤÚŮÝŽ · 0123456789</p>
-  </div>
-  <div class="panel faces space"><strong>Space Mono</strong><p>Workshop 04 / 10:30 – 11:15</p></div>
-  <p class="small">Manual p. 12. The sans-serif specimen uses the proposed fallback on systems without Articulat CF installed.</p>
-  <section class="block">
-    <div class="inline"><h2>Type hierarchy</h2><span class="tag">Proposed</span></div>
-    <div class="entries">
-      <div class="entry"><p>Display · 48 / 52</p><div class="display">Design for clarity</div></div>
-      <div class="entry"><p>Section · 28 / 34</p><div class="section">Event schedule</div></div>
-      <div class="entry"><p>Body · 16 / 24</p><div>Choose the workshop you want to attend.</div></div>
-      <div class="entry"><p>Label · 14 / 20</p><div class="label">Room number</div></div>
-      <div class="entry"><p>Metadata · 12 / 18</p><div class="mono">Day 01 / Room 04</div></div>
+    <div class="inline">
+      <span>Regular 400</span>
+      <span>Medium 500</span>
+      <span>Demi Bold 600</span>
     </div>
-    <p>Values are screen examples in pixels, shown as size and line height. Use relative units, allow zoom and check long headings at narrow widths. Start with Demi Bold for headings, Medium for labels and Regular for paragraphs.</p>
+    <p>
+      ABCDEFGHIJKLMNOPQRSTUVWXYZ
+      <br />
+      abcdefghijklmnopqrstuvwxyz
+      <br />
+      ÁČĎÉĚÍŇŘŠŤÚŮÝŽ · 0123456789
+    </p>
+  </div>
+  <div class="panel faces space">
+    <strong>Space Mono</strong>
+    <p>Workshop 04 / 10:30 – 11:15</p>
+  </div>
+  <p class="small">
+    Manual p. 12. The sans-serif specimen uses the proposed fallback on systems without Articulat CF
+    installed.
+  </p>
+  <section class="block">
+    <div class="inline">
+      <h2>Type hierarchy</h2>
+      <span class="tag">Proposed</span>
+    </div>
+    <div class="entries">
+      <div class="entry">
+        <p>Display · 48 / 52</p>
+        <div class="display">Design for clarity</div>
+      </div>
+      <div class="entry">
+        <p>Section · 28 / 34</p>
+        <div class="section">Event schedule</div>
+      </div>
+      <div class="entry">
+        <p>Body · 16 / 24</p>
+        <div>Choose the workshop you want to attend.</div>
+      </div>
+      <div class="entry">
+        <p>Label · 14 / 20</p>
+        <div class="label">Room number</div>
+      </div>
+      <div class="entry">
+        <p>Metadata · 12 / 18</p>
+        <div class="mono">Day 01 / Room 04</div>
+      </div>
+    </div>
+    <p>
+      Values are screen examples in pixels, shown as size and line height. Use relative units, allow zoom and
+      check long headings at narrow widths. Start with Demi Bold for headings, Medium for labels and Regular
+      for paragraphs.
+    </p>
   </section>
-  <section class="block copy"><h2>Acquire the fonts</h2>
+  <section class="block copy">
+    <h2>Acquire the fonts</h2>
     <p>{brand.license}</p>
-    <p><a href="https://fonts.adobe.com/fonts/articulat-cf">Articulat CF on Adobe Fonts</a> · <a href="https://fonts.google.com/specimen/Space+Mono">Space Mono on Google Fonts</a> · <a href={to('licenses/space-mono.txt')}>Font license</a></p>
+    <p>
+      <a href="https://fonts.adobe.com/fonts/articulat-cf">Articulat CF on Adobe Fonts</a> ·{' '}
+      <a href="https://fonts.google.com/specimen/Space+Mono">Space Mono on Google Fonts</a> ·{' '}
+      <a href={to('licenses/space-mono.txt')}>Font license</a>
+    </p>
   </section>
 </Layout>
 <style>
-.faces {padding:clamp(20px,4vw,48px);margin-bottom:16px;overflow-wrap:anywhere}
-.faces strong {font-weight:400;font-size:clamp(36px,6vw,88px);line-height:1.15;letter-spacing:-.04em}
-.faces .inline {border-block:1px solid var(--line);margin:26px 0;padding:16px 0;justify-content:start;gap:12px 32px}
-.faces span:nth-child(2),.label{font-weight:500}.faces span:last-child{font-weight:600}
-.faces p {font-size:clamp(15px,2.4vw,34px);line-height:1.35;letter-spacing:.01em}
-.space {font-family:var(--ng-font-mono);background:var(--ng-surface-subtle);text-transform:uppercase}
-.space strong {font-size:clamp(24px,3vw,44px)}
-.space p {font-size:clamp(14px,1.3vw,20px)}
-.display {font-size:3rem;line-height:3.25rem;font-weight:600;letter-spacing:-.035em}
-.section {font-size:1.75rem;line-height:2.125rem;font-weight:600}
-.label {font-size:.875rem;line-height:1.25rem}
+  .faces {
+    padding: clamp(20px, 4vw, 48px);
+    margin-bottom: 16px;
+    overflow-wrap: anywhere;
+  }
+  .faces strong {
+    font-weight: 400;
+    font-size: clamp(36px, 6vw, 88px);
+    line-height: 1.15;
+    letter-spacing: -0.04em;
+  }
+  .faces .inline {
+    border-block: 1px solid var(--line);
+    margin: 26px 0;
+    padding: 16px 0;
+    justify-content: start;
+    gap: 12px 32px;
+  }
+  .faces span:nth-child(2),
+  .label {
+    font-weight: 500;
+  }
+  .faces span:last-child {
+    font-weight: 600;
+  }
+  .faces p {
+    font-size: clamp(15px, 2.4vw, 34px);
+    line-height: 1.35;
+    letter-spacing: 0.01em;
+  }
+  .space {
+    font-family: var(--ng-font-mono);
+    background: var(--ng-surface-subtle);
+    text-transform: uppercase;
+  }
+  .space strong {
+    font-size: clamp(24px, 3vw, 44px);
+  }
+  .space p {
+    font-size: clamp(14px, 1.3vw, 20px);
+  }
+  .display {
+    font-size: 3rem;
+    line-height: 3.25rem;
+    font-weight: 600;
+    letter-spacing: -0.035em;
+  }
+  .section {
+    font-size: 1.75rem;
+    line-height: 2.125rem;
+    font-weight: 600;
+  }
+  .label {
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+  }
 </style>

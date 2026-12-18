@@ -1,14 +1,47 @@
 ---
-import {to} from '../data/site.mjs'
-interface Props { item:{width:number;height:number;title:string;file:string;aspect:string};large?:boolean }
-const {item,large}=Astro.props
+import { to } from '../data/site.mjs'
+interface Props {
+  item: { width: number; height: number; title: string; file: string; aspect: string }
+  large?: boolean
+}
+const { item, large } = Astro.props
 ---
-<div class:list={['stage',{large}]}>
-  <iframe src={to(item.file.replace('.html','.preview.html'))} title={item.title+' sample'} loading={large?'eager':'lazy'} inert tabindex="-1" aria-hidden="true" style={'--proportion:'+item.width/item.height+';aspect-ratio:'+item.aspect}></iframe>
+
+<div class:list={['stage', { large }]}>
+  <iframe
+    src={to(item.file.replace('.html', '.preview.html'))}
+    title={item.title + ' sample'}
+    loading={large ? 'eager' : 'lazy'}
+    inert
+    tabindex="-1"
+    aria-hidden="true"
+    style={'--proportion:' + item.width / item.height + ';aspect-ratio:' + item.aspect}
+  ></iframe>
 </div>
 <style>
-.stage {display:grid;place-items:center;overflow:hidden;padding:22px;background:var(--ng-surface-subtle);border:1px solid var(--line);border-radius:16px;height:clamp(235px,22vw,330px)}
-iframe {border:0;display:block;width:min(100%,calc((clamp(235px,22vw,330px) - 48px) * var(--proportion)));pointer-events:none;box-shadow:0 6px 24px #21252916;max-height:100%}
-.stage.large {height:auto;padding:clamp(16px,4vw,48px)}
-.large iframe {width:min(100%,calc(680px * var(--proportion)))}
+  .stage {
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    padding: 22px;
+    background: var(--ng-surface-subtle);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    height: clamp(235px, 22vw, 330px);
+  }
+  iframe {
+    border: 0;
+    display: block;
+    width: min(100%, calc((clamp(235px, 22vw, 330px) - 48px) * var(--proportion)));
+    pointer-events: none;
+    box-shadow: 0 6px 24px #21252916;
+    max-height: 100%;
+  }
+  .stage.large {
+    height: auto;
+    padding: clamp(16px, 4vw, 48px);
+  }
+  .large iframe {
+    width: min(100%, calc(680px * var(--proportion)));
+  }
 </style>

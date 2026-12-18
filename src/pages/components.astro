@@ -1,30 +1,68 @@
 ---
 import Layout from '../layouts/Layout.astro'
-import {to} from '../data/site.mjs'
-import {brand,examples} from '../data/content.mjs'
-import {Patterns} from '../product'
+import { to } from '../data/site.mjs'
+import { brand, examples } from '../data/content.mjs'
+import { Patterns } from '../product'
 import '../product/controls.css'
-import {ArrowUpRight} from '@lucide/astro'
+import { ArrowUpRight } from '@lucide/astro'
 ---
-<Layout title="Components" lead="Explore proposed React controls in a working document library. Each Storybook example includes usage guidance, keyboard behavior and sample code.">
+
+<Layout
+  title="Components"
+  lead="Explore proposed React controls in a working document library. Each Storybook example includes usage guidance, keyboard behavior and sample code."
+>
   <div class="actions">
-    <a class="action" href={to('storybook/')}>Open Storybook <ArrowUpRight size={17}/></a><span class="tag">Proposed</span>
+    <a class="action" href={to('storybook/')}>
+      Open Storybook <ArrowUpRight size={17} />
+    </a>
+    <span class="tag">Proposed</span>
   </div>
   <p class="notice">{brand.product}</p>
   <section class="block">
     <h2>Search and rename</h2>
-    <p>Filter the drafts, select Rename and press Enter to save. Tab through the row actions. On small screens the table scrolls horizontally. Reload to reset the sample.</p>
-    <div class="demo"><Patterns client:load /></div>
+    <p>
+      Filter the drafts, select Rename and press Enter to save. Tab through the row actions. On small screens
+      the table scrolls horizontally. Reload to reset the sample.
+    </p>
+    <div class="demo">
+      <Patterns client:load />
+    </div>
   </section>
   <section class="block">
     <h2>Component stories</h2>
     <div class="entries">
-      {examples.map(([label,id,usage])=><div class="entry">
-        <h3><a href={to('storybook/?path=/story/reference-'+id+'--example')}>{label} <ArrowUpRight size={17}/></a></h3>
-        <p>{usage}</p>
-      </div>)}
+      {examples.map(([label, id, usage]) => (
+        <div class="entry">
+          <h3>
+            <a href={to('storybook/?path=/story/reference-' + id + '--example')}>
+              {label} <ArrowUpRight size={17} />
+            </a>
+          </h3>
+          <p>{usage}</p>
+        </div>
+      ))}
     </div>
   </section>
-  <section class="block"><h2>Adoption checklist</h2><p>{brand.contrast}</p><p>Confirm focus order, error recovery, screen reader announcements and narrow layouts with real users. Preserve product-specific status labels and tenant settings during migration. These controls are independent of deployed product code.</p></section>
+  <section class="block">
+    <h2>Adoption checklist</h2>
+    <p>{brand.contrast}</p>
+    <p>
+      Confirm focus order, error recovery, screen reader announcements and narrow layouts with real users.
+      Preserve product-specific status labels and tenant settings during migration. These controls are
+      independent of deployed product code.
+    </p>
+  </section>
 </Layout>
-<style>.demo{margin-top:24px;padding:clamp(12px,2vw,24px);border:1px solid var(--line);border-radius:16px}.entry a{display:inline-flex;gap:5px;align-items:center}</style>
+<style>
+  .demo {
+    margin-top: 24px;
+    padding: clamp(12px, 2vw, 24px);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+  }
+  .entry a {
+    display: inline-flex;
+    gap: 5px;
+    align-items: center;
+  }
+</style>

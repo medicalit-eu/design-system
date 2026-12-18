@@ -1,9 +1,14 @@
 ---
-import {Download} from '@lucide/astro'
-import {version} from '../generated/catalog.json'
-import {to} from '../data/site.mjs'
+import { Download } from '@lucide/astro'
+import { version } from '../generated/catalog.json'
+import { to } from '../data/site.mjs'
 ---
+
 <div class="actions">
-  <a class="action" download href={to('tokens/v'+version+'/ng-sos.tokens.json')}><Download size={18}/> DTCG JSON</a>
-  <a class="action secondary" download href={to('tokens/v'+version+'/tokens.css')}><Download size={18}/> CSS variables</a>
+  <a class="action" download href={to('tokens/v' + version + '/ng-sos.tokens.json')}>
+    <Download size={18} /> DTCG JSON
+  </a>
+  <a class="action secondary" download href={to('tokens/v' + version + '/tokens.css')}>
+    <Download size={18} /> CSS variables
+  </a>
 </div>

@@ -1,59 +1,166 @@
 ---
-import {Copy, ArrowRight} from '@lucide/astro'
+import { Copy, ArrowRight } from '@lucide/astro'
 import Layout from '../../layouts/Layout.astro'
-import {brand} from '../../data/content.mjs'
-import {contrast} from '../../data/contrast.mjs'
-import {to} from '../../data/site.mjs'
-import {colors} from '../../generated/catalog.json'
-const white = colors.find(c=>c.id==='white')!
+import { brand } from '../../data/content.mjs'
+import { contrast } from '../../data/contrast.mjs'
+import { to } from '../../data/site.mjs'
+import { colors } from '../../generated/catalog.json'
+const white = colors.find((c) => c.id === 'white')!
 ---
-<Layout group="Foundations" title="Color" lead="Use the five brand colors for identity and the supporting palette for text and surfaces. Select a HEX value to copy it.">
- {['Brand palette','Text and backgrounds'].map((title,i)=><section class="block">
-   <div class="inline"><h2>{title}</h2><span class="small">Manual p. {9+i}</span></div>
-   <div class="swatches">
-     {colors.filter(c=>c.page===9+i).map(c=><article>
-       <div style={'background:var(--ng-color-'+c.id+')'}></div>
-       <h3>{c.name}</h3>
-       <button class="plain" data-copy={c.hex} aria-label={'Copy '+c.name+' '+c.hex}><span aria-live="polite">{c.hex}</span><Copy size={14}/></button>
-       <p>RGB {c.rgb.join(' ')}</p>
-       <p>CMYK {c.cmyk.join(' ')}</p>
-     </article>)}
-   </div>
- </section>)}
- <div class="notice copy"><p>HEX and CMYK percentages come directly from the manual. RGB values are derived from HEX. White is {white.hex} on screen and zero ink in the manual. No output profile or spot color is specified. Confirm the conversion and proof with the printer.</p></div>
- <section class="block">
-   <h2>Gradient</h2>
-   <p>{brand.gradient}</p>
-   <div class="gradient"></div>
-   <h3 class="example">A gradient headline</h3>
-   <p class="small">Proposed CSS treatment based on pp. 11 and 13 · <code>background: var(--ng-gradient)</code></p>
- </section>
- <section class="block">
-   <h2>Contrast on White</h2>
-   <p>{brand.contrast}</p>
-   <div class="table-scroll">
-     <table class="guide"><thead><tr><th>Foreground</th><th>Ratio</th><th>WCAG AA</th></tr></thead>
-       <tbody>{colors.slice(0,-1).map(c=>{
-         const ratio=contrast(c,white)
-         return <tr><td><i style={'background:'+c.hex}></i>{c.name}</td><td>{ratio.toFixed(2)}:1</td><td>{ratio>=4.5?'Normal text':ratio>=3?'Large text only':'Decorative only'}</td></tr>
-       })}</tbody>
-     </table>
-   </div>
-   <div class="actions"><a class="text-link" href={to('tokens/')}>Explore semantic roles <ArrowRight size={17}/></a><a class="link small" href="https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html">WCAG contrast criteria</a></div>
- </section>
+
+<Layout
+  group="Foundations"
+  title="Color"
+  lead="Use the five brand colors for identity and the supporting palette for text and surfaces. Select a HEX value to copy it."
+>
+  {['Brand palette', 'Text and backgrounds'].map((title, i) => (
+    <section class="block">
+      <div class="inline">
+        <h2>{title}</h2>
+        <span class="small">Manual p. {9 + i}</span>
+      </div>
+      <div class="swatches">
+        {colors
+          .filter((c) => c.page === 9 + i)
+          .map((c) => (
+            <article>
+              <div style={'background:var(--ng-color-' + c.id + ')'}></div>
+              <h3>{c.name}</h3>
+              <button class="plain" data-copy={c.hex} aria-label={'Copy ' + c.name + ' ' + c.hex}>
+                <span aria-live="polite">{c.hex}</span>
+                <Copy size={14} />
+              </button>
+              <p>RGB {c.rgb.join(' ')}</p>
+              <p>CMYK {c.cmyk.join(' ')}</p>
+            </article>
+          ))}
+      </div>
+    </section>
+  ))}
+  <div class="notice copy">
+    <p>
+      HEX and CMYK percentages come directly from the manual. RGB values are derived from HEX. White is{' '}
+      {white.hex} on screen and zero ink in the manual. No output profile or spot color is specified. Confirm
+      the conversion and proof with the printer.
+    </p>
+  </div>
+  <section class="block">
+    <h2>Gradient</h2>
+    <p>{brand.gradient}</p>
+    <div class="gradient"></div>
+    <h3 class="example">A gradient headline</h3>
+    <p class="small">
+      Proposed CSS treatment based on pp. 11 and 13 · <code>background: var(--ng-gradient)</code>
+    </p>
+  </section>
+  <section class="block">
+    <h2>Contrast on White</h2>
+    <p>{brand.contrast}</p>
+    <div class="table-scroll">
+      <table class="guide">
+        <thead>
+          <tr>
+            <th>Foreground</th>
+            <th>Ratio</th>
+            <th>WCAG AA</th>
+          </tr>
+        </thead>
+        <tbody>
+          {colors.slice(0, -1).map((c) => {
+            const ratio = contrast(c, white)
+            return (
+              <tr>
+                <td>
+                  <i style={'background:' + c.hex}></i>
+                  {c.name}
+                </td>
+                <td>{ratio.toFixed(2)}:1</td>
+                <td>{ratio >= 4.5 ? 'Normal text' : ratio >= 3 ? 'Large text only' : 'Decorative only'}</td>
+              </tr>
+            )
+          })}
+        </tbody>
+      </table>
+    </div>
+    <div class="actions">
+      <a class="text-link" href={to('tokens/')}>
+        Explore semantic roles <ArrowRight size={17} />
+      </a>
+      <a class="link small" href="https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html">
+        WCAG contrast criteria
+      </a>
+    </div>
+  </section>
 </Layout>
 <style>
-.swatches {display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:22px 12px;margin-top:22px}
-article>div {height:clamp(110px,13vw,180px);border-radius:12px;box-shadow:inset 0 0 0 1px #0000000c}
-article h3 {margin:14px 0 2px;font-size:17px}
-article button,article p {font:12px/1.8 var(--ng-font-mono);gap:10px;justify-content:start}
-article button {font-size:14px;min-height:32px}
-article p {color:var(--quiet);letter-spacing:-.03em}
-article button:hover {color:var(--ng-accent)}
-.gradient {height:134px;margin:26px 0;border-radius:16px;background:var(--ng-gradient)}
-.example {font-size:clamp(28px,4vw,58px);margin-bottom:10px;width:fit-content;color:var(--ng-color-maroon)}
-@media(forced-colors:none){.example {background:var(--ng-gradient);background-clip:text;color:transparent}}
-i {display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-2px;margin-right:10px}
-.table-scroll {margin-top:14px}
-@media(max-width:400px){.swatches{grid-template-columns:repeat(2,minmax(0,1fr))}article p{font-size:11px}}
+  .swatches {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
+    gap: 22px 12px;
+    margin-top: 22px;
+  }
+  article > div {
+    height: clamp(110px, 13vw, 180px);
+    border-radius: 12px;
+    box-shadow: inset 0 0 0 1px #0000000c;
+  }
+  article h3 {
+    margin: 14px 0 2px;
+    font-size: 17px;
+  }
+  article button,
+  article p {
+    font: 12px/1.8 var(--ng-font-mono);
+    gap: 10px;
+    justify-content: start;
+  }
+  article button {
+    font-size: 14px;
+    min-height: 32px;
+  }
+  article p {
+    color: var(--quiet);
+    letter-spacing: -0.03em;
+  }
+  article button:hover {
+    color: var(--ng-accent);
+  }
+  .gradient {
+    height: 134px;
+    margin: 26px 0;
+    border-radius: 16px;
+    background: var(--ng-gradient);
+  }
+  .example {
+    font-size: clamp(28px, 4vw, 58px);
+    margin-bottom: 10px;
+    width: fit-content;
+    color: var(--ng-color-maroon);
+  }
+  @media (forced-colors: none) {
+    .example {
+      background: var(--ng-gradient);
+      background-clip: text;
+      color: transparent;
+    }
+  }
+  i {
+    display: inline-block;
+    width: 14px;
+    height: 14px;
+    border-radius: 4px;
+    vertical-align: -2px;
+    margin-right: 10px;
+  }
+  .table-scroll {
+    margin-top: 14px;
+  }
+  @media (max-width: 400px) {
+    .swatches {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    article p {
+      font-size: 11px;
+    }
+  }
 </style>

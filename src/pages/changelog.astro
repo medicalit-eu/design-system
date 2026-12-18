@@ -1,0 +1,30 @@
+---
+import Layout from '../layouts/Layout.astro'
+import Manual from '../components/Manual.astro'
+import {to,version} from '../data/site.mjs'
+import press from '../generated/press.json'
+import catalog from '../generated/catalog.json'
+---
+<Layout group="About" title="Changelog" lead="Track the guide, the identity manual and downloadable files separately. Each release states what is ready to use and what still needs review.">
+ <section class="block copy">
+  <h2>Guide v{version} · 18 December 2026</h2>
+  <ul>
+    <li>Added English <a href={to('foundations/logo/')}>logo rules</a>, color references, type guidance, imagery and layout examples.</li>
+    <li>Published <a href={to('tokens/')}>tokens v{catalog.version}</a> with approved color primitives and proposed semantic roles.</li>
+    <li>Added <a href={to('press/')}>press resources v{press.version}</a> with {press.logos.length} released logo variants and usage notes.</li>
+    <li>Added proposed <a href={to('templates/')}>v1 templates</a> and <a href={to('components/')}>reference components</a>. Production adoption needs separate review.</li>
+    <li>Added the <a href={to('agents/')}>agent guide</a>, machine-readable index and optional skill.</li>
+  </ul>
+ </section>
+ <section class="block copy"><h2>Release status</h2>
+  <table class="guide"><thead><tr><th>Resource</th><th>Status</th><th>Next check</th></tr></thead><tbody>
+    <tr><td>Visual rules</td><td>Approved</td><td>Confirm minimum sizes before adding any.</td></tr>
+    <tr><td>Manual</td><td>{press.manual?'Approved':'Pending'}</td><td>{press.manual?'Keep the original file intact.':'Await clearance.'}</td></tr>
+    <tr><td>Logo kit</td><td>{press.zip?'Approved':'Pending'}</td><td>{press.zip?'Follow usage terms.':'Verify the current vector masters.'}</td></tr>
+    <tr><td>UI and roles</td><td>Proposed</td><td>Product and accessibility review.</td></tr>
+    <tr><td>Templates</td><td>Proposed</td><td>Brand review and print proofs.</td></tr>
+    <tr><td>Earlier assets</td><td>Legacy</td><td>Replace individually after review.</td></tr>
+  </tbody></table>
+ </section>
+ <Manual/>
+</Layout>

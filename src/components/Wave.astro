@@ -1,0 +1,19 @@
+---
+/* A decorative curve study. The strokes interpolate two continuous paths. */
+const lines=Array.from({length:65},(_,i)=>{
+ const t=i/64
+ const p=(a:number,b:number)=>Math.round(a+(b-a)*t)
+ return 'M -10 '+p(296,325)+' C 160 '+p(313,350)+' '+p(198,260)+' '+p(46,437)+' 360 '+p(58,234)+' S '+p(510,570)+' '+p(452,-100)+' 780 '+p(174,30)
+})
+---
+<svg viewBox="0 0 740 390" preserveAspectRatio="none" aria-hidden="true">
+ <defs>
+   <linearGradient id="wave-fade">
+    <stop stop-color="var(--ng-surface)" stop-opacity="0"/>
+    <stop offset=".22" stop-color="var(--ng-surface)" stop-opacity=".16"/>
+    <stop offset=".45" stop-color="var(--ng-surface)" stop-opacity=".73"/>
+    <stop offset="1" stop-color="var(--ng-color-pink)" stop-opacity=".9"/>
+   </linearGradient>
+ </defs>
+ <g fill="none" stroke="url(#wave-fade)" stroke-width=".92">{lines.map(d=><path d={d}/>)}</g>
+</svg>

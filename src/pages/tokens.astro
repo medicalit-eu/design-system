@@ -1,0 +1,38 @@
+---
+import Layout from '../layouts/Layout.astro'
+import TokenLinks from '../components/TokenLinks.astro'
+import {colors,roles,version,declarations} from '../generated/catalog.json'
+import {to,url} from '../data/site.mjs'
+---
+<Layout title="Design tokens" lead="Use a role for a purpose, such as text or surface. Use a primitive when you need an exact brand color. The guide, templates and Storybook all consume the same generated CSS.">
+  <TokenLinks/>
+  <p class="notice">Token release v{version} · <a href="https://www.designtokens.org/tr/2025.10/format/">DTCG 2025.10</a>. The manual defines the color primitives, gradient sequence, font families and Articulat CF weights. Semantic mappings, fallbacks, spacing, radii and exact gradient stops are proposed.</p>
+  <section class="block">
+    <h2>Use in a web page</h2>
+    <p>Load the CSS before your application styles. Keep the version pinned until you have reviewed changes.</p>
+    <pre class="code" tabindex="0"><code>{'<link rel="stylesheet" href="'+url('tokens/v'+version+'/tokens.css')+'">\n<style>\n  body {\n    background: var(--ng-surface);\n    color: var(--ng-text);\n    font-family: var(--ng-font-sans);\n  }\n  a { color: var(--ng-accent); }\n</style>'}</code></pre>
+  </section>
+  <section class="block">
+    <div class="inline"><h2>Semantic roles</h2><span class="tag">Proposed</span></div>
+    <div class="table-scroll" tabindex="0" role="region" aria-label="Semantic roles"><table class="guide">
+      <thead><tr><th>CSS variable</th><th>Primitive</th><th>Example use</th></tr></thead>
+      <tbody>{roles.map(role=><tr><td><code>--ng-{role.id}</code></td><td>{colors.find(c=>c.id===role.color)?.name}</td><td>{role.purpose}</td></tr>)}</tbody>
+    </table></div>
+  </section>
+  <section class="block">
+    <h2>Color primitives</h2>
+    <div class="table-scroll" tabindex="0" role="region" aria-label="Color primitives"><table class="guide">
+      <thead><tr><th>CSS variable</th><th>HEX</th><th>JSON path</th></tr></thead>
+      <tbody>{colors.map(c=><tr><td><code>--ng-color-{c.id}</code></td><td><code>{c.hex}</code></td><td><code>color.{c.id}</code></td></tr>)}</tbody>
+    </table></div>
+    <p class="notice">For contrast and print values see <a href={to('foundations/color/')}>Color</a>. Never use a decorative tint as a default text color. Review operational state colors with the product team.</p>
+  </section>
+  <section class="block">
+    <h2>Type, gradient and dimensions</h2>
+    <div class="table-scroll" tabindex="0" role="region" aria-label="Other tokens"><table class="guide">
+      <thead><tr><th>CSS variable</th><th>Generated value</th></tr></thead>
+      <tbody>{Object.entries(declarations).filter(([id])=>/^--ng-(font-|weight-|gradient|radius-|space-)/.test(id)).map(([id,value])=><tr><td><code>{id}</code></td><td><code>{value}</code></td></tr>)}</tbody>
+    </table></div>
+  </section>
+</Layout>
+<style>table{margin-top:18px}td:first-child code{white-space:nowrap}</style>

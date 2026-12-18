@@ -1,0 +1,17 @@
+---
+import Layout from '../layouts/Layout.astro'
+import {brand,steps} from '../data/content.mjs'
+import {repo,to} from '../data/site.mjs'
+import {ArrowUpRight} from '@lucide/astro'
+---
+<Layout title="Contribute" group="About" lead="Start with the intended use, the current example and the change you need. Include the relevant source, version and rights decision.">
+  <div class="copy"><p>{brand.source}</p></div>
+  <div class="actions"><a class="action" href={repo}>View the repository <ArrowUpRight size={16}/></a></div>
+  <section class="block"><h2>One source per change</h2>
+    <dl class="entries">{steps.map(([name,detail])=><div class="entry"><dt><strong>{name}</strong></dt><dd>{detail}</dd></div>)}</dl>
+  </section>
+  <section class="block copy"><h2>Review and release</h2>
+    <p>Open a small pull request. Describe the affected media, provide before and after examples, and mark new work Proposed. Keep personal information, internal links, customer material and licensing records out of public issues and commits.</p>
+    <p>Have the brand owner confirm visual changes and usage rights. Require the relevant product or print reviewer for that medium. After checks pass, version changed files, update the <a href={to('changelog/')}>changelog</a> and verify the published links. Migrate earlier copies one use at a time.</p>
+  </section>
+</Layout>

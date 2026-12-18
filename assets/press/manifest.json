@@ -1,0 +1,35 @@
+{
+  "version": "2.0",
+  "manual": {
+    "sha256": "f67b425bbb904566352ff70dc892d2c129b323118277bc2bfa31b0470c8dce32",
+    "clearance": {
+      "status": "Approved",
+      "reference": "NG-SOS brand owner, public design system release, 18 December 2026",
+      "publicRedistribution": true,
+      "terms": "Designed by NG-SOS. The original Czech manual is available as a public reference. This release does not license separate font files."
+    }
+  },
+  "logos": [
+    {
+      "id": "primary-on-light",
+      "label": "Primary red on white",
+      "usage": "Use the full red lockup on a clean white background for an article. The manual also shows red on dark.",
+      "sha256": null,
+      "clearance": null
+    },
+    {
+      "id": "white-on-dark",
+      "label": "White on dark",
+      "usage": "Use the white version on a solid dark or brand red background.",
+      "sha256": null,
+      "clearance": null
+    },
+    {
+      "id": "dark-on-light",
+      "label": "Dark on white",
+      "usage": "For monochrome reproduction on white, use the dark version. Confirm the ink with the printer.",
+      "sha256": null,
+      "clearance": null
+    }
+  ]
+}

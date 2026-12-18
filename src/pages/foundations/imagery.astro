@@ -1,0 +1,27 @@
+---
+import {MessageCircle,MapPin,Play,PhoneCall,Check} from '@lucide/astro'
+import Layout from '../../layouts/Layout.astro'
+import {brand} from '../../data/content.mjs'
+import {to} from '../../data/site.mjs'
+const icons=[MessageCircle,MapPin,Play,PhoneCall,Check,Check]
+const names=['Message','Pin','Play','Phone','Red Point','White Point']
+---
+<Layout title="Icons & imagery" group="Foundations" lead={brand.icons}>
+  <section class="panel">
+    <div class="inline"><h2>Circle treatments</h2><span class="tag">Proposed</span></div>
+    <div class="samples">{icons.map((Icon,i)=><div><span><Icon size={28} stroke-width={2} aria-hidden="true"/></span>{names[i]}</div>)}</div>
+    <p class="small">Lucide illustrations of the style on manual p. 15. The original icon masters are separate artwork. See the <a href={to('licenses/lucide.txt')}>utility icon license</a>.</p>
+  </section>
+  <section class="block"><h2>Choosing an image</h2>
+    <p>{brand.photos}</p>
+    <p>The manual does not define a photographic style. Check the crop at both phone and desktop sizes. Describe informative images in context and leave decorative image alt text empty.</p>
+  </section>
+  <section class="block"><h2>Illustration in use</h2>
+    <p>The line pattern on the start page and the <a href={to('templates/web/')}>workshop illustration</a> are proposed decorative examples. Keep them separate from the logo and clear of text. Never use either as an operational signal.</p>
+  </section>
+</Layout>
+<style>
+.samples {display:grid;grid-template-columns:repeat(auto-fit,minmax(102px,1fr));gap:20px;margin-block:36px;font-size:15px;text-align:center}
+.samples span {display:grid;place-items:center;width:64px;height:64px;margin:0 auto 12px;border-radius:50%;background:var(--ng-color-primary-red);color:var(--ng-surface)}
+.samples div:last-child span {background:var(--ng-color-pink-light);color:var(--ng-color-primary-red)}
+</style>

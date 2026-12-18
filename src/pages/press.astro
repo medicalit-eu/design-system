@@ -1,0 +1,34 @@
+---
+import { Download, ArrowRight } from '@lucide/astro'
+import Layout from '../layouts/Layout.astro'
+import Variants from '../components/Variants.astro'
+import Manual from '../components/Manual.astro'
+import {to, company} from '../data/site.mjs'
+import {brand} from '../data/content.mjs'
+import press from '../generated/press.json'
+const terms=Array.from(new Set((press.logos as {terms:string}[]).map(l=>l.terms)))
+---
+<Layout title="Press kit" lead="For an article on white, choose the red horizontal logo. Use white on a dark background and the dark version for monochrome reproduction.">
+  <div class="actions">
+    {press.zip && <a class="action" download href={to(press.zip)}><Download size={18}/> Download press kit · ZIP</a>}
+    <a class="action secondary" download href={to(press.readme)}><Download size={17}/> Usage notes · TXT</a>
+  </div>
+  {!press.zip && <p class="notice">The logo files and ZIP are pending master approval. Use NG-SOS in plain text until the artwork is released.</p>}
+  <section class="block">
+    <h2>Choose a logo</h2>
+    <p>Use SVG for scalable artwork. Choose transparent PNG for editors that require a raster image.</p>
+    <Variants/>
+  </section>
+  <section class="block copy">
+    <h2>Editorial use</h2>
+    {terms.map(s=><p>{s}</p>)}
+    <p>{brand.clear}</p>
+    <p>Keep the full mark intact. Never change its color, proportions or orientation. Use the spelling <strong>NG-SOS</strong>, including the hyphen. No boilerplate or partner assets are included.</p>
+    <div class="actions"><a href={to('foundations/logo/')} class="text-link">View the logo rules <ArrowRight size={17}/></a></div>
+  </section>
+  <Manual/>
+  <section class="block copy">
+    <h2>Media enquiries</h2>
+    <p>For a press request, use the general contact on the <a href={company}>NG-SOS company page</a>. Include your publication, deadline and intended use.</p>
+  </section>
+</Layout>

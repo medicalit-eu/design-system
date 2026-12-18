@@ -1,4 +1,5 @@
 ---
+import FontCheck from '../../components/FontCheck.astro'
 import Layout from '../../layouts/Layout.astro'
 import { brand } from '../../data/content.mjs'
 import { to } from '../../data/site.mjs'
@@ -28,6 +29,7 @@ import { to } from '../../data/site.mjs'
     Manual p. 12. The sans-serif specimen uses the proposed fallback on systems without Articulat CF
     installed.
   </p>
+  <FontCheck />
   <section class="block">
     <div class="inline">
       <h2>Type hierarchy</h2>
@@ -72,12 +74,30 @@ import { to } from '../../data/site.mjs'
     </p>
   </section>
   <section class="block copy">
-    <h2>Acquire the fonts</h2>
+    <h2 id="get-fonts" style="scroll-margin-top: 6rem">
+      Acquire the fonts
+    </h2>
     <p>{brand.license}</p>
     <p>
-      <a href="https://fonts.adobe.com/fonts/articulat-cf">Articulat CF on Adobe Fonts</a> ·{' '}
+      <a href="https://fonts.adobe.com/fonts/articulat-cf">Activate Articulat CF on Adobe Fonts</a> ·{' '}
+      <a href="https://connary.com/fonts/articulat/">Buy from Connary Fagen</a>
+    </p>
+    <p>
+      A web project can display Articulat CF on a site while the same designer sees a fallback in a local
+      document. Activate all three styles on the workstation that exports the PDF. Check the embedded font
+      names in the exported file and recheck Czech accents and line breaks.
+    </p>
+    <p>
+      Review <a href="https://helpx.adobe.com/fonts/using/font-licensing.html">Adobe’s font terms</a> and
+      <a href="https://connary.com/licensing/desktop/">the foundry’s desktop terms</a>. Under the foundry’s
+      desktop terms, each authorized user can direct individual outputs with an AI tool on their licensed
+      workstation. For unattended exports or a shared font library,{' '}
+      <a href="https://connary.com/contact/">describe the workflow to the foundry</a>
+      before deploying files.
+    </p>
+    <p>
       <a href="https://fonts.google.com/specimen/Space+Mono">Space Mono on Google Fonts</a> ·{' '}
-      <a href={to('licenses/space-mono.txt')}>Font license</a>
+      <a href={to('licenses/space-mono.txt')}>SIL Open Font License</a>
     </p>
   </section>
 </Layout>

@@ -111,7 +111,9 @@ const guide = [
   brand.gradient,
   brand.type,
   brand.license +
-    ' [Get Articulat CF](https://fonts.adobe.com/fonts/articulat-cf) · ' +
+    ' [Check all three styles on this computer](' +
+    url('foundations/typography/#check-fonts') +
+    ') · [Activate with Adobe Fonts](https://fonts.adobe.com/fonts/articulat-cf) · [Buy Articulat CF](https://connary.com/fonts/articulat/) · [Desktop license terms](https://connary.com/licensing/desktop/) · ' +
     link('Space Mono license', 'licenses/space-mono.txt'),
   'Proposed hierarchy: Articulat CF 600 for display and section titles, 500 for labels, 400 for text. Use Space Mono for short metadata. Use --ng-font-sans and --ng-font-mono. Allow text resizing, long translations and a single column on mobile.',
   brand.icons,

@@ -83,7 +83,7 @@
   font-weight: var(--ng-weight-demi);
   color: var(--ng-app-muted);
   background: var(--ng-surface);
-  border-radius: var(--ng-app-radius);
+  border-radius: var(--ng-app-button-radius);
   transform: translate(-50%, -50%);
   white-space: nowrap;
 }
@@ -360,7 +360,7 @@
   padding: 6px 12px;
   color: var(--ng-surface);
   background: var(--ng-app-action);
-  border-radius: var(--ng-app-radius);
+  border-radius: var(--ng-app-button-radius);
   font-weight: var(--ng-weight-demi);
   text-decoration: none;
 }

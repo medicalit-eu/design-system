@@ -7,7 +7,7 @@ import { to, url } from '../data/site.mjs'
 
 <Layout
   title="Design tokens"
-  lead="Use a role for a purpose, such as text or surface. Use a primitive when you need an exact brand color. The guide, templates and Storybook all consume the same generated CSS."
+  lead="Use a role for a purpose, such as text or surface. Keep primitives in the theme definition. The guide, templates and Storybook all consume the same generated CSS."
 >
   <TokenLinks />
   <p class="notice">
@@ -45,7 +45,7 @@ import { to, url } from '../data/site.mjs'
               <td>
                 <code>--ng-{role.id}</code>
               </td>
-              <td>{colors.find((c) => c.id === role.color)?.name}</td>
+              <td>{colors.find((c) => c.id === role.color)?.name ?? role.hex}</td>
               <td>{role.purpose}</td>
             </tr>
           ))}

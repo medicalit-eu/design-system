@@ -1,0 +1,30 @@
+{
+  "app": {
+    "header": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.8470588235294118, 0.1843137254901961, 0.21176470588235294],
+        "hex": "#D82F36"
+      },
+      "$description": "Fictional header background",
+      "$extensions": {
+        "dev.ng-sos": {
+          "status": "Proposed",
+          "override": "none"
+        }
+      }
+    },
+    "on-header": {
+      "$type": "color",
+      "$value": "{palette.white}",
+      "$description": "Label on fictional header",
+      "$extensions": {
+        "dev.ng-sos": {
+          "status": "Proposed",
+          "override": "none"
+        }
+      }
+    }
+  }
+}

@@ -65,7 +65,7 @@
   min-height: 50px;
   padding-inline: 12px 20px;
   color: var(--ng-on-accent);
-  background: var(--ng-app-bar);
+  background: var(--ng-app-header);
 }
 .ng-portal .portal-head > .portal-home,
 .ng-portal .portal-sample {
@@ -117,7 +117,7 @@
   justify-content: space-between;
   min-height: 52px;
   padding-inline: 16px;
-  background: var(--ng-app-bar);
+  background: var(--ng-app-header);
   color: var(--ng-on-accent);
 }
 .ng-portal .portal-navigation > button {
@@ -173,7 +173,7 @@
   padding: 6px 16px;
   color: var(--ng-on-accent);
   background: var(--ng-app-action);
-  border-radius: var(--ng-app-radius);
+  border-radius: var(--ng-app-button-radius);
   font-size: 1rem;
 }
 .ng-portal .portal-action:enabled:hover {
@@ -249,7 +249,7 @@
   align-content: center;
   align-items: center;
   padding: 10px 4px 10px 12px;
-  min-height: var(--ng-app-row-height);
+  min-height: 93px;
   border-bottom: 1px solid color-mix(in srgb, var(--ng-text) 24%, var(--ng-surface));
 }
 .ng-portal .portal-record > :is(span, strong) {
@@ -431,7 +431,7 @@
 .ng-portal .portal-inbox-block button {
   font-size: 1rem;
   border: 1px solid currentColor;
-  border-radius: var(--ng-app-radius);
+  border-radius: var(--ng-app-button-radius);
   color: var(--ng-app-action);
   padding: 8px 14px;
 }
@@ -440,7 +440,7 @@
   background: var(--ng-app-action);
 }
 .ng-portal .portal-create {
-  background: var(--ng-app-bar);
+  background: var(--ng-app-header);
   padding: 7px 16px;
 }
 .ng-portal .portal-create button:disabled {

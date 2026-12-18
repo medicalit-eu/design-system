@@ -66,7 +66,7 @@
   font-weight: var(--ng-weight-demi);
   line-height: 1.2;
   background: #f8f9fa;
-  border-radius: var(--ng-app-radius);
+  border-radius: var(--ng-app-button-radius);
 }
 .ng-portal .portal-caller summary::-webkit-details-marker {
   display: none;
@@ -173,7 +173,7 @@
   padding: var(--ng-space-2) 15px;
   gap: var(--ng-space-2);
   border: 1px solid currentColor;
-  border-radius: var(--ng-app-radius);
+  border-radius: var(--ng-app-button-radius);
   background: var(--ng-surface);
   color: var(--ng-app-action);
   font-weight: var(--ng-weight-regular);
@@ -194,7 +194,7 @@
   padding: var(--ng-space-5);
   background: var(--ng-surface);
   border: 1px solid var(--ng-border);
-  border-radius: var(--ng-app-radius);
+  border-radius: var(--ng-app-button-radius);
   color: var(--ng-text);
 }
 .ng-portal .portal-crew::backdrop {
@@ -213,7 +213,7 @@
   min-height: 42px;
   padding: 8px 15px;
   border: 1px solid var(--ng-app-action);
-  border-radius: var(--ng-app-radius);
+  border-radius: var(--ng-app-button-radius);
 }
 .ng-portal .portal-crew button:hover {
   text-decoration: underline;
@@ -365,7 +365,7 @@
     grid-area: 3 / 1;
     display: grid;
     grid-template-columns: repeat(5, minmax(0, 1fr));
-    background: var(--ng-app-bar);
+    background: var(--ng-app-header);
     color: var(--ng-surface);
   }
   .ng-portal .portal-panel-switch button {
@@ -387,7 +387,7 @@
   .ng-portal .portal-panel-switch button[aria-pressed='true'],
   .ng-portal .portal-panel-switch button:enabled:hover {
     color: inherit;
-    background: color-mix(in srgb, var(--ng-app-bar) 84%, var(--ng-text));
+    background: color-mix(in srgb, var(--ng-app-header) 84%, var(--ng-text));
   }
   .ng-portal .portal-panel-switch button[aria-pressed='true']::before {
     content: '';

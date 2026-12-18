@@ -59,6 +59,7 @@ export async function writeWorkspace(path, item, tokens, master) {
       ),
     )
   ).join('\n')
+  const awaitedTenant = await readFile('src/generated/tenant.css', 'utf8')
   function document(preview) {
     return `<!doctype html>
 <html lang="en">
@@ -79,6 +80,7 @@ ${JSON.stringify(sampleRecords, null, 2).replaceAll('<', '\\u003c')}
 }
 <style>
 ${tokens}
+${awaitedTenant}
 ${fonts.join('\n')}
 body { margin: 0; font: 1rem/1.5 var(--ng-app-font); color: var(--ng-text); background: var(--ng-surface) }
 h1 { position:absolute; width:1px; height:1px; margin:0; clip-path:inset(50%); overflow:hidden }

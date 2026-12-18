@@ -1,10 +1,9 @@
 import { addons } from 'storybook/manager-api'
 import { create } from 'storybook/theming'
-import { colors, roles, declarations } from '../src/generated/catalog.json'
+import { roles, declarations } from '../src/generated/catalog.json'
 
 // Storybook's manager needs resolved colors for its own theme calculations.
-const palette = Object.fromEntries(colors.map((item) => [item.id, item.hex]))
-const role = Object.fromEntries(roles.map((item) => [item.id, palette[item.color]]))
+const role = Object.fromEntries(roles.map((item) => [item.id, item.hex]))
 
 addons.setConfig({
   layoutCustomisations: {

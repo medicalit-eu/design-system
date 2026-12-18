@@ -56,5 +56,5 @@ jobs:
       - name: Check published URLs
         run: |
           for path in '' 'llms.txt' 'design-system.md' 'press/' 'storybook/index.json' 'templates/v1/roll-up.html'; do
-            curl --fail --silent --show-error --location --retry 6 --retry-all-errors --output /dev/null "${SITE_URL%/}/$path"
+            curl --fail --silent --show-error --location --retry 18 --retry-delay 15 --retry-all-errors --retry-max-time 300 --output /dev/null "${SITE_URL%/}/$path"
           done

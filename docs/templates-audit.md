@@ -27,6 +27,6 @@ The short file identifiers below are SHA-256 prefixes for the reviewed copies.
 
 ## Editing and verification
 
-Edit guidance in `src/templates/index.mjs`, change the relevant renderer in the same directory and rebuild with `npm run generate`. The output under `public/templates/v1/` inlines the generated CSS tokens. The gallery embeds the same file with `#preview`. Open the file without the fragment to interact with it or save it and edit the marked HTML. For a new release, retain prior approved downloads and use a new version path.
+Edit guidance in `src/templates/index.mjs`, change the relevant renderer in the same directory and rebuild with `npm run generate`. The output under `public/templates/v1/` inlines the generated CSS tokens. The gallery embeds an inert `.preview.html` snapshot from the same source. Choose “Open full preview” to use the controls or download the editable HTML. For a new release, retain prior approved downloads and use a new version path.
 
 Run `npm test -- tests/templates.spec.ts` against the built site. Check the narrow view, keyboard interactions, automated accessibility results and Chromium PDF dimensions. Inspect the printed pages and mockups visually after changing content. The checks cannot certify print color, material behavior, logo clearance after insertion, screen reader usability or permission to distribute.

@@ -2,6 +2,8 @@ import { createHash } from 'node:crypto'
 import { readFile } from 'node:fs/promises'
 import { AxeBuilder } from '@axe-core/playwright'
 import { expect, test } from '@playwright/test'
+import { unzipSync } from 'fflate'
+import sharp from 'sharp'
 import { menu } from '../src/data/content.mjs'
 import { templates } from '../src/templates/index.mjs'
 import tokens from '../tokens/ng-sos.tokens.json' with { type: 'json' }
@@ -114,6 +116,7 @@ test('press and token links serve the released files directly', async ({ page, r
   const paths = assets.filter((path): path is string => !!path)
   const downloads = page.locator('main a[download]')
   await expect(downloads).toHaveCount(paths.length)
+  const contents = new Map<string, Buffer>()
   for (const path of paths) {
     const href = new URL(path, baseURL)
     const link = downloads.and(page.locator(`[href="${href.pathname}"]`))
@@ -128,8 +131,20 @@ test('press and token links serve the released files directly', async ({ page, r
         ? manifest.manual.sha256
         : manifest.logos.find((item) => item.id === logo?.id)?.sha256
     if (digest) expect(createHash('sha256').update(bytes).digest('hex')).toBe(digest)
-    if (path.endsWith('.png')) expect(bytes.subarray(1, 4).toString()).toBe('PNG')
-    if (path.endsWith('.zip')) expect(bytes.subarray(0, 2).toString()).toBe('PK')
+    if (path.endsWith('.png')) {
+      const { format, width, hasAlpha } = await sharp(bytes).metadata()
+      expect({ format, width, hasAlpha }).toEqual({ format: 'png', width: 1600, hasAlpha: true })
+      const { min, max } = (await sharp(bytes).stats()).channels[3]
+      expect([min, max]).toEqual([0, 255])
+    }
+    if (path !== press.manual) contents.set(download.suggestedFilename(), bytes)
+  }
+  if (press.zip) {
+    const name = String(press.zip).split('/').at(-1)!
+    const archive = unzipSync(contents.get(name)!)
+    contents.delete(name)
+    expect(Object.keys(archive).sort()).toEqual([...contents.keys()].sort())
+    for (const [file, bytes] of contents) expect(Buffer.from(archive[file]).equals(bytes), file).toBe(true)
   }
   await page.goto('tokens/')
   const version = tokens.$extensions['dev.ng-sos'].version

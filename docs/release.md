@@ -9,7 +9,7 @@
 | Area | Release decision | Remaining owner or reviewer action |
 | --- | --- | --- |
 | Identity | Manual 2.0 and documented rules approved | Confirm any minimum sizes and dedicated short brand copy before adding them. |
-| Logo files | Manual v2.0 artwork with the larger hyphen. Primary Red, White and Text Primary variants approved for SVG, PNG and ZIP release in kit v2.1 | Use the [source comparison](asset-audit.md) for the application icon exception. Obtain a proof for black-only print. |
+| Logo files | Refined horizontal mark with matching S outlines and separate signal arcs. Primary Red, White and Text Primary variants approved for SVG, PNG and ZIP release in kit v2.2 | Use the [source comparison](asset-audit.md) for the application icon exception. Obtain a proof for black-only print. |
 | Type | Family and weights documented. Space Mono and the Portal’s Open Sans distributed with OFL | Check Articulat CF licensing for each medium. Proposed system fallbacks need review. |
 | Press | Owner-designated info@ng-sos.com | Keep contact details current through the rebrand. |
 | UI | Five Portal states, seven general component groups and semantic mappings proposed | Confirm keyboard and screen reader behavior, labels, transitions and severity with the product team. |

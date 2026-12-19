@@ -34,8 +34,8 @@ const primary = logos.find((logo) => logo.id === 'primary-on-light')
       </div>
     </figure>
     <p class="small">
-      The pink area shows the space to keep clear on all four sides (manual p. 6). Measure the master again
-      after resizing it.
+      The pink area shows the space to keep clear on all four sides (manual p. 6). For a 116 mm wide logo,
+      leave 15.36 mm on each side and 15.56 mm above and below. Scale these margins with the logo.
     </p>
   </section>
   <section class="block">
@@ -80,9 +80,9 @@ const primary = logos.find((logo) => logo.id === 'primary-on-light')
   }
   .zone {
     display: grid;
-    /* N and artwork bounds in the coordinate system of the manual’s primary SVG. */
-    grid-template-columns: 55.433fr 401.891fr 55.433fr;
-    grid-template-rows: 51.968fr 103.938fr 51.968fr;
+    /* N and artwork bounds in the coordinate system of the current SVG master. */
+    grid-template-columns: 15.35572fr 116fr 15.35572fr;
+    grid-template-rows: 15.56fr 30fr 15.56fr;
     max-width: 630px;
     margin: auto;
     text-align: center;
@@ -95,7 +95,7 @@ const primary = logos.find((logo) => logo.id === 'primary-on-light')
     grid-area: 2/2;
     outline: 1px dashed var(--ng-accent);
     background: var(--ng-surface);
-    aspect-ratio: 401.891 / 103.938;
+    aspect-ratio: 116 / 30;
     display: grid;
     place-items: center;
   }

@@ -76,7 +76,7 @@ export const brand = {
     'Use NG-SOS and ng-sos.com in new materials. The transition from Medical Information Technologies to NG-SOS s.r.o. is planned for 1 January 2027. The manual preserves earlier company details. Confirm the registered name for the issue date before preparing official correspondence.',
   logo: 'Use the complete horizontal NG-SOS logo from the press kit. The phone and lettering form one piece of artwork. Scale it proportionally. Never type the name in place of a logo or reconstruct it from the manual.',
   logoSource:
-    'Use the logo with the larger hyphen shown on pages 3 and 4 of the NG-SOS manual v2.0. The press kit preserves the original vector paths for the phone, letters and hyphen. Replace older website or slide copies as you update materials. The standalone phone remains an application icon.',
+    'NG-SOS approved the updated logo in press kit v2.2. Both S letters now have the same shape and the signal arcs are separate from the phone. Use these files in place of earlier copies, including the artwork on pages 3 and 4 of manual v2.0. The standalone phone remains an application icon.',
   campaign:
     'NG-SOS brings the caller’s location and live video into the control room so dispatchers can focus on what’s happening at the scene.',
   app: 'Keep the Portal navigation and filters in their familiar order. Dispatchers can open an incident directly from the list or preview a pin on the map. On return, restore the filters, scroll position and keyboard focus. Preserve product labels, shortcuts, roles and tenant settings.',

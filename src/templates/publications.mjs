@@ -52,44 +52,6 @@ export function a4({ status }, { image, lightSurface }) {
   }
 }
 
-export function rollUp({ status }, { image, lightSurface }) {
-  return {
-    html: `<article class="sheet stand">
-  <header>
-    <div class="row mono${lightSurface ? ' light' : ''}">${image ?? '<span>NG-SOS</span>'}<span>${status}</span></div>
-    <h1>Listen<br>first.</h1>
-    <p>See what the<br>caller sees.</p>
-  </header>
-  <section>
-    <h2>From the scene to<br>the control room.</h2>
-    <p>${brand.campaign}</p>
-  </section>
-  <!-- EDIT EVENT HERE. The date, time and room are fictional. -->
-  <footer>
-    <h2>Join the live demo</h2>
-    <p class="mono">14 May 2027 · 10:00 · Studio B</p>
-    <strong>ng-sos.com</strong>
-  </footer>
-</article>`,
-    css:
-      page('850mm 2000mm', '36rem') +
-      `
-  .stand { display: flex; flex-direction: column; font-size: 4cqw; line-height: 1.25 }
-  .stand header { background: var(--ng-color-maroon) var(--ng-gradient) right / 60% 100% no-repeat; color: var(--ng-on-accent); padding: 0 7cqw 11cqw }
-  .stand .row { --logo-width: 29cqw; margin-inline: -7cqw; padding: 2.4cqw 7cqw 0 1.8cqw }
-  .stand .row.light { background: var(--ng-surface); color: var(--ng-text) }
-  .stand .mono { font-size: .76em }
-  .stand h1 { margin: 13cqw 0 8cqw; font-size: 26cqw; line-height: .89; letter-spacing: -.038em }
-  .stand header p { font-size: 8.6cqw; line-height: 1.05; letter-spacing: -.035em }
-  .stand section { padding: 11cqw 7cqw 7cqw }
-  .stand h2 { font-size: 7.3cqw; line-height: 1.07; letter-spacing: -.035em }
-  .stand section p { font-size: 4.65cqw; margin-top: 4cqw; line-height: 1.3; letter-spacing: -.013em }
-  .stand footer { margin-top:auto; padding: 8cqw 7cqw; background: var(--ng-color-pink-light); color: var(--ng-color-maroon) }
-  .stand footer .mono { margin: 2cqw 0 8cqw; font-size: 3.8cqw; letter-spacing: .03em }
-  .stand footer strong { font-size: 5.2cqw; letter-spacing: -.035em }`,
-  }
-}
-
 export function slides({ status }, { image, lightSurface }) {
   const footer = (n) =>
     `<footer class="row mono"><span>${status} · Live demo</span><span>0${n} / 03</span></footer>`

@@ -80,7 +80,10 @@ const guide = [
   instructions,
   'For a conference roll-up, start with the ' +
     link('editable roll-up', roll.file) +
-    '. Preserve the complete mark and its clear space. Substitute the event, headline, time, venue and call to action. Mark unknown details for confirmation. Render at full aspect ratio and check reading order at viewing distance. The visible panel is a review proof only. Reconfirm supplier settings before preparing production artwork.',
+    '. The Benešov example opens in Czech and includes an English translation. Use the 850 × 2000 mm panel for previews. Select Print layout to see the rail, cassette and bleed. Keep the approved NG-SOS master and its clear space. Remove partner marks unless this specific use is cleared. Confirm figures against the [NG-SOS site](https://www.ng-sos.com/) and scan the QR code. Use the 1:1 PDFs to check the sheet. Browser printing alone omits crop marks and PDF trim and bleed boxes. Add them to edited exports. Verify the supplier specification before production.',
+  read('rollup-proofs')
+    .map((file, i) => link(i ? 'Czech PDF proof' : 'English PDF proof', file))
+    .join(' · ') || 'PDF proofs pending font verification. Do not send a fallback preview to print.',
   '## Logo and release rights',
   brand.logo,
   brand.logoSource,

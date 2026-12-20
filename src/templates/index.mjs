@@ -71,17 +71,18 @@ export const templates = [
     id: 'roll-up',
     masters: ['white-on-dark', 'primary-on-light'],
     title: 'Roll-up',
-    summary: 'A conference display about location and live video with an editable invitation to a demo.',
-    format: '850 × 2000 mm · reference size',
+    summary:
+      'The Platform roll-up from Benešov, with the original Czech copy, updated NG-SOS logo, type and colors. Switch to English for a translation.',
+    format: '850 × 2000 mm · visible panel',
     width: 850,
     height: 2000,
-    logo: 'Place the white variant on the solid maroon area above the headline. Use a white top band if placing the primary master. Keep the gradient outside the logo’s clear space.',
+    logo: 'Keep the complete white NG-SOS mark on solid Maroon. Leave at least one N of clear space. Záchranka and Vodafone Foundation are cleared for this Platform example only. Remove their marks from new work unless separately authorized.',
     typography:
-      'Use NG-SOS Signal 600 for the headline and NG-SOS Sans for supporting text. Test the smaller instructions at the intended viewing distance.',
+      'Use NG-SOS Signal 600 for the headline and NG-SOS Sans 400, 500 and 600 for the supporting copy. Check the exported font names before releasing the file. Check both languages at full size and viewing distance after any font change.',
     spacing:
-      'Keep the headline high and separate the explanation from the invitation. Check the lowest line against the supplier’s cassette allowance.',
+      'Use the 60 mm side margins of this example. Keep all text, logos and QR codes at least 50 mm from the visible top and bottom and 15 mm from either side. Extend backgrounds only into the rail, cassette and bleed.',
     exportGuide:
-      'Replace the sample conference, date, time and room. The file shows the visible panel only. Print a PDF at 100% with backgrounds on for review. A supplier brief dated 7 October 2026 required background extensions above (15 mm) and below (150 mm), giving 850 × 2165 mm trim and 860 × 2175 mm with 5 mm bleed. It specified clearances for text and marks of 50 mm at the visible top and bottom and 15 mm on both sides, plus 1:1 RGB for in-house conversion. Reconfirm every specification before production.',
+      'For this stand, add 15 mm above the visible panel and 150 mm below it for the cassette. Trim is 850 × 2165 mm. Bleed of 5 mm on all sides gives 860 × 2175 mm. Use the 880 × 2195 mm sheet for a 1:1 RGB proof. Browser printing alone omits the crop marks and PDF trim and bleed boxes. Add them when exporting edited artwork. Confirm the stand, safe zone, color profile and conversion with the printer before production.',
   },
   {
     id: 'mug',

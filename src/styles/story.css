@@ -418,6 +418,7 @@ p + p {
   white-space: pre-wrap;
 }
 .gallery {
+  --preview-height: min(40vh, 32vw);
   display: grid;
   grid-template-columns: 1fr 1fr 0.54fr;
   gap: clamp(16px, 2.8vw, 44px);
@@ -428,7 +429,7 @@ p + p {
   font-weight: 600;
 }
 .gallery a > div {
-  height: min(40vh, 32vw);
+  height: var(--preview-height);
   background: var(--ng-surface-subtle);
   display: grid;
   place-items: center;
@@ -438,8 +439,9 @@ p + p {
   aspect-ratio: 5/4;
 }
 .gallery .roll-up iframe {
-  width: min(90%, 17vh);
+  width: min(90%, calc(var(--preview-height) * 850 / 2000));
   aspect-ratio: 850/2000;
+  box-shadow: 0 2px 12px #21252914;
 }
 .gallery span {
   margin-top: 14px;
@@ -618,7 +620,7 @@ p + p {
     padding-block: 14px;
   }
   .gallery .roll-up iframe {
-    width: 110px;
+    width: min(90%, 110px);
   }
   .gallery span {
     margin-top: 7px;

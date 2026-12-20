@@ -1,6 +1,6 @@
 {
   "name": "design-system",
-  "version": "0.6.0",
+  "version": "0.6.1",
   "private": true,
   "type": "module",
   "dependencies": {
@@ -25,6 +25,7 @@
     "@types/react-dom": "19.3.0",
     "esbuild": "0.28.2",
     "fflate": "0.8.4",
+    "pdf-lib": "1.17.1",
     "prettier": "3.10.3",
     "prettier-plugin-astro": "1.1.2",
     "saxes": "6.0.0",
@@ -45,7 +46,8 @@
     "build": "npm run build:site && npm run build:storybook",
     "preview": "astro preview",
     "check": "npm run generate && astro check && node --test scripts/*.test.mjs",
-    "test": "playwright test"
+    "test": "playwright test",
+    "proof:roll-up": "node scripts/rollup-proof.mjs"
   },
   "overrides": {
     "css-what": "8.1.0",

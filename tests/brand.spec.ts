@@ -42,6 +42,31 @@ test('keyboard navigation preserves the chapter across languages and restarts in
 })
 
 for (const path of ['brand/', 'brand/cs/']) {
+  test(`the full Benešov panel matches the language of ${path}`, async ({ page }) => {
+    const lang = path === 'brand/cs/' ? 'cs' : 'en'
+    await page.goto(path + '#materials')
+    const card = page.locator('#materials .roll-up')
+    await expect(card).toHaveAttribute('href', new RegExp('/templates/roll-up/\\?lang=' + lang + '$'))
+    const artwork = card.frameLocator('iframe')
+    await expect(artwork.locator('h1 [lang]:visible')).toHaveAttribute('lang', lang)
+
+    for (const [width, height, media] of [
+      [320, 720, 'screen'],
+      [960, 1280, 'screen'],
+      [1280, 720, 'print'],
+    ] as const) {
+      await page.setViewportSize({ width, height })
+      await page.emulateMedia({ media })
+      const holder = (await card.locator('div').boundingBox())!
+      const panel = (await artwork.locator('.stand').boundingBox())!
+      const view = `${width} × ${height} · ${media}`
+      expect(panel.width / panel.height, view).toBeCloseTo(850 / 2000, 3)
+      expect(panel.height, view).toBeGreaterThan(holder.height * 0.85)
+      expect(panel.y, view).toBeGreaterThanOrEqual(holder.y - 1)
+      expect(panel.y + panel.height, view).toBeLessThanOrEqual(holder.y + holder.height + 1)
+    }
+  })
+
   test(`all chapters fit a 320px screen in ${path}`, async ({ page }) => {
     await page.setViewportSize({ width: 320, height: 720 })
     await page.goto(path)

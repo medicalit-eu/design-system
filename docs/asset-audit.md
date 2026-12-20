@@ -16,7 +16,7 @@ The owner cleared the three SVGs, transparent PNG exports and ZIP for NG-SOS mat
 | [Original Czech manual](../assets/press/ng-sos-manual-v2.0.pdf) | Historical reference, v2.0, April 2026, 19 pages | Designed by NG-SOS. The unchanged PDF retains its historical X Production imprint. |
 | [Application icon](../public/favicon.svg) | Favicon only in this guide | Exact copy of the [documentation favicon](https://ng-sos.dev/img/favicon.svg) |
 
-The filename `dark-on-light` denotes Text Primary. For a black-only print job, request a proof before conversion. The kit contains no black master. NG-SOS designated [info@ng-sos.com](mailto:info@ng-sos.com) for press inquiries. The release excludes partner marks, photos, testimonials, personal contact details outside the original document and any standalone font files from the PDF. No approved press boilerplate was supplied.
+The filename `dark-on-light` denotes Text Primary. For a black-only print job, request a proof before conversion. The kit contains no black master. NG-SOS designated [info@ng-sos.com](mailto:info@ng-sos.com) for press inquiries. The press release excludes partner marks, photos, testimonials, personal contact details outside the original document and any standalone font files from the PDF. No approved press boilerplate was supplied.
 
 ## Master comparison
 
@@ -43,7 +43,7 @@ The icon is a documented product exception. The Portal example renders the uncha
 | Manual pages 15–18 | Approved examples | Six circular icons with scope for additions, a business card, letterhead and email. No separate icon set or editable production files are supplied. Confirm the registered name for the issue date before preparing official correspondence. |
 | Communications library red, white and black SVG/PNG pairs, revision 1.0, 10 September 2025 | Legacy | The 161.3 × 41.2 files have a thinner hyphen and a different red. Exclude all three pairs. |
 | WebApp, Identity and Admin snapshot, 16 November 2026, and historical archive, September 2024 | Legacy | Older artwork omits the hyphen or adds a product label. Keep these versions out of new materials. |
-| Print examples and presentation sources, 2026 | Legacy references and Proposed templates | See the [template review](templates-audit.md). Historical slides, client images, headshots, roll-ups, co-branded and personalized artwork have no separate public release. |
+| Print examples and presentation sources, 2026 | Legacy references and Proposed templates | See the [template review](templates-audit.md). The owner cleared the Záchranka and Vodafone Foundation marks on 18 December 2026 for the adapted Platform roll-up only. Original presentations, photographs and print files remain private. |
 | Portal, December 2026 review, and guide v0.3.0 | Existing product conventions and Proposed examples | See the [product review](product-audit.md). Preserve compact working layouts, tenant settings and operational behavior. Private UI code, case data and domain-specific illustrations remain outside this distribution. |
 
 ### Fonts and utility icons

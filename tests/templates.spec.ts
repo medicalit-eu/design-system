@@ -219,7 +219,7 @@ test('print layouts keep the intended page count and size', async ({ page, brows
   // Chromium writes a MediaBox in points per page. Allow 1 point for rounding.
   for (const [id, count, width, height] of [
     ['a4', 1, 595.28, 841.89],
-    ['roll-up', 1, 2409.45, 5669.29],
+    ['roll-up', 1, 2494.49, 6222.05],
     ['slides', 3, 720, 405],
   ] as const) {
     await page.goto(`templates/v1/${id}.html`)

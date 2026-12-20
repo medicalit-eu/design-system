@@ -28,6 +28,10 @@ npm run preview
 
 Open [the local preview](http://localhost:4321/design-system/). For a root deployment set `SITE_URL` to the complete HTTPS origin with a trailing slash before generating, building and testing. Run `npm run dev` for Astro or `npm run storybook` for interactive story editing. Use the complete build and preview to test them together. No account or environment secret is needed.
 
+## Platform roll-up
+
+The default Czech panel preserves the wording and layout of the Benešov Platform stand. Run `npm run generate` before rendering. Use `npm run proof:roll-up -- --layout-only` for local drafts. Both languages receive a DRAFT mark in the crop margin and stay under `output/pdf/`. For an export with the bundled brand fonts, run `npm run proof:roll-up`. Both files must use NG-SOS Sans Regular, Medium and SemiBold plus NG-SOS Signal SemiBold before either is written to the public proof directory. Review each language, scan both QR codes and confirm the print specification before release. Commit both PDFs in `public/examples/v1/` together. The browser test checks their source identifier against the generated HTML so edits cannot silently leave the older PDFs online. Never commit commercial font files.
+
 ## Deployment
 
 A push to `main` runs the checks and deploys a single GitHub Pages artifact. Pull requests run verification only. Cloudflare hosts DNS for the custom domain. The [release notes](docs/release.md) describe HTTPS and anonymous checks.

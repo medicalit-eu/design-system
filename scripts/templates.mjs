@@ -1,9 +1,13 @@
+import { verifyRollupFonts } from './rollup-proof.mjs'
+import { PDFDocument } from 'pdf-lib'
+import { existsSync } from 'node:fs'
 import { writeWorkspace } from './portal-template.mjs'
 import { mkdir, readFile, rm, writeFile } from 'node:fs/promises'
 import { dirname } from 'node:path'
 import { templates } from '../src/templates/index.mjs'
 import { web } from '../src/templates/screens.mjs'
-import { a4, slides, rollUp } from '../src/templates/publications.mjs'
+import { rollUp } from '../src/templates/roll-up.mjs'
+import { a4, slides } from '../src/templates/publications.mjs'
 import { merchandise } from '../src/templates/merchandise.mjs'
 
 // Only embed approved, unmodified files from the verified public release.
@@ -59,6 +63,16 @@ async function artwork(masters) {
 }
 
 const tokens = await readFile('src/generated/tokens.css', 'utf8')
+const rollupProofs = ['platform-roll-up.pdf', 'platform-roll-up-cs.pdf'].map((file) => 'examples/v1/' + file)
+const files = rollupProofs.filter((file) => existsSync('public/' + file))
+if (files.length === 1) throw new Error('Review both language proofs together or withhold both')
+for (const file of files) {
+  const pdf = await PDFDocument.load(await readFile('public/' + file))
+  verifyRollupFonts(pdf)
+  if (pdf.getTitle()?.includes('DRAFT')) throw new Error('Keep draft proofs outside public/')
+}
+await writeFile('src/generated/rollup-proofs.json', JSON.stringify(files))
+
 const renderers = { web, a4, slides, 'roll-up': rollUp, mug: merchandise, 't-shirt': merchandise }
 
 for (const item of templates) {
@@ -115,7 +129,7 @@ ${css}
   </style>
 </head>
 <body id="preview">
-<!-- EDIT HERE. Replace fictional copy in <main>. Keep any embedded master intact.
+<!-- EDIT HERE. Replace sample copy in <main>. Keep any embedded master intact.
      ${item.status} example v1. Keep the included font licenses with the files. -->
 <main class="frame">
 ${html}
@@ -138,11 +152,28 @@ ${script ? `<script>\n${script}\n</script>` : ''}
   // A fragment in an iframe can scroll the parent page on first load.
   // Build its noninteractive view from the exact same source without a hash.
   const snapshot = path.replace('.html', '.preview.html')
-  await writeFile(
-    snapshot,
-    document
-      .replace('<body id="preview">', '<body id="preview" class="snapshot">')
-      .replaceAll(':target', '.snapshot')
-      .replace(/<script>[\s\S]*?<\/script>/g, ''),
-  )
+  const preview = document
+    .replace('<body id="preview">', '<body id="preview" class="snapshot">')
+    .replaceAll(':target', '.snapshot')
+    .replace(/<script>[\s\S]*?<\/script>/g, '')
+  if (item.id !== 'roll-up') {
+    await writeFile(snapshot, preview)
+  } else {
+    // All guide views are static snapshots of the same offline artwork.
+    for (const lang of ['en', 'cs']) {
+      const localized =
+        lang === 'cs'
+          ? preview
+          : preview
+              .replace('type="radio" checked', 'type="radio"')
+              .replace('id="stand-en"', 'id="stand-en" checked')
+      await writeFile(lang === 'cs' ? path.replace('.html', '.cs.preview.html') : snapshot, localized)
+      await writeFile(
+        path.replace('.html', '.' + lang + '.layout.html'),
+        localized
+          .replace('id="stand-print"', 'id="stand-print" checked')
+          .replace('100dvh * 850 / 2000', '100dvh * 880 / 2195'),
+      )
+    }
+  }
 }

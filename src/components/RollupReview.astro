@@ -1,0 +1,249 @@
+---
+import proofs from '../generated/rollup-proofs.json'
+import { to } from '../data/site.mjs'
+const source = to('templates/v1/roll-up')
+---
+
+<section class="rollup-review">
+  <div class="stage">
+    <iframe
+      src={source + '.cs.preview.html'}
+      data-source={source}
+      title="Platform roll-up preview"
+      aria-hidden="true"
+      inert
+      tabindex="-1"
+    ></iframe>
+  </div>
+  <div class="proof">
+    <h2>Benešov · Platform</h2>
+    <fieldset hidden>
+      <legend>Artwork language</legend>
+      <label lang="cs">
+        <input type="radio" name="language" value="cs" checked /> Čeština
+      </label>
+      <label>
+        <input type="radio" name="language" value="en" /> English
+      </label>
+    </fieldset>
+    <label class="show-layout" hidden>
+      <input type="checkbox" /> Show trim, safe area and cassette
+    </label>
+    <p class="small" aria-live="polite">
+      Visible panel · 850 × 2000 mm
+    </p>
+    <dl>
+      <div>
+        <dt>Top rail</dt>
+        <dd>15 mm</dd>
+      </div>
+      <div>
+        <dt>Visible panel</dt>
+        <dd>850 × 2000 mm</dd>
+      </div>
+      <div>
+        <dt>Inside the cassette</dt>
+        <dd>150 mm</dd>
+      </div>
+      <div>
+        <dt>Trim size</dt>
+        <dd>850 × 2165 mm</dd>
+      </div>
+      <div>
+        <dt>With 5 mm bleed</dt>
+        <dd>860 × 2175 mm</dd>
+      </div>
+      <div>
+        <dt>Sheet with crop marks</dt>
+        <dd>880 × 2195 mm</dd>
+      </div>
+    </dl>
+    <p>
+      The rail and cassette hide 165 mm of the print. Confirm the stand dimensions and color profile with the
+      printer before ordering.
+    </p>
+    {proofs.length === 2 ? (
+      <>
+        <h3>Download the 1:1 proofs</h3>
+        <p>The RGB PDFs include crop marks. Only the preview shows the guides.</p>
+        <div class="proof-links">
+          <a lang="cs" href={to(proofs[1])} download>
+            České PDF
+          </a>
+          <a href={to(proofs[0])} download>
+            English PDF
+          </a>
+        </div>
+      </>
+    ) : (
+      <>
+        <h3>PDF proofs pending font verification</h3>
+        <p>
+          Check the embedded <a href={to('foundations/typography/#downloads')}>NG-SOS fonts</a> and line
+          breaks in both languages before releasing the PDFs.
+        </p>
+      </>
+    )}
+    <p class="small">
+      The figures are from the Benešov display. Check them against{' '}
+      <a href="https://www.ng-sos.com/">ng-sos.com</a> and test the QR code on the print proof.
+    </p>
+  </div>
+</section>
+<script>
+  const area = document.querySelector<HTMLElement>('.rollup-review')
+  if (area) {
+    const frame = area.querySelector('iframe')!
+    const label = area.querySelector('.proof > .small')!
+    area.querySelectorAll<HTMLElement>('[hidden]').forEach((node) => (node.hidden = false))
+    const url = new URL(location.href)
+    const language = url.searchParams.get('lang') === 'en' ? 'en' : 'cs'
+    area.querySelector<HTMLInputElement>(`[value="${language}"]`)!.checked = true
+    const full = document.querySelector<HTMLAnchorElement>('[data-full-rollup]')!
+    const update = () => {
+      const cs = area.querySelector<HTMLInputElement>('[value="cs"]')!.checked
+      const layout = area.querySelector<HTMLInputElement>('[type="checkbox"]')!.checked
+      const path = layout
+        ? cs
+          ? '.cs.layout.html'
+          : '.en.layout.html'
+        : cs
+          ? '.cs.preview.html'
+          : '.preview.html'
+      const src = frame.dataset.source + path
+      if (frame.getAttribute('src') !== src) frame.src = src
+      full.href = frame.dataset.source + '.html?lang=' + (cs ? 'cs' : 'en')
+      frame.classList.toggle('print-layout', layout)
+      label.textContent =
+        (cs ? 'Čeština · ' : 'English · ') +
+        (layout
+          ? 'Solid trim line, dashed display edges and dotted safe area.'
+          : 'Visible panel · 850 × 2000 mm')
+    }
+    area.addEventListener('change', () => {
+      update()
+      const current = new URL(location.href)
+      current.searchParams.set(
+        'lang',
+        area.querySelector<HTMLInputElement>('input[type=radio]:checked')!.value,
+      )
+      history.replaceState(history.state, '', current)
+    })
+    update()
+  }
+</script>
+<style>
+  .rollup-review {
+    display: grid;
+    grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
+    gap: clamp(24px, 4vw, 60px);
+    align-items: start;
+  }
+  .stage {
+    min-width: 0;
+    grid-template-columns: minmax(0, 1fr);
+    background: var(--ng-surface-subtle);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    display: grid;
+    place-items: center;
+    padding: 24px;
+  }
+  iframe {
+    max-width: 100%;
+    width: 360px;
+    aspect-ratio: 850/2000;
+    height: auto;
+    border: 0;
+    box-shadow: 0 6px 24px #21252916;
+    pointer-events: none;
+  }
+  iframe.print-layout {
+    width: 340px;
+    aspect-ratio: 880/2195;
+  }
+  .proof {
+    display: grid;
+    gap: 14px;
+    min-width: 0;
+  }
+  .proof h3 {
+    margin-top: 10px;
+  }
+  .proof p {
+    margin: 0;
+    line-height: 1.55;
+  }
+  .proof fieldset {
+    border: 0;
+    padding: 0;
+    margin: 0;
+    min-width: 0;
+  }
+  .proof legend {
+    padding: 0;
+    font-size: 14px;
+    color: var(--quiet);
+  }
+  .proof label:not([hidden]) {
+    display: inline-flex;
+    min-height: 36px;
+    gap: 8px;
+    align-items: center;
+    cursor: pointer;
+    margin-right: 18px;
+  }
+  .proof input {
+    accent-color: var(--ng-accent);
+    margin: 0;
+    width: 18px;
+    height: 18px;
+    flex: none;
+  }
+  .proof dl > div,
+  .proof-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 18px;
+  }
+  .proof dl > div {
+    justify-content: space-between;
+    border-top: 1px solid var(--line);
+    padding: 8px 0;
+  }
+  .proof dd {
+    font-variant-numeric: tabular-nums;
+    font-weight: 600;
+  }
+  .proof a {
+    color: var(--ng-color-maroon);
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .proof .small a {
+    white-space: nowrap;
+  }
+  @media (max-width: 1100px) {
+    .rollup-review {
+      gap: 20px;
+    }
+    .stage {
+      padding: 14px;
+    }
+  }
+  @media (max-width: 735px) {
+    .rollup-review {
+      grid-template-columns: 1fr;
+    }
+    .proof {
+      display: contents;
+    }
+    .proof > :is(h2, fieldset, .show-layout, [aria-live]) {
+      order: -1;
+    }
+    .stage {
+      padding: 16px;
+    }
+  }
+</style>

@@ -39,8 +39,10 @@ const master = to(press.logos.find((item) => item.id === 'primary-on-light')!.sv
 const colors = ['maroon', 'dark-red', 'primary-red'].map((id) =>
   catalog.colors.find((item) => item.id === id)!,
 )
-const preview = (id: string) =>
-  to(templates.find((item) => item.id === id)!.file.replace('.html', '.preview.html'))
+const preview = (id: string) => {
+  const file = templates.find((item) => item.id === id)!.file
+  return to(file.replace('.html', id === 'roll-up' && cs ? '.cs.preview.html' : '.preview.html'))
+}
 const samples = [
   ['Sans', t('Reading', 'Souvislý text'), t('Can you see the entrance?', 'Vidíte hlavní vchod?')],
   ['Signal', t('Headlines', 'Velké nadpisy'), 'Listen first.'],
@@ -53,8 +55,10 @@ const samples = [
 const gallery = [
   ['t-shirt', t('T-shirt', 'Tričko')],
   ['mug', t('Mug', 'Hrnek')],
-  ['roll-up', t('Roll-up', 'Roll-up')],
+  ['roll-up', 'Roll-up'],
 ]
+const detail = (id: string) =>
+  to('templates/' + id + '/' + (id === 'roll-up' ? '?lang=' + t('en', 'cs') : ''))
 const resources = [
   [wordTemplate, t('Word template', 'Šablona pro Word'), 'DOTX'],
   [press.zip, t('Logos for print and screen', 'Loga pro tisk a web'), 'SVG + PNG'],
@@ -242,14 +246,14 @@ const full = t('Enter full screen', 'Celá obrazovka')
             <h2>{t('At a conference', 'Na konferenci')}</h2>
             <p>
               {t(
-                'Signal makes a short headline easy to spot from across the room. Up close, the full logo still fits on a mug or a T-shirt.',
-                'Na roll-upu si z dálky všimnete krátkého nadpisu v písmu Signal. Na hrnku i tričku poznáte značku podle celého loga.',
+                'We set the Benešov roll-up in NG-SOS Signal and Sans. The T-shirt and mug share the same logo and colors.',
+                'Roll-up z Benešova jsme nově vysázeli písmy NG-SOS Signal a Sans. Stejné logo a barvy najdete i na tričku a hrnku.',
               )}
             </p>
           </div>
           <div class="gallery">
             {gallery.map(([id, title]) => (
-              <a href={to('templates/' + id + '/')} class={id}>
+              <a href={detail(id)} class={id}>
                 <div>
                   <iframe title={title} src={preview(id)} inert tabindex="-1" aria-hidden="true"></iframe>
                 </div>

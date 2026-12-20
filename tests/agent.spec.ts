@@ -39,10 +39,12 @@ test('an anonymous reader can discover the guide and adapt a page and a conferen
   const page = await browser.newPage({ javaScriptEnabled: false })
   for (const name of ['web', 'roll-up']) {
     let source = await fetchLink('/' + name + '.html')
-    source = source.replace(/<h1[^>]*>.*?<\/h1>/s, '<h1>Open<br>forum</h1>').replace('Studio B', 'Hall 2')
+    source = source
+      .replace(/<h1[^>]*>.*?<\/h1>/s, '<h1>Open<br>forum</h1>')
+      .replace('Světově unikátní řešení<br>pro operační střediska.', 'Hall 2 · 14:30')
     await page.setContent(source)
     await expect(page.locator('h1')).toContainText('Open')
-    if (name === 'roll-up') await expect(page.locator('main')).toContainText('Hall 2')
+    if (name === 'roll-up') await expect(page.locator('.stand-lead [lang]:visible')).toContainText('Hall 2')
     expect(await page.locator('main').evaluate((el) => el.scrollWidth <= el.clientWidth + 1)).toBe(true)
     const preferred = name === 'web' ? ['primary-on-light'] : ['white-on-dark', 'primary-on-light']
     const variant = preferred.find((id) => vectors.some((url) => url.endsWith(id + '.svg')))

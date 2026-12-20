@@ -110,12 +110,25 @@ test('logo guidance uses the released artwork and the N in the current master', 
   await expect(page.locator('.lockup img')).toHaveAttribute('src', new RegExp(logo.svg + '$'))
   await expect(page.locator('main')).toContainText('Version ' + manifest.manual.version + ', April 2026')
   await expect(page.locator('main')).toContainText('press kit v' + press.version)
-  for (const width of [360, 1280]) {
+  const copies = page.locator('.zone .unit svg')
+  await expect(copies).toHaveCount(4)
+  for (const copy of await copies.all()) {
+    await expect(copy).toHaveAttribute('viewBox', '39.24 6.22 15.35572 15.56')
+    await expect(copy.locator('image')).toHaveAttribute('href', new RegExp(logo.svg + '$'))
+  }
+  for (const width of [320, 360, 1280]) {
     await page.setViewportSize({ width, height: 900 })
+    await expect(page.getByText('N width', { exact: true })).toBeVisible()
+    await expect(page.getByText('N height', { exact: true })).toBeVisible()
     const zone = (await page.locator('.zone').boundingBox())!
     const mark = (await page.locator('.lockup img').boundingBox())!
     const scale = mark.width / 116
     expect(Math.abs(mark.height - scale * 30)).toBeLessThan(1)
+    for (const copy of await copies.all()) {
+      const n = (await copy.boundingBox())!
+      expect(Math.abs(n.width - scale * 15.35572)).toBeLessThan(0.1)
+      expect(Math.abs(n.height - scale * 15.56)).toBeLessThan(0.1)
+    }
     for (const margin of [mark.x - zone.x, zone.x + zone.width - mark.x - mark.width]) {
       expect(Math.abs(margin - scale * 15.35572)).toBeLessThan(1)
     }

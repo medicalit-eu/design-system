@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test'
 
-const chapters = ['intro', 'call', 'logo', 'color', 'type', 'materials', 'start']
+const chapters = ['intro', 'call', 'logo', 'color', 'type', 'materials', 'media', 'start']
 
 test('the guide renders all three brand families and links to both stories', async ({ page }) => {
   await page.goto('./')
@@ -34,7 +34,7 @@ test('keyboard navigation preserves the chapter across languages and restarts in
   await page.keyboard.press('ArrowLeft')
   await expect(page.locator('#color')).toBeVisible()
   await page.keyboard.press('End')
-  await expect(page.locator('#counter')).toHaveText('07 / 07')
+  await expect(page.locator('#counter')).toHaveText('08 / 08')
   await page.getByRole('button', { name: 'Od začátku' }).press('Enter')
   await expect(page).toHaveURL(/\/brand\/cs\/#intro$/)
   await expect(page.locator('#intro')).toBeVisible()
@@ -42,6 +42,43 @@ test('keyboard navigation preserves the chapter across languages and restarts in
 })
 
 for (const path of ['brand/', 'brand/cs/']) {
+  test(`one call links to all four formats in the language of ${path}`, async ({ page }) => {
+    const cs = path === 'brand/cs/'
+    const media = cs ? '/media/cs/' : '/media/'
+    const artwork = cs ? '/media/v1/cs/' : '/media/v1/en/'
+    await page.goto(path + '#materials')
+    await page.locator('#next').click()
+    const chapter = page.locator('#media')
+    await expect(chapter).toBeVisible()
+    await expect(chapter).toContainText(cs ? 'žluté schody' : 'yellow stairs')
+    await expect(chapter.locator(`a[href$="${media}#video"]`)).toBeVisible()
+    for (const [id, file, ratio] of [
+      ['slides', 'slide-3.webp', 16 / 9],
+      ['reel', 'reel.webp', 9 / 16],
+      ['social', 'post-2.png', 4 / 5],
+    ] as const) {
+      const image = chapter.locator(`a[href$="${media}#${id}"] img[src$="${artwork}${file}"]`)
+      await expect(image).toBeVisible()
+      await expect(image).toHaveAttribute('alt', /\S/)
+      const size = await image.evaluate(async (img: HTMLImageElement) => {
+        await img.decode()
+        return img.naturalWidth / img.naturalHeight
+      })
+      expect(size, id).toBeCloseTo(ratio, 2)
+    }
+    for (const [width, height] of [
+      [1024, 600],
+      [1280, 720],
+    ]) {
+      await page.setViewportSize({ width, height })
+      const overflow = await page.locator('main').evaluate(async (main) => {
+        await document.fonts.ready
+        return main.scrollHeight - main.clientHeight
+      })
+      expect(overflow, `${width} × ${height}`).toBeLessThanOrEqual(1)
+    }
+  })
+
   test(`the full Benešov panel matches the language of ${path}`, async ({ page }) => {
     const lang = path === 'brand/cs/' ? 'cs' : 'en'
     await page.goto(path + '#materials')
@@ -104,7 +141,7 @@ test('the standalone story and team downloads are readable without JavaScript', 
   await page.close()
 })
 
-test('presenter controls work and the seven chapters print at 16:9', async ({ page }) => {
+test('presenter controls work and the eight chapters print at 16:9', async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 720 })
   await page.goto('brand/cs/')
   const full = page.locator('#full')

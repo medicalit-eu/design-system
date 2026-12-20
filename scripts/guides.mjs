@@ -29,6 +29,24 @@ const typeKit = link('NG-SOS brand fonts · 30 styles (ZIP)', brandFonts)
 const typeSummary = [brand.type, typeKit + ' · ' + typeLink('Try the fonts', 'try'), brand.typeTrials].join(
   '\n\n',
 )
+const mediaIntro =
+  'For slides, video, Reels and social posts, open ' +
+  link('Brand in use', 'media/') +
+  ' or the ' +
+  link('Czech edition', 'media/cs/') +
+  '. Start with the caller’s words. Show the dispatcher asking for video and the caller choosing to share. Let both people confirm one detail, such as the yellow stairs by the entrance.'
+const mediaExamples = [
+  ['slides', 'slides', 'Seven slides · 16:9', ['slide-1.webp']],
+  ['video', 'video', 'Silent film · 16:9', ['video.mp4']],
+  ['reel', 'reel', 'Reel · 9:16', ['reel.mp4']],
+  ['social', 'posts', 'Carousel · 4:5', ['post-1.png', 'post-2.png', 'post-3.png']],
+  ['social', 'chat', 'Chat translation · 1:1', ['chat.png']],
+]
+const mediaFiles = (format, files, lang) =>
+  [
+    link('HTML', 'templates/v1/' + format + '.' + lang + '.html'),
+    ...files.map((file) => link(file, 'media/v1/' + lang + '/' + file)),
+  ].join(' · ')
 const wordGuide =
   link('NG-SOS.dotx', wordTemplate) +
   ' · ' +
@@ -40,6 +58,7 @@ const wordGuide =
 const keyFiles = [
   ['Implementation guide', 'design-system.md'],
   ['Brand story · team presentation', 'brand/'],
+  ['Brand in use · slides, video, Reels and social posts', 'media/'],
   ['Conference roll-up · editable HTML', roll.file],
   ['Press kit and variant selection', 'press/'],
   ['Color and role tokens · DTCG JSON', tokenBase + 'ng-sos.tokens.json'],
@@ -61,6 +80,7 @@ const index = [
   '## Foundations\n\n' + list(chapters, ([title, path]) => link(title, path)),
   '## Shared Word documents\n\n' + wordGuide,
   '## Design System typography\n\n' + typeSummary,
+  '## Product stories · proposed\n\n' + mediaIntro,
   '## Editable HTML examples (proposed)\n\n' +
     list(templates, (t) => link(htmlTitle(t), t.file) + ' — ' + t.format),
 ].join('\n\n')
@@ -182,6 +202,34 @@ const guide = [
   '“Listen first.” / “See what the caller sees.” ' +
     brand.campaign +
     ' Check product claims against [NG-SOS](https://www.ng-sos.com/). Use the manual gradient without decorative overlays. Keep the slogan separate from the logo.',
+  '## Brand in use · proposed',
+  mediaIntro,
+  link('English media kit (ZIP)', 'downloads/media/v1/ng-sos-en.zip') +
+    ' · ' +
+    link('Czech media kit (ZIP)', 'downloads/media/v1/ng-sos-cs.zip'),
+  'The examples use a fictional call, AI-generated photographs and diagrams. Use a cleared demo for real controls. Keep the embedded NG-SOS fonts and license notices in the HTML. Use Arial throughout shared Microsoft 365 presentations.',
+  '| Format | English | Czech |\n|---|---|---|\n' +
+    mediaExamples
+      .map(
+        ([section, format, title, files]) =>
+          '| ' +
+          link(title, 'media/#' + section) +
+          ' | ' +
+          mediaFiles(format, files, 'en') +
+          ' | ' +
+          mediaFiles(format, files, 'cs') +
+          ' |',
+      )
+      .join('\n'),
+  list(
+    [
+      'Use one question per slide. Show where the information reaches the dispatcher. Give the speaker a still image to use if a live demo is unavailable.',
+      'Check the film without sound. Hold each caption long enough to read in the target language. Let viewers see the detail before naming it.',
+      'For a vertical Reel, alternate the caller and dispatcher. Give the landmark a frame of its own. Check captions and logo clearance with the app controls visible.',
+      'For a carousel, let the first post ask a question and the last answer it. Provide alt text per image. Keep the speaker and language clear in translated chat.',
+    ],
+    (rule) => rule,
+  ),
   '## Web example · proposed',
   [
     '~~~html',
@@ -245,7 +293,7 @@ const guide = [
 const skill = [
   '---',
   'name: ng-sos-design',
-  'description: Apply the NG-SOS visual identity to Word documents, web pages, app screens, printed materials, slide decks and merchandise using the public versioned reference.',
+  'description: Apply the NG-SOS visual identity to Word documents, web pages, app screens, printed materials, slide decks, videos, Reels, social posts and merchandise using the public versioned reference.',
   '---',
   '',
   '# NG-SOS design',
@@ -257,6 +305,10 @@ const skill = [
     ' as the source of truth. If offline, obtain a copy of that document and the relevant versioned assets. Never invent missing brand rules, product states, print specifications or a replacement logo.',
   '',
   'Present the ' + link('Brand story', 'brand/') + ' to your team directly in the browser.',
+  '',
+  mediaIntro,
+  '',
+  'Choose the editable HTML in the intended language. Check the film without sound and the vertical layout on a phone. Keep every speaker identifiable from the text. Provide an accessible text alternative for each visual.',
   '',
   wordGuide,
   '',

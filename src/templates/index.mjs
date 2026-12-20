@@ -55,7 +55,7 @@ export const templates = [
     masters: ['white-on-dark', 'primary-on-light'],
     title: 'Slide deck',
     summary:
-      'Three slides introducing a simulated call, comparing location and video, and inviting people to the demo.',
+      'Follow one call across seven slides, from a question about an entrance to the dispatcher’s map and video.',
     format: '16:9 · HTML slides',
     width: 960,
     height: 540,
@@ -63,9 +63,9 @@ export const templates = [
     typography:
       'Use NG-SOS Signal 600 for the opening headline and NG-SOS Sans 400 for explanations. Keep each slide to one point.',
     spacing:
-      'Use a shared left edge for the cover and closing invitation. Give location and video equal columns with a clear gutter.',
+      'Align the speaker label and headline. Keep the caller’s face and the landmark clear of type. Use a single view per step until the map and video come together.',
     exportGuide:
-      'Use the arrow keys or on-screen controls. Print to PDF with backgrounds on and browser headers off. Verify all three slides at 16:9.',
+      'Use the arrow keys or on-screen controls. Print to PDF with backgrounds on and browser headers off. Verify all seven slides at 16:9. Use Arial for shared Microsoft 365 slide files.',
   },
   {
     id: 'roll-up',

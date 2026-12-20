@@ -12,6 +12,7 @@ import press from '../src/generated/press.json' with { type: 'json' }
 
 const routes = [
   'brand/cs/',
+  'media/cs/',
   ...menu.flatMap((section) => section.items.map(([, path]) => path)),
   ...templates.map(({ id }) => 'templates/' + id + '/'),
 ]

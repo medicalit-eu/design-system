@@ -7,7 +7,8 @@ import { dirname } from 'node:path'
 import { templates } from '../src/templates/index.mjs'
 import { web } from '../src/templates/screens.mjs'
 import { rollUp } from '../src/templates/roll-up.mjs'
-import { a4, slides } from '../src/templates/publications.mjs'
+import { a4 } from '../src/templates/publications.mjs'
+import { writeMedia, mediaKits } from './media.mjs'
 import { merchandise } from '../src/templates/merchandise.mjs'
 
 // Only embed approved, unmodified files from the verified public release.
@@ -73,12 +74,16 @@ for (const file of files) {
 }
 await writeFile('src/generated/rollup-proofs.json', JSON.stringify(files))
 
-const renderers = { web, a4, slides, 'roll-up': rollUp, mug: merchandise, 't-shirt': merchandise }
+const renderers = { web, a4, 'roll-up': rollUp, mug: merchandise, 't-shirt': merchandise }
 
 for (const item of templates) {
   const master = await artwork(item.masters)
   const path = `public/${item.file}`
   await mkdir(dirname(path), { recursive: true })
+  if (item.id === 'slides') {
+    await writeMedia({ tokens, fonts, artwork })
+    continue
+  }
   if (item.id === 'app') {
     await writeWorkspace(path, item, tokens, master)
     continue
@@ -177,3 +182,5 @@ ${script ? `<script>\n${script}\n</script>` : ''}
     }
   }
 }
+
+if (!process.argv.includes('--source-only')) await mediaKits()

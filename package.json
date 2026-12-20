@@ -1,6 +1,6 @@
 {
   "name": "design-system",
-  "version": "0.6.1",
+  "version": "0.7.0",
   "private": true,
   "type": "module",
   "dependencies": {
@@ -47,7 +47,8 @@
     "preview": "astro preview",
     "check": "npm run generate && astro check && node --test scripts/*.test.mjs",
     "test": "playwright test",
-    "proof:roll-up": "node scripts/rollup-proof.mjs"
+    "proof:roll-up": "node scripts/rollup-proof.mjs",
+    "render:media": "node scripts/templates.mjs --source-only && node scripts/render-media.mjs"
   },
   "overrides": {
     "css-what": "8.1.0",

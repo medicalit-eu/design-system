@@ -7,6 +7,7 @@ English brand guidance, a versioned press kit, design tokens, editable examples 
 - [Source inventory, rights and migration order](docs/asset-audit.md)
 - [NG-SOS.dotx for shared Word documents](https://design.ng-sos.dev/type-examples/NG-SOS.dotx) · Czech A4 template with Word styles in Arial
 - [Brand story for team presentations](https://design.ng-sos.dev/brand/) · Present directly in the browser
+- [Brand in use](https://design.ng-sos.dev/media/) · [Značka v praxi](https://design.ng-sos.dev/media/cs/) · Slides, silent film, Reel and social posts with editable sources
 - [Typography](https://design.ng-sos.dev/foundations/typography/) · [NG-SOS brand fonts (ZIP)](https://design.ng-sos.dev/downloads/type-lab/v1/ng-sos-brand-fonts.zip)
 - [Product stack and review](docs/product-audit.md)
 - [Templates and supplier evidence](docs/templates-audit.md)
@@ -27,6 +28,10 @@ npm run preview
 ```
 
 Open [the local preview](http://localhost:4321/design-system/). For a root deployment set `SITE_URL` to the complete HTTPS origin with a trailing slash before generating, building and testing. Run `npm run dev` for Astro or `npm run storybook` for interactive story editing. Use the complete build and preview to test them together. No account or environment secret is needed.
+
+## Product stories
+
+Edit the bilingual copy in `src/media/story.mjs` and the compositions in `src/media/artwork.mjs` and `artwork.css`. With Playwright Chromium and FFmpeg with libx264 installed, run `npm run render:media` to refresh both languages. For a single format use e.g. `npm run render:media -- --lang cs --format reel`. Run `npm run build` to package the editable HTML and exports into two offline kits, then `npm test`. Review the cuts and commit the rendered files under `public/media/v1/` with their sources. The site build uses those exports without running FFmpeg.
 
 ## Platform roll-up
 

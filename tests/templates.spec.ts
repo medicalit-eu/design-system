@@ -135,12 +135,12 @@ test('the demo page and slides respond to keyboard input', async ({ page }) => {
 
   await page.goto('templates/v1/slides.html')
   await page.keyboard.press('ArrowRight')
-  await expect(page.getByRole('heading', { name: 'Caller location' })).toBeVisible()
-  await expect(page.getByRole('heading', { name: 'Live video' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: /One building.*Two entrances/ })).toBeVisible()
+  await expect(page.getByRole('img', { name: /Diagram of two doors/ })).toBeVisible()
   await page.getByRole('button', { name: 'Next' }).click()
-  await expect(page.getByRole('status')).toHaveText('3 / 3')
+  await expect(page.getByRole('status')).toHaveText('3 / 7')
   await page.keyboard.press('ArrowLeft')
-  await expect(page.getByRole('status')).toHaveText('2 / 3')
+  await expect(page.getByRole('status')).toHaveText('2 / 7')
 })
 
 test('standalone Portal reads edited records and deep-links to the archived note', async ({ page }) => {
@@ -220,7 +220,7 @@ test('print layouts keep the intended page count and size', async ({ page, brows
   for (const [id, count, width, height] of [
     ['a4', 1, 595.28, 841.89],
     ['roll-up', 1, 2494.49, 6222.05],
-    ['slides', 3, 720, 405],
+    ['slides', 7, 720, 405],
   ] as const) {
     await page.goto(`templates/v1/${id}.html`)
     const pdf = await page.pdf({ preferCSSPageSize: true, printBackground: true })

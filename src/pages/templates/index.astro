@@ -23,6 +23,19 @@ import { Download, ArrowUpRight } from '@lucide/astro'
       <Download size={18} /> Word template · DOTX
     </a>
   </section>
+  <a class="media" href={to('media/')}>
+    <img src={to('media/v1/en/slide-1.webp')} width="320" height="180" alt="" />
+    <div>
+      <h2>
+        One call, four formats <ArrowUpRight size={20} />
+      </h2>
+      <p>
+        How do you describe an entrance without a number? Follow the caller and dispatcher through a
+        presentation, a silent film, a Reel and social posts.
+      </p>
+      <span class="text-link">Explore the English and Czech examples</span>
+    </div>
+  </a>
   <div class="filter" role="group" aria-label="Filter templates">
     {['All', 'Screen', 'Documents & print', 'Merchandise'].map((name, i) => (
       <button type="button" aria-pressed={i === 0} data-group={i}>
@@ -85,6 +98,40 @@ import { Download, ArrowUpRight } from '@lucide/astro'
   }
   .word p {
     color: var(--muted);
+  }
+  .media {
+    display: grid;
+    grid-template-columns: minmax(0, 34%) 1fr;
+    align-items: center;
+    gap: clamp(20px, 3vw, 40px);
+    padding-bottom: 32px;
+    margin-bottom: 32px;
+    border-bottom: 1px solid var(--line);
+  }
+  .media img {
+    width: 100%;
+    height: auto;
+    border-radius: 12px;
+  }
+  .media h2 {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    font-size: clamp(22px, 2vw, 30px);
+  }
+  .media p {
+    color: var(--muted);
+    max-width: 56ch;
+    margin: 10px 0;
+  }
+  .media:hover .text-link {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+  @media (max-width: 700px) {
+    .media {
+      grid-template-columns: 1fr;
+    }
   }
   .gallery {
     gap: 34px 20px;

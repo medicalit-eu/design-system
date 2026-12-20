@@ -8,6 +8,21 @@ The mug and T-shirt show the full red master on white. A red interior on the mug
 
 The web page and merchandise use the primary master. The Portal uses the white phone from the public favicon as an application icon beside the product name on the red bar. Its catalogue entry therefore has no press master. The A4 header and slide cover prefer white on a solid dark or red field and can switch to the primary master on white. The roll-up places the white master at the dark end of the same full-width gradient used on the website. On the print sheet the gradient covers the 5 mm bleed on each side. Use only the matching release from the press index. If a master is unavailable, the merchandise shows a pending label and disables SVG export. Recheck clear space against the actual N after any change.
 
+## Brand in use
+
+The [English](https://design.ng-sos.dev/media/) and [Czech](https://design.ng-sos.dev/media/cs/) proposals follow a fictional call at a sports hall. The map shows two possible entrances. The dispatcher asks for video, the caller agrees, and they use the yellow stairs to confirm the same door. That detail connects the different formats. All photographs are AI-generated. The diagrams illustrate the conversation and the handoff to the dispatch system. They do not represent operating instructions or an actual incident.
+
+The review of presentation and video workflows identified four needs.
+
+| Setting | What the viewer needs | Design response |
+| --- | --- | --- |
+| Product talk or integration meeting | A human reason to care and a clear view of where information goes | Start with the caller’s words. Use the seven 16:9 slides to move from the scene to a diagram of the dispatcher’s view. Keep a still for venues where a live demo is impractical. |
+| Silent conference video | A clear speaker and one visible change, even for someone joining halfway through | Identify the perspective in the frame. Let the audience see the detail, then read the confirmation. Adjust the timing for longer translations. |
+| Reel | A legible sequence on a narrow phone | Compose each 9:16 shot around one person or detail. Keep faces, the landmark and words clear of platform controls. |
+| Social feed | An understandable first image and a useful conclusion | Use three 4:5 posts for the question, the shared view and the answer. Use a separate square post to show chat translation. Include accessible descriptions in the publication copy. |
+
+These are new compositions. The reference decks, recordings, private interfaces, identifying information and partner marks remain outside the media examples. Use the embedded NG-SOS fonts for the HTML originals. Keep Arial throughout shared Microsoft 365 files.
+
 ## Evidence and reuse
 
 The short file identifiers below are SHA-256 prefixes for the reviewed copies.
@@ -31,6 +46,8 @@ The short file identifiers below are SHA-256 prefixes for the reviewed copies.
 4. Get a fresh roll-up dieline and proof. Obtain separate mug and shirt specifications for placement, print method and minimum reproducible detail. Retire superseded artwork only after approved replacements exist.
 
 ## Editing and verification
+
+For media, generate the localized HTML with `npm run generate`. Run `npm run render:media` with Chromium and FFmpeg available to refresh the previews, PNG files and MP4s in `public/media/v1/`. Review both languages at projector and phone sizes. Check legibility with audio off and verify that the request comes before the caller chooses to share.
 
 Edit guidance in `src/templates/index.mjs` and change the relevant renderer in that directory. The Portal uses `src/product/Portal.tsx` and `scripts/portal-template.mjs`. Rebuild with `npm run generate`. The files under `public/templates/v1/` inline the generated CSS tokens. The gallery embeds an inert `.preview.html` snapshot from the same source. Choose “Open full preview” to use the controls or download the editable HTML. Retain prior approved downloads under their versioned paths.
 

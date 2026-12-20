@@ -19,6 +19,13 @@ const { item } = Astro.props
       illustrates a print layout.
     </p>
   )}
+  {item.id === 'slides' && (
+    <p class="notice">
+      <a href={to('media/#slides')}>Browse the seven slides with speaker notes</a> or open the{' '}
+      <a href={to('media/cs/#slides')}>Czech version</a>. See the same call as a film, a Reel and a social
+      post.
+    </p>
+  )}
   <div class="inline">
     <span class="tag">{item.status} · v1</span>
     <strong>{item.format}</strong>

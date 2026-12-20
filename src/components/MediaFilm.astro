@@ -1,0 +1,217 @@
+---
+import { Download, ArrowUpRight } from '@lucide/astro'
+import { stories, describe } from '../media/story.mjs'
+import { to } from '../data/site.mjs'
+interface Props {
+  lang: string
+  format: 'video' | 'reel'
+}
+const { lang, format } = Astro.props
+const cs = lang === 'cs'
+const t = (en: string, cz: string) => (cs ? cz : en)
+const reel = format === 'reel'
+const base = to('media/v1/' + lang + '/' + format)
+const segments = stories(lang)[format]
+let duration = 0
+const timeline = segments.map((scene) => {
+  const time = duration
+  duration += scene.seconds
+  return { time, desc: describe(scene, lang) }
+})
+const title = reel ? 'Reel' : t('Product video', 'Produktové video')
+---
+
+<section id={format} class:list={['format', { vertical: reel }]}>
+  <header>
+    <div>
+      <p class="kicker">
+        {reel ? '03  /  9:16' : '02  /  16:9'} · {duration} s
+      </p>
+      <h2>{title}</h2>
+    </div>
+    <a class="action secondary" download href={base + '.mp4'} aria-label={title + ' MP4'}>
+      <Download size={17} /> MP4
+    </a>
+  </header>
+  <div class="film">
+    <div class="player">
+      <video
+        playsinline
+        controls
+        preload="metadata"
+        poster={base + '.webp'}
+        src={base + '.mp4'}
+        width={reel ? 1080 : 1920}
+        height={reel ? 1920 : 1080}
+        aria-label={title + ' · ' + t('Silent film with on-screen text', 'Video bez zvuku s textem v obraze')}
+        aria-describedby={format + '-description'}
+      ></video>
+      {reel && <div class="inset" hidden aria-hidden="true"></div>}
+    </div>
+    <div class="direction">
+      <h3>
+        {reel
+          ? t('One person at a time', 'Vždy jeden člověk v záběru')
+          : t('Let the audience follow the handoff', 'Ukažte, jak se obraz dostane k dispečerovi')}
+      </h3>
+      <p id={format + '-description'}>
+        {reel
+          ? t(
+              'Start with the caller’s words. Cut to the dispatcher, then to the stairs once she agrees to share video. Leave the right and bottom edges clear for app controls.',
+              'Začněte slovy volající. Střihněte na dispečera a po souhlasu volající na schody. Vpravo a dole nechte prostor pro ovládání aplikace.',
+            )
+          : t(
+              'The caller accepts the request. A dot travels from her phone to the map, then the dispatcher sees the entrance. Leave that view on screen long enough to find the yellow stairs. The film works without sound.',
+              'Volající povolí sdílení. Tečka přejde od telefonu k mapě a dispečer uvidí vchod. Nechte záběr chvíli běžet, aby divák stihl najít žluté schody. Celému příběhu musí rozumět i bez zvuku.',
+            )}
+      </p>
+      <label hidden>
+        <input type="checkbox" />
+        {reel
+          ? t('Show suggested safe area', 'Ukázat doporučené okraje')
+          : t('Loop at a conference stand', 'Přehrávat ve smyčce na stánku')}
+      </label>
+      {reel && (
+        <p class="small">
+          {t(
+            'These are working margins. Check the preview in the app before posting.',
+            'Okraje jsou orientační. Před publikací zkontrolujte náhled v aplikaci.',
+          )}
+        </p>
+      )}
+      <details>
+        <summary>{t('Scene by scene', 'Záběr po záběru')}</summary>
+        <ol>
+          {timeline.map(({ desc, time }) => (
+            <li>
+              <span>0:{String(time).padStart(2, '0')}</span>
+              <span>{desc}</span>
+            </li>
+          ))}
+        </ol>
+      </details>
+      <a href={to('templates/v1/' + format + '.' + lang + '.html')} class="text-link">
+        {t('Open storyboard', 'Otevřít scénář')} <ArrowUpRight size={16} />
+      </a>
+      <slot />
+    </div>
+  </div>
+</section>
+<script>
+  for (const area of document.querySelectorAll<HTMLElement>('.film')) {
+    const check = area.querySelector('input')!
+    const media = area.querySelector('video')!
+    const inset = area.querySelector<HTMLElement>('.inset')
+    const update = () => {
+      if (inset) inset.hidden = !check.checked
+      else media.loop = check.checked
+    }
+    check.parentElement!.hidden = false
+    check.onchange = update
+    update()
+    media.onplay = () =>
+      document.querySelectorAll('video').forEach((other) => {
+        if (other !== media) other.pause()
+      })
+  }
+</script>
+<style>
+  .film {
+    display: grid;
+    grid-template-columns: minmax(0, 1.8fr) minmax(245px, 1fr);
+    align-items: start;
+    gap: clamp(24px, 3vw, 54px);
+  }
+  .vertical .film {
+    grid-template-columns: minmax(220px, 0.9fr) minmax(0, 1.15fr);
+  }
+  .player {
+    position: relative;
+    overflow: hidden;
+    background: var(--ng-surface-subtle);
+  }
+  video {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16/9;
+  }
+  .vertical video {
+    width: min(100%, 360px);
+    margin: auto;
+    aspect-ratio: 9/16;
+  }
+  .vertical .player {
+    width: min(100%, 360px);
+    justify-self: center;
+  }
+  .inset {
+    pointer-events: none;
+    position: absolute;
+    inset: 12% 15% 17% 6%;
+    outline: 2px dashed white;
+    box-shadow: 0 0 0 2000px #21252987;
+    border: 1px dashed var(--ng-color-maroon);
+  }
+  p:not(.kicker) {
+    margin-top: 12px;
+    line-height: 1.55;
+    color: var(--muted);
+  }
+  label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 500;
+    min-height: 44px;
+    margin-top: 12px;
+    cursor: pointer;
+  }
+  input {
+    margin: 0;
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+    accent-color: var(--ng-accent);
+  }
+  details {
+    margin-top: 14px;
+  }
+  summary {
+    cursor: pointer;
+    font-weight: 600;
+    min-height: 36px;
+  }
+  ol {
+    padding: 0;
+    font-size: 15px;
+    line-height: 1.45;
+  }
+  li {
+    padding: 10px 0;
+    display: grid;
+    grid-template-columns: 42px 1fr;
+    border-top: 1px solid var(--line);
+  }
+  li span:first-child {
+    font-family: var(--ng-font-compact);
+    font-weight: 600;
+    color: var(--ng-color-maroon);
+  }
+  .text-link {
+    min-height: 40px;
+  }
+  @media (max-width: 1120px) {
+    .film:not(.vertical .film) {
+      grid-template-columns: 1fr;
+    }
+  }
+  @media (max-width: 700px) {
+    .vertical .film {
+      grid-template-columns: 1fr;
+    }
+    .vertical .player {
+      max-width: 320px;
+    }
+  }
+</style>

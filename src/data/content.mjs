@@ -45,6 +45,12 @@ export const chapters = [
 ]
 export const tools = [
   [
+    'Brand in use',
+    'media/',
+    'media',
+    'presentation slides deck film video Reel Reels social media posts carousel chat translation yellow stairs MP4 PNG Czech prezentace příspěvky',
+  ],
+  [
     'Portal & web apps',
     'portal/',
     'layout',

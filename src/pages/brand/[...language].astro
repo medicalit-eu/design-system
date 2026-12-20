@@ -33,6 +33,7 @@ const parts = [
   ['color', t('Color', 'Barvy')],
   ['type', t('Typography', 'Písmo')],
   ['materials', t('In use', 'V praxi')],
+  ['media', t('One call, four formats', 'Jeden hovor, čtyři formáty')],
   ['start', t('Team resources', 'Pro tým')],
 ]
 const master = to(press.logos.find((item) => item.id === 'primary-on-light')!.svg)
@@ -59,6 +60,37 @@ const gallery = [
 ]
 const detail = (id: string) =>
   to('templates/' + id + '/' + (id === 'roll-up' ? '?lang=' + t('en', 'cs') : ''))
+const media = to(t('media/', 'media/cs/'))
+const artwork = to('media/v1/' + t('en/', 'cs/'))
+const formats = [
+  {
+    id: 'slides',
+    title: t('Presentation', 'Prezentace'),
+    file: 'slide-3.webp',
+    width: 16,
+    height: 9,
+    alt: t('The dispatcher asks to see the entrance.', 'Dispečer prosí volající, aby mu ukázala vchod.'),
+  },
+  {
+    id: 'reel',
+    title: 'Reel',
+    file: 'reel.webp',
+    width: 9,
+    height: 16,
+    alt: t('A woman calling from outside the sports hall.', 'Žena telefonuje před sportovní halou.'),
+  },
+  {
+    id: 'social',
+    title: t('Social post', 'Příspěvek'),
+    file: 'post-2.png',
+    width: 4,
+    height: 5,
+    alt: t(
+      'The caller’s view of a grey door under yellow stairs.',
+      'Volající ukazuje šedé dveře pod žlutými schody.',
+    ),
+  },
+] as const
 const resources = [
   [wordTemplate, t('Word template', 'Šablona pro Word'), 'DOTX'],
   [press.zip, t('Logos for print and screen', 'Loga pro tisk a web'), 'SVG + PNG'],
@@ -137,11 +169,11 @@ const full = t('Enter full screen', 'Celá obrazovka')
         <div class="inner split">
           <div>
             <p class="eyebrow">{t('A training call', 'Modelový hovor')}</p>
-            <h2>{t('“I’m at the gate.”', '„Jsem u brány.“')}</h2>
+            <h2>{t('“I’m outside the sports hall.”', '„Jsem u haly.“')}</h2>
             <p>
               {t(
-                'There are two gates. The map shows where the caller is. Live video shows the blue sign above the entrance. Now the dispatcher and caller can talk about the same place.',
-                'V areálu jsou dvě brány. Na mapě vidí dispečer polohu volajícího. V živém videu rozezná modrou ceduli nad vjezdem. Oba teď vědí, o které bráně mluví.',
+                '“I’m not sure which entrance this is.” The dispatcher sees the caller’s location on the map and asks if she can share live video. She agrees and shows him the entrance.',
+                '„Nevím, který je to vchod.“ Dispečer na mapě vidí polohu volající a požádá ji o živé video. Volající souhlasí a ukáže mu vchod.',
               )}
             </p>
             <p>
@@ -259,6 +291,36 @@ const full = t('Enter full screen', 'Celá obrazovka')
                 </div>
                 <span>
                   {title} <ArrowUpRight size={17} />
+                </span>
+              </a>
+            ))}
+          </div>
+        </div>
+      </section>
+      <section id="media">
+        <div class="inner">
+          <div class="caption">
+            <div>
+              <h2>{t('Which entrance?', 'Který je to vchod?')}</h2>
+              <a class="more" href={media + '#video'}>
+                {t('Watch the product video', 'Podívat se na produktové video')} <ArrowUpRight size={17} />
+              </a>
+            </div>
+            <p>
+              <span>{t('“Are you by the yellow stairs?”', '„Vidím žluté schody. Stojíte u nich?“')}</span>
+              <span>{t('“Yes, right below them.”', '„Ano, přímo pod nimi.“')}</span>
+              {t('Now they know which door she’s by.', 'Oba teď vědí, o kterém vchodu mluví.')}
+            </p>
+          </div>
+          <div class="formats">
+            {formats.map(({ id, title, file, width, height, alt }) => (
+              <a href={media + '#' + id}>
+                <img src={artwork + file} alt={alt} width={width} height={height} />
+                <span>
+                  {title} <ArrowUpRight size={16} />
+                  <small>
+                    {width}:{height}
+                  </small>
                 </span>
               </a>
             ))}

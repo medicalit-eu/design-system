@@ -12,6 +12,7 @@ import {
 } from '@lucide/astro'
 import BrandFonts from '../../components/BrandFonts.astro'
 import '../../generated/tokens.css'
+import '../../styles/theme.css'
 import '../../styles/story.css'
 import press from '../../generated/press.json'
 import catalog from '../../generated/catalog.json'
@@ -37,6 +38,7 @@ const parts = [
   ['start', t('Team resources', 'Pro tým')],
 ]
 const master = to(press.logos.find((item) => item.id === 'primary-on-light')!.svg)
+const reverse = to(press.logos.find((item) => item.id === 'white-on-dark')!.svg)
 const colors = ['maroon', 'dark-red', 'primary-red'].map((id) =>
   catalog.colors.find((item) => item.id === id)!,
 )
@@ -110,6 +112,9 @@ const full = t('Enter full screen', 'Celá obrazovka')
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#FEFEFE" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#16191D" />
     <title>{story} · NG-SOS Design System</title>
     <meta
       name="description"
@@ -128,7 +133,10 @@ const full = t('Enter full screen', 'Celá obrazovka')
     <header>
       <a class="exit" href={to()} aria-label={t('Back to Design System', 'Zpět na Design System')}>
         <ChevronLeft size={17} />
-        <img src={master} width="116" height="30" alt="NG-SOS" />
+        <picture>
+          <source media="screen and (prefers-color-scheme: dark)" srcset={reverse} />
+          <img src={master} width="116" height="30" alt="NG-SOS" />
+        </picture>
         <span>Design System</span>
       </a>
       <div class="top-tools">

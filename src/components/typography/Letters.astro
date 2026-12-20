@@ -3,12 +3,14 @@ import forms from '../../data/letterforms.json'
 const samples = [
   ['a', 'Look at the top of the a. Sans and Compact have a second storey. Signal uses one bowl.'],
   ['g', 'Follow the tail below the baseline and compare how much space it leaves for the next letter.'],
-  ['O', 'Compare the curve of the O with the shape of the zero.'],
+  ['O', 'The O in Compact follows the same smooth outer curve as the Q.'],
+  ['o', 'Look at the oval in the lowercase o. Its curves run just above and below the guides.'],
+  ['Ó', 'Check the clear space between the round capital and the acute accent.'],
   ['t', 'Look at the angle of the top stroke and the length of the crossbar.'],
-  ['I', 'Compact gives the capital I two crossbars to separate it from a lowercase l.'],
-  ['l', 'Compact curves the foot of the l. Try it next to a capital I and a one.'],
-  ['0', 'The dot identifies a zero in a mixed code. Check how a row of zeros reads at small sizes.'],
-  ['1', 'Compare the width of the one with the zero. Compact gives every digit the same space.'],
+  ['I', 'The capital I in Compact is a single straight stem that ends at cap height.'],
+  ['l', 'The straight stem of the lowercase l rises slightly above cap height.'],
+  ['0', 'Compact gives the zero a clear oval centre. All ten digits occupy the same width.'],
+  ['1', 'The one in Compact has a diagonal entry stroke and a plain stem that ends at the baseline.'],
   ['Ř', 'Check the space between the capital R and its caron, especially in tightly set headings.'],
   ['ě', 'The caron should remain distinct from the curved top of the e.'],
   ['ť', 'Check the raised caron against the following letter in a word such as „šťáva“.'],
@@ -36,7 +38,7 @@ const samples = [
         <figcaption>NG-SOS {name.charAt(0).toUpperCase() + name.slice(1)}</figcaption>
         <svg aria-hidden="true" viewBox="-1250 -2010 2500 2690" fill="none">
           <g transform="scale(1 -1)">
-            <g stroke="var(--ng-border)" stroke-width="8">
+            <g stroke="var(--ui-border)" stroke-width="8">
               <path
                 d={'M-1250 ' + face.cap + 'h2500 M-1250 ' + face.xHeight + 'h2500'}
                 stroke-dasharray="27 28"
@@ -49,12 +51,12 @@ const samples = [
                 y="-650"
                 width={face.glyphs.a.width}
                 height="2630"
-                fill="var(--ng-color-pink-light)"
+                fill="var(--ui-tint)"
                 opacity=".42"
               />
               <path
                 class="edges"
-                stroke="var(--ng-accent)"
+                stroke="var(--ui-accent)"
                 stroke-width="6"
                 stroke-dasharray="14 14"
                 d={'M0 -650v2630M' + face.glyphs.a.width + ' -650v2630'}
@@ -119,20 +121,20 @@ const samples = [
     margin: 22px 0;
   }
   .picker button {
-    background: var(--ng-surface);
-    border: 1px solid var(--ng-border);
+    background: var(--ui-surface);
+    border: 1px solid var(--ui-border);
     border-radius: 8px;
     font-size: 21px;
     width: 44px;
     height: 44px;
   }
   .picker button:hover {
-    border-color: var(--ng-text);
+    border-color: var(--ui-text);
   }
   .picker [aria-pressed='true'] {
-    color: var(--ng-surface);
-    background: var(--ng-text);
-    border-color: var(--ng-text);
+    color: var(--ui-surface);
+    background: var(--ui-text);
+    border-color: var(--ui-text);
   }
   .plots {
     display: grid;

@@ -61,7 +61,7 @@ import { wordTemplate } from '../../data/content.mjs'
     gap: clamp(20px, 4vw, 70px);
     align-items: center;
     padding: clamp(20px, 3vw, 34px);
-    background: var(--ng-surface-subtle);
+    background: var(--ui-subtle);
     border: 1px solid var(--line);
     border-radius: var(--ng-radius-lg);
   }
@@ -69,7 +69,7 @@ import { wordTemplate } from '../../data/content.mjs'
     margin: 8px 0 14px;
   }
   .mono {
-    color: var(--ng-color-maroon);
+    color: var(--ui-emphasis);
   }
   p:not(.mono) {
     color: var(--muted);
@@ -106,21 +106,21 @@ import { wordTemplate } from '../../data/content.mjs'
     position: relative;
     display: block;
     aspect-ratio: 210/297;
-    background: var(--ng-surface);
-    box-shadow: 0 3px 14px color-mix(in srgb, var(--ng-text) 10%, transparent);
+    background: var(--ui-surface);
+    box-shadow: 0 3px 14px color-mix(in srgb, var(--ui-text) 10%, transparent);
   }
   .sheet span {
     position: absolute;
     bottom: 8px;
     right: 8px;
-    background: var(--ng-surface);
+    background: var(--ui-surface);
     border: 1px solid var(--line);
     padding: 8px;
     border-radius: var(--ng-radius-sm);
   }
   .sheet:hover span {
-    color: var(--ng-surface);
-    background: var(--ng-text);
+    color: var(--ui-surface);
+    background: var(--ui-text);
   }
   img {
     width: 100%;

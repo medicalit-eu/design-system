@@ -2,6 +2,7 @@ import { createHash } from 'node:crypto'
 import { mkdir, readFile, rm, writeFile } from 'node:fs/promises'
 import { join } from 'node:path'
 import { zipSync } from 'fflate'
+import { compactVersion } from '../src/data/type-versions.mjs'
 
 const weights = { regular: 400, medium: 500, semibold: 600, bold: 700, extrabold: 800 }
 const brandFamily = { brand: true, version: '0.910', weights: Object.keys(weights), italics: true }
@@ -20,7 +21,8 @@ const families = [
   {
     ...brandFamily,
     name: 'Compact',
-    use: 'Use the narrower letters and equal-width digits in short labels, times and codes. Check the dotted zero and the shapes of I, l and 1 at reading distance.',
+    version: compactVersion,
+    use: 'Use Compact for labels and times. The round O and o share their curves with the plain oval zero. The one has a clean stem and no foot. All ten digits keep the same advance width.',
   },
   {
     name: 'Dispatch',
@@ -74,9 +76,10 @@ See https://design.ng-sos.dev/foundations/typography/ for examples and guidance.
 
 function face(name, file, weight, italic) {
   const range = name === 'Dispatch' ? '\n  unicode-range: U+0030-0039, U+0049, U+006C;' : ''
+  const revision = name === 'Compact' ? '?v=' + compactVersion : ''
   return `@font-face {
   font-family: "NG-SOS ${name}";
-  src: url("./${file}.woff2") format("woff2");
+  src: url("./${file}.woff2${revision}") format("woff2");
   font-style: ${italic ? 'italic' : 'normal'};
   font-weight: ${weight};
   font-display: swap;${range}

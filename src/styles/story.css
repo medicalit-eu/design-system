@@ -4,8 +4,8 @@
   --measure: min(100% - 2 * var(--inset), 1600px);
   --muted: color-mix(in srgb, var(--ng-text) 76%, var(--ng-surface));
   font-family: var(--ng-font-sans);
-  color: var(--ng-text);
-  background: var(--ng-surface);
+  color: var(--ui-text);
+  background: var(--ui-surface);
   -webkit-font-smoothing: antialiased;
 }
 * {
@@ -54,12 +54,12 @@ button:disabled {
 }
 a:hover,
 button:not(:disabled):hover {
-  color: var(--ng-accent);
+  color: var(--ui-accent);
 }
 a:focus-visible,
 button:focus-visible,
 main:focus-visible {
-  outline: 3px solid var(--ng-focus);
+  outline: 3px solid var(--ui-focus);
   outline-offset: 3px;
 }
 main:focus-visible {
@@ -112,7 +112,7 @@ header {
   height: auto;
 }
 .exit span {
-  border-left: 1px solid var(--ng-border);
+  border-left: 1px solid var(--ui-border);
   padding-left: 20px;
   letter-spacing: -0.025em;
   font-size: clamp(16px, 1.22vw, 22px);
@@ -135,7 +135,7 @@ header {
 }
 #print:hover,
 #full:hover {
-  background: var(--ng-surface-subtle);
+  background: var(--ui-subtle);
 }
 :root:not(:fullscreen) #full svg:last-child,
 :root:fullscreen #full svg:first-child,
@@ -154,7 +154,7 @@ footer {
 #counter {
   font-family: var(--ng-font-compact);
   letter-spacing: 0.03em;
-  color: var(--ng-color-maroon);
+  color: var(--ui-emphasis);
 }
 nav {
   position: absolute;
@@ -173,34 +173,40 @@ nav a {
 nav a::before {
   content: '';
   display: block;
-  background: var(--ng-border);
+  background: var(--ui-border);
   width: 100%;
   height: 4px;
   border-radius: 2px;
 }
 nav a[aria-current]::before,
 nav a:hover::before {
-  background: var(--ng-accent);
+  background: var(--ui-accent);
 }
 .controls {
   gap: 12px;
 }
 .controls button {
-  border: 1px solid var(--ng-border);
+  border: 1px solid var(--ui-border);
 }
 .controls #next {
-  background: var(--ng-text);
-  color: var(--ng-surface);
+  background: var(--ui-text);
+  color: var(--ui-surface);
   border-color: transparent;
 }
 .controls #next:hover {
-  background: var(--ng-accent);
+  background: var(--ui-accent);
 }
 .present main {
   overflow-y: auto;
   overscroll-behavior: contain;
 }
 main {
+  /* The presenter controls follow the device. Each slide keeps its authored palette. */
+  --ui-accent: var(--ng-accent);
+  --ui-focus: var(--ng-focus);
+  color-scheme: only light;
+  background: var(--ng-surface);
+  color: var(--ng-text);
   min-width: 0;
   overflow-wrap: anywhere;
 }

@@ -17,7 +17,7 @@ for family in ('sans','signal','compact'):
             'xHeight': font['glyf'][cmap[ord('x')]].yMax,
             'glyphs': {},
         }
-        for letter in 'agOtIl01ŘěťžĽ':
+        for letter in 'agOoÓtIl01ŘěťžĽ':
             glyph = glyphs[cmap[ord(letter)]]
             pen = SVGPathPen(glyphs)
             glyph.draw(pen)

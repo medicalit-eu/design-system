@@ -41,6 +41,39 @@ test('keyboard navigation preserves the chapter across languages and restarts in
   await expect(page.locator('#previous')).toBeDisabled()
 })
 
+test('the presenter follows the device theme and keeps slide and print colors intact', async ({ page }) => {
+  await page.setViewportSize({ width: 393, height: 852 })
+  await page.emulateMedia({ colorScheme: 'light' })
+  await page.goto('brand/cs/#color')
+  await expect(page.locator('meta[name="color-scheme"]')).toHaveAttribute('content', 'light dark')
+  const headerLogo = page.locator('.exit img')
+  const slideColors = () =>
+    page.evaluate(() =>
+      Array.from(document.querySelectorAll('main, main section, .gradient, .chips > div > div'), (el) => {
+        const { backgroundColor, backgroundImage, color } = getComputedStyle(el)
+        return { backgroundColor, backgroundImage, color }
+      }),
+    )
+  const palette = await slideColors()
+  await expect(headerLogo).toHaveJSProperty(
+    'currentSrc',
+    await headerLogo.evaluate((img: HTMLImageElement) => img.src),
+  )
+  await page.emulateMedia({ colorScheme: 'dark' })
+  await expect(page.locator('html')).toHaveCSS('background-color', 'rgb(22, 25, 29)')
+  await expect(page.locator('#language')).toHaveCSS('color', 'rgb(248, 250, 253)')
+  await expect
+    .poll(() => headerLogo.evaluate((img: HTMLImageElement) => img.currentSrc))
+    .toMatch(/white-on-dark\.svg$/)
+  await expect(page.locator('main')).toHaveCSS('background-color', 'rgb(254, 254, 254)')
+  await expect(page.locator('.logo-art img')).toHaveAttribute('src', /primary-on-light\.svg$/)
+  expect(await slideColors()).toEqual(palette)
+  await page.emulateMedia({ media: 'print', colorScheme: 'dark' })
+  await expect(page.locator('header')).toBeHidden()
+  await expect(page.locator('footer')).toBeHidden()
+  expect(await slideColors()).toEqual(palette)
+})
+
 for (const path of ['brand/', 'brand/cs/']) {
   test(`one call links to all four formats in the language of ${path}`, async ({ page }) => {
     const cs = path === 'brand/cs/'

@@ -12,11 +12,11 @@ import '@fontsource/open-sans/latin-ext-600.css'
   <p>
     Keep Open Sans 400 and 600 for the <a href={to('portal/')}>Portal</a>. A dispatcher moves between the
     queue, the map, a live call and written messages. Preserve familiar cards, map area and control positions.
-    Start by testing the characters most easily confused in an incident code.
+    Compare how quickly you can read an incident number and find the latest timestamp.
   </p>
   <div class="modes" id="dispatch-controls" role="group" aria-label="Details to compare" hidden>
     <button type="button" aria-pressed="true" data-mode="code">
-      Incident code
+      Incident number
     </button>
     <button type="button" aria-pressed="false" data-mode="time">
       Time and location
@@ -29,10 +29,8 @@ import '@fontsource/open-sans/latin-ext-600.css'
     {['Open Sans', 'Dispatch trial'].map((title, i) => (
       <div>
         <h3>{title}</h3>
-        <article class:list={['case', { trial: i === 1 }]}>
-          <div class="id">
-            O0-I1l<span aria-hidden="true"> / </span>110
-          </div>
+        <article class:list={['case', 'reference-surface', { trial: i === 1 }]}>
+          <div class="id">102 081 110</div>
           <div class="reading">
             <Phone size={16} /> <span>+1 202 555 0101</span>
           </div>
@@ -53,8 +51,8 @@ import '@fontsource/open-sans/latin-ext-600.css'
     ))}
   </div>
   <p id="dispatch-result" role="status">
-    Compare O with the dotted zero, then capital I, one and lowercase l. Only the code and numerical values
-    use the trial shapes. All names and messages stay in Open Sans.
+    Read the incident number in groups of three. The second sample shows the separate Dispatch trial. Names
+    and messages stay in Open Sans.
   </p>
   <p class="small">
     Fictional training samples. The Dispatch example uses larger timestamps and source labels. Production
@@ -63,8 +61,8 @@ import '@fontsource/open-sans/latin-ext-600.css'
   <details>
     <summary>What changed in the Portal trial?</summary>
     <p>
-      Dispatch 0.100 adds a dot to zero, a base to one, bars to capital I and a curved foot to lowercase l.
-      Its CSS covers only 0–9, I and l. Load Open Sans first and use{' '}
+      Dispatch 0.100 is an earlier experiment with a dotted zero and a foot on the one. It is separate from
+      NG-SOS Compact. Its CSS covers only 0–9, I and l. Load Open Sans first and use{' '}
       <code>font-family: "NG-SOS Dispatch", var(--ng-app-font)</code> on identifiers. Use Open Sans at 13 px
       for field labels and supporting text. The demo includes the{' '}
       <a href={to('licenses/open-sans.txt')}>Open Sans license</a>.
@@ -103,7 +101,7 @@ import '@fontsource/open-sans/latin-ext-600.css'
   const result = document.getElementById('dispatch-result')!
   const notes = {
     code: result.textContent,
-    time: 'Check the width of all three times. Dispatch keeps the same digit widths as Open Sans. Try reading consecutive zeros aloud to see whether the dots help.',
+    time: 'Check the width of all three times. Dispatch keeps the same digit widths as Open Sans. Look for the most recent time after glancing away.',
     chat: 'The trial enlarges source labels from 9.75 to 12 px and message times from 10 to 12 px. The message itself remains at 16 px in both samples.',
   }
   controls.hidden = false

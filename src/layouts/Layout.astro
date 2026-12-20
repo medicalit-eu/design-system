@@ -27,12 +27,14 @@ import {
 import BrandFonts from '../components/BrandFonts.astro'
 import '@fontsource/space-mono/latin-400.css'
 import '../generated/tokens.css'
+import '../styles/theme.css'
 import '../styles/global.css'
 import { menu } from '../data/content.mjs'
 import { to, url, version, repo } from '../data/site.mjs'
 import press from '../generated/press.json'
 const logos: { id: string; svg: string }[] = press.logos
 const primary = logos.find((logo) => logo.id === 'primary-on-light')
+const reverse = logos.find((logo) => logo.id === 'white-on-dark')
 import { templates } from '../templates/index.mjs'
 const icons: Record<string, typeof House> = {
   home: House,
@@ -85,6 +87,9 @@ const description =
 <html lang={czechMedia ? 'cs' : 'en'}>
   <head>
     <meta charset="utf-8" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#FEFEFE" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#16191D" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{home ? 'NG-SOS Design System' : title+' · NG-SOS Design System'}</title>
     <meta name="description" content={description} />
@@ -109,7 +114,14 @@ const description =
           <Menu size={23} />
         </button>
         <a class="brand" href={to()}>
-          {primary ? <img src={to(primary.svg)} width="103" height="27" alt="NG-SOS" /> : <b>NG-SOS</b>}
+          {primary ? (
+            <picture>
+              {reverse && <source media="screen and (prefers-color-scheme: dark)" srcset={to(reverse.svg)} />}
+              <img src={to(primary.svg)} width="103" height="27" alt="NG-SOS" />
+            </picture>
+          ) : (
+            <b>NG-SOS</b>
+          )}
           <span>Design System</span>
         </a>
         <div class="top-right">
@@ -186,7 +198,7 @@ const description =
     <dialog id="find" lang="en" aria-label="Search the guide">
       <form method="dialog">
         <Search size={20} />
-        <input autofocus type="search" aria-label="Search pages" placeholder="Search pages and resources…" />
+        <input autofocus type="search" aria-label="Search pages" placeholder="Search the guide…" />
         <button class="plain" aria-label="Close search">
           <X size={20} />
         </button>

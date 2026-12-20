@@ -97,3 +97,36 @@ test('the same Word template is available without scripts in the guide and galle
   }
   await page.close()
 })
+
+test('the Compact specimen link shows the current figures in all ten styles', async ({ page }) => {
+  await page.setViewportSize({ width: 393, height: 854 })
+  await page.emulateMedia({ colorScheme: 'dark' })
+  await page.goto('foundations/typography/?family=Compact#try')
+  await expect(page.locator('#type-family')).toHaveValue('Compact')
+  await expect(page.locator('#spec-version')).toHaveText('0.920')
+  await expect(page.locator('#big')).toHaveText('Ověření polohy · 10:01')
+  await expect(page.locator('#big')).toHaveCSS('font-family', /NG-SOS Compact/)
+  const results = await page.evaluate(async () => {
+    const ctx = document.createElement('canvas').getContext('2d')!
+    const styles = []
+    for (const style of ['normal', 'italic']) {
+      for (const weight of [400, 500, 600, 700, 800]) {
+        const face = style + ' ' + weight + ' 100px "NG-SOS Compact"'
+        const loaded = await document.fonts.load(face, 'Ověření polohy 0123456789')
+        ctx.font = face
+        const advances = Array.from('0123456789', (digit) => ctx.measureText(digit).width)
+        styles.push({
+          weight,
+          style,
+          face: loaded[0]?.family,
+          uniform: Math.max(...advances) - Math.min(...advances) < 0.01,
+        })
+      }
+    }
+    return styles
+  })
+  for (const s of results) expect(s).toMatchObject({ face: 'NG-SOS Compact', uniform: true })
+  await page.locator('#reset-type').click()
+  await expect(page.locator('#type-family')).toHaveValue('Sans')
+  await expect(page.locator('#spec-version')).toHaveText('0.910')
+})

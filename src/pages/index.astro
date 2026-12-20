@@ -125,22 +125,27 @@ const symbols = [CodeXml, Files, Newspaper, Sparkles]
     font: 600 16px/1.35 var(--ng-font-compact);
     text-transform: uppercase;
     letter-spacing: 0.09em;
-    color: var(--ng-color-maroon);
+    color: var(--ui-emphasis);
   }
   .cover h1 {
     width: fit-content;
     font: 700 clamp(46px, 5.75vw, 94px)/1.13 var(--ng-font-signal);
     letter-spacing: -0.055em;
     margin: 19px 0 15px;
-    color: var(--ng-color-maroon);
+    color: var(--ui-emphasis);
   }
-  @media (forced-colors: none) {
+  @media (prefers-color-scheme: light) and (forced-colors: none) {
     @supports (background-clip: text) {
       .cover h1 {
         background: var(--ng-gradient);
         background-clip: text;
         color: transparent;
       }
+    }
+  }
+  @media screen and (prefers-color-scheme: dark) {
+    .cover h1 {
+      color: var(--ui-text);
     }
   }
   .cover p {
@@ -191,7 +196,7 @@ const symbols = [CodeXml, Files, Newspaper, Sparkles]
     min-height: 38px;
   }
   .essentials a :global(svg) {
-    color: var(--ng-accent);
+    color: var(--ui-accent);
   }
   .start {
     margin-top: 42px;
@@ -225,8 +230,8 @@ const symbols = [CodeXml, Files, Newspaper, Sparkles]
     place-items: center;
     width: 44px;
     height: 44px;
-    color: var(--ng-accent);
-    background: var(--ng-color-pink-light);
+    color: var(--ui-accent);
+    background: var(--ui-tint);
     border-radius: 50%;
   }
   h3 {
@@ -242,12 +247,12 @@ const symbols = [CodeXml, Files, Newspaper, Sparkles]
     letter-spacing: -0.012em;
   }
   .route:hover {
-    border-color: var(--ng-accent);
-    background: color-mix(in srgb, var(--ng-color-pink-light) 30%, transparent);
-    color: var(--ng-text);
+    border-color: var(--ui-accent);
+    background: color-mix(in srgb, var(--ui-tint) 30%, transparent);
+    color: var(--ui-text);
   }
   .route:hover .row {
-    color: var(--ng-accent);
+    color: var(--ui-accent);
   }
   .samples {
     margin-top: 22px;
@@ -267,7 +272,7 @@ const symbols = [CodeXml, Files, Newspaper, Sparkles]
     flex: 1;
   }
   .specimen {
-    background: var(--ng-surface-subtle);
+    background: var(--ui-subtle);
     font-size: 78px;
     font-weight: 600;
     align-items: center;
@@ -277,11 +282,11 @@ const symbols = [CodeXml, Files, Newspaper, Sparkles]
   }
   .specimen span:nth-child(2) {
     font-family: var(--ng-font-signal);
-    color: var(--ng-accent);
+    color: var(--ui-accent);
   }
   .specimen span:last-child {
     font-family: var(--ng-font-compact);
-    color: var(--ng-color-maroon);
+    color: var(--ui-emphasis);
   }
   @media (min-width: 1450px) {
     .routes {

@@ -8,6 +8,7 @@ import Lettering from '../../components/typography/Lettering.astro'
 import Layout from '../../layouts/Layout.astro'
 import { brand } from '../../data/content.mjs'
 import { to } from '../../data/site.mjs'
+import { compactVersion } from '../../data/type-versions.mjs'
 
 const lab = (path: string) => to('downloads/type-lab/v1/' + path)
 const sections = [
@@ -22,7 +23,7 @@ const sections = [
 const families = [
   ['Sans', '0.910', '10 styles', 'Presentations and publications'],
   ['Signal', '0.910', '10 styles', 'Short headlines at large sizes'],
-  ['Compact', '0.910', '10 styles', 'Short labels and numerical data'],
+  ['Compact', compactVersion, '10 styles', 'Short labels and numerical data'],
   ['Dispatch', '0.100', '2 styles', 'Identifier trial with Open Sans'],
   ['Office', '0.920', '4 styles', 'Archived width study'],
 ]
@@ -221,7 +222,7 @@ const families = [
     padding: 18px 0;
   }
   .typography summary:hover {
-    color: var(--ng-accent);
+    color: var(--ui-accent);
   }
   .typography details > p:last-child {
     margin-bottom: 24px;
@@ -237,15 +238,15 @@ const families = [
     border: 1px solid var(--line);
     padding: 6px 16px;
     font-size: 15px;
-    background: var(--ng-surface);
+    background: var(--ui-surface);
   }
   .typography .modes button:hover {
-    border-color: var(--ng-text);
+    border-color: var(--ui-text);
   }
   .typography .modes button[aria-pressed='true'] {
-    color: var(--ng-surface);
-    border-color: var(--ng-text);
-    background: var(--ng-text);
+    color: var(--ui-surface);
+    border-color: var(--ui-text);
+    background: var(--ui-text);
   }
   @media print {
     .typography .modes,
@@ -275,7 +276,7 @@ const families = [
     font-weight: 500;
     line-height: 1.3;
     padding: 9px 0;
-    color: var(--ng-color-maroon);
+    color: var(--ui-emphasis);
   }
   .jump a:hover {
     text-decoration: underline;

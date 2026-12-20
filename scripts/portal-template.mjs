@@ -64,6 +64,7 @@ export async function writeWorkspace(path, item, tokens, master) {
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta name="color-scheme" content="only light">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <title>NG-SOS Portal · Proposed training workspace</title>

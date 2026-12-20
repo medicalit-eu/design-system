@@ -62,9 +62,10 @@ test('guide pages fit a phone and internal links stay inside the deployed base',
   for (const href of targets) {
     const url = new URL(href)
     expect(href.startsWith(base.href), href).toBe(true)
-    if (url.hash && url.pathname.endsWith('/')) expect(ids.has(href), href).toBe(true)
-    url.hash = ''
+    // A specimen preset changes the controls on the same static HTML page.
     url.search = ''
+    if (url.hash && url.pathname.endsWith('/')) expect(ids.has(url.href), href).toBe(true)
+    url.hash = ''
     if (loaded.has(url.href)) continue
     const response = await request.get(url.href)
     expect.soft(response.status(), href).toBe(200)

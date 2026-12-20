@@ -135,8 +135,8 @@ const noun = slides ? t('Slide', 'Snímek') : t('Post', 'Příspěvek')
     margin-top: 14px;
   }
   button {
-    background: var(--ng-surface);
-    border: 1px solid var(--ng-border);
+    background: var(--ui-surface);
+    border: 1px solid var(--ui-border);
     padding: 0;
   }
   .transport button {
@@ -148,12 +148,12 @@ const noun = slides ? t('Slide', 'Snímek') : t('Post', 'Příspěvek')
   }
   button:hover,
   .strip button[aria-pressed='true'] {
-    color: var(--ng-accent);
-    border-color: var(--ng-accent);
+    color: var(--ui-accent);
+    border-color: var(--ui-accent);
   }
   .transport a,
   .save a {
-    color: var(--ng-color-maroon);
+    color: var(--ui-emphasis);
     font-weight: 600;
     min-height: 40px;
     font-size: 15px;
@@ -181,7 +181,7 @@ const noun = slides ? t('Slide', 'Snímek') : t('Post', 'Příspěvek')
     border-radius: 5px;
   }
   .strip button[aria-pressed='true'] {
-    box-shadow: 0 0 0 1px var(--ng-accent);
+    box-shadow: 0 0 0 1px var(--ui-accent);
   }
   figcaption {
     color: var(--muted);
@@ -192,7 +192,7 @@ const noun = slides ? t('Slide', 'Snímek') : t('Post', 'Příspěvek')
   }
   figcaption strong {
     font-weight: 600;
-    color: var(--ng-color-maroon);
+    color: var(--ui-emphasis);
     margin-right: 8px;
   }
   .save {

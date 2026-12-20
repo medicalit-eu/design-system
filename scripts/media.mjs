@@ -52,6 +52,7 @@ export async function writeMedia({ tokens, fonts, artwork: master }) {
       const head = `<!DOCTYPE html>
 <html lang="${lang}"><head>
 <meta charset="UTF-8">
+<meta name="color-scheme" content="only light">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <title>${names[format]} · NG-SOS</title>

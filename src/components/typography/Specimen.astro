@@ -1,6 +1,7 @@
 ---
 import { RotateCcw, Download, Italic } from '@lucide/astro'
 import { to } from '../../data/site.mjs'
+import { compactVersion } from '../../data/type-versions.mjs'
 
 const families = [
   [
@@ -16,7 +17,7 @@ const families = [
   [
     'Compact',
     'Short data labels',
-    'Narrower letters, a dotted zero and fixed-width digits. Check each label at its final size.',
+    'Rounded letters and a plain oval zero. Equal digit widths keep times aligned as the numbers change.',
   ],
 ]
 const swatches = [
@@ -31,6 +32,7 @@ const examples = [
   ['Česky', 'Příjezd k východní bráně', 'cs'],
   ['Slovensky', 'Ktorý vchod vidíte?', 'sk'],
   ['Digits', '09:41 → 10:02', 'en'],
+  ['Label', 'Ověření polohy · 10:01', 'cs', 'Compact'],
 ]
 ---
 
@@ -53,7 +55,9 @@ const examples = [
         Listen first.
       </div>
       <div class="studio-bottom">
-        <span>NG-SOS type · 0.910</span>
+        <span>
+          NG-SOS type · <span id="spec-version">0.910</span>
+        </span>
         <span id="spec-info">700</span>
       </div>
     </div>
@@ -63,7 +67,9 @@ const examples = [
           Family
           <select id="type-family">
             {families.map(([name]) => (
-              <option value={name}>NG-SOS {name}</option>
+              <option value={name} data-version={name === 'Compact' ? compactVersion : '0.910'}>
+                NG-SOS {name}
+              </option>
             ))}
           </select>
         </label>
@@ -103,8 +109,14 @@ const examples = [
         />
       </div>
       <div class="examples" role="group" aria-label="Sample phrases">
-        {examples.map(([label, sample, language], i) => (
-          <button type="button" data-phrase={sample} lang={language} aria-pressed={i === 0}>
+        {examples.map(([label, sample, language, preset], i) => (
+          <button
+            type="button"
+            data-phrase={sample}
+            data-preset={preset}
+            lang={language}
+            aria-pressed={i === 0}
+          >
             {label}
           </button>
         ))}
@@ -123,7 +135,7 @@ const examples = [
         </div>
         <div class="family-text" style={'font-family:"NG-SOS ' + name + '",sans-serif'}>
           <p data-preview>Listen first.</p>
-          <p class="alphabet">Aa Bb Gg Rr 0123456789</p>
+          <p class="alphabet">Aa Gg Oo Rr 0123456789</p>
         </div>
         <div>
           <p>{desc}</p>
@@ -160,6 +172,7 @@ const examples = [
     get('face-name').textContent =
       'NG-SOS ' + family.value + ' / ' + weight.selectedOptions[0].text + (slant ? ' Italic' : '')
     get('spec-info').textContent = weight.value + '   /   ' + size.value + ' px'
+    get('spec-version').textContent = family.selectedOptions[0].dataset.version!
     lab.querySelectorAll<HTMLElement>('#big,[data-preview]').forEach((node) => {
       node.textContent = words
       node.lang = lang
@@ -196,12 +209,21 @@ const examples = [
   get('type-controls').hidden = false
   lab.querySelector<HTMLElement>('.swatches')!.hidden = false
   reset()
+  const requestedFamily = new URLSearchParams(location.search).get('family')
+  if (requestedFamily && Array.from(family.options).some((option) => option.value === requestedFamily)) {
+    family.value = requestedFamily
+    const example = [...examples].find((button) => button.dataset.preset === requestedFamily)
+    if (example) {
+      weight.value = '600'
+      example.click()
+    } else paint()
+  }
 </script>
 <style>
   .studio {
     border: 1px solid var(--line);
     border-radius: var(--ng-radius-lg);
-    background: var(--ng-surface);
+    background: var(--ui-surface);
     container-type: inline-size;
   }
   #specimen {
@@ -354,22 +376,22 @@ const examples = [
   input[type='text'],
   .settings button {
     font: 500 16px var(--ng-font-sans);
-    background: var(--ng-surface);
-    border: 1px solid var(--ng-border);
+    background: var(--ui-surface);
+    border: 1px solid var(--ui-border);
     border-radius: 8px;
-    color: var(--ng-text);
+    color: var(--ui-text);
     min-height: 42px;
     width: 100%;
     min-width: 0;
     padding: 0 12px;
   }
   select:focus-visible {
-    outline: 3px solid var(--ng-focus);
+    outline: 3px solid var(--ui-focus);
     outline-offset: 3px;
   }
   .settings button:hover,
   select:hover {
-    border-color: var(--ng-text);
+    border-color: var(--ui-text);
   }
   .sizing {
     margin-inline: 8px;
@@ -379,7 +401,7 @@ const examples = [
     justify-content: space-between;
   }
   input[type='range'] {
-    accent-color: var(--ng-accent);
+    accent-color: var(--ui-accent);
     height: 42px;
     margin: 0;
     width: 100%;
@@ -399,17 +421,17 @@ const examples = [
     font-size: 14px;
     padding: 6px 12px;
     border-radius: 99px;
-    background: var(--ng-surface-subtle);
+    background: var(--ui-subtle);
     border-color: var(--line);
   }
   .examples button:hover {
-    border-color: var(--ng-text);
+    border-color: var(--ui-text);
   }
   .examples [aria-pressed='true'],
   .settings [aria-pressed='true'] {
-    background: var(--ng-text);
-    color: var(--ng-surface);
-    border-color: var(--ng-text);
+    background: var(--ui-text);
+    color: var(--ui-surface);
+    border-color: var(--ui-text);
   }
   .local {
     margin-top: 14px;
@@ -446,7 +468,7 @@ const examples = [
     color: var(--quiet);
   }
   .dl {
-    color: var(--ng-color-maroon);
+    color: var(--ui-emphasis);
     gap: 6px;
     font-weight: 600;
     margin-top: 12px;

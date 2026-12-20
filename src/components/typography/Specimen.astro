@@ -19,6 +19,12 @@ const families = [
     'Narrower letters, a dotted zero and fixed-width digits. Check each label at its final size.',
   ],
 ]
+const swatches = [
+  ['gradient', 'Brand gradient'],
+  ['paper', 'Light background'],
+  ['ink', 'Dark background'],
+  ['gradient-text', 'Gradient text on white'],
+]
 const examples = [
   ['Headline', 'Listen first.', 'en'],
   ['English', 'See what the caller sees.', 'en'],
@@ -35,15 +41,10 @@ const examples = [
         <span class="mono" id="face-name">
           NG-SOS Sans / Bold
         </span>
-        <div class="swatches" role="group" aria-label="Specimen background" hidden>
-          {['gradient', 'paper', 'ink'].map((tone, i) => (
-            <button
-              type="button"
-              aria-label={['Brand gradient', 'Light background', 'Dark background'][i]}
-              aria-pressed={i === 0}
-              data-tone={tone}
-            >
-              <span></span>
+        <div class="swatches" role="group" aria-label="Specimen colors" hidden>
+          {swatches.map(([tone, label], i) => (
+            <button type="button" aria-label={label} title={label} aria-pressed={i === 0} data-tone={tone}>
+              <span aria-hidden="true">{tone === 'gradient-text' && <b>A</b>}</span>
             </button>
           ))}
         </div>
@@ -217,6 +218,28 @@ const examples = [
   #specimen[data-paper='ink'] {
     background: var(--ng-text);
   }
+  #specimen[data-paper='gradient-text'] {
+    background: var(--ng-color-white);
+    color: var(--ng-text);
+  }
+  #specimen[data-paper='gradient-text'] #big {
+    /* Fit the gradient to the words and allow for italic overhang. */
+    width: fit-content;
+    padding-inline: 0.15em;
+    margin-inline: -0.15em;
+    color: var(--ng-color-maroon);
+  }
+  @supports (background-clip: text) or (-webkit-background-clip: text) {
+    @media (forced-colors: none) {
+      #specimen[data-paper='gradient-text'] #big,
+      .swatches b {
+        background: var(--ng-gradient);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+      }
+    }
+  }
   .studio-top,
   .studio-bottom,
   .swatches,
@@ -294,8 +317,20 @@ const examples = [
   [data-tone='ink'] span {
     background: var(--ng-text);
   }
-  [data-tone='paper'] span {
-    background: var(--ng-surface);
+  [data-tone='paper'] span,
+  [data-tone='gradient-text'] span {
+    background: var(--ng-color-white);
+  }
+  [data-tone='gradient-text'] span {
+    display: grid;
+    place-items: center;
+    color: var(--ng-color-maroon);
+    font:
+      800 17px/1 'NG-SOS Sans',
+      sans-serif;
+  }
+  .swatches b {
+    font-weight: inherit;
   }
   #type-controls {
     padding: clamp(14px, 2.7cqw, 29px) clamp(15px, 3.3cqw, 40px);

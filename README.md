@@ -9,6 +9,7 @@ English brand guidance, a versioned press kit, design tokens, editable examples 
 - [Brand story for team presentations](https://design.ng-sos.dev/brand/) · Present directly in the browser
 - [Brand in use](https://design.ng-sos.dev/media/) · [Značka v praxi](https://design.ng-sos.dev/media/cs/) · Slides, silent film, Reel and social posts with editable sources
 - [Typography](https://design.ng-sos.dev/foundations/typography/) · [NG-SOS brand fonts (ZIP)](https://design.ng-sos.dev/downloads/type-lab/v1/ng-sos-brand-fonts.zip)
+- [Portal font comparison](https://design.ng-sos.dev/portal/typography/) · [Písmo v Portálu](https://design.ng-sos.dev/portal/typography/cs/)
 - [Product stack and review](docs/product-audit.md)
 - [Templates and supplier evidence](docs/templates-audit.md)
 - [Release and verification](docs/release.md)

@@ -65,6 +65,7 @@ const keyFiles = [
   ['CSS variables', tokenBase + 'tokens.css'],
   ['All editable templates', 'templates/'],
   ['Portal and web apps', 'portal/'],
+  ['Portal font comparison', 'portal/typography/'],
   ['Full Portal training workspace', app.file],
   ['Component usage', 'components/'],
   ['Interactive Storybook', 'storybook/'],
@@ -184,8 +185,12 @@ const guide = [
   'Check line breaks in the receiving editor. For read-only delivery, check the fonts embedded in the exported PDF.',
   '### Portal and type studies',
   brand.typeTrials,
-  typeLink('Dispatch study', 'portal') +
-    ' — Compare digits, uppercase I and lowercase l in identifiers using fictional records. Review recognition with operators before considering any product change.',
+  typeLink('Portal studies', 'portal') +
+    ' · ' +
+    link('Compare Portal fonts', 'portal/typography/') +
+    ' · ' +
+    link('Czech comparison', 'portal/typography/cs/') +
+    '. Compare Open Sans, NG-SOS Sans and NG-SOS Compact across the same training records. Review readability changes separately. Keep Open Sans in the Portal pending operator evaluation. Dispatch is an earlier experiment.',
   typeLink('Product lettering', 'logotype') +
     ' — NG-SOS Logotype is a limited study for AI, Portal and Admin. Use the ' +
     link('released logo files', 'press/') +

@@ -29,6 +29,12 @@ Show the closed state above three panels. Keep expandable incident and caller de
 
 Below 992 px of available workspace width, show the date range, counters and scrollable list in one pane. Open the filters in a dialog. In detail, use the bottom navigation to switch between Caller, Map, Video, Chat and More. The guide sidebar also takes up space. Use the full workspace when comparing exact desktop dimensions.
 
+### Portal typography comparison
+
+The [English](https://design.ng-sos.dev/portal/typography/) and [Czech](https://design.ng-sos.dev/portal/typography/cs/) pages compare the same fictional Czech content. The static Astro scenes use the public map drawing, Lucide icons and the approved application mark. No screenshots, private code or live services are included. Controls within each training scene are illustrations. Use the existing interactive workspace to test a workflow.
+
+Switch between Open Sans, NG-SOS Sans and NG-SOS Compact. Compare identical text sizes at 1∶1. The separate readability switch adjusts time and source label size, padding, connection status, location prompts and the close action. The original low-contrast examples remain visible for comparison. Judge reading accuracy and effort over a shift before recommending a different font. Only scenario and display choices go into the URL. Custom text stays on the page.
+
 ### Implementation
 
 Import `Portal` and `sampleRecords` from `src/product/Portal.tsx` with the generated token CSS and Open Sans. Render `<Portal records={sampleRecords} />` for the archive. Keep the scoped workspace, detail and map styles together. The public example uses fictional incidents, an offline campus drawing and a fixed training clock. Keep record IDs unique and map positions as percentages of the drawing. No private implementation, assets, screenshots or incident records belong in the download.

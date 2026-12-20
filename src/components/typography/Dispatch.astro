@@ -14,85 +14,102 @@ import '@fontsource/open-sans/latin-ext-600.css'
     queue, the map, a live call and written messages. Preserve familiar cards, map area and control positions.
     Compare how quickly you can read an incident number and find the latest timestamp.
   </p>
-  <div class="modes" id="dispatch-controls" role="group" aria-label="Details to compare" hidden>
-    <button type="button" aria-pressed="true" data-mode="code">
-      Incident number
-    </button>
-    <button type="button" aria-pressed="false" data-mode="time">
-      Time and location
-    </button>
-    <button type="button" aria-pressed="false" data-mode="chat">
-      Chat and sources
-    </button>
+  <div class="actions">
+    <a class="action" href={to('portal/typography/')}>
+      Compare three Portal fonts
+    </a>
+    <a class="action secondary" lang="cs" href={to('portal/typography/cs/')}>
+      Porovnat česky
+    </a>
   </div>
-  <div class="pair" data-view="code">
-    {['Open Sans', 'Dispatch trial'].map((title, i) => (
-      <div>
-        <h3>{title}</h3>
-        <article class:list={['case', 'reference-surface', { trial: i === 1 }]}>
-          <div class="id">102 081 110</div>
-          <div class="reading">
-            <Phone size={16} /> <span>+1 202 555 0101</span>
-          </div>
-          <div class="reading time">
-            <Clock3 size={16} /> <span>10:01</span> <span>10:38</span> <span>11:11</span>
-          </div>
-          <div class="reading">
-            <MapPin size={16} /> <span>50° 0′ 3″N 15° 0′ 7″E</span>
-          </div>
-          <div class="reading source">
-            <Radio size={16} /> <strong>AML</strong> <strong>Google ELS</strong>
-          </div>
-          <div class="message">
-            <div class="time">2 minutes ago</div>I see a blue sign at the east gate.
-          </div>
-        </article>
-      </div>
-    ))}
-  </div>
-  <p id="dispatch-result" role="status">
-    Read the incident number in groups of three. The second sample shows the separate Dispatch trial. Names
-    and messages stay in Open Sans.
+  <p>
+    Read the same note, address and chat in Open Sans, NG-SOS Sans and NG-SOS Compact. Narrow the panel to
+    check line breaks. Switch to the full workspace to see how text sits beside the map. Toggle larger
+    timestamps, source labels and stronger contrast independently of the font.
   </p>
-  <p class="small">
-    Fictional training samples. The Dispatch example uses larger timestamps and source labels. Production
-    settings are unchanged.
-  </p>
-  <details>
-    <summary>What changed in the Portal trial?</summary>
-    <p>
-      Dispatch 0.100 is an earlier experiment with a dotted zero and a foot on the one. It is separate from
-      NG-SOS Compact. Its CSS covers only 0–9, I and l. Load Open Sans first and use{' '}
-      <code>font-family: "NG-SOS Dispatch", var(--ng-app-font)</code> on identifiers. Use Open Sans at 13 px
-      for field labels and supporting text. The demo includes the{' '}
-      <a href={to('licenses/open-sans.txt')}>Open Sans license</a>.
+  <details id="dispatch-history">
+    <summary>Earlier study · Dispatch 0.100</summary>
+    <div class="modes" id="dispatch-controls" role="group" aria-label="Details to compare" hidden>
+      <button type="button" aria-pressed="true" data-mode="code">
+        Incident number
+      </button>
+      <button type="button" aria-pressed="false" data-mode="time">
+        Time and location
+      </button>
+      <button type="button" aria-pressed="false" data-mode="chat">
+        Chat and sources
+      </button>
+    </div>
+    <div class="pair" data-view="code">
+      {['Open Sans', 'Dispatch trial'].map((title, i) => (
+        <div>
+          <h3>{title}</h3>
+          <article class:list={['case', 'reference-surface', { trial: i === 1 }]}>
+            <div class="id">102 081 110</div>
+            <div class="reading">
+              <Phone size={16} /> <span>+1 202 555 0101</span>
+            </div>
+            <div class="reading time">
+              <Clock3 size={16} /> <span>10:01</span> <span>10:38</span> <span>11:11</span>
+            </div>
+            <div class="reading">
+              <MapPin size={16} /> <span>50° 0′ 3″N 15° 0′ 7″E</span>
+            </div>
+            <div class="reading source">
+              <Radio size={16} /> <strong>AML</strong> <strong>Google ELS</strong>
+            </div>
+            <div class="message">
+              <div class="time">2 minutes ago</div>I see a blue sign at the east gate.
+            </div>
+          </article>
+        </div>
+      ))}
+    </div>
+    <p id="dispatch-result" role="status">
+      Read the incident number in groups of three. The second sample shows the separate Dispatch trial. Names
+      and messages stay in Open Sans.
     </p>
-    <p>
-      Open Sans already has equal-width digits. Across 840 times from 10:00 to 23:59 at 13 px, both Open Sans
-      Regular and Dispatch measured 33.15 px. NG-SOS Sans ranged from 24.56 to 35.61 px. Its tabular option
-      held steady at 36.52 px. A relative timestamp or an extra digit can still change the line length.
+    <p class="small">
+      Fictional training samples. The Dispatch example uses larger timestamps and source labels. Production
+      settings are unchanged.
     </p>
-    <p>
-      In a separate readability trial, chat times grew from 10 to 12 px on the same 15 px line. Call-source
-      labels grew from 9.75 to 12 px. Connection text on white improved from 2.70:1 to 5.93:1 and location
-      prompts from 3.94:1 to 6.59:1. Compare these with the{' '}
-      <a href="https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html">
-        WCAG minimum contrast guidance
-      </a>
-      .
-    </p>
-    <p>
-      Six states at eight widths from 390 to 1,920 px retained the measured map, card, panel and button
-      geometry in Chromium. Tests used local components, simulated data and a fixed clock. At 1,440 × 900 the
-      queue map stayed 922 × 758 px and the open incident map stayed 618 × 764 px, rounded to the nearest
-      pixel.
-    </p>
-    <p>
-      To assess a full shift, repeat the same tasks at the start and end on training workstations. Alternate
-      the order of the variants. Check a caller ID, verify the map pin and coordinates, then find the last
-      message after looking at video. Record errors, corrections, time and perceived effort. Confirm any
-      improvements with dispatchers before rollout.
-    </p>
+    <details>
+      <summary>What changed in the Portal trial?</summary>
+      <p>
+        Dispatch 0.100 is an earlier experiment with a dotted zero and a foot on the one. It is separate from
+        NG-SOS Compact. Its CSS covers only 0–9, I and l. Load Open Sans first and use{' '}
+        <code>font-family: "NG-SOS Dispatch", var(--ng-app-font)</code> on identifiers. Use Open Sans at 13 px
+        for field labels and supporting text. The demo includes the{' '}
+        <a href={to('licenses/open-sans.txt')}>Open Sans license</a>.
+      </p>
+      <p>
+        Open Sans already has equal-width digits. Across 840 times from 10:00 to 23:59 at 13 px, both Open
+        Sans Regular and Dispatch measured 33.15 px. NG-SOS Sans ranged from 24.56 to 35.61 px. Its tabular
+        option held steady at 36.52 px. A relative timestamp or an extra digit can still change the line
+        length.
+      </p>
+      <p>
+        In a separate readability trial, chat times grew from 10 to 12 px on the same 15 px line. Call-source
+        labels grew from 9.75 to 12 px. Connection text on white improved from 2.70:1 to 5.93:1 and location
+        prompts from 3.94:1 to 6.59:1. Compare these with the{' '}
+        <a href="https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html">
+          WCAG minimum contrast guidance
+        </a>
+        .
+      </p>
+      <p>
+        Six states at eight widths from 390 to 1,920 px retained the measured map, card, panel and button
+        geometry in Chromium. Tests used local components, simulated data and a fixed clock. At 1,440 × 900
+        the queue map stayed 922 × 758 px and the open incident map stayed 618 × 764 px, rounded to the
+        nearest pixel.
+      </p>
+      <p>
+        To assess a full shift, repeat the same tasks at the start and end on training workstations. Alternate
+        the order of the variants. Check a caller ID, verify the map pin and coordinates, then find the last
+        message after looking at video. Record errors, corrections, time and perceived effort. Confirm any
+        improvements with dispatchers before rollout.
+      </p>
+    </details>
   </details>
 </section>
 <script>

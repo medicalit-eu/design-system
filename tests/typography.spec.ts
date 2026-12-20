@@ -70,6 +70,7 @@ test('letterforms, dispatcher details and product lettering are interactive at 3
   expect(after).toHaveLength(3)
   after.forEach((value, i) => expect(value).not.toEqual(before[i]))
   await expect(page.locator('#observation')).toContainText('caron')
+  await page.locator('#dispatch-history > summary').click()
   await page.locator('[data-mode=chat]').click()
   await expect(page.locator('#dispatch-result')).toContainText('12 px')
   await expect(page.locator('#portal .trial .id')).toHaveCSS('font-family', /NG-SOS Dispatch/)

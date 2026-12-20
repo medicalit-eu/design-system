@@ -1,0 +1,1096 @@
+---
+import {
+  Calendar,
+  ChevronDown,
+  ChevronRight,
+  ChevronUp,
+  CirclePlus,
+  Clock,
+  Copy,
+  Forward,
+  Layers,
+  LocateFixed,
+  Minus,
+  Navigation,
+  Paperclip,
+  Phone,
+  PhoneCall,
+  PhoneOutgoing,
+  Plus,
+  Radio,
+  Send,
+  Smartphone,
+  SquarePen,
+  Tag,
+  UserRound,
+  Video,
+  VideoOff,
+  X,
+} from '@lucide/astro'
+import logo from '../../generated/portal-logo.json'
+import { Campus } from '../../product/PortalMap'
+
+const records = [
+  ['EX-1042 · Hala C', '0142', '10:42, před 18 minutami', 'Severní brána'],
+  ['EX-1041 · Hala B', '0141', '10:37, před 23 minutami', 'Hala B'],
+  ['', '0140', '10:25, před 35 minutami', 'Západní vchod'],
+  ['', '0139', '10:12, před hodinou', 'Knihovna'],
+  ['', '0138', '9:56, před hodinou', 'Hlavní hala'],
+  ['', '0137', '9:48, před hodinou', 'Jižní brána'],
+  ['', '0136', '9:30, před 2 hodinami', 'Parkoviště'],
+]
+const groups = [
+  { title: 'Předané incidenty', rows: records.slice(0, 1) },
+  { title: 'Otevřené incidenty', rows: records.slice(1, 3) },
+  { title: 'Nedávné incidenty', rows: records.slice(3) },
+]
+const sources = [['Apple EED'], ['AML', 'Google ELS'], [], ['Mobile App']]
+const messages = [
+  'Stojím před halou B.',
+  'Který vchod vidíte?',
+  'Východní vchod. Je tu modrá brána s číslem 10.',
+  'Děkuji. Polohu vidím na mapě.',
+]
+const filters = ['Datum od', 'Datum do', 'Telefonní číslo', 'Jméno volajícího', 'Poznámka']
+const pins = [
+  [38, 14],
+  [70, 31],
+  [12, 47],
+  [54, 52],
+  [39, 36],
+  [52, 86],
+  [88, 55],
+  [34, 59],
+  [77, 15],
+  [20, 22],
+  [62, 68],
+  [24, 77],
+]
+---
+
+<!-- A typographic specimen. Its controls are illustrations, and all records are fictional. -->
+<div class="scene" lang="cs" inert aria-hidden="true">
+  <div class="navbar">
+    <span>
+      <img src={logo.src} width="48" height="48" alt="" />
+      NG-SOS Portal
+    </span>
+    <span>Seznam incidentů</span>
+    <span>Archiv incidentů</span>
+    <span>Checklisty</span>
+    <span>
+      <UserRound size={18} /> demo <ChevronDown size={14} />
+    </span>
+  </div>
+  <div class="closed-only">Incident byl uzavřen</div>
+  <div class="filters">
+    {filters.map((field, i) => (
+      <div>
+        {field}
+        <div>
+          {i < 2 && (
+            <>
+              {21 + i}.09.2026 <Calendar size={17} />
+            </>
+          )}
+        </div>
+      </div>
+    ))}
+    <span class="control filled">Filtrovat</span>
+  </div>
+  <div class="desk">
+    <div class="queue">
+      <div class="counters">
+        <div>
+          Celkem<span>12</span>
+        </div>
+        <div>
+          S videem<span>5</span>
+        </div>
+      </div>
+      <div class="tabs">
+        <span>
+          Incidenty <b class="blue">1</b>
+          <b class="yellow">2</b>
+        </span>
+        <span>
+          Příchozí hovory <b>4</b>
+        </span>
+      </div>
+      <div class="call-list">
+        <div class="group-title">Příchozí hovory</div>
+        {sources.map((labels, i) => (
+          <div class="record">
+            <div class="primary">
+              {i < 2 ? <PhoneCall /> : <Phone />} +1 202 555 {records[i][1]}
+            </div>
+            {labels.length > 0 && (
+              <div class="badges">
+                <Navigation />
+                {labels.map((label) => (
+                  <span data-sample="source">{label}</span>
+                ))}
+              </div>
+            )}
+            <div>
+              <Clock />
+              {records[i][2]}
+            </div>
+            {i === 3 ? <Plus /> : <ChevronRight />}
+          </div>
+        ))}
+      </div>
+      <div class="groups">
+        {groups.map(({ title, rows }, index) => (
+          <div class="batch">
+            <div class="group-title">
+              {title}
+              {index < 2 && <b class={index ? 'yellow' : 'blue'}>{rows.length}</b>}
+            </div>
+            {rows.map(([code, number, time, place]) => (
+              <div class="record">
+                {code && (
+                  <div class="primary">
+                    <Tag />
+                    {code}
+                  </div>
+                )}
+                <div class="primary">
+                  <PhoneCall /> +1 202 555 {number}
+                </div>
+                <div>
+                  <Clock />
+                  {time}
+                </div>
+                <div>
+                  <LocateFixed />
+                  {place}, výcvikový areál
+                </div>
+                <ChevronRight />
+              </div>
+            ))}
+          </div>
+        ))}
+      </div>
+    </div>
+
+    <div class="info">
+      <div class="panel-title incident">
+        EX-1041 · Hala B{' '}
+        <span class="live">
+          <SquarePen size={18} />
+        </span>
+        <ChevronDown size={20} />
+      </div>
+      <div class="property">
+        <span>čas přijetí</span>
+        <span>
+          22.09.2026 10:37<span class="live">, před 23 minutami</span>
+        </span>
+      </div>
+      <div class="property closed-time">
+        <span>čas uzavření</span>
+        <span>22.09.2026 10:45</span>
+      </div>
+      <div class="property">
+        <span>poznámka</span>
+        <span data-sample="note">Volající potvrdil východní vchod u haly B.</span>
+        <span class="live">
+          <SquarePen size={17} />
+        </span>
+      </div>
+      <div class="panel-title">
+        Pacient
+        <ChevronUp size={20} />
+      </div>
+      <div class="panel-title">
+        Volající
+        <ChevronDown size={20} />
+      </div>
+      <div class="property">
+        <span>jméno</span>–{' '}
+        <span class="live">
+          <SquarePen size={17} />
+        </span>
+      </div>
+      <div class="property">
+        <span>telefon</span>
+        <span class="phone">+1 202 555 0141</span>
+        <Copy size={17} />
+      </div>
+      <div class="property">
+        <span>rodné číslo</span>–
+      </div>
+      <div class="panel-title">
+        Poloha volajícího
+        <ChevronDown size={20} />
+      </div>
+      <div class="position">
+        <div class="device">
+          <Smartphone size={28} />z webové aplikace
+        </div>
+        <div class="property">
+          <span>souřadnice</span>50° 0' 3"N 15° 0' 7"E <Copy size={17} />
+        </div>
+        <div class="property">
+          <span>přibližná adresa</span>
+          <span data-sample="address">Hala B, východní vchod, areál</span>
+        </div>
+        <div class="accuracy">
+          <div>
+            <span>přesnost</span>18 m
+          </div>
+          <div>
+            <span>nadmořská výška</span>312 m ± 9 m
+          </div>
+        </div>
+      </div>
+      <div class="waiting">
+        <LocateFixed size={28} />
+        <div>Volající povolil přístup k poloze</div>
+        <div data-sample="hint">Zjišťuji polohu volajícího…</div>
+        <div data-sample="hint">
+          Zadejte pravým kliknutím do mapy nebo vyberte jednu z následujících možností
+        </div>
+        <div class="alternatives">
+          <span class="control filled">
+            <SquarePen size={17} /> Zadat ručně
+          </span>
+          <span class="control filled">
+            <LocateFixed size={17} /> Lokalizovat
+          </span>
+        </div>
+        <div class="instructions">
+          Při zahájení lokalizace, chatu nebo videa přes SMS se odkaz posílá volajícímu.
+          <br />
+          Požádejte volajícího, aby otevřel odkaz z SMS a povolil přístup k poloze. Dostupná poloha se zobrazí
+          na mapě.
+        </div>
+        {['iPhone', 'Android'].map((device) => (
+          <span class="control">
+            <Smartphone size={17} />
+            Návod pro volajícího: {device}
+          </span>
+        ))}
+      </div>
+      <div class="panel-title">
+        Další informace
+        <ChevronDown size={20} />
+      </div>
+      <div class="property">
+        <span>volací znak</span>–{' '}
+        <span class="live">
+          <SquarePen size={17} />
+        </span>
+      </div>
+    </div>
+
+    <div class="center">
+      <div class="tools">
+        <span class="control filled new-incident">
+          <CirclePlus size={20} />
+          Nový incident
+        </span>
+        <span class="control live">
+          <PhoneOutgoing size={20} />
+          Sdílet složce
+        </span>
+        <span class="control">
+          <Forward size={20} />
+          Sdílet s posádkou
+        </span>
+        <span class="control live" data-sample="close">
+          <X size={18} />
+          Uzavřít incident
+        </span>
+      </div>
+      <div class="map-border">
+        <div class="map-content" data-sample="map">
+          <div class="campus">
+            <Campus />
+          </div>
+          <div class="pins">
+            {pins.map(([x, y]) => (
+              <span style={{ left: x + '%', top: y + '%' }}>
+                <svg viewBox="0 0 30 42" width="30" height="42" aria-hidden="true">
+                  <path fill="#102229" d="M15 42C12 37 0 24 0 15a15 15 0 1 1 30 0c0 9-12 22-15 27Z" />
+                  <path stroke="white" fill="none" d="M15 17v8M10 12a5 5 0 1 0 10 0a5 5 0 1 0-10 0" />
+                </svg>
+                <PhoneCall size={24} />
+              </span>
+            ))}
+          </div>
+          <div class="caller-pin">
+            <PhoneCall size={18} />
+          </div>
+          <div class="map-tools">
+            <span>
+              <i class="switch"></i>Zdroje polohy
+            </span>
+            <span>
+              <Layers size={17} />
+              Upravit mapu
+              <ChevronDown size={16} />
+            </span>
+            <span>
+              <Plus size={17} />
+              <Minus size={17} />
+            </span>
+            <span>
+              <Layers size={24} />
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="chat-pane">
+      <div class="video-box live">
+        <VideoOff size={32} />
+        Video neaktivní
+        <span class="control filled">
+          <Video size={18} />
+          Zahájit video
+        </span>
+      </div>
+      <div class="messages">
+        {messages.map((text, i) => (
+          <div class="bubble">
+            <div data-sample="timestamp">před {i < 2 ? '22' : '21'} minutami</div>
+            <div data-sample="chat">{text}</div>
+          </div>
+        ))}
+      </div>
+      <div class="connection-bar">
+        <span class="live" data-sample="connection">
+          <Radio size={23} /> Uživatel je připojen
+        </span>
+        <span class="live">
+          <i class="switch"></i>Překládat
+        </span>
+      </div>
+      <div class="composer"></div>
+      <div class="chat-tools">
+        <Paperclip size={18} />
+        <LocateFixed size={18} />
+        <Send size={18} />
+      </div>
+    </div>
+  </div>
+</div>
+<style>
+  /* All measurements are in CSS pixels at the original 1440 × 900 viewport.
+     Only text metrics and the opt-in readability rules vary between panels. */
+  .scene {
+    --ink: #212529;
+    --pale: #f8f9fa;
+    --action: var(--ng-app-action);
+    --secondary: rgb(33 37 41 / 75%);
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    width: 1440px;
+    height: 900px;
+    background: white;
+    color: var(--ink);
+    color-scheme: only light;
+    font: 400 16px/1.5 var(--sample-font, var(--ng-app-font));
+    text-align: left;
+    text-transform: none;
+    font-synthesis: none;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: normal;
+    text-wrap: wrap;
+    pointer-events: none;
+    -webkit-text-size-adjust: 100%;
+  }
+  .scene :global(svg.lucide) {
+    stroke-width: 1.55;
+  }
+  .navbar,
+  .navbar span,
+  .control,
+  .tools,
+  .device,
+  .connection-bar,
+  .connection-bar span,
+  .map-tools,
+  .map-tools span,
+  .group-title,
+  .tabs,
+  .tabs span,
+  .record div,
+  .chat-tools,
+  .alternatives {
+    display: flex;
+    align-items: center;
+  }
+  .navbar {
+    height: 50px;
+    padding: 0 12px;
+    background: var(--ng-app-bar);
+    color: white;
+    gap: 16px;
+  }
+  .navbar img {
+    filter: brightness(0) invert(1);
+  }
+  .navbar span:first-child {
+    gap: 10px;
+    font-size: 13px;
+    font-weight: 600;
+    min-width: 159px;
+  }
+  .navbar span:last-child {
+    gap: 6px;
+    margin-left: auto;
+    padding-right: 6px;
+  }
+  .desk {
+    display: grid;
+    grid-template-columns: 388px 620px 368px;
+    gap: 16px;
+    position: absolute;
+    inset: 66px 16px 16px;
+    overflow: hidden;
+  }
+  .desk > div {
+    min-height: 0;
+  }
+  .control {
+    display: inline-flex;
+    flex-shrink: 0;
+    height: 42px;
+    padding: 0 14px;
+    border: 1px solid currentColor;
+    border-radius: 3px;
+    color: var(--action);
+    justify-content: center;
+    gap: 9px;
+    background: white;
+    white-space: nowrap;
+  }
+  .filled {
+    background: var(--action);
+    color: white;
+    border-color: var(--action);
+  }
+  .tools {
+    gap: 5px;
+    margin-bottom: 10px;
+    justify-content: end;
+  }
+  .tools span:nth-child(2) {
+    width: 153px;
+  }
+  .tools span:nth-child(3) {
+    width: 193px;
+  }
+  [data-sample='close'] {
+    color: var(--sample-danger, #dc3545);
+    width: 171px;
+  }
+  .panel-title {
+    background: var(--pale);
+    margin-top: 20px;
+    font-size: 20px;
+    font-weight: 600;
+    line-height: 24px;
+    padding: 5px 10px;
+    display: flex;
+    align-items: center;
+    border-radius: 3px;
+    gap: 15px;
+  }
+  .panel-title :global(svg:last-child) {
+    margin-left: auto;
+  }
+  .incident .live {
+    margin-left: auto;
+  }
+  .incident .live + :global(svg) {
+    margin-left: 0;
+  }
+  .incident {
+    margin-top: 0;
+    min-height: 42px;
+  }
+  .property + .panel-title {
+    margin-top: 19px;
+  }
+  .property {
+    display: flex;
+    align-items: center;
+    text-align: right;
+    font-size: 14px;
+    line-height: 21px;
+    min-height: 36px;
+    padding: 5px;
+    gap: 5px;
+    overflow-wrap: anywhere;
+  }
+  .property > span:first-child,
+  .accuracy span,
+  [data-sample='address'] {
+    font-size: 13px;
+    line-height: 19.5px;
+  }
+  .property > span:first-child,
+  .accuracy span {
+    display: block;
+    color: var(--secondary);
+    white-space: nowrap;
+  }
+  .property > span:first-child {
+    margin-right: auto;
+  }
+  .incident .live,
+  .property :global(svg),
+  .phone {
+    color: var(--action);
+  }
+  .phone {
+    text-decoration: underline;
+  }
+  .device {
+    height: 43px;
+    gap: 5px;
+    padding: 0 5px;
+  }
+  .device :global(svg) {
+    padding: 6px;
+    color: white;
+    border-radius: 50%;
+    background: #102229;
+  }
+  .accuracy {
+    display: flex;
+    gap: 5px;
+    margin: 5px 0 25px;
+    font-size: 14px;
+  }
+  .accuracy div {
+    flex: 1;
+    padding: 0 5px;
+  }
+  .accuracy div:first-child {
+    background: #e5ffcc;
+    border-radius: 5px;
+  }
+  .accuracy div:last-child {
+    text-align: right;
+  }
+  .waiting {
+    text-align: center;
+    background: var(--pale);
+    padding: 10px;
+    font-size: 13px;
+    line-height: 19.5px;
+  }
+  .waiting > :global(svg) {
+    margin: 0 auto 6px;
+    color: #777;
+  }
+  [data-sample='hint'] {
+    color: var(--sample-hint, rgb(0 0 0 / 50%));
+    margin-top: 5px;
+  }
+  [data-sample='hint'] + [data-sample='hint'] {
+    margin: 10px 0;
+  }
+  .alternatives {
+    gap: 5px;
+    justify-content: center;
+  }
+  .waiting .control,
+  .video-box .control {
+    height: 32px;
+    font-size: 14px;
+    padding: 0 10px;
+    gap: 6px;
+  }
+  .instructions {
+    padding: 20px 0 10px;
+    border-top: 1px solid #ccc;
+    margin-top: 20px;
+  }
+  .waiting > .control {
+    margin: 10px auto 0;
+    display: flex;
+    width: fit-content;
+  }
+
+  /* The same campus drawing fills the remaining area in every scene. */
+  .center {
+    display: flex;
+    flex-direction: column;
+  }
+  .map-border {
+    flex: 1;
+    min-height: 0;
+    border: 1px solid var(--ink);
+  }
+  .map-content {
+    position: relative;
+    overflow: hidden;
+    height: 100%;
+    background: #f4f6f7;
+  }
+  .campus {
+    position: absolute;
+    width: 195%;
+    height: 167%;
+    top: 0;
+    left: -86.45%;
+  }
+  .campus :global(svg) {
+    width: 100%;
+    height: 100%;
+  }
+  .campus :global(.portal-park) {
+    fill: #d7dce1;
+  }
+  .campus :global(.portal-blocks) {
+    fill: #e0e4e8;
+  }
+  .campus :global(.portal-water) {
+    fill: none;
+    stroke: #98a5b3;
+    stroke-width: 35;
+    opacity: 0.72;
+  }
+  .campus :global(.portal-roads) {
+    fill: none;
+    stroke: #d0d6dc;
+    stroke-linejoin: round;
+  }
+  .campus :global(.inner) {
+    stroke: white;
+  }
+  .caller-pin {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -58px);
+    border-radius: 100%;
+    background: #102229;
+    color: white;
+    padding: 8px;
+    box-shadow: 0 1px 5px #0005;
+  }
+  .caller-pin:before,
+  .caller-pin:after {
+    content: '';
+    position: absolute;
+  }
+  .caller-pin:before {
+    width: 44px;
+    height: 44px;
+    left: -7px;
+    top: 34px;
+    background: #a0dbbb70;
+    border: 2px solid #62c98a;
+    border-radius: 50%;
+  }
+  .caller-pin:after {
+    top: 31px;
+    left: 11px;
+    border: 6px solid transparent;
+    border-top: 30px solid #102229;
+  }
+  .map-tools {
+    position: absolute;
+    top: 9px;
+    right: 10px;
+    gap: 5px;
+  }
+  .map-tools span {
+    background: white;
+    border-radius: 8px;
+    border: 1px solid var(--ink);
+    height: 32px;
+    gap: 7px;
+    justify-content: center;
+    box-shadow: 0 7px 16px #0002;
+  }
+  .map-tools span:first-child {
+    width: 165px;
+    color: #87898b;
+  }
+  .map-tools span:nth-child(2) {
+    width: 174px;
+  }
+  .map-tools span:nth-child(3) {
+    width: 62px;
+    gap: 13px;
+  }
+  .map-tools span:nth-child(4) {
+    width: 48px;
+    height: 48px;
+    border-color: #aaa;
+  }
+  .switch {
+    width: 38px;
+    height: 20px;
+    border: 1px solid currentColor;
+    border-radius: 10px;
+    display: inline-block;
+  }
+  .switch::before {
+    content: '';
+    display: block;
+    width: 13px;
+    height: 13px;
+    background: currentColor;
+    border-radius: 50%;
+    margin: 2.5px;
+  }
+  .pins span {
+    position: absolute;
+    transform: translate(-50%, -100%);
+  }
+  .pins :global(.lucide) {
+    display: none;
+    color: white;
+    position: absolute;
+    left: 10px;
+    top: 10px;
+  }
+  .chat-pane {
+    display: flex;
+    flex-direction: column;
+  }
+  .video-box {
+    height: 250px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 9px;
+    background: var(--pale);
+    font-size: 13px;
+  }
+  .video-box > :global(svg) {
+    color: #767676;
+  }
+  .messages {
+    margin-top: auto;
+    display: grid;
+    gap: 5px;
+  }
+  .bubble {
+    background: var(--pale);
+    width: 276px;
+    padding: 5px;
+    border-radius: 8px 8px 8px 0;
+  }
+  .bubble:nth-child(even) {
+    background: #d2f3ff;
+    justify-self: end;
+    border-radius: 8px 8px 0;
+  }
+  [data-sample='timestamp'] {
+    font-size: var(--sample-time-size, 10px);
+    line-height: 15px;
+    color: var(--secondary);
+  }
+  .connection-bar {
+    height: 36px;
+    justify-content: space-between;
+  }
+  .connection-bar span {
+    gap: 5px;
+  }
+  [data-sample='connection'] {
+    color: var(--sample-online, #6eae3a);
+    gap: 10px;
+  }
+  .composer {
+    height: 38px;
+    border: 1px solid #dce1e7;
+  }
+  .chat-tools {
+    gap: 5px;
+    margin-top: 5px;
+  }
+  .chat-tools :global(svg) {
+    box-sizing: content-box;
+    padding: 7px 10px;
+    background: var(--pale);
+    border-radius: 3px;
+  }
+  .chat-tools :global(svg:last-child) {
+    margin-left: auto;
+  }
+
+  /* Incident list, call queue and archive share a 468 px column. */
+  .filters {
+    position: absolute;
+    left: 16px;
+    top: 70px;
+    grid-template-columns: 259px 259px repeat(3, 203px) 93px;
+    align-items: end;
+    gap: 10px;
+  }
+  .filters > div {
+    font-size: 13px;
+    font-weight: 600;
+  }
+  .filters > div > div {
+    height: 38px;
+    font-weight: 400;
+    font-size: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 12px;
+    border: 1px solid #dce1e7;
+    margin-top: 8px;
+  }
+  .counters {
+    background: var(--pale);
+    border-radius: 8px;
+    height: 61px;
+    margin-bottom: 10px;
+  }
+  .counters > div {
+    flex: 1;
+    font-size: 10px;
+    text-align: center;
+    padding: 5px 0;
+  }
+  .counters span {
+    display: block;
+    font-size: 24px;
+  }
+  .tabs {
+    height: 44px;
+    margin-bottom: 10px;
+    gap: 8px;
+    color: var(--action);
+  }
+  .tabs span {
+    gap: 5px;
+    height: 100%;
+    border-block: 4px solid transparent;
+  }
+  .tabs b,
+  .group-title b {
+    color: white;
+    background: var(--ink);
+    border-radius: 5px;
+    font-weight: 600;
+    font-size: 13px;
+    line-height: 22px;
+    text-align: center;
+    min-width: 21px;
+  }
+  .scene b.blue {
+    background: #0e92bf;
+  }
+  .scene b.yellow {
+    background: #e5a100;
+  }
+  .batch,
+  .call-list {
+    padding: 10px;
+    margin-bottom: 10px;
+  }
+  .batch:nth-child(1) {
+    background: #d2f2fc;
+  }
+  .batch:nth-child(2) {
+    background: #fff0ca;
+  }
+  .group-title {
+    font-weight: 600;
+    gap: 10px;
+    font-size: 24px;
+    line-height: 29px;
+    margin-bottom: 10px;
+  }
+  .group-title b {
+    font-size: 18px;
+    line-height: 28px;
+    width: 30px;
+  }
+  .group-title b.yellow {
+    color: black;
+  }
+  .record {
+    position: relative;
+    color: black;
+    font-size: 13px;
+    padding: 10px 32px 10px 12px;
+    border-bottom: 1px solid #0003;
+  }
+  .batch .record:last-child {
+    border-bottom-color: transparent;
+  }
+  .record div {
+    height: 24px;
+    gap: 12px;
+  }
+  .record .primary {
+    font-size: 16px;
+    font-weight: 600;
+  }
+  .record :global(svg) {
+    width: 20px;
+    height: 20px;
+  }
+  .record > :global(svg) {
+    position: absolute;
+    top: calc(50% - 10px);
+    right: 6px;
+  }
+  .call-list {
+    padding-top: 20px;
+  }
+  .call-list .record {
+    padding-block: 5px;
+    border-color: #dce1e7;
+  }
+  .record .badges {
+    gap: 5px;
+    height: 25px;
+  }
+  .badges :global(svg) {
+    margin-right: 7px;
+  }
+  [data-sample='source'] {
+    display: inline-block;
+    font-size: var(--sample-badge-size, 9.75px);
+    line-height: 1;
+    font-weight: 600;
+    border-radius: 5px;
+    padding: var(--sample-badge-pad, 5px) 5px;
+    background: #6c757d;
+    color: white;
+  }
+
+  .closed-only,
+  .closed-time,
+  .filters,
+  .counters,
+  .queue,
+  .call-list,
+  .waiting,
+  .new-incident,
+  .pins,
+  .map-tools span:last-child {
+    display: none;
+  }
+  :global([data-scene='detail']) .closed-only {
+    display: block;
+    text-align: center;
+    background: var(--ink);
+    color: white;
+    line-height: 44px;
+  }
+  :global([data-scene='detail']) .desk {
+    top: 110px;
+  }
+  :global([data-scene='detail']) .scene .closed-time {
+    display: flex;
+  }
+  :global([data-scene='detail']) .scene .live {
+    display: none;
+  }
+  :global([data-scene='detail']) .incident {
+    min-height: 34px;
+    justify-content: space-between;
+  }
+  :global([data-scene='detail']) .composer {
+    background: #e9ecef;
+  }
+  :global([data-scene='detailactive-missing']) .waiting {
+    display: block;
+  }
+  :global([data-scene='detailactive-missing']) :is(.position, .caller-pin) {
+    display: none;
+  }
+
+  :global(:is([data-scene='list'], [data-scene='archive'], [data-scene='calls'])) .scene {
+    .desk {
+      grid-template-columns: 468px 924px;
+    }
+    .queue,
+    .pins {
+      display: block;
+    }
+    .campus {
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+    .caller-pin,
+    .info,
+    .chat-pane,
+    .tools span:not(.new-incident),
+    .map-tools span:not(:nth-child(3)) {
+      display: none;
+    }
+    .new-incident {
+      display: flex;
+      margin-right: auto;
+      width: 162px;
+    }
+    .tools {
+      margin-bottom: 16px;
+    }
+  }
+  :global([data-scene='archive']) .scene {
+    .desk {
+      top: 151.5px;
+    }
+    .filters {
+      display: grid;
+    }
+    .counters,
+    .map-tools span:last-child {
+      display: flex;
+    }
+    .map-tools {
+      flex-direction: column;
+      align-items: end;
+      gap: 10px;
+    }
+    .tabs,
+    .tools,
+    .group-title {
+      display: none;
+    }
+    .batch {
+      padding: 0;
+      margin: 0;
+      background: white;
+    }
+    .batch .record {
+      border-bottom-color: #0003;
+    }
+  }
+  :global([data-scene='list']) .scene :is(.map-tools, .pins span:nth-child(n + 4)),
+  :global([data-scene='calls'])
+    .scene
+    :is(.map-tools, .groups, .pins span:nth-child(3), .pins span:nth-child(n + 5)) {
+    display: none;
+  }
+  :global([data-scene='list']) .tabs span:first-child,
+  :global([data-scene='calls']) .tabs span:last-child {
+    border-bottom-color: black;
+  }
+  :global([data-scene='calls']) .call-list {
+    display: block;
+  }
+  :global([data-scene='calls']) .pins :global(svg:first-child) {
+    width: 44px;
+    height: 60px;
+  }
+  :global([data-scene='calls']) .pins :global(svg:first-child path:last-child) {
+    display: none;
+  }
+  :global([data-scene='calls']) .pins :global(.lucide) {
+    display: block;
+  }
+</style>

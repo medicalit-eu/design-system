@@ -124,14 +124,15 @@ export function rollUp({ status }, { image, lightSurface }) {
     .frame:has(#stand-print:checked) .stand-key {display:grid}
     .frame:has(#stand-print:checked) .stand-guides {display:block}
     .frame:has(#stand-print:checked) .paper {aspect-ratio:880/2195}
-    .frame:has(#stand-print:checked) .stand {width:calc(850 / 880 * 100%);left:calc(15 / 880 * 100%);top:calc(30 / 2195 * 100%)}
+    .frame:has(#stand-print:checked) .stand {--bleed:5;width:calc(850 / 880 * 100%);left:calc(15 / 880 * 100%);top:calc(30 / 2195 * 100%)}
     /* Every position below uses 1 unit = 1 mm on the 850 mm visible panel. */
     .stand > *, .stand::before, .stand::after {--u:calc(100cqw / 850)}
-    .stand::before,.stand::after,.stand header::before {content:"";position:absolute;z-index:-1;left:calc(-5 * var(--u));right:calc(-5 * var(--u))}
+    .stand::before,.stand::after,.stand header::before {content:"";position:absolute;z-index:-1;inset-inline:calc(-1 * var(--bleed, 0) * var(--u))}
     .stand::before {inset-block:0;background:var(--ng-surface)}
     .stand::after {bottom:calc(-155 * var(--u));height:calc(225 * var(--u));background:var(--ng-color-maroon)}
     .stand header {height:calc(983 * var(--u));padding-inline:calc(60 * var(--u));color:var(--ng-on-accent)}
-    .stand header::before {top:calc(-20 * var(--u));height:calc(993 * var(--u));background:var(--ng-color-maroon) var(--ng-gradient) right/57% 100% no-repeat}
+    /* The website gradient spans the panel and continues through the print bleed. */
+    .stand header::before {top:calc(-20 * var(--u));height:calc(993 * var(--u));background:var(--ng-gradient)}
     .stand-edge {position:absolute;top:calc(820 * var(--u));left:calc(-5 * var(--u));width:calc(860 * var(--u))}
     .stand-brands {--logo-width:calc(248 * var(--u)); display:flex;align-items:center;justify-content:space-between;height:calc(167 * var(--u));padding-top:calc(7 * var(--u))}
     .stand-brands .mark {margin-left:calc(-.18 * var(--logo-width))}
@@ -160,7 +161,7 @@ export function rollUp({ status }, { image, lightSurface }) {
       body:not(.snapshot) .frame:has(#stand-print:checked) .stand-guides {display:none}
       body:not(.snapshot) .frame {margin:0;max-width:none;width:880mm}
       body:not(.snapshot) .frame .paper {width:880mm;height:2195mm;box-shadow:none}
-      body:not(.snapshot) .frame .paper .stand {width:850mm;left:15mm;top:30mm}
+      body:not(.snapshot) .frame .paper .stand {--bleed:5;width:850mm;left:15mm;top:30mm}
       body:not(.snapshot) {background:white}
     }`,
   }

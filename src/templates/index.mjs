@@ -76,7 +76,7 @@ export const templates = [
     format: '850 × 2000 mm · visible panel',
     width: 850,
     height: 2000,
-    logo: 'Keep the complete white NG-SOS mark on solid Maroon. Leave at least one N of clear space. Záchranka and Vodafone Foundation are cleared for this Platform example only. Remove their marks from new work unless separately authorized.',
+    logo: 'Run the brand gradient across the full width of the visible panel. Place the complete white NG-SOS mark at the dark end with at least one N of clear space. Záchranka and Vodafone Foundation are cleared for this Platform example only. Remove their marks from new work unless separately authorized.',
     typography:
       'Use NG-SOS Signal 600 for the headline and NG-SOS Sans 400, 500 and 600 for the supporting copy. Check the exported font names before releasing the file. Check both languages at full size and viewing distance after any font change.',
     spacing:

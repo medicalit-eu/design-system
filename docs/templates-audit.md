@@ -6,7 +6,7 @@ The Portal example uses the same workspace component as the product guide and St
 
 The mug and T-shirt show the full red master on white. A red interior on the mug and red neck tape on the shirt carry the brand color beyond the print. The reverse sets “Listen first.” in the brand gradient. The reverse SVG includes NG-SOS Signal 600. Check that the selected print software renders the lettering and gradient correctly.
 
-The web page and merchandise use the primary master. The Portal uses the white phone from the public favicon as an application icon beside the product name on the red bar. Its catalogue entry therefore has no press master. The A4 header, roll-up and slide cover prefer white on a solid dark or red field and can switch to the primary master on white. Use only the matching release from the press index. If a master is unavailable, the merchandise shows a pending label and disables SVG export. Recheck clear space against the actual N after any change.
+The web page and merchandise use the primary master. The Portal uses the white phone from the public favicon as an application icon beside the product name on the red bar. Its catalogue entry therefore has no press master. The A4 header and slide cover prefer white on a solid dark or red field and can switch to the primary master on white. The roll-up places the white master at the dark end of the same full-width gradient used on the website. On the print sheet the gradient covers the 5 mm bleed on each side. Use only the matching release from the press index. If a master is unavailable, the merchandise shows a pending label and disables SVG export. Recheck clear space against the actual N after any change.
 
 ## Evidence and reuse
 

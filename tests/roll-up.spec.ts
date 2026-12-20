@@ -1,6 +1,7 @@
 import { readFile } from 'node:fs/promises'
 import { expect, test, type Locator } from '@playwright/test'
 import { PDFDocument } from 'pdf-lib'
+import sharp from 'sharp'
 import { rollupSourceId, verifyRollupFonts } from '../scripts/rollup-proof.mjs'
 
 const guide = 'templates/roll-up/'
@@ -24,6 +25,29 @@ async function checkArtwork(paper: Locator, lang: 'en' | 'cs', view: 'panel' | '
       : { sheet: [880, 2195], panel: [15, 30, 850, 2000] },
   )
 }
+
+test('both roll-up headers match the website gradient across the full width', async ({ page }) => {
+  const sample = async (area: Locator, row: number) => {
+    const { data, info } = await sharp(await area.screenshot())
+      .removeAlpha()
+      .raw()
+      .toBuffer({ resolveWithObject: true })
+    return [0.05, 0.25, 0.4, 0.5, 0.75, 0.95].flatMap((x) => {
+      const offset = (Math.floor(info.height * row) * info.width + Math.floor(info.width * x)) * info.channels
+      return [...data.subarray(offset, offset + 3)]
+    })
+  }
+  await page.goto('foundations/color/')
+  const reference = await sample(page.locator('main .gradient'), 0.5)
+  for (const lang of ['cs', 'en']) {
+    await page.goto('templates/v1/roll-up.html?lang=' + lang)
+    await expect(page.locator('h1 [lang]:visible')).toHaveAttribute('lang', lang)
+    // Sample above the logos. Allow for rasterization and pixel rounding at different widths.
+    const header = await sample(page.locator('.stand header'), 0.025)
+    const differences = header.map((channel, i) => Math.abs(channel - reference[i]))
+    expect(Math.max(...differences), lang).toBeLessThanOrEqual(5)
+  }
+})
 
 test('the gallery switches language and guides independently in the artwork', async ({ page }) => {
   await page.goto(guide)

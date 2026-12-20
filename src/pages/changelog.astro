@@ -13,20 +13,24 @@ import catalog from '../generated/catalog.json'
   lead="Track the guide, the identity manual and downloadable files separately. Each release states what is ready to use and what still needs review."
 >
   <section class="block copy">
-    <h2>Typography trial · 20 December 2026</h2>
+    <h2>Guide v{version} · 20 December 2026</h2>
     <p>
-      The <a href={to('foundations/typography/#documents')}>Word guide</a> provides
+      Present the <a href={to('brand/')}>Brand story</a> to your team directly in the browser. The{' '}
+      <a href={to('foundations/typography/#manual')}>Design System type scale</a> now uses NG-SOS Sans for
+      titles and body text, Signal for short headlines and Compact for labels and numerals.
+      <a href={to('tokens/')}>Tokens v{catalog.version}</a> give each family its own CSS variable. The{' '}
+      <a href={to('foundations/typography/#downloads')}>brand font kit</a> contains 30 styles.
+    </p>
+    <p>
+      The Portal still uses Open Sans. For shared files, keep Arial throughout and start Word documents from
+      the <a href={to('foundations/typography/#documents')}>Czech A4 template</a>.
       <a href={to(wordTemplate)} download>
-        NG-SOS.dotx
-      </a>{' '}
-      as a reusable Czech A4 template with native Word styles in Arial. The{' '}
-      <a href={to('foundations/typography/#try')}>type specimens</a> cover four proposed families and a
-      separate product lettering study. NG-SOS Office is archived research. The manual, approved logo and
-      Portal type remain unchanged.
+        Download NG-SOS.dotx
+      </a>
     </p>
   </section>
   <section class="block copy">
-    <h2>Guide v{version} · 19 December 2026</h2>
+    <h2>Guide v0.5.0 · 19 December 2026</h2>
     <p>
       <a href={to('press/')}>Press kit v{press.version}</a> introduces the approved NG-SOS logo with matching
       S shapes, revised spacing and signal arcs that clear the phone. The guide, templates and agent downloads
@@ -43,10 +47,7 @@ import catalog from '../generated/catalog.json'
   </section>
   <section class="block copy">
     <h2>Guide v0.3.1 · 18 December 2026</h2>
-    <p>
-      Added a <a href={to('foundations/typography/#check-fonts')}>local Articulat CF check</a> for all three
-      styles and instructions for acquiring and verifying fonts before exporting artwork.
-    </p>
+    <p>Added guidance for verifying the fonts in exported artwork.</p>
   </section>
   <section class="block copy">
     <h2>Guide v0.3.0 · 18 December 2026</h2>
@@ -62,8 +63,8 @@ import catalog from '../generated/catalog.json'
       </li>
       <li>
         Updated the <a href={to('portal/')}>Portal guide</a>, Storybook and offline example together.{' '}
-        <a href={to('tokens/')}>Tokens v{catalog.version}</a> include the demo tenant’s header and action
-        colors. Production themes remain independent.
+        <a href={to('tokens/')}>Tokens v1.2.0</a> included the demo tenant’s header and action colors.
+        Production themes remain independent.
       </li>
     </ul>
   </section>
@@ -121,8 +122,8 @@ import catalog from '../generated/catalog.json'
         </tr>
         <tr>
           <td>Manual</td>
-          <td>{press.manual ? 'Approved' : 'Pending'}</td>
-          <td>{press.manual ? 'Keep the original file intact.' : 'Await clearance.'}</td>
+          <td>{press.manual ? 'Historical' : 'Pending'}</td>
+          <td>{press.manual ? 'Use the current logo kit and type guide.' : 'Await clearance.'}</td>
         </tr>
         <tr>
           <td>Logo kit</td>
@@ -130,8 +131,13 @@ import catalog from '../generated/catalog.json'
           <td>{press.zip ? 'Follow usage terms.' : 'Verify the current vector masters.'}</td>
         </tr>
         <tr>
-          <td>NG-SOS type trials</td>
-          <td>Proposed</td>
+          <td>Sans, Signal and Compact</td>
+          <td>Current on this site</td>
+          <td>Keep the font licenses with the files.</td>
+        </tr>
+        <tr>
+          <td>Dispatch and product lettering</td>
+          <td>Studies</td>
           <td>Review the lettering and check codes with dispatchers.</td>
         </tr>
         <tr>

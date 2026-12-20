@@ -37,6 +37,8 @@ dd {
   text-wrap: pretty;
 }
 button,
+select,
+textarea,
 input {
   font: inherit;
   color: inherit;

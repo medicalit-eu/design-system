@@ -1,35 +1,43 @@
 ---
-import {
-  ArrowRight,
-  ArrowUpRight,
-  CodeXml,
-  Files,
-  Newspaper,
-  Sparkles,
-  Download,
-  MoveRight,
-} from '@lucide/astro'
+import { ArrowRight, ArrowUpRight, CodeXml, Files, Newspaper, Sparkles, Play, MoveRight } from '@lucide/astro'
 import Layout from '../layouts/Layout.astro'
 import { paths, brand } from '../data/content.mjs'
 import { to } from '../data/site.mjs'
 import press from '../generated/press.json'
 import catalog from '../generated/catalog.json'
+const reverse = press.logos.find((logo) => logo.id === 'white-on-dark')!
 const symbols = [CodeXml, Files, Newspaper, Sparkles]
 ---
 
 <Layout title="Start here" home>
   <div class="cover">
     <div class="cover-body">
-      <div class="edition mono">
-        <span></span>Visual identity · v2.0
+      <div class="edition">NG-SOS Design System</div>
+      <h1>Listen first.</h1>
+      <p>{brand.campaign}</p>
+      <div class="actions">
+        <a class="action" href={to('brand/')}>
+          <Play size={16} fill="currentColor" /> Brand story
+        </a>
+        <a class="text-link" lang="cs" href={to('brand/cs/')}>
+          Česky <ArrowRight size={17} />
+        </a>
       </div>
-      <h1>
-        NG-SOS
-        <br />
-        Design System
-      </h1>
-      <p>Guidance for public websites, dispatcher tools, documents and print.</p>
     </div>
+    <a class="identity" href={to('foundations/logo/')} aria-label="Explore the NG-SOS logo">
+      <img src={to(reverse.svg)} width="116" height="30" alt="NG-SOS" />
+    </a>
+  </div>
+  <div class="essentials">
+    <a href={to('press/')}>
+      Logo files <ArrowRight size={16} />
+    </a>
+    <a href={to('foundations/typography/#downloads')}>
+      NG-SOS fonts <ArrowRight size={16} />
+    </a>
+    <a href={to('foundations/typography/#documents')}>
+      Word template <ArrowRight size={16} />
+    </a>
   </div>
   <section class="start">
     <h2>Start here</h2>
@@ -71,7 +79,9 @@ const symbols = [CodeXml, Files, Newspaper, Sparkles]
       </a>
       <a href={to('foundations/typography/')}>
         <div class="specimen">
-          Aa <span class="mono">Aa</span>
+          <span>Aa</span>
+          <span>Aa</span>
+          <span>01</span>
         </div>
         <h3>
           Typography <MoveRight size={21} />
@@ -91,54 +101,94 @@ const symbols = [CodeXml, Files, Newspaper, Sparkles]
       your agent the <a href={to('design-system.md')}>standalone implementation guide</a>. A compact index is
       available at <a href={to('llms.txt')}>llms.txt</a>.
     </p>
-    {press.manual && (
-      <div class="actions">
-        <a class="action secondary" download href={to(press.manual)}>
-          <Download size={17} /> Manual v{press.manualVersion} · PDF in Czech
-        </a>
-      </div>
-    )}
+    <p>
+      For the April 2026 reference, see the{' '}
+      <a href={to('foundations/logo/#original-manual')}>original manual</a>.
+    </p>
   </section>
 </Layout>
 <style>
   .cover {
-    position: relative;
-    overflow: hidden;
-    isolation: isolate;
-    color: var(--ng-color-white);
-    background: var(--ng-color-maroon);
-    background-image: var(--ng-gradient);
-    border-radius: var(--ng-radius-lg);
+    display: grid;
+    grid-template-columns: 1.04fr 1fr;
+    gap: clamp(28px, 4vw, 70px);
+    align-items: stretch;
   }
   .cover-body {
-    position: relative;
-    padding: clamp(35px, 3.8vw, 60px);
+    padding-block: clamp(14px, 2.4vw, 34px);
+    align-self: center;
   }
   .edition {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    font-size: 12px;
-    letter-spacing: 0.1em;
-    color: var(--ng-surface);
+    font: 600 16px/1.35 var(--ng-font-compact);
+    text-transform: uppercase;
+    letter-spacing: 0.09em;
+    color: var(--ng-color-maroon);
   }
-  .edition span {
-    width: 27px;
-    height: 1px;
-    background: currentColor;
+  .cover h1 {
+    width: fit-content;
+    font: 700 clamp(46px, 5.75vw, 94px)/1.13 var(--ng-font-signal);
+    letter-spacing: -0.055em;
+    margin: 19px 0 15px;
+    color: var(--ng-color-maroon);
   }
-  h1 {
-    margin: 30px 0 20px;
-    font-size: clamp(54px, 5.25vw, 86px);
-    letter-spacing: -0.039em;
-    line-height: 0.98;
-    font-weight: 600;
+  @media (forced-colors: none) {
+    @supports (background-clip: text) {
+      .cover h1 {
+        background: var(--ng-gradient);
+        background-clip: text;
+        color: transparent;
+      }
+    }
   }
   .cover p {
-    max-width: 385px;
-    font-size: clamp(17px, 1.35vw, 21px);
-    line-height: 1.43;
-    letter-spacing: -0.015em;
+    max-width: 39ch;
+    color: var(--muted);
+    font-size: clamp(17px, 1.35vw, 22px);
+    line-height: 1.5;
+  }
+  .cover .actions {
+    gap: 24px;
+  }
+  .identity {
+    position: relative;
+    display: grid;
+    place-items: center;
+    background: var(--ng-color-maroon);
+    color: var(--ng-color-white);
+    min-height: 220px;
+    border-radius: var(--ng-radius-lg);
+    overflow: hidden;
+    padding: 0 12% 9%;
+  }
+  .identity img {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+  .identity::after {
+    content: '';
+    position: absolute;
+    inset: auto 0 0;
+    height: 12%;
+    background: var(--ng-gradient);
+  }
+  .essentials {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px clamp(18px, 3vw, 44px);
+    padding: 16px 0;
+    border-block: 1px solid var(--line);
+    margin-top: 32px;
+  }
+  .essentials a {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    font-weight: 600;
+    min-height: 38px;
+  }
+  .essentials a :global(svg) {
+    color: var(--ng-accent);
   }
   .start {
     margin-top: 42px;
@@ -222,11 +272,13 @@ const symbols = [CodeXml, Files, Newspaper, Sparkles]
     letter-spacing: -0.055em;
     gap: 34px;
   }
-  .specimen span {
-    font-size: 56px;
+  .specimen span:nth-child(2) {
+    font-family: var(--ng-font-signal);
     color: var(--ng-accent);
-    text-transform: none;
-    letter-spacing: -0.06em;
+  }
+  .specimen span:last-child {
+    font-family: var(--ng-font-compact);
+    color: var(--ng-color-maroon);
   }
   @media (min-width: 1450px) {
     .routes {
@@ -236,42 +288,43 @@ const symbols = [CodeXml, Files, Newspaper, Sparkles]
       padding: 28px 30px;
     }
   }
-  @media (max-width: 1100px) {
-    .cover-body {
-      padding: 36px;
-    }
-    .cover p {
-      max-width: 335px;
+  @media (max-width: 1140px) and (min-width: 991px) {
+    .cover h1 {
+      font-size: 4.7vw;
     }
   }
-  @media (min-width: 681px) and (max-width: 990px) {
-    h1 {
-      font-size: 48px;
-    }
-    .cover p {
-      max-width: 300px;
-    }
-  }
-  @media (max-width: 680px) {
-    .cover-body {
-      padding: 29px 24px 35px;
-    }
+  @media (max-width: 740px) {
     .cover {
-      border-radius: 16px;
+      grid-template-columns: 1fr;
+      gap: 28px;
     }
-    h1 {
-      font-size: clamp(34px, 10.15vw, 56px);
-      margin: 26px 0 16px;
+    .cover-body {
+      padding-block: 4px;
+    }
+    .cover h1 {
+      font-size: clamp(42px, 12.4vw, 76px);
     }
     .cover p {
-      font-size: 16px;
-      max-width: 320px;
+      font-size: 17px;
     }
-    .edition {
-      font-size: 10px;
+    .identity {
+      aspect-ratio: 2/1;
+      min-height: auto;
+      padding-inline: 16%;
+    }
+    .essentials {
+      margin-top: 22px;
+      gap: 8px 24px;
+    }
+    .essentials a {
+      font-size: 15px;
+    }
+    .specimen {
+      font-size: clamp(44px, 14vw, 76px);
+      gap: 22px;
     }
     .start {
-      margin-top: 32px;
+      margin-top: 30px;
     }
     .routes {
       grid-template-columns: 1fr;

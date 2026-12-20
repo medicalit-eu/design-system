@@ -8,11 +8,12 @@
 
 | Area | Release decision | Remaining owner or reviewer action |
 | --- | --- | --- |
-| Identity | Manual 2.0 and documented rules approved | Confirm any minimum sizes and dedicated short brand copy before adding them. |
+| Identity | Manual 2.0 is a historical reference. Press kit v2.2 and this site’s type guide supersede its logo and typography. | Confirm any minimum sizes and dedicated short brand copy before adding them. |
 | Logo files | Refined horizontal mark with matching S outlines and separate signal arcs. Primary Red, White and Text Primary variants approved for SVG, PNG and ZIP release in kit v2.2 | Use the [source comparison](asset-audit.md) for the application icon exception. Obtain a proof for black-only print. |
-| Type | Manual families remain Articulat CF and Space Mono. Keep Open Sans in the Portal. Keep shared editable files in Arial throughout. | Check Articulat CF licensing for each medium. Test line breaks and pagination in the recipient’s editor. |
+| Type | The Design System uses NG-SOS Sans for titles and body text, Signal for short display headlines, Compact for short labels and numerals and Space Mono for metadata. Keep Open Sans in the Portal and Arial throughout shared editable documents and slides. | Verify the three family stylesheets and 30 styles in the brand ZIP. Keep the OFL notices with each family. |
+| Brand story | [Browser presentation](https://design.ng-sos.dev/brand/) on the Design System site | Check presenter controls and keyboard navigation. |
 | Word | One Czech A4 template, [NG-SOS.dotx](https://design.ng-sos.dev/type-examples/NG-SOS.dotx), with native styles in Arial | Check that new documents retain the styles and the original template stays unchanged. |
-| Font trials | Four proposed NG-SOS families with OFL notices and a separate product lettering study. NG-SOS Office is archived research. | Review brand use and character coverage. Test Dispatch with operators before any product change. |
+| Font trials | Dispatch and product lettering remain studies. NG-SOS Office is archived research. | Review brand use and character coverage. Test Dispatch with operators before any product change. |
 | Press | Owner-designated info@ng-sos.com | Keep contact details current through the rebrand. |
 | UI | Five Portal states, seven general component groups and semantic mappings proposed | Confirm keyboard and screen reader behavior, labels, transitions and severity with the product team. |
 | Layouts | Seven editable v1 examples proposed | Check supplier specifications and approve proofs individually. |
@@ -34,7 +35,7 @@ See [Astro deployment](https://docs.astro.build/en/guides/deploy/github/), [stat
 
 ## Anonymous agent smoke test
 
-Give a fresh client only the homepage URL. Ask it to prepare a conference roll-up and a matching web page using this system. Follow the static HTML links to the index and guide. From the guide alone fetch the CSS, token JSON, logo variants and source templates. Replace the event name and venue. Confirm that the proposed label, clear space and native artwork survive. Render a web preview and a one-page roll-up PDF. Flag missing event information, supplier sign-off, any unavailable asset and any unverified type rights.
+Give a fresh client only the homepage URL. Ask it to prepare a conference roll-up and a matching web page using this system. Follow the static HTML links to the index and guide. From the guide alone fetch the CSS, token JSON, brand fonts, logo variants and source templates. Replace the event name and venue. Confirm that the proposed label, clear space and native artwork survive. Render a web preview and a one-page roll-up PDF. Flag missing event information, supplier sign-off and unavailable assets. Verify font use and preserve the license notices.
 
 The automated test in `tests/agent.spec.ts` discovers these resources over HTTP without a login, edits the two examples and renders with JavaScript off. It tests discovery and usability, not the editorial judgment of every AI client. Printed output still requires a proof. The guide, templates and Storybook tests cover direct links, screen widths, keyboard focus, contrast, controls, page sizes, the token source and approved download integrity. Automated checks cannot replace assistive technology or product-team review.
 

@@ -5,11 +5,13 @@ import { to } from '../data/site.mjs'
 import { brand } from '../data/content.mjs'
 ---
 
-<section class="block copy">
+<section id="original-manual" class="block copy">
   <h2>Original manual</h2>
   <p>
     Designed by NG-SOS. Version {press.manualVersion}, April 2026. The original 19-page Czech PDF preserves
-    its historical credits and examples. For current logo artwork, use the press kit.
+    its historical credits and examples. Use the <a href={to('press/')}>current logo</a> and{' '}
+    <a href={to('foundations/typography/')}>NG-SOS fonts</a> for this edition of the Design System. The
+    original PDF predates both updates.
   </p>
   <p>{brand.naming}</p>
   {press.manual ? (

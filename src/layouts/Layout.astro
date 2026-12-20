@@ -1,5 +1,6 @@
 ---
 import {
+  Presentation,
   Search,
   Menu,
   X,
@@ -22,6 +23,7 @@ import {
   BookOpen,
   Command,
 } from '@lucide/astro'
+import BrandFonts from '../components/BrandFonts.astro'
 import '@fontsource/space-mono/latin-400.css'
 import '../generated/tokens.css'
 import '../styles/global.css'
@@ -33,6 +35,7 @@ const primary = logos.find((logo) => logo.id === 'primary-on-light')
 import { templates } from '../templates/index.mjs'
 const icons: Record<string, typeof House> = {
   home: House,
+  story: Presentation,
   web: CodeXml,
   logo: PenTool,
   color: SwatchBook,
@@ -72,7 +75,7 @@ const search = [
 ]
 const description =
   lead ??
-  'The English guide to the NG-SOS visual identity, with design tokens, interface examples, templates and logo guidance.'
+  'Explore the NG-SOS brand story, logo, typefaces and colors. Download the Word template and find examples for print and digital products.'
 ---
 
 <!doctype html>
@@ -84,6 +87,7 @@ const description =
     <meta name="description" content={description} />
     <link rel="canonical" href={url(current)} />
     <link rel="alternate" type="text/markdown" href={to('design-system.md')} title="Implementation guide" />
+    <BrandFonts />
     <slot name="head" />
     <link rel="icon" href={to('favicon.svg')} type="image/svg+xml" />
   </head>

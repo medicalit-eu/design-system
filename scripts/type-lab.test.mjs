@@ -11,7 +11,7 @@ const office = ['regular', 'italic', 'bold', 'bolditalic']
 const faces = [...brand, 'italic', 'mediumitalic', 'semibolditalic', 'bolditalic', 'extrabolditalic']
 const families = { sans: faces, signal: faces, compact: faces, dispatch: ['regular', 'semibold'], office }
 
-test('type lab kits package only the proposed OFL families and match their web specimens', async (t) => {
+test('type lab kits package only the reviewed OFL families and match their web specimens', async (t) => {
   const root = await mkdtemp(join(tmpdir(), 'type-lab-'))
   t.after(() => rm(root, { force: true, recursive: true }))
   const source = join(root, 'assets/type-lab')
@@ -21,6 +21,16 @@ test('type lab kits package only the proposed OFL families and match their web s
   await buildTypeLab(root)
   const kit = await download('ng-sos-type-lab.zip')
   const all = unzipSync(kit)
+  const brandBundle = unzipSync(await download('ng-sos-brand-fonts.zip'))
+  assert.equal(Object.keys(brandBundle).filter((f) => f.endsWith('.woff2')).length, 30)
+  assert.deepEqual(
+    Object.keys(brandBundle).sort(),
+    Object.keys(all)
+      .filter((f) => !f.match(/^(office|dispatch)\//))
+      .sort(),
+  )
+  for (const entry of Object.keys(brandBundle))
+    if (entry !== 'README.md') assert.deepEqual(all[entry], brandBundle[entry])
   const expected = ['README.md']
   for (const [family, styles] of Object.entries(families)) {
     const files = unzipSync(await download(family + '.zip'))
@@ -37,7 +47,14 @@ test('type lab kits package only the proposed OFL families and match their web s
     assert.match(license, family === 'dispatch' ? /Open Sans Project Authors/ : /Manrope Project Authors/)
     if (family === 'office') assert.match(license, /Liberation Sans/)
     const readme = Buffer.from(files['README.md']).toString()
-    assert.match(readme, family === 'office' ? /Archived experiment/ : /Proposed design/)
+    assert.match(
+      readme,
+      family === 'office'
+        ? /Archived experiment/
+        : family === 'dispatch'
+          ? /training trials only/
+          : /Design System typeface/,
+    )
     assert.match(readme, /Use Arial directly/)
     const css = Buffer.from(files['fonts.css']).toString()
     assert.equal(css.match(/@font-face/g).length, styles.length)

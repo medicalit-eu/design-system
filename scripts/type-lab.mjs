@@ -4,23 +4,23 @@ import { join } from 'node:path'
 import { zipSync } from 'fflate'
 
 const weights = { regular: 400, medium: 500, semibold: 600, bold: 700, extrabold: 800 }
-const brandTrial = { version: '0.910', weights: Object.keys(weights), italics: true }
+const brandFamily = { brand: true, version: '0.910', weights: Object.keys(weights), italics: true }
 
 const families = [
   {
-    ...brandTrial,
+    ...brandFamily,
     name: 'Sans',
-    use: 'Try the double-storey a and oval dots in headings, presentations and short paragraphs. Test the actual language and size before choosing a weight. Use tabular numerals for changing values.',
+    use: 'Use the double-storey a and oval dots in headings, presentations and short paragraphs. Test the actual language and size before choosing a weight. Use tabular numerals for changing values.',
   },
   {
-    ...brandTrial,
+    ...brandFamily,
     name: 'Signal',
-    use: 'Try the wider proportions and single-storey a in short, large headlines on posters and roll-ups. Check line breaks at the intended print width. Use tabular numerals for changing values.',
+    use: 'Use the wider proportions and single-storey a in short, large headlines on posters and roll-ups. Check line breaks at the intended print width. Use tabular numerals for changing values.',
   },
   {
-    ...brandTrial,
+    ...brandFamily,
     name: 'Compact',
-    use: 'Try the narrower letters and equal-width digits in short labels, times and codes. Check the dotted zero and the shapes of I, l and 1 at reading distance.',
+    use: 'Use the narrower letters and equal-width digits in short labels, times and codes. Check the dotted zero and the shapes of I, l and 1 at reading distance.',
   },
   {
     name: 'Dispatch',
@@ -55,15 +55,15 @@ ${advice}
   const fallback = name === 'Dispatch' ? '"Open Sans", ' : ''
   return `# NG-SOS ${name} ${version}
 
-Proposed design for evaluation. ${use}
+${family.brand ? 'Design System typeface.' : 'For training trials only.'} ${use}
 
 ${advice}
 
-## Try this family
+## Use this family
 
-For desktop tests, install the TTF files for the styles you need.
-For web tests, keep fonts.css next to the WOFF2 files and load the stylesheet.
-Use the following declaration on your specimen.
+For desktop design, install the TTF files for the styles you need.
+For the web, keep fonts.css next to the WOFF2 files and load the stylesheet.
+Use the following declaration in your stylesheet.
 
     font-family: "NG-SOS ${name}", ${fallback}Arial, sans-serif;
 
@@ -99,6 +99,7 @@ export async function buildTypeLab(root = process.cwd()) {
   }
 
   const combined = {}
+  const brand = {}
   const options = { mtime: new Date(2000, 0, 1) }
   for (const family of families) {
     const id = family.name.toLowerCase()
@@ -107,7 +108,7 @@ export async function buildTypeLab(root = process.cwd()) {
       'OFL.txt': await verified(`${id}/OFL.txt`),
     }
     const rules = [
-      `/* NG-SOS ${family.name} ${family.version} · ${id === 'office' ? 'Archived study' : 'Proposed'} · SIL OFL 1.1 · Keep OFL.txt with the fonts. */`,
+      `/* NG-SOS ${family.name} ${family.version} · ${family.brand ? 'Design System' : id === 'office' ? 'Archived study' : 'Training trial'} · SIL OFL 1.1 · Keep OFL.txt with the fonts. */`,
     ]
     for (const weight of family.weights) {
       for (const italic of family.italics ? [false, true] : [false]) {
@@ -122,15 +123,21 @@ export async function buildTypeLab(root = process.cwd()) {
     await mkdir(join(output, id), { recursive: true })
     for (const [file, bytes] of Object.entries(files)) {
       combined[`${id}/${file}`] = bytes
+      if (family.brand) brand[`${id}/${file}`] = bytes
       await writeFile(join(output, id, file), bytes)
     }
     await writeFile(join(output, id + '.zip'), zipSync(files, options))
   }
-  const guide = families.map(({ name, version, use }) => `## NG-SOS ${name} ${version}\n\n${use}`)
+  const describe = ({ name, version, use }) => `## NG-SOS ${name} ${version}\n\n${use}`
+  const guide = families.map(describe)
+  brand['README.md'] = Buffer.from(
+    ['# NG-SOS brand fonts', advice, ...families.filter((f) => f.brand).map(describe)].join('\n\n') + '\n',
+  )
+  await writeFile(join(output, 'ng-sos-brand-fonts.zip'), zipSync(brand, options))
   combined['README.md'] = Buffer.from(
     [
       '# NG-SOS type lab v1',
-      'Three brand proposals, the Dispatch trial and the archived Office study.',
+      'Three brand families, the Dispatch trial and the archived Office study.',
       advice,
       ...guide,
     ].join('\n\n') + '\n',

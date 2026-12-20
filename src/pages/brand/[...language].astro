@@ -1,0 +1,432 @@
+---
+import {
+  ArrowLeft,
+  ArrowRight,
+  ArrowUpRight,
+  ChevronLeft,
+  Download,
+  Maximize,
+  Minimize,
+  Printer,
+  RotateCcw,
+} from '@lucide/astro'
+import BrandFonts from '../../components/BrandFonts.astro'
+import '../../generated/tokens.css'
+import '../../styles/story.css'
+import press from '../../generated/press.json'
+import catalog from '../../generated/catalog.json'
+import { to, url } from '../../data/site.mjs'
+import { wordTemplate } from '../../data/content.mjs'
+import { templates } from '../../templates/index.mjs'
+
+export function getStaticPaths() {
+  return [undefined, 'cs'].map((language) => ({ params: { language } }))
+}
+const cs = Astro.params.language === 'cs'
+const t = (en: string, cz: string) => (cs ? cz : en)
+const path = cs ? 'brand/cs/' : 'brand/'
+const story = t('Brand story', 'Příběh značky')
+const parts = [
+  ['intro', 'Listen first.'],
+  ['call', t('The caller', 'Volající')],
+  ['logo', t('Our logo', 'Naše logo')],
+  ['color', t('Color', 'Barvy')],
+  ['type', t('Typography', 'Písmo')],
+  ['materials', t('In use', 'V praxi')],
+  ['start', t('Team resources', 'Pro tým')],
+]
+const master = to(press.logos.find((item) => item.id === 'primary-on-light')!.svg)
+const colors = ['maroon', 'dark-red', 'primary-red'].map((id) =>
+  catalog.colors.find((item) => item.id === id)!,
+)
+const preview = (id: string) =>
+  to(templates.find((item) => item.id === id)!.file.replace('.html', '.preview.html'))
+const samples = [
+  ['Sans', t('Reading', 'Souvislý text'), t('Can you see the entrance?', 'Vidíte hlavní vchod?')],
+  ['Signal', t('Headlines', 'Velké nadpisy'), 'Listen first.'],
+  [
+    'Compact',
+    t('Labels and times', 'Popisky a časy'),
+    t('Gate 04   /   10:38:01', 'Brána 04   /   10:38:01'),
+  ],
+]
+const gallery = [
+  ['t-shirt', t('T-shirt', 'Tričko')],
+  ['mug', t('Mug', 'Hrnek')],
+  ['roll-up', t('Roll-up', 'Roll-up')],
+]
+const resources = [
+  [wordTemplate, t('Word template', 'Šablona pro Word'), 'DOTX'],
+  [press.zip, t('Logos for print and screen', 'Loga pro tisk a web'), 'SVG + PNG'],
+  [
+    'downloads/type-lab/v1/ng-sos-brand-fonts.zip',
+    t('Three type families', 'Tři rodiny písem'),
+    'TTF + WOFF2',
+  ],
+]
+const number = (n: number) => String(n).padStart(2, '0')
+const printLabel = t('Print or save the story as PDF', 'Vytisknout nebo uložit jako PDF')
+const full = t('Enter full screen', 'Celá obrazovka')
+---
+
+<!doctype html>
+<html lang={t('en', 'cs')}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{story} · NG-SOS Design System</title>
+    <meta
+      name="description"
+      content={t(
+        'See the new NG-SOS logo, colors and typography in the materials our team uses every day.',
+        'Představení loga, barev a nových písem NG-SOS na materiálech, se kterými tým pracuje každý den.',
+      )}
+    />
+    <link rel="canonical" href={url(path)} />
+    <link rel="alternate" hreflang="en" href={url('brand/')} />
+    <link rel="alternate" hreflang="cs" href={url('brand/cs/')} />
+    <link rel="icon" type="image/svg+xml" href={to('favicon.svg')} />
+    <BrandFonts />
+  </head>
+  <body>
+    <header>
+      <a class="exit" href={to()} aria-label={t('Back to Design System', 'Zpět na Design System')}>
+        <ChevronLeft size={17} />
+        <img src={master} width="116" height="30" alt="NG-SOS" />
+        <span>Design System</span>
+      </a>
+      <div class="top-tools">
+        <a id="language" lang={t('cs', 'en')} href={to(cs ? 'brand/' : 'brand/cs/')}>
+          {t('Česky', 'English')}
+        </a>
+        <button type="button" aria-label={printLabel} title={printLabel} id="print" hidden>
+          <Printer size={19} />
+        </button>
+        <button
+          id="full"
+          type="button"
+          aria-label={full}
+          title={full}
+          data-leave={t('Exit full screen', 'Ukončit celou obrazovku')}
+          hidden
+        >
+          <Maximize size={19} />
+          <Minimize size={19} />
+        </button>
+      </div>
+    </header>
+    <main tabindex="-1" aria-label={story}>
+      <h1 class="title">{story} · NG-SOS</h1>
+      <section id="intro">
+        <div class="inner">
+          <p class="eyebrow">{t('The NG-SOS story', 'Příběh značky NG-SOS')}</p>
+          <h2 lang="en">Listen first.</h2>
+          <p class="intro-text">
+            {t(
+              'Location and live video help dispatchers see what’s happening while they listen to the caller.',
+              'Díky poloze a živému videu dispečer vidí, co se na místě děje. Může se soustředit na to, co mu volající říká.',
+            )}
+          </p>
+        </div>
+      </section>
+      <section id="call">
+        <div class="inner split">
+          <div>
+            <p class="eyebrow">{t('A training call', 'Modelový hovor')}</p>
+            <h2>{t('“I’m at the gate.”', '„Jsem u brány.“')}</h2>
+            <p>
+              {t(
+                'There are two gates. The map shows where the caller is. Live video shows the blue sign above the entrance. Now the dispatcher and caller can talk about the same place.',
+                'V areálu jsou dvě brány. Na mapě vidí dispečer polohu volajícího. V živém videu rozezná modrou ceduli nad vjezdem. Oba teď vědí, o které bráně mluví.',
+              )}
+            </p>
+            <p>
+              {t(
+                'A familiar list, a large map and Open Sans stay in the Portal. The new fonts begin here in the Design System.',
+                'V Portálu zůstává známý seznam, velká mapa i Open Sans. Nová písma představujeme nejdřív tady v Design Systemu.',
+              )}
+            </p>
+            <a class="more" href={to('portal/')}>
+              {t('Explore the training archive', 'Prohlédnout cvičný archiv')} <ArrowUpRight size={17} />
+            </a>
+          </div>
+          <figure class="portal">
+            <iframe
+              src={preview('app')}
+              title={t(
+                'Training archive with incident cards and map',
+                'Cvičný archiv s kartami událostí a mapou',
+              )}
+              inert
+              tabindex="-1"
+              aria-hidden="true"
+            ></iframe>
+            <figcaption>
+              {t(
+                'Portal training archive · fictional incidents',
+                'Cvičný archiv Portálu · smyšlené události',
+              )}
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+      <section id="logo">
+        <div class="inner">
+          <div class="logo-art">
+            <img width="116" height="30" src={master} alt="NG-SOS" />
+          </div>
+          <div class="caption">
+            <h2>{t('The phone stays.', 'Telefon zůstává.')}</h2>
+            <div>
+              <p>
+                {t(
+                  'People know us by the phone. We gave the signal arcs room, lengthened the hyphen and matched the two S shapes. The same logo now belongs on a letterhead and a conference stand.',
+                  'Podle telefonu nás lidé poznají. Oblouky signálu jsme od něj trochu odsadili, prodloužili spojovník a sjednotili tvar obou S. Stejné logo teď patří na hlavičkový papír i na stánek.',
+                )}
+              </p>
+              <a class="more" href={to('foundations/logo/#protective-space')}>
+                {t('See how the N sets the clear space', 'Jak písmeno N určuje ochrannou zónu')}{' '}
+                <ArrowUpRight size={17} />
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section id="color">
+        <div class="inner">
+          <h2 class="gradient">{t('Three reds.', 'Tři odstíny červené.')}</h2>
+          <p>
+            {t(
+              'The gradient moves from maroon to bright red. It can fill a surface or a short headline. Longer text stays in one color.',
+              'Přechod vede od vínové k jasně červené. Patří na velké plochy nebo do krátkého nadpisu. Delší text zůstává jednobarevný.',
+            )}
+          </p>
+          <div class="chips">
+            {colors.map((c) => (
+              <div style={'--tone:' + c.hex}>
+                <div></div>
+                <b>{c.name}</b>
+                <span>{c.hex}</span>
+              </div>
+            ))}
+          </div>
+          <a class="more" href={to('foundations/color/')}>
+            {t('See the full palette', 'Zobrazit celou paletu')} <ArrowUpRight size={17} />
+          </a>
+        </div>
+      </section>
+      <section id="type">
+        <div class="inner">
+          <h2>{t('Three faces of NG-SOS', 'Tři písma NG-SOS')}</h2>
+          <div class="samples">
+            {samples.map(([face, role, text]) => (
+              <div>
+                <div>
+                  <h3>NG-SOS {face}</h3>
+                  <span>{role}</span>
+                </div>
+                <p lang={face === 'Signal' ? 'en' : undefined} class={face.toLowerCase()}>
+                  {text}
+                </p>
+              </div>
+            ))}
+          </div>
+          <a class="more" href={to('foundations/typography/#try')}>
+            {t('Try your own words', 'Vyzkoušet vlastní text')} <ArrowUpRight size={17} />
+          </a>
+        </div>
+      </section>
+      <section id="materials">
+        <div class="inner">
+          <div class="caption">
+            <h2>{t('At a conference', 'Na konferenci')}</h2>
+            <p>
+              {t(
+                'Signal makes a short headline easy to spot from across the room. Up close, the full logo still fits on a mug or a T-shirt.',
+                'Na roll-upu si z dálky všimnete krátkého nadpisu v písmu Signal. Na hrnku i tričku poznáte značku podle celého loga.',
+              )}
+            </p>
+          </div>
+          <div class="gallery">
+            {gallery.map(([id, title]) => (
+              <a href={to('templates/' + id + '/')} class={id}>
+                <div>
+                  <iframe title={title} src={preview(id)} inert tabindex="-1" aria-hidden="true"></iframe>
+                </div>
+                <span>
+                  {title} <ArrowUpRight size={17} />
+                </span>
+              </a>
+            ))}
+          </div>
+        </div>
+      </section>
+      <section id="start">
+        <div class="inner split">
+          <div>
+            <p class="eyebrow">design.ng-sos.dev</p>
+            <h2>{t('One place to start.', 'Vše na jednom místě.')}</h2>
+            <p>
+              {t(
+                'Use the logo and typefaces for finished materials. For shared work, start with the Word template in Arial. Save a DOCX that colleagues can edit without installing fonts.',
+                'Pro grafiku si stáhněte logo a naše písma. Pro společnou práci ve Wordu máme jednu šablonu v Arialu. Hotový soubor DOCX může upravit i kolega bez našich písem.',
+              )}
+            </p>
+            <div class="files">
+              {resources.map(([file, label, ext]) => (
+                <a href={to(file)} download>
+                  {label}
+                  <span>{ext}</span>
+                  <Download size={18} />
+                </a>
+              ))}
+            </div>
+            <a class="more" href={to()}>
+              {t('Open the Design System', 'Otevřít Design System')} <ArrowUpRight size={17} />
+            </a>
+          </div>
+          <a class="paper" href={to('foundations/typography/#documents')}>
+            <img
+              src={to('type-examples/NG-SOS.png')}
+              width="1001"
+              height="1415"
+              alt={t('Preview the Czech Word template', 'Náhled české šablony pro Word')}
+            />
+          </a>
+        </div>
+      </section>
+    </main>
+    <footer hidden>
+      <div class="position" role="status" aria-atomic="true">
+        <span id="counter"></span>
+        <span id="part"></span>
+      </div>
+      <nav aria-label={t('Sections', 'Kapitoly')}>
+        {parts.map(([id, title], i) => (
+          <a href={'#' + id} title={title} aria-label={number(i + 1) + ' · ' + title}></a>
+        ))}
+      </nav>
+      <div class="controls">
+        <button type="button" aria-label={t('Previous', 'Předchozí')} id="previous">
+          <ArrowLeft size={21} />
+        </button>
+        <button
+          type="button"
+          aria-label={t('Next', 'Další')}
+          id="next"
+          data-restart={t('Restart', 'Od začátku')}
+        >
+          <ArrowRight size={21} />
+          <RotateCcw size={19} />
+        </button>
+      </div>
+    </footer>
+    <script>
+      const main = document.querySelector('main')!
+      const items = [...main.querySelectorAll('section')]
+      const footer = document.querySelector('footer')!
+      const links = [...footer.querySelectorAll('a')]
+      const previous = document.querySelector<HTMLButtonElement>('#previous')!
+      const next = document.querySelector<HTMLButtonElement>('#next')!
+      const language = document.querySelector<HTMLAnchorElement>('#language')!
+      const nextLabel = next.getAttribute('aria-label')!
+      const full = document.querySelector<HTMLButtonElement>('#full')!
+      const fullLabel = full.title
+      let current = 0
+      const count = items.length
+      function show() {
+        current = Math.max(
+          0,
+          items.findIndex((el) => el.id === location.hash.slice(1)),
+        )
+        items.forEach((section, i) => {
+          section.hidden = i !== current
+          if (i === current) links[i].setAttribute('aria-current', 'step')
+          else links[i].removeAttribute('aria-current')
+        })
+        footer.querySelector('#counter')!.textContent =
+          String(current + 1).padStart(2, '0') + ' / ' + String(count).padStart(2, '0')
+        footer.querySelector('#part')!.textContent = links[current].title
+        previous.disabled = current === 0
+        const last = current === count - 1
+        next.dataset.last = String(last)
+        next.title = last ? next.dataset.restart! : nextLabel
+        next.setAttribute('aria-label', next.title)
+        language.hash = current ? items[current].id : ''
+        main.scrollTop = 0
+        if (document.activeElement?.closest('section[hidden]')) main.focus()
+      }
+      function move(index: number) {
+        if (index < 0 || index >= count) return
+        history.replaceState(null, '', '#' + items[index].id)
+        show()
+      }
+      links.forEach((link, i) =>
+        link.addEventListener('click', (e) => {
+          if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return
+          e.preventDefault()
+          move(i)
+        }),
+      )
+      previous.onclick = () => move(current - 1)
+      next.onclick = () => move((current + 1) % count)
+      window.addEventListener('hashchange', show)
+      document.addEventListener('keydown', (e) => {
+        if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return
+        const keys: Record<string, number> = {
+          ArrowRight: current + 1,
+          ArrowLeft: current - 1,
+          PageDown: current + 1,
+          PageUp: current - 1,
+          Home: 0,
+          End: count - 1,
+        }
+        if (e.key === ' ' && !(e.target as Element).closest('button,a')) keys[' '] = current + 1
+        if (Object.hasOwn(keys, e.key)) {
+          e.preventDefault()
+          move(keys[e.key])
+        }
+      })
+      let touch: Touch | undefined
+      main.addEventListener(
+        'touchstart',
+        (e) => {
+          touch = e.touches.length === 1 ? e.touches[0] : undefined
+        },
+        { passive: true },
+      )
+      main.addEventListener(
+        'touchend',
+        (e) => {
+          if (!touch || e.touches.length) return
+          const dx = e.changedTouches[0].clientX - touch.clientX,
+            dy = e.changedTouches[0].clientY - touch.clientY
+          if (Math.abs(dx) > 65 && Math.abs(dx) > 2 * Math.abs(dy)) move(current + (dx < 0 ? 1 : -1))
+          touch = undefined
+        },
+        { passive: true },
+      )
+      if (document.fullscreenEnabled) {
+        full.hidden = false
+        full.onclick = async () => {
+          try {
+            if (document.fullscreenElement) await document.exitFullscreen()
+            else await document.documentElement.requestFullscreen()
+          } catch {
+            full.hidden = true
+          }
+        }
+        document.addEventListener('fullscreenchange', () => {
+          full.title = document.fullscreenElement ? full.dataset.leave! : fullLabel
+          full.setAttribute('aria-label', full.title)
+        })
+      }
+      const print = document.querySelector<HTMLButtonElement>('#print')!
+      print.hidden = false
+      print.onclick = () => window.print()
+      footer.hidden = false
+      document.body.classList.add('present')
+      show()
+    </script>
+  </body>
+</html>

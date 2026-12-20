@@ -1,5 +1,13 @@
 import { readFileSync, writeFileSync } from 'node:fs'
-import { brand, examples, portalStates, chapters, steps, wordTemplate } from '../src/data/content.mjs'
+import {
+  brand,
+  examples,
+  portalStates,
+  chapters,
+  steps,
+  wordTemplate,
+  brandFonts,
+} from '../src/data/content.mjs'
 import { url, version, contact } from '../src/data/site.mjs'
 import { templates } from '../src/templates/index.mjs'
 import { contrast } from '../src/data/contrast.mjs'
@@ -15,7 +23,12 @@ const roll = templates.find((t) => t.id === 'roll-up')
 const app = templates.find((t) => t.id === 'app')
 const htmlTitle = (template) => (template.id === 'a4' ? 'A4 print proof' : template.title)
 const typePage = 'foundations/typography/'
+const fonts = 'downloads/type-lab/v1/'
 const typeLink = (text, id) => link(text, typePage + '#' + id)
+const typeKit = link('NG-SOS brand fonts · 30 styles (ZIP)', brandFonts)
+const typeSummary = [brand.type, typeKit + ' · ' + typeLink('Try the fonts', 'try'), brand.typeTrials].join(
+  '\n\n',
+)
 const wordGuide =
   link('NG-SOS.dotx', wordTemplate) +
   ' · ' +
@@ -26,6 +39,7 @@ const wordGuide =
   brand.sharedFiles
 const keyFiles = [
   ['Implementation guide', 'design-system.md'],
+  ['Brand story · team presentation', 'brand/'],
   ['Conference roll-up · editable HTML', roll.file],
   ['Press kit and variant selection', 'press/'],
   ['Color and role tokens · DTCG JSON', tokenBase + 'ng-sos.tokens.json'],
@@ -46,7 +60,7 @@ const index = [
   '## Start here\n\n' + list(keyFiles, ([title, path]) => link(title, path)),
   '## Foundations\n\n' + list(chapters, ([title, path]) => link(title, path)),
   '## Shared Word documents\n\n' + wordGuide,
-  '## Type research\n\n' + brand.typeTrials + ' ' + typeLink('Explore the proposed fonts', 'try'),
+  '## Design System typography\n\n' + typeSummary,
   '## Editable HTML examples (proposed)\n\n' +
     list(templates, (t) => link(htmlTitle(t), t.file) + ' — ' + t.format),
 ].join('\n\n')
@@ -54,6 +68,8 @@ const guide = [
   '# NG-SOS Design System · v' + version,
   'Designed by NG-SOS. ' +
     link('Home', '') +
+    ' · ' +
+    link('Brand story · team presentation', 'brand/') +
     ' · ' +
     link('Index', 'llms.txt') +
     ' · ' +
@@ -93,7 +109,7 @@ const guide = [
   [
     press.zip && link('Press ZIP', press.zip),
     link('Usage notes', press.readme),
-    press.manual && link('Original manual v' + press.manualVersion + ' (Czech PDF)', press.manual),
+    press.manual && link('Historical manual v' + press.manualVersion + ' (Czech PDF)', press.manual),
   ]
     .filter(Boolean)
     .join(' · '),
@@ -123,47 +139,36 @@ const guide = [
   '### Proposed semantic aliases',
   list(roles, (role) => '--ng-' + role.id + ' → --ng-color-' + role.color + ' · ' + role.purpose),
   brand.gradient,
-  '### Typography',
+  '### Design System typography',
   brand.type,
-  brand.license +
-    ' ' +
-    typeLink('Check all three styles on this computer', 'check-fonts') +
+  'The CSS variables are `--ng-font-sans`, `--ng-font-signal`, `--ng-font-compact` and `--ng-font-mono`. Load the corresponding fonts separately. For offline work, keep each family’s `fonts.css` beside its WOFF2 files. Allow text resizing, long translations and a single column on mobile.',
+  typeLink('Type scale', 'manual') +
     ' · ' +
-    typeLink('Licensing and export', 'get-fonts') +
-    ' · [Activate with Adobe Fonts](https://fonts.adobe.com/fonts/articulat-cf) · [Buy Articulat CF](https://connary.com/fonts/articulat/) · [Desktop license terms](https://connary.com/licensing/desktop/) · ' +
+    typeLink('Try your own text', 'try') +
+    ' · ' +
+    typeLink('Check accents and numerals', 'letters'),
+  typeKit +
+    ' · ' +
+    typeLink('Setup instructions', 'get-fonts') +
+    ' · ' +
+    typeLink('All downloads', 'downloads') +
+    ' · ' +
     link('Space Mono license', 'licenses/space-mono.txt'),
-  'The proposed hierarchy uses Articulat CF 600 for display and section titles, 500 for labels and 400 for text. Use Space Mono for short metadata. Use --ng-font-sans and --ng-font-mono. Allow text resizing, long translations and a single column on mobile.',
+  brand.license,
   '### Shared Word documents',
   wordGuide,
   'For automation, create a document from the template. Preserve style IDs, the header image, table styles, page fields and relationships. Write a DOCX document content type in the output package. Changing the extension alone leaves a template. Remove the sample text and check the rendered document.',
   'Check line breaks in the receiving editor. For read-only delivery, check the fonts embedded in the exported PDF.',
-  '### Type research',
+  '### Portal and type studies',
   brand.typeTrials,
-  list(
-    [
-      [
-        typeLink('NG-SOS materials', 'try'),
-        'For design reviews, try NG-SOS Sans for general use, Signal for display headlines and Compact for short labels. Check accents and numbers in the ' +
-          typeLink('letter samples', 'letters') +
-          '.',
-      ],
-      [
-        typeLink('Portal', 'portal'),
-        'Pilot NG-SOS Dispatch 0.100 only for digits, uppercase I and lowercase l in identifiers. Keep Open Sans for all running text. Test lookalikes with dispatchers using fictional records.',
-      ],
-      [
-        typeLink('Product lettering', 'logotype'),
-        'NG-SOS Logotype is a limited study for AI, Portal and Admin. Use the ' +
-          link('released logo files', 'press/') +
-          ' in published work.',
-      ],
-    ],
-    ([label, text]) => label + ' — ' + text,
-  ),
-  typeLink('Font downloads and licenses', 'downloads') +
-    ' · ' +
-    link('Font files with OFL notices', 'downloads/type-lab/v1/ng-sos-type-lab.zip') +
-    '. The ZIP excludes commercial fonts and product lettering.',
+  typeLink('Dispatch study', 'portal') +
+    ' — Compare digits, uppercase I and lowercase l in identifiers using fictional records. Review recognition with operators before considering any product change.',
+  typeLink('Product lettering', 'logotype') +
+    ' — NG-SOS Logotype is a limited study for AI, Portal and Admin. Use the ' +
+    link('released logo files', 'press/') +
+    ' in published work.',
+  link('Full font archive with OFL notices', fonts + 'ng-sos-type-lab.zip') +
+    ' includes the three site families, Dispatch and Office. Arial and product lettering are excluded.',
   '### Imagery and layout',
   brand.icons,
   brand.photos,
@@ -178,18 +183,26 @@ const guide = [
   [
     '~~~html',
     '<link rel="stylesheet" href="' + url(tokenBase + 'tokens.css') + '">',
+    ...['sans', 'signal', 'compact'].map(
+      (face) => '<link rel="stylesheet" href="' + url(fonts + face + '/fonts.css') + '">',
+    ),
     '<style>',
     '  body { font: 1rem/1.5 var(--ng-font-sans); color: var(--ng-text); background: var(--ng-surface); }',
     '  main { padding: var(--ng-space-6); max-width: 42rem; }',
-    '  h1 { font-weight: var(--ng-weight-demi); }',
+    '  h1 { font: var(--ng-weight-demi) 3rem/3.25rem var(--ng-font-signal); }',
+    '  time { font: var(--ng-weight-demi) 1rem/1.25 var(--ng-font-compact); }',
     '  a { color: var(--ng-accent); }',
     '  :focus-visible { outline: 3px solid var(--ng-focus); outline-offset: 3px; }',
     '</style>',
-    '<main><h1>Listen first.</h1><a href="' + url('templates/') + '">Choose a template</a></main>',
+    '<main>',
+    '  <h1>Listen first.</h1>',
+    '  <p>Demo at <time datetime="10:00">10:00</time></p>',
+    '  <a href="' + url('templates/') + '">Choose a template</a>',
+    '</main>',
     '~~~',
   ].join('\n'),
   '## HTML examples and export',
-  'For editable Word documents, use the Word template above. Each example below is editable HTML with a built-in preview. Download the source and edit the text directly. For local output, preserve inline styles, vector bytes and rights notes. HTML print layouts are screen and review examples. Ask the supplier before treating any value as a production requirement.',
+  'Use the Word template above for editable documents and Arial for shared slides. The browser examples below are HTML with built-in previews. Download the source and edit the text directly. For local output, preserve inline styles, vector bytes and rights notes. HTML print layouts are screen and review examples. Ask the supplier before treating any value as a production requirement.',
   ...templates.map((t) =>
     [
       '### ' + htmlTitle(t) + ' · ' + t.status + ' · ' + t.format,
@@ -240,9 +253,11 @@ const skill = [
     url('design-system.md') +
     ' as the source of truth. If offline, obtain a copy of that document and the relevant versioned assets. Never invent missing brand rules, product states, print specifications or a replacement logo.',
   '',
+  'Present the ' + link('Brand story', 'brand/') + ' to your team directly in the browser.',
+  '',
   wordGuide,
   '',
-  brand.typeTrials,
+  typeSummary,
   '',
   'For dispatcher tools start with ' +
     url('portal/') +

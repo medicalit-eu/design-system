@@ -41,7 +41,9 @@ for (const group of ['space', 'radius'])
     define(group + '-' + key, value + unit)
   }
 for (const [key, token] of tokens(source.type.weight)) define('weight-' + key, token.$value)
-define('font-sans', '"' + source.type.sans.$value + '", "Helvetica Neue", Arial, sans-serif')
+define('font-sans', '"' + source.type.sans.$value + '", Arial, sans-serif')
+for (const family of ['signal', 'compact'])
+  define('font-' + family, '"' + source.type[family].$value + '", var(--ng-font-sans)')
 define('font-mono', '"' + source.type.mono.$value + '", ui-monospace, monospace')
 for (const [id, token] of tokens(source.app)) {
   const key = 'app-' + id

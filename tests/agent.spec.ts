@@ -56,7 +56,7 @@ test('an anonymous reader can discover the guide and adapt a page and a conferen
   await page.close()
 })
 
-test('agents find one reusable Word template and keep Arial throughout', async ({ request }) => {
+test('agents find the brand fonts, team presentation and one Arial Word template', async ({ request }) => {
   const read = async (path: string) => {
     const response = await request.get(path)
     expect(response.ok(), path).toBe(true)
@@ -67,15 +67,22 @@ test('agents find one reusable Word template and keep Arial throughout', async (
   )
   const canonical = page.match(/rel="canonical" href="([^"]+)"/)?.[1]
   expect(canonical).toBeTruthy()
+  const root = new URL('../../', canonical)
+  const fonts = 'downloads/type-lab/v1/'
+  const kit = fonts + 'ng-sos-brand-fonts.zip'
   const template = 'type-examples/NG-SOS.dotx'
-  const templateURL = new URL('../../' + template, canonical).href
+  const templateURL = new URL(template, root).href
   for (const text of [index, guide, skill]) {
     expect(text.match(/https?:\/\/[^)\s]+\.do[ct]x/gi)).toEqual([templateURL])
     expect(text).toContain('Czech A4 template')
     expect(text).toContain('Word styles')
     expect(text).toContain(canonical + '#documents')
     expect(text).toMatch(/Arial.*shared editable.*Microsoft 365/)
-    expect(text).toContain('Articulat CF and Space Mono')
+    expect(text).toContain(new URL('brand/', root).href)
+    expect(text).toContain(new URL(kit, root).href)
+    for (const name of ['NG-SOS Sans', 'NG-SOS Signal', 'NG-SOS Compact', 'Space Mono']) {
+      expect(text).toContain(name)
+    }
     expect(text).toContain('Open Sans in the Portal')
     expect(text).toContain('approved SVG')
     expect(text).toContain('NG-SOS Office 0.920 is archived design research only')
@@ -106,14 +113,19 @@ test('agents find one reusable Word template and keep Arial throughout', async (
   expect(footer).toContain('PAGE')
   expect(footer).toContain('NUMPAGES')
   expect(guide).toContain('NG-SOS Dispatch 0.100')
-  const ids = ['try', 'letters', 'documents', 'portal', 'logotype', 'downloads', 'get-fonts', 'check-fonts']
+  const ids = ['try', 'letters', 'documents', 'portal', 'logotype', 'manual', 'downloads', 'get-fonts']
   for (const id of ids) {
     expect(guide).toContain(canonical + '#' + id)
     expect(page).toContain(`id="${id}"`)
   }
-  const archive = 'downloads/type-lab/v1/ng-sos-type-lab.zip'
-  expect(guide).toContain(new URL('../../' + archive, canonical).href)
-  const zip = await request.get(archive)
-  expect(zip.ok()).toBe(true)
-  expect((await zip.body()).subarray(0, 4).toString('hex')).toBe('504b0304')
+  const brand = await request.get(kit)
+  expect(brand.ok()).toBe(true)
+  const entries = unzipSync(await brand.body())
+  for (const family of ['sans', 'signal', 'compact']) {
+    const path = fonts + family + '/fonts.css'
+    expect(guide).toContain(new URL(path, root).href)
+    expect(guide).toContain('var(--ng-font-' + family + ')')
+    expect(await read(path)).toBe(strFromU8(entries[family + '/fonts.css']))
+  }
+  expect(guide).toContain(new URL(fonts + 'ng-sos-type-lab.zip', root).href)
 })

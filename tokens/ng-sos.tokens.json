@@ -1,8 +1,8 @@
 {
-  "$description": "NG-SOS v2.0 foundations and proposed implementation choices",
+  "$description": "NG-SOS Design System. Color references from the v2.0 manual and typography for the brand site.",
   "$extensions": {
     "dev.ng-sos": {
-      "version": "1.2.0",
+      "version": "1.3.0",
       "reference": "NG-SOS manual 2.0, April 2026"
     }
   },
@@ -252,11 +252,23 @@
   "type": {
     "sans": {
       "$type": "fontFamily",
-      "$value": "Articulat CF"
+      "$value": "NG-SOS Sans",
+      "$description": "Body text, headings and interface elements on the design site."
+    },
+    "signal": {
+      "$type": "fontFamily",
+      "$value": "NG-SOS Signal",
+      "$description": "Short headlines and large display text."
+    },
+    "compact": {
+      "$type": "fontFamily",
+      "$value": "NG-SOS Compact",
+      "$description": "Short labels, times and codes."
     },
     "mono": {
       "$type": "fontFamily",
-      "$value": "Space Mono"
+      "$value": "Space Mono",
+      "$description": "Short metadata and code."
     },
     "weight": {
       "$type": "fontWeight",
@@ -268,12 +280,18 @@
       },
       "demi": {
         "$value": 600
+      },
+      "bold": {
+        "$value": 700
+      },
+      "extrabold": {
+        "$value": 800
       }
     },
     "$extensions": {
       "dev.ng-sos": {
-        "status": "Approved",
-        "page": 12
+        "scope": "NG-SOS Design System",
+        "reference": "NG-SOS type family 0.910"
       }
     }
   },

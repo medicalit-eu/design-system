@@ -11,6 +11,36 @@ await rm('public/templates/v1', { recursive: true, force: true })
 const press = JSON.parse(await readFile('src/generated/press.json', 'utf8'))
 const escapeText = (text) => text.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;')
 
+// A saved template must render with no network or installed brand fonts.
+// Keep each family with its notice so the Signal face can travel with SVG proofs too.
+async function familyStyle(family, cuts) {
+  const id = family.toLowerCase()
+  const directory = 'assets/type-lab/' + id
+  const license = await readFile(directory + '/OFL.txt', 'utf8')
+  const rules = await Promise.all(
+    cuts.map(async ([name, weight]) => {
+      const file = await readFile(directory + '/' + name + '.woff2')
+      return `@font-face { font-family: "NG-SOS ${family}"; font-weight: ${weight}; font-display: swap; src: url(data:font/woff2;base64,${file.toString('base64')}) format("woff2") }`
+    }),
+  )
+  return `<style id="${id}-font">
+/* ${license} */
+${rules.join('\n')}
+</style>`
+}
+
+const fonts = (
+  await Promise.all([
+    familyStyle('Sans', [
+      ['regular', 400],
+      ['medium', 500],
+      ['semibold', 600],
+    ]),
+    familyStyle('Signal', [['semibold', 600]]),
+    familyStyle('Compact', [['regular', 400]]),
+  ])
+).join('\n')
+
 async function artwork(masters) {
   for (const id of masters) {
     const asset = press.logos.find((mark) => mark.id === id)
@@ -47,6 +77,7 @@ for (const item of templates) {
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex">
   <title>${item.title} · NG-SOS · ${item.status} v1</title>
+${fonts}
   <style>
 ${tokens}
   * { box-sizing: border-box }
@@ -55,7 +86,8 @@ ${tokens}
   h1, h2, h3, strong { font-weight: var(--ng-weight-demi) }
   h1, h2, h3 { line-height: 1.05; letter-spacing: -.025em }
   svg { display: block; width: 100%; height: auto }
-  .mono { font-family: var(--ng-font-mono); text-transform: uppercase; letter-spacing: .06em }
+  h1 { font-family: var(--ng-font-signal) }
+  .mono { font-family: var(--ng-font-compact); font-weight: 400; text-transform: uppercase; letter-spacing: .08em }
   .row { display: flex; align-items: center; justify-content: space-between; gap: 1em }
   /* The padding is generous layout space for these examples. Recheck one N on every side after edits. */
   img.mark { box-sizing: content-box; flex: none; display: block; width: var(--logo-width); height: auto; padding: calc(var(--logo-width) * .18) }
@@ -84,7 +116,7 @@ ${css}
 </head>
 <body id="preview">
 <!-- EDIT HERE. Replace fictional copy in <main>. Keep any embedded master intact.
-     ${item.status} example v1. No licensed font files or production approvals included. -->
+     ${item.status} example v1. Keep the included font licenses with the files. -->
 <main class="frame">
 ${html}
 </main>
@@ -95,7 +127,7 @@ ${html}
     <p>${item.logo} ${item.typography} ${item.spacing}</p>
     ${master.terms ? `<p>Logo terms · ${master.terms} Keep one N width on each side and one N height above and below.</p>` : ''}
     <p>${item.exportGuide}</p>
-    <p>Use locally licensed Articulat CF and Space Mono where available. Check line breaks with the system fallbacks. Get brand approval before release. Screen colors are for review only.</p>
+    <p>This file includes NG-SOS Sans, Signal and Compact under the SIL Open Font License. Retain the notices in the source. Check line breaks in the exported artwork. Get brand approval before release. Screen colors are for review only.</p>
   </details>
 </footer>
 ${script ? `<script>\n${script}\n</script>` : ''}

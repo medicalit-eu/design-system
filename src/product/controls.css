@@ -112,6 +112,7 @@
 
 .ng-badge {
   display: inline-block;
+  font-family: var(--ng-font-compact);
   padding: var(--ng-space-1) var(--ng-space-2);
   font-size: 0.875rem;
   font-weight: var(--ng-weight-demi);

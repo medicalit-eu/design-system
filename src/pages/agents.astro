@@ -2,7 +2,7 @@
 import Layout from '../layouts/Layout.astro'
 import { to, url } from '../data/site.mjs'
 import { Copy, Download, ArrowRight } from '@lucide/astro'
-import { brand, wordTemplate } from '../data/content.mjs'
+import { brand, brandFonts, wordTemplate } from '../data/content.mjs'
 const prompt =
   'Prepare a conference roll-up using ' +
   url() +
@@ -24,6 +24,10 @@ const prompt =
       <Download size={17} /> SKILL.md
     </a>
   </div>
+  <p>
+    Introducing the identity to your team? Present the
+    <a href={to('brand/')}>Brand story</a> in your browser.
+  </p>
   <section class="block">
     <h2>Try a conference roll-up</h2>
     <div class="panel">
@@ -49,6 +53,13 @@ const prompt =
         Choose the format and fetch its source. Use the released <a href={to('press/')}>logo files</a> and{' '}
         <a href={to('tokens/')}>design tokens</a>. In the <a href={to('portal/')}>Portal example</a>, keep the
         application icon and use fictional incidents only.
+      </li>
+      <li>
+        {brand.type} The{' '}
+        <a href={to(brandFonts)} download>
+          brand font kit
+        </a>{' '}
+        includes all 30 styles and their licenses. Keep Open Sans in the Portal.
       </li>
       <li>
         For shared documents,{' '}

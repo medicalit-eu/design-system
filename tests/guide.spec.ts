@@ -11,6 +11,7 @@ import manifest from '../assets/press/manifest.json' with { type: 'json' }
 import press from '../src/generated/press.json' with { type: 'json' }
 
 const routes = [
+  'brand/cs/',
   ...menu.flatMap((section) => section.items.map(([, path]) => path)),
   ...templates.map(({ id }) => 'templates/' + id + '/'),
 ]

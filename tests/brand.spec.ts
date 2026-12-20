@@ -1,0 +1,110 @@
+import { expect, test } from '@playwright/test'
+
+const chapters = ['intro', 'call', 'logo', 'color', 'type', 'materials', 'start']
+
+test('the guide renders all three brand families and links to both stories', async ({ page }) => {
+  await page.goto('./')
+  // A missing face can still pass document.fonts.check() through a system fallback.
+  const rendered = await page.evaluate(async () => {
+    await document.fonts.ready
+    return ['.cover p', '.cover h1', '.edition'].map((selector) => {
+      const style = getComputedStyle(document.querySelector(selector)!)
+      const family = style.fontFamily.split(',')[0].replaceAll('"', '')
+      return [...document.fonts].find(
+        (font) => font.family === family && font.weight === style.fontWeight && font.status === 'loaded',
+      )?.family
+    })
+  })
+  expect(rendered).toEqual(['NG-SOS Sans', 'NG-SOS Signal', 'NG-SOS Compact'])
+  await expect(page.locator('.cover a[lang="cs"]')).toHaveAttribute('href', /\/brand\/cs\/$/)
+  await page.locator('.cover').getByRole('link', { name: 'Brand story' }).click()
+  await expect(page.locator('#intro')).toBeVisible()
+  await expect(page.locator('#previous')).toBeDisabled()
+})
+
+test('keyboard navigation preserves the chapter across languages and restarts in Czech', async ({ page }) => {
+  await page.goto('brand/#logo')
+  await page.keyboard.press('ArrowRight')
+  await page.keyboard.press('PageDown')
+  await expect(page.locator('nav [aria-current="step"]')).toHaveAttribute('href', '#type')
+  await page.getByRole('link', { name: 'Česky' }).click()
+  await expect(page).toHaveURL(/\/brand\/cs\/#type$/)
+  await expect(page.locator('html')).toHaveAttribute('lang', 'cs')
+  await expect(page.locator('#type h2')).toBeVisible()
+  await page.keyboard.press('ArrowLeft')
+  await expect(page.locator('#color')).toBeVisible()
+  await page.keyboard.press('End')
+  await expect(page.locator('#counter')).toHaveText('07 / 07')
+  await page.getByRole('button', { name: 'Od začátku' }).press('Enter')
+  await expect(page).toHaveURL(/\/brand\/cs\/#intro$/)
+  await expect(page.locator('#intro')).toBeVisible()
+  await expect(page.locator('#previous')).toBeDisabled()
+})
+
+for (const path of ['brand/', 'brand/cs/']) {
+  test(`all chapters fit a 320px screen in ${path}`, async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 720 })
+    await page.goto(path)
+    for (const chapter of chapters) {
+      if (chapter !== 'intro') await page.locator('#next').click()
+      await expect(page.locator('main > section:visible')).toHaveAttribute('id', chapter)
+      const overflow = await page.locator('main').evaluate(async (main) => {
+        await document.fonts.ready
+        return Math.max(
+          main.scrollWidth - main.clientWidth,
+          document.documentElement.scrollWidth - innerWidth,
+        )
+      })
+      expect(overflow, chapter).toBeLessThanOrEqual(0)
+    }
+  })
+}
+
+test('the standalone story and team downloads are readable without JavaScript', async ({
+  browser,
+  baseURL,
+}) => {
+  const page = await browser.newPage({ baseURL, javaScriptEnabled: false })
+  await page.goto('brand/cs/')
+  await expect(page.locator('main > section:visible')).toHaveCount(chapters.length)
+  await expect(page.locator('footer')).toBeHidden()
+  await expect(page.locator('#language')).toHaveAttribute('href', /\/brand\/$/)
+  const files = page.locator('#start a[download]')
+  await expect(files).toHaveCount(3)
+  for (const link of await files.all()) {
+    await expect(link).toBeVisible()
+    const file = await page.request.get(await link.evaluate((a: HTMLAnchorElement) => a.href))
+    expect(file.ok(), file.url()).toBe(true)
+  }
+  await page.close()
+})
+
+test('presenter controls work and the seven chapters print at 16:9', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 720 })
+  await page.goto('brand/cs/')
+  const full = page.locator('#full')
+  if (await page.evaluate(() => document.fullscreenEnabled)) {
+    await full.click()
+    await expect.poll(() => page.evaluate(() => !!document.fullscreenElement)).toBe(true)
+    await full.click()
+    await expect.poll(() => page.evaluate(() => !!document.fullscreenElement)).toBe(false)
+  }
+  await page.evaluate(() => {
+    window.print = () => (document.body.dataset.print = 'requested')
+  })
+  await page.locator('#print').click()
+  await expect(page.locator('body')).toHaveAttribute('data-print', 'requested')
+  for (const chapter of chapters) {
+    await page.locator('nav a[href="#' + chapter + '"]').click()
+    await page.evaluate(() => document.fonts.ready)
+    await expect(page.locator('main > section:visible')).toHaveAttribute('id', chapter)
+    expect(
+      await page.locator('main').evaluate((el) => el.scrollHeight - el.clientHeight),
+      chapter,
+    ).toBeLessThanOrEqual(1)
+  }
+  const bytes = await page.pdf({ printBackground: true, preferCSSPageSize: true })
+  const pdf = bytes.toString('latin1')
+  expect(pdf.match(/\/Type\s*\/Page\b/g)).toHaveLength(chapters.length)
+  expect(pdf).toMatch(/\/MediaBox\s*\[0 0 960 540\]/)
+})

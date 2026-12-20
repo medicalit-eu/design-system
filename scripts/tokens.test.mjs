@@ -50,3 +50,31 @@ test('Portal tenant colors stay scoped and support white text', () => {
     )
   }
 })
+
+test('brand families, separate Portal typography and historical releases use the correct tokens', () => {
+  for (const [id, family] of [
+    ['sans', 'NG-SOS Sans'],
+    ['signal', 'NG-SOS Signal'],
+    ['compact', 'NG-SOS Compact'],
+    ['mono', 'Space Mono'],
+  ]) {
+    assert.equal(source.type[id].$value, family)
+    assert.ok(declarations['--ng-font-' + id].startsWith('"' + family + '",'))
+  }
+  assert.equal(declarations['--ng-app-font'], '"Open Sans", Arial, sans-serif')
+  for (const [id, weight] of [
+    ['regular', 400],
+    ['medium', 500],
+    ['demi', 600],
+    ['bold', 700],
+    ['extrabold', 800],
+  ]) {
+    assert.equal(declarations['--ng-weight-' + id], weight)
+  }
+  for (const old of ['1.0.0', '1.1.0', '1.2.0']) {
+    for (const file of ['ng-sos.tokens.json', 'tokens.css']) {
+      const path = 'v' + old + '/' + file
+      assert.equal(read('public/tokens/' + path), read('tokens/releases/' + path))
+    }
+  }
+})

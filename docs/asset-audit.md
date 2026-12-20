@@ -1,6 +1,6 @@
 # Asset register and migration
 
-**Decision of 19 December 2026.** NG-SOS approved the refined horizontal mark for public use. It replaces the version from the April 2026 manual and the earlier website artwork. Use the complete horizontal logo in the [press kit](../assets/press/manifest.json). Follow the manual for placement, clear space and the visual foundations. Keep the separate phone symbol in its existing application and favicon role.
+**Decision of 19 December 2026.** NG-SOS approved the refined horizontal mark for public use. It replaces the version from the April 2026 manual and the earlier website artwork. Use the complete horizontal logo in the [press kit](../assets/press/manifest.json). Follow the manual for placement, clear space and color. The [site typography guide](https://design.ng-sos.dev/foundations/typography/) supersedes the manual’s type examples. Keep the separate phone symbol in its existing application and favicon role.
 
 **Approved** covers rules from the manual and decisions confirmed by NG-SOS. **Proposed** identifies implementation choices awaiting review. **Legacy** identifies earlier material kept for context. Approval applies to the recorded use of each asset.
 
@@ -13,7 +13,7 @@ The owner cleared the three SVGs, transparent PNG exports and ZIP for NG-SOS mat
 | [Primary red](../assets/press/ng-sos-primary-on-light.svg) | Articles and general use on white | Approved v2.2 artwork, Primary Red from p. 9 |
 | [White](../assets/press/ng-sos-white-on-dark.svg) | Dark or brand red backgrounds | Approved v2.2 artwork, White from p. 10 |
 | [Dark](../assets/press/ng-sos-dark-on-light.svg) | Single-color layouts on white | Approved v2.2 artwork, Text Primary from p. 10 |
-| [Original Czech manual](../assets/press/ng-sos-manual-v2.0.pdf) | Public reference, v2.0, April 2026, 19 pages | Designed by NG-SOS. The unchanged PDF retains its historical X Production imprint. |
+| [Original Czech manual](../assets/press/ng-sos-manual-v2.0.pdf) | Historical reference, v2.0, April 2026, 19 pages | Designed by NG-SOS. The unchanged PDF retains its historical X Production imprint. |
 | [Application icon](../public/favicon.svg) | Favicon only in this guide | Exact copy of the [documentation favicon](https://ng-sos.dev/img/favicon.svg) |
 
 The filename `dark-on-light` denotes Text Primary. For a black-only print job, request a proof before conversion. The kit contains no black master. NG-SOS designated [info@ng-sos.com](mailto:info@ng-sos.com) for press inquiries. The release excludes partner marks, photos, testimonials, personal contact details outside the original document and any standalone font files from the PDF. No approved press boilerplate was supplied.
@@ -39,7 +39,7 @@ The icon is a documented product exception. The Portal example renders the uncha
 | Source and version | Status | Finding and publication decision |
 | --- | --- | --- |
 | Manual pages 3–7 | Legacy artwork and approved placement rules | Keep the symbol on the left. Leave one N width on each side and one N height above and below, measured in the final master. Page 5 is a construction diagram. Page 7 prohibits alterations. No numeric minimum is specified. |
-| Manual pages 9–13 | Approved | Ten named colors with HEX and CMYK values, a three-color gradient and a gradient heading. RGB is calculated from HEX. Articulat CF at 400, 500, 600 and Space Mono. No stop positions, fallback family, complete type scale or print profile is specified. |
+| Manual pages 9–13 | Approved colors and historical type examples | Ten named colors with HEX and CMYK values, a three-color gradient and a gradient heading. RGB is calculated from HEX. Follow the current site type scale and retain Space Mono for metadata. No stop positions or print profile are specified. |
 | Manual pages 15–18 | Approved examples | Six circular icons with scope for additions, a business card, letterhead and email. No separate icon set or editable production files are supplied. Confirm the registered name for the issue date before preparing official correspondence. |
 | Communications library red, white and black SVG/PNG pairs, revision 1.0, 10 September 2025 | Legacy | The 161.3 × 41.2 files have a thinner hyphen and a different red. Exclude all three pairs. |
 | WebApp, Identity and Admin snapshot, 16 November 2026, and historical archive, September 2024 | Legacy | Older artwork omits the hyphen or adds a product label. Keep these versions out of new materials. |
@@ -48,10 +48,10 @@ The icon is a documented product exception. The Portal example renders the uncha
 
 ### Fonts and utility icons
 
-- **Approved typeface, restricted binaries.** Acquire [Articulat CF](https://fonts.adobe.com/fonts/articulat-cf) for the intended medium. A designer’s activated desktop copy does not establish self-hosting or app rights. Check the [Adobe licensing FAQ](https://helpx.adobe.com/fonts/web/font-licensing/font-licensing.html) or obtain terms from the foundry. Helvetica Neue, Arial and generic sans-serif are proposed local fallbacks.
-- **Licensed packages.** The guide uses the manual’s Space Mono and the Portal examples use Open Sans. Both Fontsource 5.3.1 packages carry the SIL Open Font License 1.1. Preserve their copyright and license notices, copied by the build to `licenses/space-mono.txt` and `licenses/open-sans.txt`.
-- **Shared documents.** Use [NG-SOS.dotx](https://design.ng-sos.dev/type-examples/NG-SOS.dotx) for every Word document. The Czech A4 template uses native Word styles in Arial throughout. Save a new document for each project and keep the original template unchanged.
-- **Font studies.** The [type trials](https://design.ng-sos.dev/foundations/typography/#downloads) use Manrope for NG-SOS Sans, Signal and Compact 0.910. NG-SOS Office 0.920 is archived design research on letter widths based on Liberation Sans. NG-SOS Dispatch 0.100 adapts Open Sans for selected operational characters. Preserve the SIL Open Font License 1.1 and credits with each family in `downloads/type-lab/v1/`. The font package excludes Articulat CF, Arial and NG-SOS Logotype.
+- **Design System typography.** The [brand kit](https://design.ng-sos.dev/downloads/type-lab/v1/ng-sos-brand-fonts.zip) contains 30 styles across NG-SOS Sans, Signal and Compact 0.910, derived from Manrope. Use Sans for titles and body text, Signal for short, large headlines and Compact for short labels and numerals. Preserve the SIL Open Font License 1.1 and each family’s credits when distributing the desktop or web files.
+- **Licensed packages.** The guide uses Space Mono for metadata and code. The Portal examples retain Open Sans. Both Fontsource 5.3.1 packages carry the SIL Open Font License 1.1. Preserve their copyright and license notices, copied by the build to `licenses/space-mono.txt` and `licenses/open-sans.txt`.
+- **Shared documents.** Use [NG-SOS.dotx](https://design.ng-sos.dev/type-examples/NG-SOS.dotx) for every Word document. The Czech A4 template uses native Word styles in Arial throughout. Save a new document for each project and keep the original template unchanged. Use Arial for shared editable slides too.
+- **Research archive.** NG-SOS Dispatch 0.100 adapts Open Sans for a legibility study. NG-SOS Office 0.920 is archived research on letter widths based on Liberation Sans. The [full archive](https://design.ng-sos.dev/downloads/type-lab/v1/ng-sos-type-lab.zip) adds these studies to the three site families. It excludes Arial and NG-SOS Logotype.
 - **Product lettering study.** The AI, Portal and Admin samples remain proposals. The approved artwork is the released horizontal master in the press kit.
 - **Proposed utility icons.** Lucide Astro and Lucide React 1.94.0 supply interface icons. Keep their ISC and Feather MIT notices in `licenses/lucide.txt`. The manual’s own icon drawings remain distinct.
 

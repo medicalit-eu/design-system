@@ -11,7 +11,7 @@ export const templates = [
     height: 760,
     logo: 'Use the full-color horizontal master in the white header. Keep the N-based clear space when scaling it for mobile.',
     typography:
-      'Set a short headline at 600 on the dark end of the gradient. Use 400 for body text and monospace for section numbers.',
+      'Set a short NG-SOS Signal 600 headline on the dark end of the gradient. Use NG-SOS Sans 400 for body text and NG-SOS Compact for section numbers.',
     spacing:
       'Align the logo, headline and section text. Stack the expandable topics below the introduction on small screens.',
     exportGuide:
@@ -43,7 +43,8 @@ export const templates = [
     width: 840,
     height: 1188,
     logo: 'The header follows the letterhead on manual p. 17. Use the white variant on red or the primary master on a white header.',
-    typography: 'Use 600 for the title and section headings, 400 for body text and monospace for times.',
+    typography:
+      'Use NG-SOS Signal 600 for the headline, NG-SOS Sans 600 for section headings and 400 for paragraphs. Set times in NG-SOS Compact.',
     spacing:
       'Align body and footer to the same inset. Keep the header clear of the body and leave room for the logo’s N on each side.',
     exportGuide:
@@ -59,7 +60,8 @@ export const templates = [
     width: 960,
     height: 540,
     logo: 'Use the white variant on a dark cover or the primary master on white. Keep other organizations’ marks out unless cleared.',
-    typography: 'Use 600 for the headline and 400 for explanations. Keep each slide to one point.',
+    typography:
+      'Use NG-SOS Signal 600 for the opening headline and NG-SOS Sans 400 for explanations. Keep each slide to one point.',
     spacing:
       'Use a shared left edge for the cover and closing invitation. Give location and video equal columns with a clear gutter.',
     exportGuide:
@@ -75,7 +77,7 @@ export const templates = [
     height: 2000,
     logo: 'Place the white variant on the solid maroon area above the headline. Use a white top band if placing the primary master. Keep the gradient outside the logo’s clear space.',
     typography:
-      'Use a short 600-weight headline at the top. Test the smaller instructions at the intended viewing distance.',
+      'Use NG-SOS Signal 600 for the headline and NG-SOS Sans for supporting text. Test the smaller instructions at the intended viewing distance.',
     spacing:
       'Keep the headline high and separate the explanation from the invitation. Check the lowest line against the supplier’s cassette allowance.',
     exportGuide:
@@ -92,7 +94,7 @@ export const templates = [
     height: 800,
     logo: 'Center the primary red master on the white face. Retain the supplied proportions and check visibility around the curve.',
     typography:
-      'Set the reverse in Articulat CF 600 with the brand gradient. Check the actual typeface and color transition on ceramic.',
+      'Set the reverse in NG-SOS Signal 600 with the brand gradient. Check the actual typeface and color transition on ceramic.',
     spacing:
       'Keep the N-based clear space on the visible face. Confirm the handle position and printable area for both sides.',
     exportGuide:
@@ -109,7 +111,7 @@ export const templates = [
     height: 800,
     logo: 'Center the complete primary red logo on the white chest. Red shirts are a historical example. Confirm the chosen fabric before selecting the logo variant.',
     typography:
-      'Use Articulat CF 600 for the gradient line on the back. Check the print method can reproduce the gradient before ordering.',
+      'Use NG-SOS Signal 600 for the gradient line on the back. Check the print method can reproduce the gradient before ordering.',
     spacing:
       'Keep the logo clear of the collar and seams. Check the N-based margins and placement on the smallest and largest sizes.',
     exportGuide:

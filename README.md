@@ -6,7 +6,8 @@ English brand guidance, a versioned press kit, design tokens, editable examples 
 
 - [Source inventory, rights and migration order](docs/asset-audit.md)
 - [NG-SOS.dotx for shared Word documents](https://design.ng-sos.dev/type-examples/NG-SOS.dotx) · Czech A4 template with Word styles in Arial
-- [Typography and font trials](https://design.ng-sos.dev/foundations/typography/)
+- [Brand story for team presentations](https://design.ng-sos.dev/brand/) · Present directly in the browser
+- [Typography](https://design.ng-sos.dev/foundations/typography/) · [NG-SOS brand fonts (ZIP)](https://design.ng-sos.dev/downloads/type-lab/v1/ng-sos-brand-fonts.zip)
 - [Product stack and review](docs/product-audit.md)
 - [Templates and supplier evidence](docs/templates-audit.md)
 - [Release and verification](docs/release.md)
@@ -37,7 +38,7 @@ A push to `main` runs the checks and deploys a single GitHub Pages artifact. Pul
 | --- | --- |
 | `tokens/ng-sos.tokens.json` | DTCG reference, CSS, visual palette and Storybook theme. Bump the token version when changing public values. |
 | `assets/press/manifest.json` and approved originals | Versioned manual, SVGs, PNG exports, usage notes and ZIP. See the asset register before adding a file. |
-| `assets/type-lab/` and `scripts/type-lab.mjs` | Font studies, licenses and ZIP files in `downloads/type-lab/v1/`. Review [the font inventory](docs/asset-audit.md#fonts-and-utility-icons) before replacing a file. |
+| `assets/type-lab/` and `scripts/type-lab.mjs` | Sans, Signal and Compact, separate research files and licenses in `downloads/type-lab/v1/`. Review [the font inventory](docs/asset-audit.md#fonts-and-utility-icons) before replacing a file. |
 | `src/data/content.mjs`, `src/data/site.mjs` | Shared rules, routes and canonical URLs. Output includes plain Markdown, llms.txt and an optional SKILL.md. |
 | `src/product/` | Shared React controls, Portal workspace and stories. The workspace also powers the offline app via `scripts/portal-template.mjs`. Keep examples fictional and test all states. |
 | `src/templates/` | Catalogue, editable offline HTML, inline art and previews. Keep media-specific production details in the catalogue. |
@@ -47,4 +48,6 @@ Run `npm run generate` after changing inputs. Never edit generated public files 
 
 ## Use and attribution
 
-The manual and approved artwork belong to NG-SOS. Follow the published usage notes with each version. The site gives no license for external fonts, partner marks, customer material or unrelated photographs. The dependency notices for Space Mono, Open Sans, Nunito Sans and Lucide are distributed with their respective assets.
+The original PDF is a historical reference. Follow press kit v2.2 for the logo and the [site typography guide](https://design.ng-sos.dev/foundations/typography/) for NG-SOS Sans, Signal and Compact. Shared editable documents and slides use Arial. The Portal retains Open Sans. This release changes the Design System site only.
+
+The manual and approved artwork belong to NG-SOS. Follow the published usage notes with each version. Preserve the SIL Open Font License and credits in the font packages. The dependency notices for Space Mono, Open Sans, Nunito Sans and Lucide are distributed with their respective assets. Partner marks, customer material and photographs require separate permission.

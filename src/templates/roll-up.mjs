@@ -117,7 +117,7 @@ export function rollUp({ status }, { image, lightSurface }) {
     .stand-options div {gap:1rem}
     .stand-key {padding:0 .75rem 1rem;display:none;gap:.25rem;font-size:.9rem}
     .paper {position:relative;overflow:hidden;aspect-ratio:850/2000;background:white;box-shadow:0 6px 24px #21252916}
-    .stand {position:absolute;inset:0 auto auto 0;width:100%;isolation:isolate;container-type:inline-size}
+    .stand {position:absolute;inset:0 auto auto 0;width:100%;isolation:isolate;container-type:inline-size;text-rendering:geometricPrecision}
     .stand-guides {position:absolute;inset:0;pointer-events:none;display:none}
     .stand [lang="cs"],.frame:has(#stand-cs:checked) .stand [lang="en"] {display:none}
     .frame:has(#stand-cs:checked) .stand [lang="cs"] {display:inline}
@@ -137,7 +137,8 @@ export function rollUp({ status }, { image, lightSurface }) {
     .stand-brands .mark {margin-left:calc(-.18 * var(--logo-width))}
     .stand-brands.light .mark {background:var(--ng-surface)}
     .stand .zachranka {width:calc(247 * var(--u))}
-    .stand h1 {font-size:calc(50.5 * var(--u));font-weight:600;line-height:calc(87 * var(--u));letter-spacing:-.026em}
+    /* Preserve the two authored lines even on platforms that round glyph advances to pixels. */
+    .stand h1 {white-space:nowrap;margin-inline-end:calc(-15 * var(--u));font-size:calc(50.5 * var(--u));font-weight:600;line-height:calc(87 * var(--u));letter-spacing:-.026em}
     .frame:has(#stand-cs:checked) .stand h1 {font-size:calc(58.2 * var(--u))}
     .stand-lead {margin-top:calc(28 * var(--u));font-size:calc(38 * var(--u));font-weight:500;line-height:calc(46 * var(--u));letter-spacing:-.01em}
     .stand-channels {margin-top:calc(8 * var(--u));font-size:calc(23 * var(--u));line-height:calc(30 * var(--u))}

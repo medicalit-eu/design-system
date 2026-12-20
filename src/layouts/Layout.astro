@@ -58,6 +58,12 @@ const { title, lead, group, home, path } = Astro.props
 const nav = menu.flatMap((section) => section.items)
 const current = path ?? Astro.url.pathname.replace(to(), '').replace(/^\//, '')
 const search = [
+  [
+    'Word template',
+    'foundations/typography/#documents',
+    'templates',
+    'NG-SOS.dotx Arial DOCX Czech A4 šablona sablona dokument sdílený shared editable document microsoft 365',
+  ],
   ...nav,
   ...templates.map((t) => [t.title, 'templates/' + t.id + '/', 'templates', t.summary]),
   ['Storybook', 'storybook/', 'components', 'UI stories controls'],
@@ -78,6 +84,7 @@ const description =
     <meta name="description" content={description} />
     <link rel="canonical" href={url(current)} />
     <link rel="alternate" type="text/markdown" href={to('design-system.md')} title="Implementation guide" />
+    <slot name="head" />
     <link rel="icon" href={to('favicon.svg')} type="image/svg+xml" />
   </head>
   <body>

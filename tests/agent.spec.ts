@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test'
+import { strFromU8, unzipSync } from 'fflate'
 
 // Use only the HTML at the supplied URL. No site imports or page scripts.
 test('an anonymous reader can discover the guide and adapt a page and a conference roll-up', async ({
@@ -53,4 +54,66 @@ test('an anonymous reader can discover the guide and adapt a page and a conferen
       )
   }
   await page.close()
+})
+
+test('agents find one reusable Word template and keep Arial throughout', async ({ request }) => {
+  const read = async (path: string) => {
+    const response = await request.get(path)
+    expect(response.ok(), path).toBe(true)
+    return response.text()
+  }
+  const [index, guide, skill, page] = await Promise.all(
+    ['llms.txt', 'design-system.md', 'SKILL.md', 'foundations/typography/'].map(read),
+  )
+  const canonical = page.match(/rel="canonical" href="([^"]+)"/)?.[1]
+  expect(canonical).toBeTruthy()
+  const template = 'type-examples/NG-SOS.dotx'
+  const templateURL = new URL('../../' + template, canonical).href
+  for (const text of [index, guide, skill]) {
+    expect(text.match(/https?:\/\/[^)\s]+\.do[ct]x/gi)).toEqual([templateURL])
+    expect(text).toContain('Czech A4 template')
+    expect(text).toContain('Word styles')
+    expect(text).toContain(canonical + '#documents')
+    expect(text).toMatch(/Arial.*shared editable.*Microsoft 365/)
+    expect(text).toContain('Articulat CF and Space Mono')
+    expect(text).toContain('Open Sans in the Portal')
+    expect(text).toContain('approved SVG')
+    expect(text).toContain('NG-SOS Office 0.920 is archived design research only')
+  }
+  const response = await request.get(template)
+  expect(response.ok()).toBe(true)
+  const files = unzipSync(await response.body())
+  expect(strFromU8(files['[Content_Types].xml'])).toContain('wordprocessingml.template.main+xml')
+  const styles = strFromU8(files['word/styles.xml'])
+  for (const id of [
+    'Normal',
+    'Title',
+    'Subtitle',
+    'Heading1',
+    'Heading2',
+    'Heading3',
+    'ListBullet',
+    'ListNumber',
+    'Caption',
+    'NGSOSTable',
+  ]) {
+    expect(styles).toContain('w:styleId="' + id + '"')
+  }
+  expect(styles).toContain('w:ascii="Arial"')
+  expect(styles).not.toMatch(/w:(ascii|hAnsi|cs|eastAsia)="(?!Arial")|w:(ascii|hAnsi)Theme=/)
+  expect(Object.keys(files).some((path) => /vbaProject|word\/fonts\//i.test(path))).toBe(false)
+  const footer = strFromU8(files['word/footer1.xml'])
+  expect(footer).toContain('PAGE')
+  expect(footer).toContain('NUMPAGES')
+  expect(guide).toContain('NG-SOS Dispatch 0.100')
+  const ids = ['try', 'letters', 'documents', 'portal', 'logotype', 'downloads', 'get-fonts', 'check-fonts']
+  for (const id of ids) {
+    expect(guide).toContain(canonical + '#' + id)
+    expect(page).toContain(`id="${id}"`)
+  }
+  const archive = 'downloads/type-lab/v1/ng-sos-type-lab.zip'
+  expect(guide).toContain(new URL('../../' + archive, canonical).href)
+  const zip = await request.get(archive)
+  expect(zip.ok()).toBe(true)
+  expect((await zip.body()).subarray(0, 4).toString('hex')).toBe('504b0304')
 })

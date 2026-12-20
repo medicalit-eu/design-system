@@ -1,106 +1,365 @@
 ---
+import { Download } from '@lucide/astro'
 import FontCheck from '../../components/FontCheck.astro'
+import Documents from '../../components/typography/Documents.astro'
+import Specimen from '../../components/typography/Specimen.astro'
+import Letters from '../../components/typography/Letters.astro'
+import Dispatch from '../../components/typography/Dispatch.astro'
+import Lettering from '../../components/typography/Lettering.astro'
 import Layout from '../../layouts/Layout.astro'
 import { brand } from '../../data/content.mjs'
 import { to } from '../../data/site.mjs'
+
+const lab = (path: string) => to('downloads/type-lab/v1/' + path)
+const sections = [
+  ['documents', 'Word template'],
+  ['try', 'Try the fonts'],
+  ['letters', 'Letterforms'],
+  ['portal', 'Portal'],
+  ['logotype', 'Product lettering'],
+  ['manual', 'Brand manual'],
+  ['downloads', 'Font files'],
+]
+const families = [
+  ['Sans', '0.910', '10 styles', 'Presentations and publications'],
+  ['Signal', '0.910', '10 styles', 'Short headlines at large sizes'],
+  ['Compact', '0.910', '10 styles', 'Short labels and numerical data'],
+  ['Dispatch', '0.100', '2 styles', 'Identifier trial with Open Sans'],
+  ['Office', '0.920', '4 styles', 'Archived width study'],
+]
 ---
 
-<Layout title="Typography" group="Foundations" lead={brand.type}>
-  <div class="panel faces">
-    <strong>Articulat CF</strong>
-    <div class="inline">
-      <span>Regular 400</span>
-      <span>Medium 500</span>
-      <span>Demi Bold 600</span>
+<Layout
+  title="Typography"
+  group="Foundations"
+  lead="Use Arial for shared files and Open Sans in the Portal. Explore the NG-SOS letterforms for presentations, print and product names."
+>
+  <Fragment slot="head">
+    {families.map(([name]) => (
+      <link rel="stylesheet" href={lab(name.toLowerCase() + '/fonts.css')} />
+    ))}
+  </Fragment>
+  <div class="typography">
+    <div class="jump" role="navigation" aria-label="Typography sections">
+      {sections.map(([id, label]) => (
+        <a href={'#' + id}>{label}</a>
+      ))}
     </div>
-    <p>
-      ABCDEFGHIJKLMNOPQRSTUVWXYZ
-      <br />
-      abcdefghijklmnopqrstuvwxyz
-      <br />
-      ÁČĎÉĚÍŇŘŠŤÚŮÝŽ · 0123456789
-    </p>
+    <Documents />
+    <section class="chapter" aria-labelledby="designs">
+      <h2 id="designs">Three designs for NG-SOS</h2>
+      <p>
+        Try Sans for finished slides, Signal for a roll-up or Compact for a short label. All three are
+        proposals based on Manrope. Use the same words to judge spacing, weight and legibility.
+      </p>
+      <Specimen />
+    </section>
+    <Letters />
+    <Dispatch />
+    <Lettering />
+    <section id="manual" class="chapter">
+      <h2>Brand manual · version 2.0</h2>
+      <p>
+        {brand.type} Use the licensed originals for artwork that must follow the manual. The NG-SOS proposals
+        are available for evaluation.
+      </p>
+      <div class="panel faces">
+        <strong>Articulat CF</strong>
+        <div class="inline">
+          <span>Regular 400</span>
+          <span>Medium 500</span>
+          <span>Demi Bold 600</span>
+        </div>
+        <p>
+          ABCDEFGHIJKLMNOPQRSTUVWXYZ
+          <br />
+          abcdefghijklmnopqrstuvwxyz
+          <br />
+          ÁČĎÉĚÍŇŘŠŤÚŮÝŽ · 0123456789
+        </p>
+      </div>
+      <div class="panel faces space">
+        <strong>Space Mono</strong>
+        <p>Demo 04 / 10:30 – 11:15</p>
+      </div>
+      <p class="small">
+        Manual p. 12. The sans-serif specimen uses the proposed fallback on systems without Articulat CF
+        installed.
+      </p>
+      <FontCheck />
+      <section class="block">
+        <div class="inline">
+          <h2>Type hierarchy</h2>
+          <span class="tag">Proposed</span>
+        </div>
+        <div class="entries">
+          <div class="entry">
+            <p>Display · 48 / 52</p>
+            <div class="display">Listen first.</div>
+          </div>
+          <div class="entry">
+            <p>Section · 28 / 34</p>
+            <div class="section">See what the caller sees.</div>
+          </div>
+          <div class="entry">
+            <p>Body · 16 / 24</p>
+            <div>See the caller’s location and live video in the control room.</div>
+          </div>
+          <div class="entry">
+            <p>Label · 14 / 20</p>
+            <div class="label">Room number</div>
+          </div>
+          <div class="entry">
+            <p>Metadata · 12 / 18</p>
+            <div class="mono">Day 01 / Room 04</div>
+          </div>
+        </div>
+        <p>
+          Values are screen examples in pixels, shown as size and line height. Use relative units, allow zoom
+          and check long headings at narrow widths. Start with Demi Bold for headings, Medium for labels and
+          Regular for paragraphs.
+        </p>
+      </section>
+    </section>
+    <section class="block copy">
+      <h2 id="get-fonts" style="scroll-margin-top: 6rem">
+        Acquire the fonts
+      </h2>
+      <p>{brand.license}</p>
+      <p>
+        <a href="https://fonts.adobe.com/fonts/articulat-cf">Activate Articulat CF on Adobe Fonts</a> ·{' '}
+        <a href="https://connary.com/fonts/articulat/">Buy from Connary Fagen</a>
+      </p>
+      <p>
+        A web project can display Articulat CF on a site while the same designer sees a fallback in a local
+        document. Activate all three styles on the workstation that exports the PDF. Check the embedded font
+        names in the exported file and recheck Czech accents and line breaks.
+      </p>
+      <p>
+        Review <a href="https://helpx.adobe.com/fonts/using/font-licensing.html">Adobe’s font terms</a> and
+        <a href="https://connary.com/licensing/desktop/">the foundry’s desktop terms</a>. Under the foundry’s
+        desktop terms, each authorized user can direct individual outputs with an AI tool on their licensed
+        workstation. For unattended exports or a shared font library,{' '}
+        <a href="https://connary.com/contact/">describe the workflow to the foundry</a>
+        before deploying files.
+      </p>
+      <p>
+        <a href="https://fonts.google.com/specimen/Space+Mono">Space Mono on Google Fonts</a> ·{' '}
+        <a href={to('licenses/space-mono.txt')}>SIL Open Font License</a>
+      </p>
+    </section>
+
+    <section id="downloads" class="chapter">
+      <h2>Font files for evaluation</h2>
+      <p>
+        Designers can test the TTF files locally. Developers can serve the supplied CSS next to its WOFF2
+        files. Keep each family’s SIL Open Font License and credits with the files. The archive excludes
+        Arial, Articulat CF and logo artwork.
+      </p>
+      <div class="actions">
+        <a class="action secondary" href={lab('ng-sos-type-lab.zip')} download>
+          <Download size={18} />
+          All 36 styles · ZIP
+        </a>
+      </div>
+      <ul class="kits">
+        {families.map(([name, version, count, usage]) => (
+          <li>
+            <div>
+              <h3>NG-SOS {name}</h3>
+              <span class="small">
+                {version} · {count}
+              </span>
+            </div>
+            <span>{usage}</span>
+            <div class="links">
+              <a
+                class="link small"
+                href={lab(name.toLowerCase() + '/OFL.txt')}
+                aria-label={name + ' license'}
+              >
+                License
+              </a>
+              <a
+                class="text-link"
+                download
+                href={lab(name.toLowerCase() + '.zip')}
+                aria-label={'Download NG-SOS ' + name + ' ZIP'}
+              >
+                <Download size={16} /> ZIP
+              </a>
+            </div>
+          </li>
+        ))}
+      </ul>
+      <details>
+        <summary>Why we set aside NG-SOS Office</summary>
+        <p>
+          NG-SOS Office fitted our letters to Arial’s widths so that changing fonts would preserve line
+          breaks. Our team writes and shares a single file in Arial from the first draft. That removes the
+          need to switch fonts.
+        </p>
+        <div class="study">
+          <div>
+            <span class="mono">Arial · local</span>
+            <p style="font-family:Arial,sans-serif">Which gate should the crew use?</p>
+          </div>
+          <div>
+            <span class="mono">NG-SOS Office · study</span>
+            <p style="font-family:'NG-SOS Office',sans-serif">Which gate should the crew use?</p>
+          </div>
+        </div>
+        <p>
+          In each of the four styles, all 658 supported characters matched the advance widths of Arial 6.80i
+          from Word for Mac. The system Arial on the test Mac shared 656 of them. The exceptions were capital
+          ẞ and the narrow no-break space.
+        </p>
+        <p>
+          Two A4 test files gave the same 31 lines in LibreOffice. In a separate nine-page test, 312 lines
+          retained their text, page and baseline. In an early document, macOS Quick Look substituted a serif
+          font. A later test showed Arial in both previews. Matching widths alone cannot guarantee identical
+          rendering across editors.
+        </p>
+      </details>
+      <p class="small">
+        Looking for the team document? <a href="#documents">Get the Word template</a>.
+      </p>
+    </section>
   </div>
-  <div class="panel faces space">
-    <strong>Space Mono</strong>
-    <p>Demo 04 / 10:30 – 11:15</p>
-  </div>
-  <p class="small">
-    Manual p. 12. The sans-serif specimen uses the proposed fallback on systems without Articulat CF
-    installed.
-  </p>
-  <FontCheck />
-  <section class="block">
-    <div class="inline">
-      <h2>Type hierarchy</h2>
-      <span class="tag">Proposed</span>
-    </div>
-    <div class="entries">
-      <div class="entry">
-        <p>Display · 48 / 52</p>
-        <div class="display">Listen first.</div>
-      </div>
-      <div class="entry">
-        <p>Section · 28 / 34</p>
-        <div class="section">See what the caller sees.</div>
-      </div>
-      <div class="entry">
-        <p>Body · 16 / 24</p>
-        <div>See the caller’s location and live video in the control room.</div>
-      </div>
-      <div class="entry">
-        <p>Label · 14 / 20</p>
-        <div class="label">Room number</div>
-      </div>
-      <div class="entry">
-        <p>Metadata · 12 / 18</p>
-        <div class="mono">Day 01 / Room 04</div>
-      </div>
-    </div>
-    <p>
-      Values are screen examples in pixels, shown as size and line height. Use relative units, allow zoom and
-      check long headings at narrow widths. Start with Demi Bold for headings, Medium for labels and Regular
-      for paragraphs.
-    </p>
-  </section>
-  <section class="block copy">
-    <h2>Portal typography</h2>
-    <p>
-      The <a href={to('portal/')}>Portal example</a> uses Open Sans through <code>--ng-app-font</code>. Set
-      the field labels and supporting text at 13 px. Give the caller’s name or phone number more emphasis so
-      dispatchers can scan the list. The demo embeds Latin 400 and 600 under the
-      <a href={to('licenses/open-sans.txt')}>SIL Open Font License</a>. Check language coverage before
-      deployment.
-    </p>
-  </section>
-  <section class="block copy">
-    <h2 id="get-fonts" style="scroll-margin-top: 6rem">
-      Acquire the fonts
-    </h2>
-    <p>{brand.license}</p>
-    <p>
-      <a href="https://fonts.adobe.com/fonts/articulat-cf">Activate Articulat CF on Adobe Fonts</a> ·{' '}
-      <a href="https://connary.com/fonts/articulat/">Buy from Connary Fagen</a>
-    </p>
-    <p>
-      A web project can display Articulat CF on a site while the same designer sees a fallback in a local
-      document. Activate all three styles on the workstation that exports the PDF. Check the embedded font
-      names in the exported file and recheck Czech accents and line breaks.
-    </p>
-    <p>
-      Review <a href="https://helpx.adobe.com/fonts/using/font-licensing.html">Adobe’s font terms</a> and
-      <a href="https://connary.com/licensing/desktop/">the foundry’s desktop terms</a>. Under the foundry’s
-      desktop terms, each authorized user can direct individual outputs with an AI tool on their licensed
-      workstation. For unattended exports or a shared font library,{' '}
-      <a href="https://connary.com/contact/">describe the workflow to the foundry</a>
-      before deploying files.
-    </p>
-    <p>
-      <a href="https://fonts.google.com/specimen/Space+Mono">Space Mono on Google Fonts</a> ·{' '}
-      <a href={to('licenses/space-mono.txt')}>SIL Open Font License</a>
-    </p>
-  </section>
 </Layout>
+<style is:global>
+  .typography {
+    overflow-wrap: anywhere;
+  }
+  .typography .chapter {
+    margin-top: clamp(54px, 6vw, 92px);
+  }
+  .typography .chapter > h2 {
+    margin-bottom: 14px;
+  }
+  .typography .chapter > p,
+  .typography details > p {
+    max-width: 75ch;
+    color: var(--muted);
+    line-height: 1.6;
+    margin: 12px 0;
+  }
+  .typography .chapter > h2 + p {
+    margin-bottom: 25px;
+  }
+  .typography details {
+    margin: 24px 0;
+    border-block: 1px solid var(--line);
+  }
+  .typography summary {
+    font-weight: 600;
+    cursor: pointer;
+    padding: 18px 0;
+  }
+  .typography summary:hover {
+    color: var(--ng-accent);
+  }
+  .typography details > p:last-child {
+    margin-bottom: 24px;
+  }
+  .typography .modes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .typography .modes button {
+    min-height: 42px;
+    border-radius: 24px;
+    border: 1px solid var(--line);
+    padding: 6px 16px;
+    font-size: 15px;
+    background: var(--ng-surface);
+  }
+  .typography .modes button:hover {
+    border-color: var(--ng-text);
+  }
+  .typography .modes button[aria-pressed='true'] {
+    color: var(--ng-surface);
+    border-color: var(--ng-text);
+    background: var(--ng-text);
+  }
+  @media print {
+    .typography .modes,
+    .typography .jump {
+      display: none !important;
+    }
+    .typography .chapter {
+      margin-top: 32px;
+    }
+    .typography :is(h2, h3, summary) {
+      break-after: avoid;
+    }
+    .typography :is(figure, .panel, .marks) {
+      break-inside: avoid;
+    }
+  }
+</style>
+<style>
+  .jump {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2px 22px;
+    margin: -12px 0 22px;
+  }
+  .jump a {
+    font-size: 15px;
+    font-weight: 500;
+    line-height: 1.3;
+    padding: 9px 0;
+    color: var(--ng-color-maroon);
+  }
+  .jump a:hover {
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
+  }
+  .kits {
+    padding: 0;
+    list-style: none;
+    margin: 28px 0;
+  }
+  .kits li {
+    border-top: 1px solid var(--line);
+    display: grid;
+    grid-template-columns: 1fr 1.4fr auto;
+    gap: 20px;
+    align-items: center;
+    padding: 19px 0;
+  }
+  .kits h3 {
+    margin-bottom: 4px;
+    font-size: 18px;
+  }
+  .links {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+  }
+  .study {
+    margin: 24px 0;
+    display: grid;
+    gap: 12px;
+  }
+  .study p {
+    font-size: clamp(18px, 3.8vw, 36px);
+    line-height: 1.3;
+    font-kerning: none;
+    font-variant-ligatures: none;
+  }
+  @media (max-width: 710px) {
+    .kits li {
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+    .jump {
+      column-gap: 18px;
+    }
+  }
+</style>
 <style>
   .faces {
     padding: clamp(20px, 4vw, 48px);

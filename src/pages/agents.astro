@@ -2,7 +2,7 @@
 import Layout from '../layouts/Layout.astro'
 import { to, url } from '../data/site.mjs'
 import { Copy, Download, ArrowRight } from '@lucide/astro'
-import { brand } from '../data/content.mjs'
+import { brand, wordTemplate } from '../data/content.mjs'
 const prompt =
   'Prepare a conference roll-up using ' +
   url() +
@@ -49,6 +49,15 @@ const prompt =
         Choose the format and fetch its source. Use the released <a href={to('press/')}>logo files</a> and{' '}
         <a href={to('tokens/')}>design tokens</a>. In the <a href={to('portal/')}>Portal example</a>, keep the
         application icon and use fictional incidents only.
+      </li>
+      <li>
+        For shared documents,{' '}
+        <a href={to(wordTemplate)} download>
+          download NG-SOS.dotx
+        </a>{' '}
+        and follow the
+        <a href={to('foundations/typography/#documents')}>Word instructions</a>. {brand.wordWorkflow}
+        {brand.sharedFiles}
       </li>
       <li>
         Check clear space, contrast, keyboard behavior and export settings. Identify missing copy or

@@ -3,6 +3,7 @@ import Layout from '../layouts/Layout.astro'
 import Manual from '../components/Manual.astro'
 import { to, version } from '../data/site.mjs'
 import press from '../generated/press.json'
+import { wordTemplate } from '../data/content.mjs'
 import catalog from '../generated/catalog.json'
 ---
 
@@ -11,6 +12,19 @@ import catalog from '../generated/catalog.json'
   title="Changelog"
   lead="Track the guide, the identity manual and downloadable files separately. Each release states what is ready to use and what still needs review."
 >
+  <section class="block copy">
+    <h2>Typography trial · 20 December 2026</h2>
+    <p>
+      The <a href={to('foundations/typography/#documents')}>Word guide</a> provides
+      <a href={to(wordTemplate)} download>
+        NG-SOS.dotx
+      </a>{' '}
+      as a reusable Czech A4 template with native Word styles in Arial. The{' '}
+      <a href={to('foundations/typography/#try')}>type specimens</a> cover four proposed families and a
+      separate product lettering study. NG-SOS Office is archived research. The manual, approved logo and
+      Portal type remain unchanged.
+    </p>
+  </section>
   <section class="block copy">
     <h2>Guide v{version} · 19 December 2026</h2>
     <p>
@@ -114,6 +128,11 @@ import catalog from '../generated/catalog.json'
           <td>Logo kit</td>
           <td>{press.zip ? 'Approved' : 'Pending'}</td>
           <td>{press.zip ? 'Follow usage terms.' : 'Verify the current vector masters.'}</td>
+        </tr>
+        <tr>
+          <td>NG-SOS type trials</td>
+          <td>Proposed</td>
+          <td>Review the lettering and check codes with dispatchers.</td>
         </tr>
         <tr>
           <td>UI and roles</td>

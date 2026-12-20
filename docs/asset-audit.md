@@ -50,6 +50,9 @@ The icon is a documented product exception. The Portal example renders the uncha
 
 - **Approved typeface, restricted binaries.** Acquire [Articulat CF](https://fonts.adobe.com/fonts/articulat-cf) for the intended medium. A designer’s activated desktop copy does not establish self-hosting or app rights. Check the [Adobe licensing FAQ](https://helpx.adobe.com/fonts/web/font-licensing/font-licensing.html) or obtain terms from the foundry. Helvetica Neue, Arial and generic sans-serif are proposed local fallbacks.
 - **Licensed packages.** The guide uses the manual’s Space Mono and the Portal examples use Open Sans. Both Fontsource 5.3.1 packages carry the SIL Open Font License 1.1. Preserve their copyright and license notices, copied by the build to `licenses/space-mono.txt` and `licenses/open-sans.txt`.
+- **Shared documents.** Use [NG-SOS.dotx](https://design.ng-sos.dev/type-examples/NG-SOS.dotx) for every Word document. The Czech A4 template uses native Word styles in Arial throughout. Save a new document for each project and keep the original template unchanged.
+- **Font studies.** The [type trials](https://design.ng-sos.dev/foundations/typography/#downloads) use Manrope for NG-SOS Sans, Signal and Compact 0.910. NG-SOS Office 0.920 is archived design research on letter widths based on Liberation Sans. NG-SOS Dispatch 0.100 adapts Open Sans for selected operational characters. Preserve the SIL Open Font License 1.1 and credits with each family in `downloads/type-lab/v1/`. The font package excludes Articulat CF, Arial and NG-SOS Logotype.
+- **Product lettering study.** The AI, Portal and Admin samples remain proposals. The approved artwork is the released horizontal master in the press kit.
 - **Proposed utility icons.** Lucide Astro and Lucide React 1.94.0 supply interface icons. Keep their ISC and Feather MIT notices in `licenses/lucide.txt`. The manual’s own icon drawings remain distinct.
 
 ## Release a verified file

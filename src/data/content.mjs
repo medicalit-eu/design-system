@@ -1,3 +1,5 @@
+export const wordTemplate = 'type-examples/NG-SOS.dotx'
+
 export const paths = [
   [
     'Design & Development',
@@ -8,7 +10,7 @@ export const paths = [
   ],
   [
     'Documents & Print',
-    'Start with a slide deck, letterhead or print layout.',
+    'Start with the Word template, a slide deck or a print layout.',
     'templates/',
     'print',
     'A4 roll-up slides mug shirt merchandise',
@@ -31,7 +33,12 @@ export const paths = [
 export const chapters = [
   ['Logo', 'foundations/logo/', 'logo', 'clear space backgrounds variants minimum size monochrome'],
   ['Color', 'foundations/color/', 'color', 'palette swatches gradients contrast HEX RGB CMYK'],
-  ['Typography', 'foundations/typography/', 'type', 'Articulat CF Space Mono Open Sans licensing fonts'],
+  [
+    'Typography',
+    'foundations/typography/',
+    'type',
+    'Articulat CF Space Mono Open Sans Arial Microsoft 365 Word template PowerPoint shared documents DOTX A4 Czech fonts licensing download type lab NG-SOS Sans Signal Compact Dispatch Office Logotype lettering glyphs digits diacritics',
+  ],
   ['Icons & imagery', 'foundations/imagery/', 'icons', 'photos circular check photography illustration'],
   ['Layout & spacing', 'foundations/layout/', 'layout', 'grid dimensions print margins breakpoints radii'],
 ]
@@ -94,9 +101,15 @@ export const brand = {
   ],
   gradient:
     'Blend Maroon through Dark Red to Primary Red. The manual shows this sequence in a horizontal field and a display headline. It gives no numeric angles or stops. The CSS example uses 90° and evenly spaced stops. Keep body copy solid.',
-  type: 'Use Articulat CF Regular (400), Medium (500) and Demi Bold (600). The manual also shows Space Mono in uppercase. It sets no type scale or fallback family.',
+  type: 'The manual specifies Articulat CF Regular (400), Medium (500) and Demi Bold (600). It shows Space Mono in uppercase and sets no type scale or fallback family.',
+  sharedFiles:
+    'Use Arial throughout shared editable documents and slide decks, including Microsoft 365 files. Keep the same font from the first draft through delivery.',
+  wordWorkflow:
+    'Create each document from the same Czech A4 template. Use its built-in Word styles and save your work as a new .docx file.',
+  typeTrials:
+    'NG-SOS Sans, Signal, Compact and Dispatch are proposals. NG-SOS Office 0.920 is archived design research only. Follow the manual for Articulat CF and Space Mono. Keep Open Sans in the Portal. Always use the approved SVG for the logo.',
   license:
-    'Use Articulat CF Regular, Medium and Demi Bold. Each designer needs access through an eligible Adobe Fonts account or a desktop license. For a website use an authorized Adobe embed or a self-hosting web license. Check separate terms for app embedding and unattended document generation. Before releasing artwork, verify all three styles in the export. If a style is missing, label the layout as a draft and identify the substitution. Keep commercial font files out of public repositories and editable downloads. Never extract fonts from a PDF. This guide uses locally available Articulat CF, then Helvetica Neue, Arial and generic sans-serif as proposed fallbacks. Space Mono is available under the SIL Open Font License.',
+    'For Articulat CF, each designer needs access through an eligible Adobe Fonts account or a desktop license. For a website use an authorized Adobe embed or a self-hosting web license. Check separate terms for app embedding and unattended document generation. Before releasing artwork, verify all three styles in the export. If a style is missing, label the layout as a draft and identify the substitution. Keep commercial font files out of public repositories and editable downloads. Never extract fonts from a PDF. This guide uses locally available Articulat CF, then Helvetica Neue, Arial and generic sans-serif as proposed fallbacks. Space Mono is available under the SIL Open Font License.',
   icons:
     'The manual shows six circular symbols for messages, a pin, video playback, phone, Red Point and White Point. Both point examples use a check. Extensions may follow the circular style. Pair meaningful icons with text. Hide decorative icons from assistive technology.',
   photos:

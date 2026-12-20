@@ -1,0 +1,130 @@
+---
+import { to } from '../../data/site.mjs'
+const sets = ['AI', 'Portal', 'Admin']
+const art = (name: string, ink: string) => to('type-examples/lettering/NG-SOS-' + name + '-' + ink + '.svg')
+---
+
+<section class="chapter" id="logotype">
+  <h2>Product lettering</h2>
+  <p>
+    The NG-SOS Logotype study extends the approved letter shapes with the letters needed for AI, Portal and
+    Admin. The new capitals share the height and 11.5° slant of the wordmark. The lowercase o follows its O.
+  </p>
+  <div class="modes" hidden role="group" aria-label="Lettering background">
+    <button type="button" aria-pressed="true">
+      On white
+    </button>
+    <button type="button" aria-pressed="false">
+      On dark
+    </button>
+  </div>
+  <figure>
+    <div class="marks">
+      {sets.map((name) => (
+        <img
+          src={art(name, 'red')}
+          data-red={art(name, 'red')}
+          data-white={art(name, 'white')}
+          loading="lazy"
+          alt={'NG-SOS ' + name + ' lettering proposal'}
+        />
+      ))}
+    </div>
+    <div class="diagram">
+      <svg
+        viewBox="0 0 213.09716 79"
+        role="img"
+        aria-label="Both internal gaps measure 6.60 units. The phone and NG-SOS wordmark together span 116 units."
+      >
+        {[32.64, 116].map((start) => (
+          <g transform={'translate(' + (15.35572 + start) + ' 0)'}>
+            <rect x="0" y="12" width="6.6" height="45" fill="var(--ng-color-pink-light)" />
+            <path
+              d="M0 12V57M6.6 12V57"
+              stroke="var(--ng-accent)"
+              stroke-width=".28"
+              stroke-dasharray="1 1"
+            />
+            <path d="M0 54V59 M0 56.5H6.6 M6.6 54V59" stroke="currentColor" stroke-width=".44" />
+            <text x="3.3" y="66" text-anchor="middle" fill="currentColor" font-size="5">
+              6.60
+            </text>
+          </g>
+        ))}
+        <image href={art('Portal', 'red')} width="213.09716" height="61.12" />
+      </svg>
+    </div>
+    <figcaption class="small">
+      The gap from the phone to N equals the gap from the final S to the product name. Both are 6.60 units
+      when the base logo is 116 units wide. Leave one N width at each side and one N height above and below
+      the whole mark.
+    </figcaption>
+  </figure>
+  <p>
+    These are lettering proposals. Keep the <a href={to('press/')}>released artwork</a> intact for
+    publication. The <a href={to('foundations/logo/')}>logo guide</a> shows the protective space at full
+    scale.
+  </p>
+</section>
+<script>
+  const section = document.getElementById('logotype')!
+  const options = section.querySelector<HTMLElement>('.modes')!
+  const row = section.querySelector('.marks')!
+  options.hidden = false
+  const buttons = options.querySelectorAll('button')
+  buttons.forEach(
+    (b, i) =>
+      (b.onclick = () => {
+        buttons.forEach((other) => other.setAttribute('aria-pressed', String(other === b)))
+        row.classList.toggle('dark', i === 1)
+        row.querySelectorAll('img').forEach((el) => (el.src = el.dataset[i ? 'white' : 'red']!))
+      }),
+  )
+</script>
+<style>
+  .marks {
+    display: grid;
+    grid-template-columns: 175fr 213fr 215fr;
+    align-items: center;
+    padding: clamp(10px, 2vw, 24px);
+    background: var(--ng-surface);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    margin: 18px 0 12px;
+  }
+  .marks.dark {
+    background: var(--ng-text);
+  }
+  .marks img {
+    width: 100%;
+    height: auto;
+  }
+  .diagram {
+    max-width: 780px;
+    margin: auto;
+  }
+  .diagram svg {
+    width: 100%;
+    height: auto;
+  }
+  figcaption {
+    max-width: 75ch;
+    margin: 0 auto 20px;
+  }
+  @media (max-width: 650px) {
+    .marks {
+      display: flex;
+      flex-direction: column;
+    }
+    .marks img {
+      max-width: 330px;
+    }
+    .marks img:first-child {
+      width: 81.4%;
+      max-width: 269px;
+    }
+    .diagram text {
+      font-size: 7px;
+    }
+  }
+</style>

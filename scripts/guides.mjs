@@ -1,5 +1,5 @@
 import { readFileSync, writeFileSync } from 'node:fs'
-import { brand, examples, portalStates, chapters, steps } from '../src/data/content.mjs'
+import { brand, examples, portalStates, chapters, steps, wordTemplate } from '../src/data/content.mjs'
 import { url, version, contact } from '../src/data/site.mjs'
 import { templates } from '../src/templates/index.mjs'
 import { contrast } from '../src/data/contrast.mjs'
@@ -13,6 +13,17 @@ const link = (text, path) => '[' + text + '](' + url(path) + ')'
 const list = (items, render) => items.map((item) => '- ' + render(item)).join('\n')
 const roll = templates.find((t) => t.id === 'roll-up')
 const app = templates.find((t) => t.id === 'app')
+const htmlTitle = (template) => (template.id === 'a4' ? 'A4 print proof' : template.title)
+const typePage = 'foundations/typography/'
+const typeLink = (text, id) => link(text, typePage + '#' + id)
+const wordGuide =
+  link('NG-SOS.dotx', wordTemplate) +
+  ' · ' +
+  typeLink('Word instructions', 'documents') +
+  '\n\n' +
+  brand.wordWorkflow +
+  ' ' +
+  brand.sharedFiles
 const keyFiles = [
   ['Implementation guide', 'design-system.md'],
   ['Conference roll-up · editable HTML', roll.file],
@@ -34,7 +45,10 @@ const index = [
   '> ' + instructions,
   '## Start here\n\n' + list(keyFiles, ([title, path]) => link(title, path)),
   '## Foundations\n\n' + list(chapters, ([title, path]) => link(title, path)),
-  '## Editable examples (proposed)\n\n' + list(templates, (t) => link(t.title, t.file) + ' — ' + t.format),
+  '## Shared Word documents\n\n' + wordGuide,
+  '## Type research\n\n' + brand.typeTrials + ' ' + typeLink('Explore the proposed fonts', 'try'),
+  '## Editable HTML examples (proposed)\n\n' +
+    list(templates, (t) => link(htmlTitle(t), t.file) + ' — ' + t.format),
 ].join('\n\n')
 const guide = [
   '# NG-SOS Design System · v' + version,
@@ -109,13 +123,48 @@ const guide = [
   '### Proposed semantic aliases',
   list(roles, (role) => '--ng-' + role.id + ' → --ng-color-' + role.color + ' · ' + role.purpose),
   brand.gradient,
+  '### Typography',
   brand.type,
   brand.license +
-    ' [Check all three styles on this computer](' +
-    url('foundations/typography/#check-fonts') +
-    ') · [Activate with Adobe Fonts](https://fonts.adobe.com/fonts/articulat-cf) · [Buy Articulat CF](https://connary.com/fonts/articulat/) · [Desktop license terms](https://connary.com/licensing/desktop/) · ' +
+    ' ' +
+    typeLink('Check all three styles on this computer', 'check-fonts') +
+    ' · ' +
+    typeLink('Licensing and export', 'get-fonts') +
+    ' · [Activate with Adobe Fonts](https://fonts.adobe.com/fonts/articulat-cf) · [Buy Articulat CF](https://connary.com/fonts/articulat/) · [Desktop license terms](https://connary.com/licensing/desktop/) · ' +
     link('Space Mono license', 'licenses/space-mono.txt'),
-  'Proposed hierarchy: Articulat CF 600 for display and section titles, 500 for labels, 400 for text. Use Space Mono for short metadata. Use --ng-font-sans and --ng-font-mono. Allow text resizing, long translations and a single column on mobile.',
+  'The proposed hierarchy uses Articulat CF 600 for display and section titles, 500 for labels and 400 for text. Use Space Mono for short metadata. Use --ng-font-sans and --ng-font-mono. Allow text resizing, long translations and a single column on mobile.',
+  '### Shared Word documents',
+  wordGuide,
+  'For automation, create a document from the template. Preserve style IDs, the header image, table styles, page fields and relationships. Write a DOCX document content type in the output package. Changing the extension alone leaves a template. Remove the sample text and check the rendered document.',
+  'Check line breaks in the receiving editor. For read-only delivery, check the fonts embedded in the exported PDF.',
+  '### Type research',
+  brand.typeTrials,
+  list(
+    [
+      [
+        typeLink('NG-SOS materials', 'try'),
+        'For design reviews, try NG-SOS Sans for general use, Signal for display headlines and Compact for short labels. Check accents and numbers in the ' +
+          typeLink('letter samples', 'letters') +
+          '.',
+      ],
+      [
+        typeLink('Portal', 'portal'),
+        'Pilot NG-SOS Dispatch 0.100 only for digits, uppercase I and lowercase l in identifiers. Keep Open Sans for all running text. Test lookalikes with dispatchers using fictional records.',
+      ],
+      [
+        typeLink('Product lettering', 'logotype'),
+        'NG-SOS Logotype is a limited study for AI, Portal and Admin. Use the ' +
+          link('released logo files', 'press/') +
+          ' in published work.',
+      ],
+    ],
+    ([label, text]) => label + ' — ' + text,
+  ),
+  typeLink('Font downloads and licenses', 'downloads') +
+    ' · ' +
+    link('Font files with OFL notices', 'downloads/type-lab/v1/ng-sos-type-lab.zip') +
+    '. The ZIP excludes commercial fonts and product lettering.',
+  '### Imagery and layout',
   brand.icons,
   brand.photos,
   brand.layout,
@@ -139,11 +188,11 @@ const guide = [
     '<main><h1>Listen first.</h1><a href="' + url('templates/') + '">Choose a template</a></main>',
     '~~~',
   ].join('\n'),
-  '## Template selection and export',
-  'Each example is editable HTML with a built-in preview. Download the source and edit the text directly. For local output, preserve inline styles, vector bytes and rights notes. HTML print layouts are screen and review examples. Ask the supplier before treating any value as a production requirement.',
+  '## HTML examples and export',
+  'For editable Word documents, use the Word template above. Each example below is editable HTML with a built-in preview. Download the source and edit the text directly. For local output, preserve inline styles, vector bytes and rights notes. HTML print layouts are screen and review examples. Ask the supplier before treating any value as a production requirement.',
   ...templates.map((t) =>
     [
-      '### ' + t.title + ' · ' + t.status + ' · ' + t.format,
+      '### ' + htmlTitle(t) + ' · ' + t.status + ' · ' + t.format,
       link('Editable HTML', t.file) + ' · ' + link('Production guide', 'templates/' + t.id + '/'),
       t.summary,
       t.logo,
@@ -180,7 +229,7 @@ const guide = [
 const skill = [
   '---',
   'name: ng-sos-design',
-  'description: Apply the NG-SOS visual identity to web pages, app screens, printed materials, slide decks and merchandise using the public versioned reference.',
+  'description: Apply the NG-SOS visual identity to Word documents, web pages, app screens, printed materials, slide decks and merchandise using the public versioned reference.',
   '---',
   '',
   '# NG-SOS design',
@@ -190,6 +239,10 @@ const skill = [
   'Use ' +
     url('design-system.md') +
     ' as the source of truth. If offline, obtain a copy of that document and the relevant versioned assets. Never invent missing brand rules, product states, print specifications or a replacement logo.',
+  '',
+  wordGuide,
+  '',
+  brand.typeTrials,
   '',
   'For dispatcher tools start with ' +
     url('portal/') +

@@ -3,13 +3,26 @@ import Layout from '../../layouts/Layout.astro'
 import Preview from '../../components/Preview.astro'
 import { templates } from '../../templates/index.mjs'
 import { to } from '../../data/site.mjs'
-import { ArrowUpRight } from '@lucide/astro'
+import { wordTemplate } from '../../data/content.mjs'
+import { Download, ArrowUpRight } from '@lucide/astro'
 ---
 
 <Layout
   title="Templates"
-  lead="Choose an example, open the preview and download the editable HTML. Each file works offline. All seven layouts are proposals for review."
+  lead="Use the Word template for shared documents. Explore the seven HTML examples below for screen, print and merchandise. Each example works offline."
 >
+  <section class="panel word">
+    <div>
+      <h2>Shared Word document</h2>
+      <p>
+        One A4 template in Arial, with the NG-SOS letterhead, built-in styles and an editable table.
+        <a href={to('foundations/typography/#documents')}>Preview and instructions</a>
+      </p>
+    </div>
+    <a class="action" download href={to(wordTemplate)}>
+      <Download size={18} /> Word template · DOTX
+    </a>
+  </section>
   <div class="filter" role="group" aria-label="Filter templates">
     {['All', 'Screen', 'Documents & print', 'Merchandise'].map((name, i) => (
       <button type="button" aria-pressed={i === 0} data-group={i}>
@@ -52,6 +65,27 @@ import { ArrowUpRight } from '@lucide/astro'
   )
 </script>
 <style>
+  .word {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 22px;
+    flex-wrap: wrap;
+    background: var(--ng-surface-subtle);
+    padding: 24px;
+    margin-bottom: 32px;
+  }
+  .word h2 {
+    font-size: 23px;
+    margin-bottom: 8px;
+  }
+  .word div {
+    flex: 1 1 410px;
+    max-width: 62ch;
+  }
+  .word p {
+    color: var(--muted);
+  }
   .gallery {
     gap: 34px 20px;
   }

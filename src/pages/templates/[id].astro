@@ -11,6 +11,13 @@ const { item } = Astro.props
 ---
 
 <Layout title={item.title} group="Templates" lead={item.summary} path={'templates/' + item.id + '/'}>
+  {item.id === 'a4' && (
+    <p class="notice">
+      Editing with colleagues? Start with the{' '}
+      <a href={to('foundations/typography/#documents')}>Word template in Arial</a>. The HTML example below
+      illustrates a print layout.
+    </p>
+  )}
   <div class="inline">
     <span class="tag">{item.status} · v1</span>
     <strong>{item.format}</strong>

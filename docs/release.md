@@ -10,7 +10,9 @@
 | --- | --- | --- |
 | Identity | Manual 2.0 and documented rules approved | Confirm any minimum sizes and dedicated short brand copy before adding them. |
 | Logo files | Refined horizontal mark with matching S outlines and separate signal arcs. Primary Red, White and Text Primary variants approved for SVG, PNG and ZIP release in kit v2.2 | Use the [source comparison](asset-audit.md) for the application icon exception. Obtain a proof for black-only print. |
-| Type | Family and weights documented. Space Mono and the Portal’s Open Sans distributed with OFL | Check Articulat CF licensing for each medium. Proposed system fallbacks need review. |
+| Type | Manual families remain Articulat CF and Space Mono. Keep Open Sans in the Portal. Keep shared editable files in Arial throughout. | Check Articulat CF licensing for each medium. Test line breaks and pagination in the recipient’s editor. |
+| Word | One Czech A4 template, [NG-SOS.dotx](https://design.ng-sos.dev/type-examples/NG-SOS.dotx), with native styles in Arial | Check that new documents retain the styles and the original template stays unchanged. |
+| Font trials | Four proposed NG-SOS families with OFL notices and a separate product lettering study. NG-SOS Office is archived research. | Review brand use and character coverage. Test Dispatch with operators before any product change. |
 | Press | Owner-designated info@ng-sos.com | Keep contact details current through the rebrand. |
 | UI | Five Portal states, seven general component groups and semantic mappings proposed | Confirm keyboard and screen reader behavior, labels, transitions and severity with the product team. |
 | Layouts | Seven editable v1 examples proposed | Check supplier specifications and approve proofs individually. |

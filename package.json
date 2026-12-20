@@ -37,7 +37,7 @@
     "node": ">=24.24.0"
   },
   "scripts": {
-    "generate": "node scripts/tokens.mjs && node scripts/press.mjs && node scripts/templates.mjs && node scripts/guides.mjs",
+    "generate": "node scripts/tokens.mjs && node scripts/type-lab.mjs && node scripts/press.mjs && node scripts/templates.mjs && node scripts/guides.mjs",
     "dev": "npm run generate && astro dev",
     "storybook": "npm run generate && storybook dev -p 6006",
     "build:storybook": "storybook build -o dist/storybook --disable-telemetry",

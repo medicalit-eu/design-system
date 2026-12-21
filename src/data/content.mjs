@@ -108,7 +108,7 @@ export const brand = {
     'Avoid busy images and backgrounds outside the defined palette.',
   ],
   gradient:
-    'Blend Maroon through Dark Red to Primary Red. The manual shows this sequence in a horizontal field and a display headline. It gives no numeric angles or stops. The CSS example uses 90° and evenly spaced stops. Keep body copy solid.',
+    'Choose one background for each panel. Fill the entire panel with a solid color or the brand gradient. Do not add a gradient strip to a solid background. The gradient runs from Maroon through Dark Red to Primary Red. The manual also shows it in a short headline. The CSS example uses 90° and evenly spaced stops. Keep body copy solid.',
   type: 'Use NG-SOS Sans for titles and body text. Choose NG-SOS Signal for short headlines at large sizes and NG-SOS Compact for short labels and numerals. Use Space Mono for metadata and code.',
   sharedFiles:
     'Use Arial throughout shared editable documents and slide decks, including Microsoft 365 files. Keep the same font from the first draft through delivery.',

@@ -319,6 +319,8 @@ const skill = [
   '',
   typeSummary,
   '',
+  brand.gradient,
+  '',
   'For dispatcher tools start with ' +
     url('portal/') +
     '. Keep the large desktop map beside the incident list. Preserve the existing filters, direct links to closed incidents and return focus. Use only fictional data in the training workspace. For conference materials use ' +

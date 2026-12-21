@@ -20,17 +20,19 @@ test('mobile appearance follows the system before scripts and leaves the brand a
   const artwork = () =>
     page.locator('.identity').evaluate((el) => ({
       color: getComputedStyle(el).backgroundColor,
-      strip: getComputedStyle(el, '::after').backgroundImage,
+      background: getComputedStyle(el).backgroundImage,
+      decoration: getComputedStyle(el, '::after').content,
       logo: el.querySelector('img')!.currentSrc,
     }))
   const light = await artwork()
   expect(light.color).toBe('rgb(80, 0, 13)')
-  expect(light.strip).toContain('linear-gradient')
+  expect(light.background).toBe('none')
+  expect(light.decoration).toBe('none')
   expect(light.logo).toMatch(/white-on-dark\.svg$/)
   await expect(page.locator('meta[name="color-scheme"]')).toHaveAttribute('content', 'light dark')
   await expect(root).toHaveCSS('color-scheme', 'light dark')
   await expect.poll(currentLogo).toMatch(/primary-on-light\.svg$/)
-  await expect(page.locator('.cover h1')).toHaveCSS('background-image', light.strip)
+  await expect(page.locator('.cover h1')).toHaveCSS('background-image', /linear-gradient/)
   await page.emulateMedia({ colorScheme: 'dark' })
   await expect(root).toHaveCSS('background-color', 'rgb(22, 25, 29)')
   await expect.poll(currentLogo).toBe(light.logo)
@@ -38,6 +40,16 @@ test('mobile appearance follows the system before scripts and leaves the brand a
   await expect(page.locator('.cover .action')).toHaveCSS('background-color', 'rgb(229, 0, 37)')
   await expect(page.locator('.cover .action')).toHaveCSS('color', 'rgb(254, 254, 254)')
   expect(await artwork()).toEqual(light)
+  for (const width of [393, 920]) {
+    await page.setViewportSize({ width, height: 1035 })
+    const offset = await page.locator('.identity').evaluate((el) => {
+      const panel = el.getBoundingClientRect()
+      const logo = el.querySelector('img')!.getBoundingClientRect()
+      return Math.abs(logo.top - panel.top - (panel.bottom - logo.bottom))
+    })
+    expect(offset).toBeLessThan(1)
+    expect(await artwork()).toEqual(light)
+  }
   await page.emulateMedia({ colorScheme: 'light' })
   await expect.poll(currentLogo).toMatch(/primary-on-light\.svg$/)
   await expect(root).toHaveCSS('background-color', 'rgb(254, 254, 254)')

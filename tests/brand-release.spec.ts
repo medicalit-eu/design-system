@@ -91,7 +91,9 @@ test('shipped typefaces preserve the approved spacing and Compact digit widths',
     const w = (s: string) => ctx.measureText(s).width
     const values = []
     for (const family of ['Sans', 'Signal', 'Compact']) {
-      ctx.font = '600 100px "NG-SOS ' + family + '"'
+      // All three families use 2000 units per em. One pixel per unit avoids
+      // platform rounding of fractional advances (3.6 px becomes 4 on Linux).
+      ctx.font = '600 2000px "NG-SOS ' + family + '"'
       const loaded = await document.fonts.load(ctx.font, 'Tř.1')
       values.push({
         family,
@@ -106,10 +108,10 @@ test('shipped typefaces preserve the approved spacing and Compact digit widths',
   })
   for (const result of results) {
     expect(result.loaded).toBeGreaterThan(0)
-    expect(result.caron).toBeCloseTo(3.6, 1)
+    expect(result.caron).toBeCloseTo(72, 1)
     if (result.family === 'Compact') {
       expect(new Set(result.stems).size).toBe(1)
       expect(new Set(result.digits).size).toBe(1)
-    } else expect(result.period).toBeCloseTo(-2, 1)
+    } else expect(result.period).toBeCloseTo(-40, 1)
   }
 })

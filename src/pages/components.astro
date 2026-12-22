@@ -35,7 +35,7 @@ import { ArrowUpRight } from '@lucide/astro'
     <h2>Component stories</h2>
     <div class="entries">
       {examples.map(([label, id, usage]) => (
-        <div class="entry">
+        <div class="entry" id={id}>
           <h3>
             <a href={to('storybook/?path=/story/reference-' + id + '--example')}>
               {label} <ArrowUpRight size={17} />

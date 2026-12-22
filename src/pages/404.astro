@@ -1,0 +1,24 @@
+---
+import Layout from '../layouts/Layout.astro'
+import { to } from '../data/site.mjs'
+---
+
+<Layout
+  title="Page not found"
+  group="404"
+  path="404.html"
+  lead="The link may have changed. Search the guide or start with one of these resources."
+>
+  <meta slot="head" name="robots" content="noindex" />
+  <div class="actions">
+    <a class="action" href={to()}>
+      Start here
+    </a>
+    <a class="action secondary" href={to('press/')}>
+      Logo files
+    </a>
+    <a class="action secondary" href={to('templates/')}>
+      Templates
+    </a>
+  </div>
+</Layout>

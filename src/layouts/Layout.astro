@@ -24,6 +24,7 @@ import {
   BookOpen,
   Command,
 } from '@lucide/astro'
+import Sharing from '../components/Sharing.astro'
 import BrandFonts from '../components/BrandFonts.astro'
 import '@fontsource/space-mono/latin-400.css'
 import '../generated/tokens.css'
@@ -67,6 +68,27 @@ const current = path ?? Astro.url.pathname.replace(to(), '').replace(/^\//, '')
 const czechMedia = current === 'media/cs/'
 const search = [
   [
+    'Media enquiries',
+    'press/#contact',
+    'press',
+    'email e-mail kontakt dotaz journalist press contact info@ng-sos.com',
+  ],
+  [
+    'Errors and feedback',
+    'components/#feedback',
+    'components',
+    'error warning status states loading empty invalid chyba hlášení stav formulář pole načítání',
+  ],
+  ['Příběh značky', 'brand/cs/', 'story', 'prezentace značka příběh česky logo barvy písmo'],
+  ['Značka v praxi', 'media/cs/', 'media', 'ukázky prezentace video žluté schody sociální sítě příspěvky'],
+  [
+    'Product lettering',
+    'foundations/typography/#logotype',
+    'type',
+    'AI Portal Admin názvy produktů lettering wordmark',
+  ],
+
+  [
     'Word template',
     'foundations/typography/#documents',
     'templates',
@@ -90,6 +112,7 @@ const search = [
   ['Implementation guide', 'design-system.md', 'tokens', 'Markdown'],
   ['Logo usage notes', 'press/', 'press', 'README'],
 ]
+const pageTitle = home ? 'NG-SOS Design System' : title + ' · NG-SOS Design System'
 const description =
   lead ??
   'Explore the NG-SOS brand story, logo, typefaces and colors. Download the Word template and find examples for print and digital products.'
@@ -103,7 +126,8 @@ const description =
     <meta name="theme-color" media="(prefers-color-scheme: light)" content="#FEFEFE" />
     <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#16191D" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{home ? 'NG-SOS Design System' : title+' · NG-SOS Design System'}</title>
+    <title>{pageTitle}</title>
+    <Sharing title={pageTitle} description={description} path={current} cs={czechMedia} />
     <meta name="description" content={description} />
     <link rel="canonical" href={url(current)} />
     <link rel="alternate" type="text/markdown" href={to('design-system.md')} title="Implementation guide" />
@@ -254,8 +278,11 @@ const description =
           nav(false)
       })
       function filter() {
-        const terms = input.value.toLowerCase().trim().split(/\s+/)
-        results.forEach((a) => (a.hidden = !terms.every((term) => a.dataset.terms?.includes(term))))
+        const normalize = (text: string) => text.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase()
+        const terms = normalize(input.value).trim().split(/\s+/)
+        results.forEach(
+          (a) => (a.hidden = !terms.every((term) => normalize(a.dataset.terms ?? '').includes(term))),
+        )
         dialog.querySelector('p')!.hidden = results.some((a) => !a.hidden)
       }
       function show() {

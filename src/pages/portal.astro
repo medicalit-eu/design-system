@@ -3,8 +3,8 @@ import Layout from '../layouts/Layout.astro'
 import { brand, portalStates } from '../data/content.mjs'
 import { to, repo } from '../data/site.mjs'
 import { Portal } from '../product/Portal'
-import '@fontsource/open-sans/latin-400.css'
-import '@fontsource/open-sans/latin-600.css'
+import '@fontsource/open-sans/400.css'
+import '@fontsource/open-sans/600.css'
 import { ArrowUpRight, Download } from '@lucide/astro'
 ---
 
@@ -19,7 +19,9 @@ import { ArrowUpRight, Download } from '@lucide/astro'
     <a class="action secondary" download href={to('templates/v1/app.html')}>
       Offline HTML <Download size={17} />
     </a>
-    <a class="action secondary" href={to('portal/typography/')}>Compare Portal fonts</a>
+    <a class="action secondary" href={to('portal/typography/')}>
+      Compare Portal fonts
+    </a>
     <span class="tag">Proposed</span>
   </div>
   <div class="demo-portal">

@@ -17,7 +17,7 @@
 | Press | Owner-designated info@ng-sos.com | Keep contact details current through the rebrand. |
 | UI | Five Portal states, seven general component groups and semantic mappings proposed | Confirm keyboard and screen reader behavior, labels, transitions and severity with the product team. |
 | Layouts | Seven editable v1 examples proposed | Check supplier specifications and approve proofs individually. |
-| Third-party content | Excluded | Obtain separate clearance before adding partner marks or images. |
+| Partner marks | The NG-SOS owner confirmed use of Záchranka and Vodafone Foundation in the Platform roll-up example only. Both SVGs are currently in the public example source. | Keep these marks out of the press kit. Confirm rights separately before standalone distribution or reuse in another layout. |
 
 ## Publication
 

@@ -1,5 +1,6 @@
 ---
 import { ArrowLeft, ArrowUpRight, Columns3, Maximize, Monitor, ScanSearch, RotateCcw } from '@lucide/astro'
+import Sharing from '../../../components/Sharing.astro'
 import BrandFonts from '../../../components/BrandFonts.astro'
 import PortalFocus from '../../../components/typography/PortalFocus.astro'
 import PortalScene from '../../../components/typography/PortalScene.astro'
@@ -9,10 +10,8 @@ import press from '../../../generated/press.json'
 import '../../../generated/tokens.css'
 import '../../../styles/theme.css'
 import '../../../styles/portal-type.css'
-import '@fontsource/open-sans/latin-400.css'
-import '@fontsource/open-sans/latin-600.css'
-import '@fontsource/open-sans/latin-ext-400.css'
-import '@fontsource/open-sans/latin-ext-600.css'
+import '@fontsource/open-sans/400.css'
+import '@fontsource/open-sans/600.css'
 
 export function getStaticPaths() {
   return [undefined, 'cs'].map((language) => ({ params: { language } }))
@@ -30,7 +29,7 @@ const scenes = [
   ['detail', t('Closed incident', 'Uzavřený incident')],
 ]
 const families = [
-  ['open', 'Open Sans', t('Current', 'Dnešní Portál')],
+  ['open', 'Open Sans', t('Baseline', 'Výchozí vzorek')],
   ['sans', 'NG-SOS Sans', '0.910'],
   ['compact', 'NG-SOS Compact', compactVersion],
 ]
@@ -86,6 +85,7 @@ const changes = [
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title} · NG-SOS Design System</title>
     <meta name="description" content={lead} />
+    <Sharing title={title + ' · NG-SOS Design System'} description={lead} path={route + t('', 'cs/')} {cs} />
     <link rel="canonical" href={url(route + t('', 'cs/'))} />
     <link rel="alternate" hreflang="cs" href={url(route + 'cs/')} />
     <link rel="alternate" hreflang="en" href={url(route)} />

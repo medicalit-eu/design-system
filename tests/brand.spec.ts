@@ -203,3 +203,28 @@ test('presenter controls work and the eight chapters print at 16:9', async ({ pa
   expect(pdf.match(/\/Type\s*\/Page\b/g)).toHaveLength(chapters.length)
   expect(pdf).toMatch(/\/MediaBox\s*\[0 0 960 540\]/)
 })
+
+test('keyboard readers can finish an overflowing slide before moving to the next', async ({ page }) => {
+  for (const [width, height] of [
+    [640, 360],
+    [320, 180],
+  ]) {
+    await page.setViewportSize({ width, height })
+    await page.goto('brand/cs/#materials')
+    const main = page.locator('main')
+    await expect(main).toHaveAttribute('tabindex', '0')
+    await main.focus()
+    const max = await main.evaluate(async (el) => {
+      await document.fonts.ready
+      return el.scrollHeight - el.clientHeight
+    })
+    expect(max).toBeGreaterThan(0)
+    await page.keyboard.press('PageDown')
+    await expect.poll(() => main.evaluate((el) => el.scrollTop)).toBeGreaterThan(0)
+    await page.keyboard.press('End')
+    await expect.poll(() => main.evaluate((el) => el.scrollTop)).toBeGreaterThanOrEqual(max - 1)
+    await expect(page.locator('#materials')).toBeVisible()
+    await page.keyboard.press('ArrowRight')
+    await expect(page.locator('#media')).toBeVisible()
+  }
+})

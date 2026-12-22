@@ -97,6 +97,10 @@ const guide = [
     link('Changelog', 'changelog/'),
   brand.source,
   brand.naming,
+  '## Which rule applies?',
+  'Start with the approved rules for the medium. Use the current press kit for artwork. A proposed layout illustrates one use and cannot change an approved rule. When the examples disagree, follow the written rule for the output and flag unresolved questions to ' + contact + '.',
+  'For editable Word documents and shared PowerPoint slides, use Arial. For finished presentations and printed pieces, use NG-SOS Sans, Signal and Compact in the roles below. Keep training interfaces separate from public brand layouts.',
+  'The people and locations in the yellow stairs story are AI-generated illustrations of a fictional call. Identify them as such when showing the example. The Záchranka and Vodafone Foundation logos belong only to the Platform roll-up example. Omit partner artwork from new materials unless permission for that use has been confirmed.',
   '## A brief to a finished example',
   instructions,
   'For a conference roll-up, start with the ' +

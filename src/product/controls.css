@@ -84,8 +84,22 @@
   border-color: var(--ng-text);
 }
 
-.ng-field input[aria-invalid] { border-color: var(--ng-status-error); }
-.ng-field input[aria-invalid] + span { color: var(--ng-status-error); }
+.ng-field input[aria-invalid='true'] {
+  border-color: var(--ng-accent);
+  box-shadow: inset 0 0 0 1px var(--ng-accent);
+  background: var(--ng-color-pink-light);
+}
+.ng-field input[aria-invalid='true'] + span,
+.ng-result[role='alert'] {
+  color: var(--ng-status-error);
+  font-weight: var(--ng-weight-demi);
+}
+.ng-result {
+  display: flex;
+  align-items: center;
+  gap: var(--ng-space-2);
+}
+.ng-result svg { flex: none; }
 
 .ng-field input:disabled,
 .ng-button:disabled {

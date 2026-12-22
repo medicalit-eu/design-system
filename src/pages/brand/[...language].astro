@@ -10,6 +10,7 @@ import {
   Printer,
   RotateCcw,
 } from '@lucide/astro'
+import Sharing from '../../components/Sharing.astro'
 import BrandFonts from '../../components/BrandFonts.astro'
 import '../../generated/tokens.css'
 import '../../styles/theme.css'
@@ -26,6 +27,10 @@ export function getStaticPaths() {
 const cs = Astro.params.language === 'cs'
 const t = (en: string, cz: string) => (cs ? cz : en)
 const path = cs ? 'brand/cs/' : 'brand/'
+const description = t(
+  'See the new NG-SOS logo, colors and typography in the materials our team uses every day.',
+  'Představení loga, barev a nových písem NG-SOS na materiálech, se kterými tým pracuje každý den.',
+)
 const story = t('Brand story', 'Příběh značky')
 const parts = [
   ['intro', 'Listen first.'],
@@ -116,13 +121,8 @@ const full = t('Enter full screen', 'Celá obrazovka')
     <meta name="theme-color" media="(prefers-color-scheme: light)" content="#FEFEFE" />
     <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#16191D" />
     <title>{story} · NG-SOS Design System</title>
-    <meta
-      name="description"
-      content={t(
-        'See the new NG-SOS logo, colors and typography in the materials our team uses every day.',
-        'Představení loga, barev a nových písem NG-SOS na materiálech, se kterými tým pracuje každý den.',
-      )}
-    />
+    <meta name="description" content={description} />
+    <Sharing title={story + ' · NG-SOS Design System'} {description} {path} {cs} />
     <link rel="canonical" href={url(path)} />
     <link rel="alternate" hreflang="en" href={url('brand/')} />
     <link rel="alternate" hreflang="cs" href={url('brand/cs/')} />
@@ -159,7 +159,7 @@ const full = t('Enter full screen', 'Celá obrazovka')
         </button>
       </div>
     </header>
-    <main tabindex="-1" aria-label={story}>
+    <main tabindex="0" aria-label={story}>
       <h1 class="title">{story} · NG-SOS</h1>
       <section id="intro">
         <div class="inner">
@@ -317,7 +317,7 @@ const full = t('Enter full screen', 'Celá obrazovka')
             <p>
               <span>{t('“Are you by the yellow stairs?”', '„Vidím žluté schody. Stojíte u nich?“')}</span>
               <span>{t('“Yes, right below them.”', '„Ano, přímo pod nimi.“')}</span>
-              {t('Now they know which door she’s by.', 'Oba teď vědí, o kterém vchodu mluví.')}
+              {t('Fictional call. AI-generated images.', 'Modelový hovor. Snímky vytvořila AI.')}
             </p>
           </div>
           <div class="formats">
@@ -447,6 +447,9 @@ const full = t('Enter full screen', 'Celá obrazovka')
       window.addEventListener('hashchange', show)
       document.addEventListener('keydown', (e) => {
         if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return
+        // With zoom or a small window, reading a slide takes priority over flipping pages.
+        const scrollable = main.scrollHeight > main.clientHeight + 1
+        if (scrollable && ['PageDown', 'PageUp', 'Home', 'End', ' '].includes(e.key)) return
         const keys: Record<string, number> = {
           ArrowRight: current + 1,
           ArrowLeft: current - 1,

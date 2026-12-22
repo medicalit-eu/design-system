@@ -195,3 +195,58 @@ test('press and token links serve the released files directly', async ({ page, r
     else expect(await file.text()).toBe(await readFile('src/generated/tokens.css', 'utf8'))
   }
 })
+
+test('sharing, sitemap and fallback page use the configured public origin', async ({ page, request }) => {
+  await page.goto('./')
+  const base = (await page.locator('[rel="canonical"]').getAttribute('href'))!
+  const image = new URL('share.png', base).href
+  await expect(page.locator('[property="og:image"]')).toHaveAttribute('content', image)
+  await expect(page.locator('[name="twitter:image"]')).toHaveAttribute('content', image)
+  expect(await sharp(await (await request.get('share.png')).body()).metadata()).toMatchObject({
+    width: 1200,
+    height: 630,
+    format: 'png',
+  })
+  const icon = await (await request.get('favicon.ico')).body()
+  expect(icon.readUInt16LE(2)).toBe(1)
+  expect(icon.readUInt32LE(18)).toBe(22)
+  expect(await (await request.get('robots.txt')).text()).toContain('Sitemap: ' + base + 'sitemap.xml')
+  const sitemap = await (await request.get('sitemap.xml')).text()
+  for (const path of [...routes, 'portal/typography/', 'portal/typography/cs/']) {
+    expect(sitemap).toContain('<loc>' + new URL(path, base).href + '</loc>')
+  }
+  expect(sitemap).not.toContain('404.html')
+  await page.goto('404.html')
+  await expect(page.locator('main h1')).toHaveText('Page not found')
+  await expect(page.locator('meta[name=robots]')).toHaveAttribute('content', 'noindex')
+  await page.locator('main').getByRole('link', { name: 'Logo files' }).click()
+  await expect(page).toHaveURL(/\/press\/$/)
+})
+
+test('links preserve word boundaries and search matches Czech without accents', async ({ page }) => {
+  await page.goto('agents/')
+  await expect(page.locator('main')).toContainText('Present the Brand story in your browser.')
+  await page.keyboard.press('Control+k')
+  const dialog = page.getByRole('dialog')
+  for (const [term, target] of [
+    ['pribeh znacky', 'Příběh značky'],
+    ['email', 'Media enquiries'],
+    ['error', 'Errors and feedback'],
+  ]) {
+    await dialog.getByRole('searchbox').fill(term)
+    await expect(dialog.getByRole('link', { name: target, exact: true })).toBeVisible()
+  }
+})
+
+test('the archive and its standalone HTML contain Open Sans for Czech text', async ({ page }) => {
+  for (const route of ['portal/', 'templates/v1/app.html']) {
+    await page.goto(route)
+    for (const weight of [400, 600]) {
+      const loaded = await page.evaluate(
+        async (w) => (await document.fonts.load(w + ' 16px "Open Sans"', 'Příliš žluťoučký kůň')).length,
+        weight,
+      )
+      expect(loaded).toBeGreaterThanOrEqual(2)
+    }
+  }
+})

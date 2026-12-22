@@ -298,6 +298,13 @@
 .ng-portal .portal-recovery {
   justify-items: center;
 }
+.ng-portal .portal-recovery[data-state='error'] {
+  color: var(--ng-status-error);
+  background: var(--ng-color-pink-light);
+}
+.ng-portal .portal-recovery[data-state='error'] p {
+  font-weight: var(--ng-weight-demi);
+}
 .ng-portal .portal-checks strong {
   font-size: 1.5rem;
 }

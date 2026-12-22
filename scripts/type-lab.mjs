@@ -2,10 +2,10 @@ import { createHash } from 'node:crypto'
 import { mkdir, readFile, rm, writeFile } from 'node:fs/promises'
 import { join } from 'node:path'
 import { zipSync } from 'fflate'
-import { compactVersion } from '../src/data/type-versions.mjs'
+import { compactVersion, textVersion, fontRevision } from '../src/data/type-versions.mjs'
 
 const weights = { regular: 400, medium: 500, semibold: 600, bold: 700, extrabold: 800 }
-const brandFamily = { brand: true, version: '0.910', weights: Object.keys(weights), italics: true }
+const brandFamily = { brand: true, version: textVersion, weights: Object.keys(weights), italics: true }
 
 const families = [
   {
@@ -76,7 +76,7 @@ See https://design.ng-sos.dev/foundations/typography/ for examples and guidance.
 
 function face(name, file, weight, italic) {
   const range = name === 'Dispatch' ? '\n  unicode-range: U+0030-0039, U+0049, U+006C;' : ''
-  const revision = name === 'Compact' ? '?v=' + compactVersion : ''
+  const revision = ['Sans', 'Signal', 'Compact'].includes(name) ? fontRevision(name.toLowerCase()) : ''
   return `@font-face {
   font-family: "NG-SOS ${name}";
   src: url("./${file}.woff2${revision}") format("woff2");

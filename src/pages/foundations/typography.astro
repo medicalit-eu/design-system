@@ -8,7 +8,7 @@ import Lettering from '../../components/typography/Lettering.astro'
 import Layout from '../../layouts/Layout.astro'
 import { brand } from '../../data/content.mjs'
 import { to } from '../../data/site.mjs'
-import { compactVersion } from '../../data/type-versions.mjs'
+import { compactVersion, textVersion } from '../../data/type-versions.mjs'
 
 const lab = (path: string) => to('downloads/type-lab/v1/' + path)
 const sections = [
@@ -21,8 +21,8 @@ const sections = [
   ['downloads', 'Font files'],
 ]
 const families = [
-  ['Sans', '0.910', '10 styles', 'Presentations and publications'],
-  ['Signal', '0.910', '10 styles', 'Short headlines at large sizes'],
+  ['Sans', textVersion, '10 styles', 'Presentations and publications'],
+  ['Signal', textVersion, '10 styles', 'Short headlines at large sizes'],
   ['Compact', compactVersion, '10 styles', 'Short labels and numerical data'],
   ['Dispatch', '0.100', '2 styles', 'Identifier trial with Open Sans'],
   ['Office', '0.920', '4 styles', 'Archived width study'],
@@ -65,7 +65,7 @@ const families = [
       </p>
       <div class="entries">
         <div class="entry">
-          <p>Signal · 600 · 48 / 52</p>
+          <p>Signal · NG-SOS AI · 600 · 48 / 52</p>
           <div class="display">Listen first.</div>
         </div>
         <div class="entry">

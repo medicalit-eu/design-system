@@ -1,3 +1,4 @@
+import { style } from './series.mjs'
 import { readFileSync } from 'node:fs'
 
 // Cleared for this Platform example only. Keep both partners outside the downloadable press kit.
@@ -46,15 +47,19 @@ const features = [
 ]
 const copy = (en, cs) => `<span lang="en">${en}</span><span lang="cs">${cs}</span>`
 
-export function rollUp({ status }, { image, lightSurface }) {
+export function rollUp({ status }, { image, lightSurface }, { partners = true, panel } = {}) {
   // Millimetres in this layout refer to the October Platform job. The visible panel is the coordinate origin.
   return {
     html: `<div class="stand-options controls">
       <strong>${status} · Benešov</strong>
-      <div role="group" aria-label="Artwork language">
+      ${
+        panel
+          ? ''
+          : `<div role="group" aria-label="Artwork language">
         <label lang="cs"><input id="stand-cs" name="language" type="radio" checked> Čeština</label>
         <label><input id="stand-en" name="language" type="radio"> English</label>
-      </div>
+      </div>`
+      }
       <label><input id="stand-print" type="checkbox"> Print layout</label>
     </div>
     <div class="stand-key controls">
@@ -63,26 +68,35 @@ export function rollUp({ status }, { image, lightSurface }) {
       <span>Solid line marks the trim. Dashed lines bound the visible panel. The dotted inset protects text and logos. Guides do not print.</span>
     </div>
     <div class="paper">
-      <article class="sheet stand">
+      <article class="sheet stand"${panel ? ' lang="cs"' : ''}>
         <header>
           <div class="stand-brands${lightSurface ? ' light' : ''}">
             ${image ?? '<strong>NG-SOS</strong>'}
-            ${art('zachranka', 'Záchranka')}
+            ${partners ? art('zachranka', 'Záchranka') : ''}
           </div>
           <!-- EDIT THE MESSAGE. Keep the two languages separate. -->
-          <h1>${copy('Platform for enhanced<br>emergency communications', 'Platforma pro rozšířenou<br>tísňovou komunikaci')}</h1>
+          ${
+            panel
+              ? `<h1>${panel.title}</h1>
+          <p class="stand-lead">${panel.lead}</p>
+          <p class="stand-channels">${panel.channels}</p>
+          ${panel.highlight}`
+              : `<h1>${copy('Platform for enhanced<br>emergency communications', 'Platforma pro rozšířenou<br>tísňovou komunikaci')}</h1>
           <p class="stand-lead">${copy('A one-of-a-kind solution<br>for emergency control rooms.', 'Světově unikátní řešení<br>pro operační střediska.')}</p>
           <p class="stand-channels">${copy('Apple EED, Google ELS,<br>mobile apps and WebRTC.', 'Apple EED, Google ELS,<br>mobilní aplikace a WebRTC.')}</p>
           <!-- Reconfirm both figures at https://www.ng-sos.com/ before every run. -->
           <div class="stand-stats">
             <div><strong>185+</strong>${copy('control rooms', 'dispečinků')}</div>
             <div><strong>8</strong>${copy('countries', 'zapojených zemí')}</div>
-          </div>
+          </div>`
+          }
           <svg class="stand-edge" viewBox="-5 820 860 160" aria-hidden="true">
             <path fill="var(--ng-surface)" d="M-5 967.54L0 965C270 828 565 857 850 930L855 931.28V980H-5Z"/>
           </svg>
         </header>
-        <ul class="stand-features">
+        ${
+          panel?.body ??
+          `<ul class="stand-features">
           ${features
             .map(
               ([icon, title, description, csTitle, csDescription]) => `<li>
@@ -91,9 +105,10 @@ export function rollUp({ status }, { image, lightSurface }) {
           </li>`,
             )
             .join('\n          ')}
-        </ul>
+        </ul>`
+        }
         <footer>
-          ${art('vodafone-foundation', 'Powered by Vodafone Foundation')}
+          ${partners ? art('vodafone-foundation', 'Powered by Vodafone Foundation') : '<strong>' + (panel?.footer ?? 'info@ng-sos.com') + '</strong>'}
           <a href="https://www.ng-sos.com/">${art('ng-sos-qr', '')}ng-sos.com</a>
         </footer>
       </article>
@@ -107,7 +122,9 @@ export function rollUp({ status }, { image, lightSurface }) {
         <text x="440" y="2118" fill="var(--ng-text)" font-size="27" text-anchor="middle">150 mm · inside the cassette</text>
       </svg>
     </div>`,
-    script: `if (new URLSearchParams(location.search).get("lang") === "en") document.getElementById("stand-en").checked = true`,
+    script: panel
+      ? ''
+      : `if (new URLSearchParams(location.search).get("lang") === "en") document.getElementById("stand-en").checked = true`,
     css: `
     .frame {max-width:37rem}
     .stand-options,.stand-options div,.stand-options label {display:flex;align-items:center;gap:.45rem;flex-wrap:wrap}
@@ -156,6 +173,7 @@ export function rollUp({ status }, { image, lightSurface }) {
     .stand .vodafone-foundation {width:calc(356 * var(--u));margin-bottom:calc(12 * var(--u))}
     .stand footer a {position:relative;top:calc(10 * var(--u));display:grid;text-align:center;justify-items:center;gap:calc(10 * var(--u));text-decoration:none;color:var(--ng-color-maroon);font-size:calc(16 * var(--u));line-height:1.2}
     .stand .ng-sos-qr {display:block;width:calc(104 * var(--u));background:white}
+    ${panel ? style : ''}
     @page {size:880mm 2195mm;margin:0}
     @media print {
       body:not(.snapshot) .frame:has(#stand-print:checked) .stand-guides {display:none}

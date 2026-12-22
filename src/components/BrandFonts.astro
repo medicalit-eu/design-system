@@ -1,12 +1,24 @@
 ---
 import { to } from '../data/site.mjs'
-import { fontStylesheet } from '../data/type-versions.mjs'
+import { fontStylesheet, fontRevision } from '../data/type-versions.mjs'
 
 const fonts = (file: string) => to('downloads/type-lab/v1/' + file)
 ---
 
-<link rel="preload" href={fonts('sans/regular.woff2')} as="font" type="font/woff2" crossorigin="anonymous" />
-<link rel="preload" href={fonts('sans/semibold.woff2')} as="font" type="font/woff2" crossorigin="anonymous" />
+<link
+  rel="preload"
+  href={fonts('sans/regular.woff2' + fontRevision('sans'))}
+  as="font"
+  type="font/woff2"
+  crossorigin="anonymous"
+/>
+<link
+  rel="preload"
+  href={fonts('sans/semibold.woff2' + fontRevision('sans'))}
+  as="font"
+  type="font/woff2"
+  crossorigin="anonymous"
+/>
 {['sans', 'signal', 'compact'].map((name) => (
   <link rel="stylesheet" href={fonts(fontStylesheet(name))} />
 ))}

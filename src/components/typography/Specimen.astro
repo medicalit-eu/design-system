@@ -1,7 +1,7 @@
 ---
 import { RotateCcw, Download, Italic } from '@lucide/astro'
 import { to } from '../../data/site.mjs'
-import { compactVersion } from '../../data/type-versions.mjs'
+import { compactVersion, textVersion } from '../../data/type-versions.mjs'
 
 const families = [
   [
@@ -27,10 +27,10 @@ const swatches = [
   ['gradient-text', 'Gradient text on white'],
 ]
 const examples = [
-  ['Headline', 'Listen first.', 'en'],
+  ['NG-SOS AI', 'Listen first.', 'en'],
   ['English', 'See what the caller sees.', 'en'],
   ['Česky', 'Příjezd k východní bráně', 'cs'],
-  ['Slovensky', 'Ktorý vchod vidíte?', 'sk'],
+  ['Slovensky', 'Ste pri cyklistovi?', 'sk'],
   ['Digits', '09:41 → 10:02', 'en'],
   ['Label', 'Ověření polohy · 10:01', 'cs', 'Compact'],
 ]
@@ -56,7 +56,7 @@ const examples = [
       </div>
       <div class="studio-bottom">
         <span>
-          NG-SOS type · <span id="spec-version">0.910</span>
+          NG-SOS type · <span id="spec-version">{textVersion}</span>
         </span>
         <span id="spec-info">700</span>
       </div>
@@ -67,7 +67,7 @@ const examples = [
           Family
           <select id="type-family">
             {families.map(([name]) => (
-              <option value={name} data-version={name === 'Compact' ? compactVersion : '0.910'}>
+              <option value={name} data-version={name === 'Compact' ? compactVersion : textVersion}>
                 NG-SOS {name}
               </option>
             ))}

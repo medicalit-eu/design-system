@@ -14,7 +14,7 @@ export function a4({ status }, { image, lightSurface }) {
   <header class="row${lightSurface ? ' light' : ''}">${image ?? '<strong>NG-SOS</strong>'}<span class="mono">${status} · Demo brief</span></header>
   <div class="title">
     <p class="mono">14 May 2027 · 10:00–10:30 · Studio B</p>
-    <h1 class="gradient">Listen first.</h1>
+    <h1 class="gradient">Live demo</h1>
   </div>
   <p class="lead">${brand.campaign}</p>
   <h2>One call, two perspectives</h2>
@@ -22,7 +22,7 @@ export function a4({ status }, { image, lightSurface }) {
   <h2>What we’ll show</h2>
   <dl>
     <dt class="mono">10:00</dt>
-    <dd><strong>Locate the caller.</strong> Watch the caller’s position appear on the map and see which entrance is closest.</dd>
+    <dd><strong>Locate the caller.</strong> Watch the caller’s position appear on the map and confirm the location with the caller.</dd>
     <dt class="mono">10:10</dt>
     <dd><strong>See the scene.</strong> Compare what the dispatcher hears with what the caller can show on live video.</dd>
     <dt class="mono">10:20</dt>

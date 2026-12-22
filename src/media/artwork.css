@@ -115,7 +115,7 @@ html:lang(en) .video .scene-caller .title {
 .scene-dispatcher .title {
   font-size: 5.28cqw;
 }
-.scene-stairs .title {
+.scene-cyclist .title {
   font-size: 5.48cqw;
 }
 .body {
@@ -234,7 +234,7 @@ html:lang(en) .video .scene-caller .title {
   transform: translateY(-50%);
 }
 .scene-end .title {
-  font-size: 12cqw;
+  font-size: 9.5cqw;
 }
 .scene-end .body {
   font-size: 3cqw;
@@ -322,7 +322,7 @@ html:lang(en) .video .scene-caller .title {
 :is(.video, .reel) .scene-end .domain {
   opacity: var(--finish);
 }
-:is(.video, .reel) :is(.scene-dispatcher, .scene-stairs, .scene-caller) .words {
+:is(.video, .reel) :is(.scene-dispatcher, .scene-cyclist, .scene-caller) .words {
   opacity: calc(0.4 + 0.6 * var(--finish));
   translate: 0 calc(2.5cqw * (1 - var(--finish)));
 }
@@ -342,7 +342,7 @@ html:lang(en) .video .scene-caller .title {
 :is(.posts, .reel) .photo {
   object-position: center 36%;
 }
-:is(.posts, .reel) .stairs {
+:is(.posts, .reel) .cyclist {
   object-position: center 61%;
 }
 .posts .words {
@@ -373,7 +373,7 @@ html:lang(en) .video .scene-caller .title {
 }
 .posts .index {
   left: auto;
-  right: 7.6cqw;
+  right: 47cqw;
   bottom: 6.8cqw;
   font-size: 3cqw;
 }
@@ -433,7 +433,7 @@ html:lang(en) .video .scene-caller .title {
   top: 75cqw;
 }
 .reel .scene-end .title {
-  font-size: 13cqw;
+  font-size: 10cqw;
   line-height: 1.02;
 }
 .reel .domain {
@@ -558,4 +558,36 @@ html:lang(en) .video .scene-caller .title {
   .sheet + .sheet {
     break-before: page;
   }
+}
+
+.credit {
+  position: absolute;
+  z-index: 3;
+  right: 2cqw;
+  bottom: 1.5cqw;
+  padding: 0.36em 0.65em;
+  border-radius: 0.3em;
+  font: 600 1.38cqw/1.2 var(--ng-font-compact);
+  color: var(--ng-surface);
+  background: rgb(25 28 32 / 88%);
+}
+:is(.posts, .reel, .chat) .credit {
+  font-size: 2.7cqw;
+  right: 6cqw;
+  bottom: 1.4cqw;
+}
+.posts .credit {
+  right: 7.6cqw;
+  bottom: 6.4cqw;
+}
+.reel .credit {
+  right: 16cqw;
+  bottom: 32.5cqw;
+}
+.scene-integration .credit,
+.scene-transfer .credit {
+  bottom: auto;
+  top: 2cqw;
+  left: 28cqw;
+  right: auto;
 }

@@ -1,6 +1,7 @@
 ---
 import Layout from '../../layouts/Layout.astro'
 import Preview from '../../components/Preview.astro'
+import Benesov from '../../components/Benesov.astro'
 import RollupReview from '../../components/RollupReview.astro'
 import { templates } from '../../templates/index.mjs'
 import { to } from '../../data/site.mjs'
@@ -21,6 +22,7 @@ const { item } = Astro.props
   )}
   {item.id === 'slides' && (
     <p class="notice">
+      Prepare team decks in NG-SOS Slides.{' '}
       <a href={to('media/#slides')}>Browse the seven slides with speaker notes</a> or open the{' '}
       <a href={to('media/cs/#slides')}>Czech version</a>. See the same call as a film, a Reel and a social
       post.
@@ -39,6 +41,7 @@ const { item } = Astro.props
     </a>
   </div>
   {item.id === 'roll-up' ? <RollupReview /> : <Preview item={item} large />}
+  {item.id === 'roll-up' && <Benesov />}
   <section class="block">
     <h2>Adapt this example</h2>
     <p>

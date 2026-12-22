@@ -1,5 +1,6 @@
 ---
 import { to } from '../../data/site.mjs'
+import { productKit } from '../../data/content.mjs'
 const sets = ['AI', 'Portal', 'Admin']
 const art = (name: string, ink: string) => to('type-examples/lettering/NG-SOS-' + name + '-' + ink + '.svg')
 ---
@@ -7,7 +8,7 @@ const art = (name: string, ink: string) => to('type-examples/lettering/NG-SOS-' 
 <section class="chapter" id="logotype">
   <h2>Product lettering</h2>
   <p>
-    The NG-SOS Logotype study extends the approved letter shapes with the letters needed for AI, Portal and
+    The NG-SOS product artwork extends the approved letter shapes with the letters needed for AI, Portal and
     Admin. The new capitals share the height and 11.5° slant of the wordmark. The lowercase o follows its O.
   </p>
   <div class="modes" hidden role="group" aria-label="Lettering background">
@@ -26,7 +27,7 @@ const art = (name: string, ink: string) => to('type-examples/lettering/NG-SOS-' 
           data-red={art(name, 'red')}
           data-white={art(name, 'white')}
           loading="lazy"
-          alt={'NG-SOS ' + name + ' lettering proposal'}
+          alt={'NG-SOS ' + name + ' logo'}
         />
       ))}
     </div>
@@ -61,9 +62,12 @@ const art = (name: string, ink: string) => to('type-examples/lettering/NG-SOS-' 
     </figcaption>
   </figure>
   <p>
-    These are lettering proposals. Keep the <a href={to('press/')}>released artwork</a> intact for
-    publication. The <a href={to('foundations/logo/')}>logo guide</a> shows the protective space at full
-    scale.
+    <a download href={to(productKit)}>
+      Download the product set · 6 SVGs in ZIP
+    </a>
+    . Use the
+    <a href={to('press/')}>main press kit</a> for articles about NG-SOS. The{' '}
+    <a href={to('foundations/logo/')}>logo guide</a> shows the protective space at full scale.
   </p>
 </section>
 <script>

@@ -19,7 +19,14 @@ for (const language of ['cs', 'en'] as const) {
     const url = new URL('downloads/media/v1/ng-sos-' + language + '.zip', baseURL)
     const zip = unzipSync(await download(page, url))
     const readme = strFromU8(zip['README.md'])
-    for (const slide of story.slides) expect(readme).toContain(slide.note)
+    const deck = strFromU8(zip['slides.md'])
+    expect(deck).toContain('theme: ../../theme')
+    for (const [i, slide] of story.slides.entries()) {
+      expect(readme).toContain(slide.note)
+      expect(deck).toContain(slide.note)
+      expect(deck).toContain('./frames/slide-' + (i + 1) + '.webp')
+      expect(zip['frames/slide-' + (i + 1) + '.webp'].length).toBeGreaterThan(1000)
+    }
     for (const caption of Object.values(captions(language))) expect(readme).toContain(caption)
     for (const format of Object.keys(formats)) {
       const source = strFromU8(zip[format + '.html'])
@@ -72,7 +79,7 @@ for (const language of ['cs', 'en'] as const) {
             const logo = sheet.querySelector('img.logo[alt="NG-SOS"]')!.getBoundingClientRect()
             if (Math.abs(bounds.width - innerWidth) > 1 || Math.abs(bounds.height - innerHeight) > 1)
               problems.push(`Scene ${i + 1} has the wrong format`)
-            const text = '.title,.body,.role,.domain,.index,.exchange p,figcaption'
+            const text = '.title,.body,.role,.domain,.index,.credit,.exchange p,figcaption'
             for (const el of sheet.querySelectorAll(text + ',.words,.logo,.window,.photo,.plan,.evidence')) {
               const rect = el.getBoundingClientRect()
               const name = `Scene ${i + 1} · ${el.getAttribute('class') || el.tagName}`

@@ -1,3 +1,5 @@
+import { series } from '../src/templates/series.mjs'
+import { writeKits } from './brand-kits.mjs'
 import { verifyRollupFonts } from './rollup-proof.mjs'
 import { PDFDocument } from 'pdf-lib'
 import { existsSync } from 'node:fs'
@@ -88,8 +90,8 @@ for (const item of templates) {
     await writeWorkspace(path, item, tokens, master)
     continue
   }
-  const { css, html, script } = renderers[item.id](item, master)
-  const document = `<!doctype html>
+  function compose({ css, html, script }) {
+    return `<!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
@@ -147,24 +149,42 @@ ${html}
     <p>${item.logo} ${item.typography} ${item.spacing}</p>
     ${master.terms ? `<p>Logo terms · ${master.terms} Keep one N width on each side and one N height above and below.</p>` : ''}
     <p>${item.exportGuide}</p>
-    <p>This file includes NG-SOS Sans, Signal and Compact under the SIL Open Font License. Retain the notices in the source. Check line breaks in the exported artwork. Get brand approval before release. Screen colors are for review only.</p>
+    <p>This file includes NG-SOS Sans, Signal and Compact under the SIL Open Font License. Retain the notices in the source. Check line breaks and usage rights in the exported artwork. Screen colors are for review only.</p>
   </details>
 </footer>
 ${script ? `<script>\n${script}\n</script>` : ''}
 </body>
 </html>
 `
+  }
+  const document = compose(renderers[item.id](item, master))
   await writeFile(path, document)
   // A fragment in an iframe can scroll the parent page on first load.
   // Build its noninteractive view from the exact same source without a hash.
   const snapshot = path.replace('.html', '.preview.html')
-  const preview = document
-    .replace('<body id="preview">', '<body id="preview" class="snapshot">')
-    .replaceAll(':target', '.snapshot')
-    .replace(/<script>[\s\S]*?<\/script>/g, '')
+  const snapshotOf = (document) =>
+    document
+      .replace('<body id="preview">', '<body id="preview" class="snapshot">')
+      .replaceAll(':target', '.snapshot')
+      .replace(/<script>[\s\S]*?<\/script>/g, '')
+  const preview = snapshotOf(document)
   if (item.id !== 'roll-up') {
     await writeFile(snapshot, preview)
   } else {
+    const sources = {}
+    for (const panel of [undefined, ...series]) {
+      const file = 'roll-up-' + (panel?.id ?? 'platform') + '.html'
+      let html = compose(rollUp(item, master, { partners: false, panel }))
+      if (panel?.id === 'tanr') {
+        const license = await readFile('node_modules/lucide-react/LICENSE', 'utf8')
+        html = html.replace('</head>', '<!-- ' + license + ' -->\n</head>')
+      }
+      sources[file] = html
+      await writeFile('public/templates/v1/' + file, html)
+      if (panel)
+        await writeFile('public/templates/v1/' + file.replace('.html', '.preview.html'), snapshotOf(html))
+    }
+    await writeKits(item, sources, tokens)
     // All guide views are static snapshots of the same offline artwork.
     for (const lang of ['en', 'cs']) {
       const localized =

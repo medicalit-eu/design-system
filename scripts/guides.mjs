@@ -7,6 +7,8 @@ import {
   steps,
   wordTemplate,
   brandFonts,
+  productKit,
+  standKit,
 } from '../src/data/content.mjs'
 import { url, version, contact } from '../src/data/site.mjs'
 import { templates } from '../src/templates/index.mjs'
@@ -34,7 +36,7 @@ const mediaIntro =
   link('Brand in use', 'media/') +
   ' or the ' +
   link('Czech edition', 'media/cs/') +
-  '. Start with the caller’s words. Show the dispatcher asking for video and the caller choosing to share. Let both people confirm one detail, such as the yellow stairs by the entrance.'
+  '. Start with the caller’s words. Show the dispatcher asking for video and the caller choosing to share. Show how the caller can answer a question about someone outside the frame.'
 const mediaExamples = [
   ['slides', 'slides', 'Seven slides · 16:9', ['slide-1.webp']],
   ['video', 'video', 'Silent film · 16:9', ['video.mp4']],
@@ -72,11 +74,21 @@ const keyFiles = [
   ['Changelog', 'changelog/'],
   ['Optional agent skill', 'SKILL.md'],
 ]
+const kits = [
+  link('Team guide', 'team/'),
+  link('Pravidla česky', 'cs/'),
+  link('Product logos · 6 SVGs', productKit),
+  link('Codex roll-up kit · three partner-free layouts', standKit),
+  link('Roll-up instructions', 'templates/v1/roll-up.md'),
+  link('Benešov examples', 'templates/roll-up/#benesov'),
+].join(' · ')
 const instructions =
   'Fetch the implementation guide first. Choose a matching template and retain its approved assets. Confirm event copy before publication. Use only fictional records for product examples. Return editable source, a rendered preview and any unresolved permissions or production settings. No login, JavaScript or skill is needed to read the guide.'
 const index = [
   '# NG-SOS Design System',
   '> ' + instructions,
+  kits,
+  brand.voice,
   '## Start here\n\n' + list(keyFiles, ([title, path]) => link(title, path)),
   '## Foundations\n\n' + list(chapters, ([title, path]) => link(title, path)),
   '## Shared Word documents\n\n' + wordGuide,
@@ -97,14 +109,17 @@ const guide = [
     link('Changelog', 'changelog/'),
   brand.source,
   brand.naming,
+  kits,
   '## Which rule applies?',
-  'Start with the approved rules for the medium. Use the current press kit for artwork. A proposed layout illustrates one use and cannot change an approved rule. When the examples disagree, follow the written rule for the output and flag unresolved questions to ' + contact + '.',
-  'For editable Word documents and shared PowerPoint slides, use Arial. For finished presentations and printed pieces, use NG-SOS Sans, Signal and Compact in the roles below. Keep training interfaces separate from public brand layouts.',
-  'The people and locations in the yellow stairs story are AI-generated illustrations of a fictional call. Identify them as such when showing the example. The Záchranka and Vodafone Foundation logos belong only to the Platform roll-up example. Omit partner artwork from new materials unless permission for that use has been confirmed.',
+  'Start with the approved rules for the medium. Use the current press kit for artwork. A proposed layout illustrates one use and cannot change an approved rule. When the examples disagree, follow the written rule for the output and flag unresolved questions to ' +
+    contact +
+    '.',
+  'For editable Word documents use Arial. For NG-SOS Slides and printed pieces, use NG-SOS Sans, Signal and Compact in the roles below. Keep training interfaces separate from public brand layouts.',
+  'The people and locations in the cyclist story are AI-generated illustrations of a fictional call. Identify them as such when showing the example. The Záchranka and Vodafone Foundation logos belong only to the Platform roll-up example. Omit partner artwork from new materials unless permission for that use has been confirmed.',
   '## A brief to a finished example',
   instructions,
   'For a conference roll-up, start with the ' +
-    link('editable roll-up', roll.file) +
+    link('partner-free editable roll-up', 'templates/v1/roll-up-platform.html') +
     '. The Benešov example opens in Czech and includes an English translation. Use the 850 × 2000 mm panel for previews. Select Print layout to see the rail, cassette and bleed. Keep the approved NG-SOS master and its clear space. Remove partner marks unless this specific use is cleared. Confirm figures against the [NG-SOS site](https://www.ng-sos.com/) and scan the QR code. Use the 1:1 PDFs to check the sheet. Browser printing alone omits crop marks and PDF trim and bleed boxes. Add them to edited exports. Verify the supplier specification before production.',
   read('rollup-proofs')
     .map((file, i) => link(i ? 'Czech PDF proof' : 'English PDF proof', file))
@@ -196,7 +211,7 @@ const guide = [
     link('Czech comparison', 'portal/typography/cs/') +
     '. Compare Open Sans, NG-SOS Sans and NG-SOS Compact across the same training records. Review readability changes separately. Keep Open Sans in the Portal pending operator evaluation. Dispatch is an earlier experiment.',
   typeLink('Product lettering', 'logotype') +
-    ' — NG-SOS Logotype is a limited study for AI, Portal and Admin. Use the ' +
+    ' — use the product set for AI, Portal and Admin. Keep both internal gaps at 6.60 units on a base width of 116. For articles use the ' +
     link('released logo files', 'press/') +
     ' in published work.',
   link('Full font archive with OFL notices', fonts + 'ng-sos-type-lab.zip') +
@@ -207,16 +222,16 @@ const guide = [
   brand.layout,
   brand.print,
   brand.contrast,
-  '## Public websites and events · proposed',
-  '“Listen first.” / “See what the caller sees.” ' +
-    brand.campaign +
-    ' Check product claims against [NG-SOS](https://www.ng-sos.com/). Use the manual gradient without decorative overlays. Keep the slogan separate from the logo.',
+  '## Brand voice and public examples',
+  brand.voice,
+  brand.campaign +
+    ' Check product claims against [NG-SOS](https://www.ng-sos.com/). Use the manual gradient without decorative overlays. Keep product slogans separate from the logo.',
   '## Brand in use · proposed',
   mediaIntro,
   link('English media kit (ZIP)', 'downloads/media/v1/ng-sos-en.zip') +
     ' · ' +
     link('Czech media kit (ZIP)', 'downloads/media/v1/ng-sos-cs.zip'),
-  'The examples use a fictional call, AI-generated photographs and diagrams. Use a cleared demo for real controls. Keep the embedded NG-SOS fonts and license notices in the HTML. Use Arial throughout shared Microsoft 365 presentations.',
+  'The examples use a fictional call, AI-generated photographs and diagrams. Use a cleared demo for real controls. Keep the embedded NG-SOS fonts and license notices in the HTML. Build team decks in NG-SOS Slides. The kits include slides.md and frames/ for a Slidev deck with speaker notes. The HTML examples are editable visual references.',
   '| Format | English | Czech |\n|---|---|---|\n' +
     mediaExamples
       .map(
@@ -234,7 +249,7 @@ const guide = [
     [
       'Use one question per slide. Show where the information reaches the dispatcher. Give the speaker a still image to use if a live demo is unavailable.',
       'Check the film without sound. Hold each caption long enough to read in the target language. Let viewers see the detail before naming it.',
-      'For a vertical Reel, alternate the caller and dispatcher. Give the landmark a frame of its own. Check captions and logo clearance with the app controls visible.',
+      'For a vertical Reel, alternate the caller and dispatcher. Give the cyclist a frame of his own. Check captions and logo clearance with the app controls visible.',
       'For a carousel, let the first post ask a question and the last answer it. Provide alt text per image. Keep the speaker and language clear in translated chat.',
     ],
     (rule) => rule,
@@ -255,14 +270,14 @@ const guide = [
     '  :focus-visible { outline: 3px solid var(--ng-focus); outline-offset: 3px; }',
     '</style>',
     '<main>',
-    '  <h1>Listen first.</h1>',
+    '  <h1>Live video</h1>',
     '  <p>Demo at <time datetime="10:00">10:00</time></p>',
     '  <a href="' + url('templates/') + '">Choose a template</a>',
     '</main>',
     '~~~',
   ].join('\n'),
   '## HTML examples and export',
-  'Use the Word template above for editable documents and Arial for shared slides. The browser examples below are HTML with built-in previews. Download the source and edit the text directly. For local output, preserve inline styles, vector bytes and rights notes. HTML print layouts are screen and review examples. Ask the supplier before treating any value as a production requirement.',
+  'Use the Word template above for editable documents and NG-SOS Slides for presentations. The browser examples below are HTML with built-in previews. Download the source and edit the text directly. For local output, preserve inline styles, vector bytes and rights notes. HTML print layouts are screen and review examples. Ask the supplier before treating any value as a production requirement.',
   ...templates.map((t) =>
     [
       '### ' + htmlTitle(t) + ' · ' + t.status + ' · ' + t.format,
@@ -297,6 +312,7 @@ const guide = [
     ([name, id, usage]) => link(name, 'storybook/?path=/story/reference-' + id + '--example') + ' — ' + usage,
   ),
   '## Changes and review',
+  'Use Git history for authorship and changes. The main branch publishes the site after checks pass. NG-SOS reserves rights to its own code. Fonts, icons and other third-party assets retain their licenses.',
   list(steps, ([kind, text]) => kind + ' — ' + text),
 ].join('\n\n')
 const skill = [
@@ -308,6 +324,10 @@ const skill = [
   '# NG-SOS design',
   '',
   instructions,
+  '',
+  kits,
+  '',
+  brand.voice,
   '',
   'Use ' +
     url('design-system.md') +
@@ -328,7 +348,7 @@ const skill = [
   'For dispatcher tools start with ' +
     url('portal/') +
     '. Keep the large desktop map beside the incident list. Preserve the existing filters, direct links to closed incidents and return focus. Use only fictional data in the training workspace. For conference materials use ' +
-    url(roll.file) +
+    url(standKit) +
     '.',
   '',
   brand.rights,

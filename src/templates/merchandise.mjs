@@ -18,7 +18,7 @@ function artwork({ svgData, variant }) {
       </linearGradient>
       <!-- EDIT HERE. Check the line length in NG-SOS Signal before printing. -->
       <text x="372" y="207" text-anchor="middle" font-family="var(--ng-font-signal)"
-        font-size="107" font-weight="var(--ng-weight-demi)" letter-spacing="-4" fill="url(#headline)">Listen first.</text>
+        font-size="92" font-weight="var(--ng-weight-demi)" letter-spacing="-4" fill="url(#headline)">ng-sos.com</text>
     </symbol>`
 }
 

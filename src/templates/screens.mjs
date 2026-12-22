@@ -19,8 +19,8 @@ export function web({ status }, { image }) {
     <span class="mono">${status} · Demo</span>
   </header>
   <div class="hero">
-    <h1>Listen first.</h1>
-    <p>See what the caller sees.</p>
+    <h1>Live video</h1>
+    <p>See the scene with the caller’s permission.</p>
   </div>
   <section>
     <div>

@@ -1,16 +1,16 @@
 # Template review
 
-All seven v1 templates are **Proposed**. The public web page, A4 brief and slides introduce a simulated call. “Listen first. See what the caller sees.” connects the caller’s location, live video and shared incident details to the dispatcher’s view. The brand gradient carries across these layouts. Replace the fictional event details (14 May 2027, 10:00, Studio B) before use. The A4 footer uses the owner-confirmed contact info@ng-sos.com.
+All seven v1 templates are **Proposed**. The public web page, A4 brief and slides introduce a simulated call. Reserve “Listen first.” for NG-SOS AI and NG-SOS Call Taking. Explain the platform through location, live video, transcription and translation. The brand gradient carries across these layouts. Replace the fictional event details (14 May 2027, 10:00, Studio B) before use. The A4 footer uses the owner-confirmed contact info@ng-sos.com.
 
 The Portal example uses the same workspace component as the product guide and Storybook. Its 1280 × 720 preview keeps the filters above a 500 px list and a large map. Each incident link opens a closed record directly. A map pin opens a preview first. Below 992 px the filters move into a dialog and the incident detail uses five bottom tabs. The archive is read-only and all records are fictional. The standalone HTML includes Open Sans Latin at 400 and 600, Lucide icons, React and license notices.
 
-The mug and T-shirt show the full red master on white. A red interior on the mug and red neck tape on the shirt carry the brand color beyond the print. The reverse sets “Listen first.” in the brand gradient. The reverse SVG includes NG-SOS Signal 600. Check that the selected print software renders the lettering and gradient correctly.
+The mug and T-shirt show the full red master on white. A red interior on the mug and red neck tape on the shirt carry the brand color beyond the print. The reverse sets “ng-sos.com” in the brand gradient. The reverse SVG includes NG-SOS Signal 600. Check that the selected print software renders the lettering and gradient correctly.
 
 The web page and merchandise use the primary master. The Portal uses the white phone from the public favicon as an application icon beside the product name on the red bar. Its catalogue entry therefore has no press master. The A4 header and slide cover prefer white on a solid dark or red field and can switch to the primary master on white. The roll-up places the white master at the dark end of the same full-width gradient used on the website. On the print sheet the gradient covers the 5 mm bleed on each side. Use only the matching release from the press index. If a master is unavailable, the merchandise shows a pending label and disables SVG export. Recheck clear space against the actual N after any change.
 
 ## Brand in use
 
-The [English](https://design.ng-sos.dev/media/) and [Czech](https://design.ng-sos.dev/media/cs/) proposals follow a fictional call at a sports hall. The map shows two possible entrances. The dispatcher asks for video, the caller agrees, and they use the yellow stairs to confirm the same door. That detail connects the different formats. All photographs are AI-generated. The diagrams illustrate the conversation and the handoff to the dispatch system. They do not represent operating instructions or an actual incident.
+The [English](https://design.ng-sos.dev/media/) and [Czech](https://design.ng-sos.dev/media/cs/) proposals follow a fictional call at a sports hall. The caller confirms that she is with the cyclist. She accepts the video request and the dispatcher asks about other people outside the frame. The kit includes a Slidev storyboard for NG-SOS Slides. Each photograph carries the AI and simulation disclosure in the export. All photographs are AI-generated. The diagrams illustrate the conversation and the handoff to the dispatch system. They do not represent operating instructions or an actual incident.
 
 The review of presentation and video workflows identified four needs.
 
@@ -42,7 +42,7 @@ The short file identifiers below are SHA-256 prefixes for the reviewed copies.
 
 1. Verify the selected press release, logo terms, font licenses and fallback stacks. Check the master’s clear space on the final background.
 2. Review the Portal with experienced users and the product and accessibility teams. Compare filter order, incident links, map size, pin previews and return focus with the established workflow. Check keyboard navigation and readable text at increased zoom.
-3. Use the [Brand story](https://design.ng-sos.dev/brand/) to present the identity in the browser. Shared editable documents and slides use Arial. Review line breaks and pagination on the target machines. Keep historical decks intact.
+3. Use the [Brand story](https://design.ng-sos.dev/brand/) to present the identity in the browser. Shared Word documents use Arial. Build team decks in NG-SOS Slides using the brand families. Review line breaks and pagination on the target machines. Keep historical decks intact.
 4. Get a fresh roll-up dieline and proof. Obtain separate mug and shirt specifications for placement, print method and minimum reproducible detail. Retire superseded artwork only after approved replacements exist.
 
 ## Editing and verification

@@ -12,8 +12,8 @@ const symbols = [CodeXml, Files, Newspaper, Sparkles]
 <Layout title="Start here" home>
   <div class="cover">
     <div class="cover-body">
-      <div class="edition">NG-SOS Design System</div>
-      <h1>Listen first.</h1>
+      <div class="edition">NG-SOS</div>
+      <h1>Design System</h1>
       <p>{brand.campaign}</p>
       <div class="actions">
         <a class="action" href={to('brand/')}>
@@ -29,6 +29,12 @@ const symbols = [CodeXml, Files, Newspaper, Sparkles]
     </a>
   </div>
   <div class="essentials">
+    <a href={to('team/')}>
+      Team guide <ArrowRight size={16} />
+    </a>
+    <a lang="cs" href={to('cs/')}>
+      Pravidla česky <ArrowRight size={16} />
+    </a>
     <a href={to('press/')}>
       Logo files <ArrowRight size={16} />
     </a>
@@ -45,7 +51,8 @@ const symbols = [CodeXml, Files, Newspaper, Sparkles]
   <section class="start">
     <h2>Start here</h2>
     <div class="routes">
-      {paths.map(([title, text, path], index) => {
+      {[1, 2, 0, 3].map((index) => {
+        const [title, text, path] = paths[index]
         const Icon = symbols[index]
         return (
           <a class="route" href={to(path)}>
@@ -129,7 +136,7 @@ const symbols = [CodeXml, Files, Newspaper, Sparkles]
   }
   .cover h1 {
     width: fit-content;
-    font: 700 clamp(46px, 5.75vw, 94px)/1.13 var(--ng-font-signal);
+    font: 700 clamp(40px, 4.65vw, 82px)/1.13 var(--ng-font-signal);
     letter-spacing: -0.055em;
     margin: 19px 0 15px;
     color: var(--ui-emphasis);
@@ -289,7 +296,7 @@ const symbols = [CodeXml, Files, Newspaper, Sparkles]
   }
   @media (max-width: 1140px) and (min-width: 991px) {
     .cover h1 {
-      font-size: 4.7vw;
+      font-size: 3.8vw;
     }
   }
   @media (max-width: 740px) {
@@ -301,7 +308,7 @@ const symbols = [CodeXml, Files, Newspaper, Sparkles]
       padding-block: 4px;
     }
     .cover h1 {
-      font-size: clamp(42px, 12.4vw, 76px);
+      font-size: clamp(34px, 10.1vw, 76px);
     }
     .cover p {
       font-size: 17px;

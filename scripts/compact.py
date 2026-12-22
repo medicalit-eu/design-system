@@ -12,6 +12,8 @@ import math
 from pathlib import Path
 import unicodedata
 
+from spacing import adjust
+
 from fontTools.misc.roundTools import otRound
 from fontTools.ttLib import TTFont
 from fontTools.ttLib.tables._g_l_y_f import Glyph, GlyphCoordinates
@@ -22,7 +24,7 @@ ROOT = Path("assets/type-lab")
 SOURCE = Path("assets/type-lab-source/manrope/Manrope.ttf")
 SOURCE_HASH = "3ae11c49db0455a3cc33e37d380f20fdb8c7f8b41dc07625c177e3d87a9d6ae6"
 STYLES = {400: "Regular", 500: "Medium", 600: "SemiBold", 700: "Bold", 800: "ExtraBold"}
-VERSION = "0.920"
+VERSION = "0.921"
 DIGITS = "zero one two three four five six seven eight nine".split()
 WIDTH = 0.842
 CUT = 0.20346  # Angle of the phone in the NG-SOS mark.
@@ -170,16 +172,7 @@ def draw(font, weight, angle):
                      y - (stem * .195 if y == 1380 and x < shoulder else 0), on)
                     for j, (x, y, on) in enumerate(path)
                 ]
-        # Keep the 0.910 advances for all glyphs, including diacritics. Centre
-        # the plain stems inside the former cells without drawing crossbars.
-        if base == "I" or name == "Iogonek":
-            paths = offset(paths, 130)
-            width += 260
-        if base == "l" or name in ("lslash", "fl"):
-            if any(bounds(p)[1] == 0 and bounds(p)[3] >= 1440 and len(p) == 4 for p in paths):
-                if name != "fl":
-                    paths = offset(paths, 64)
-                width += 128
+        # Plain stems use their original side bearings, including in composites.
         put(name, paths, width)
 
     # Angular minutes and seconds for geographic coordinates.
@@ -191,7 +184,6 @@ def draw(font, weight, angle):
         put(name, paths, 291 + marker + (count - 1) * gap)
     allowance = {400: 12, 500: 24, 600: 48, 700: 88, 800: 142}[weight]
     for name, extra in {
-        "lcaron": 120, "Iota": 260, "uni0406": 260, "Iotatonos": 260,
         "Lcaron": allowance, "tcaron": allowance,
     }.items():
         width, bearing = metrics[name]
@@ -285,6 +277,11 @@ def build():
                     del font[key]
             draw(font, weight, angle)
             filename = identify(font, weight, angle)
+            # Match the approved proof, including its initial serialization pass.
+            original = BytesIO()
+            font.save(original)
+            original.seek(0)
+            font = adjust(TTFont(original, recalcTimestamp=False))
             for ext in ("ttf", "woff2"):
                 font.flavor = None if ext == "ttf" else ext
                 data = BytesIO()

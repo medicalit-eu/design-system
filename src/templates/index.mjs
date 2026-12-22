@@ -55,7 +55,7 @@ export const templates = [
     masters: ['white-on-dark', 'primary-on-light'],
     title: 'Slide deck',
     summary:
-      'Follow one call across seven slides, from a question about an entrance to the dispatcher’s map and video.',
+      'Follow one call across seven slides, from a fall on a cycle path to a shared map and live video.',
     format: '16:9 · HTML slides',
     width: 960,
     height: 540,
@@ -63,9 +63,9 @@ export const templates = [
     typography:
       'Use NG-SOS Signal 600 for the opening headline and NG-SOS Sans 400 for explanations. Keep each slide to one point.',
     spacing:
-      'Align the speaker label and headline. Keep the caller’s face and the landmark clear of type. Use a single view per step until the map and video come together.',
+      'Align the speaker label and headline. Keep the caller’s face and the cyclist clear of type. Use a single view per step until the map and video come together.',
     exportGuide:
-      'Use the arrow keys or on-screen controls. Print to PDF with backgrounds on and browser headers off. Verify all seven slides at 16:9. Use Arial for shared Microsoft 365 slide files.',
+      'Use the arrow keys or on-screen controls. Print to PDF with backgrounds on and browser headers off. Verify all seven slides at 16:9. Build the team deck in NG-SOS Slides.',
   },
   {
     id: 'roll-up',
@@ -89,7 +89,7 @@ export const templates = [
     masters: ['primary-on-light'],
     title: 'Mug',
     summary:
-      'White ceramic with a red interior, the complete NG-SOS logo on the front and “Listen first.” on the reverse.',
+      'White ceramic with a red interior, the complete NG-SOS logo on the front and ng-sos.com on the reverse.',
     format: 'HTML + inline SVG',
     width: 1000,
     height: 800,
@@ -105,8 +105,7 @@ export const templates = [
     id: 't-shirt',
     masters: ['primary-on-light'],
     title: 'T-shirt',
-    summary:
-      'A white crew neck with a red chest logo, matching neck tape and “Listen first.” across the back.',
+    summary: 'A white crew neck with a red chest logo, matching neck tape and ng-sos.com across the back.',
     format: 'HTML + inline SVG',
     width: 1000,
     height: 800,

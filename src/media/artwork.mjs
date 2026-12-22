@@ -2,7 +2,7 @@ import { formats, stories } from './story.mjs'
 
 // A fictional plan, deliberately separate from a real geocoder or dispatcher's screen.
 function plan(cs, i) {
-  return `<svg class="plan" viewBox="0 0 540 500" preserveAspectRatio="xMidYMid slice" role="img" aria-label="${cs ? 'Plánek haly se dvěma vchody v oblasti polohy volající.' : 'Diagram of two doors within the caller’s location area.'}">
+  return `<svg class="plan" viewBox="0 0 540 500" preserveAspectRatio="xMidYMid slice" role="img" aria-label="${cs ? 'Přibližná poloha telefonu u sportovní haly.' : 'Approximate phone location near a sports hall.'}">
   <defs>
     <pattern id="court-${i}" height="10" width="10" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><path d="M0 0v10" stroke="#D3DDD8" stroke-width="4"/></pattern>
   </defs>
@@ -16,8 +16,6 @@ function plan(cs, i) {
     <rect x="146" y="136" width="220" height="149" rx="5" fill="#fefefe"/>
     <g fill="#212529" font-family="NG-SOS Sans" font-size="24" font-weight="600" text-anchor="middle">
       <text x="256" y="196">${cs ? 'Sportovní hala' : 'Sports hall'}</text>
-      <text x="182" y="274">A</text><text x="332" y="274">B</text>
-      <path d="M165 285h34v12h-34ZM315 285h34v12h-34Z"/>
     </g>
   </g>
   <circle class="radius" cx="265" cy="345" r="115" fill="#E5002515" stroke="#BF0935" stroke-width="2" stroke-dasharray="6 6"/>
@@ -35,10 +33,7 @@ export function artwork(format, language, { photos, white, red }) {
   const labels = {
     caller: t('Caller with her phone at the sports hall', 'Volající s telefonem u sportovní haly'),
     dispatcher: t('Dispatcher listening through a headset', 'Dispečer naslouchá se sluchátky na uších'),
-    stairs: t(
-      'A grey entrance beneath an outdoor yellow staircase',
-      'Šedé dveře pod venkovními žlutými schody',
-    ),
+    cyclist: t('Cyclist sitting on the ground beside his bike', 'Cyklista sedí na zemi vedle kola'),
   }
   const image = (name, decorative = false) =>
     `<img class="photo ${name}" alt="${decorative ? '' : labels[name]}" src="${photos[name]}">`
@@ -48,14 +43,14 @@ export function artwork(format, language, { photos, white, red }) {
     return `<${tag} class="title">${text.replaceAll('\n', '<br>')}</${tag}>`
   }
   const chat = () => `<div class="exchange">
-    <div>${label(t('Dispatcher', 'Dispečer'))}<p lang="cs">Který vchod vidíte?</p><p lang="en">Which entrance can you see?</p></div>
-    <div>${label(t('Caller', 'Volající'))}<p lang="en">The one under the yellow stairs.</p><p lang="cs">Ten pod žlutými schody.</p></div>
+    <div>${label(t('Dispatcher', 'Dispečer'))}<p lang="cs">Zranil se ještě někdo?</p><p lang="en">Is anyone else hurt?</p></div>
+    <div>${label(t('Caller', 'Volající'))}<p lang="en">No, just the cyclist.</p><p lang="cs">Ne, jen cyklista.</p></div>
   </div>`
 
   const content = story
     .map((s, i) => {
       const { kind } = s
-      const reverse = ['caller', 'end', 'stairs'].includes(kind)
+      const reverse = ['caller', 'end', 'cyclist'].includes(kind)
       const logo = reverse ? white : red
       const count = ['slides', 'posts'].includes(format)
       const mark = `<img class="logo${!i ? ' mark' : ''}" data-variant="${logo.variant}" src="${logo.svgData}" alt="NG-SOS">`
@@ -63,15 +58,15 @@ export function artwork(format, language, { photos, white, red }) {
       let design
       if (kind === 'transfer') {
         design = `${copy}<div class="handoff">
-        <figure class="phone">${image('stairs')}<figcaption>${t('Caller', 'Volající')}</figcaption></figure>
+        <figure class="phone">${image('cyclist')}<figcaption>${t('Caller', 'Volající')}</figcaption></figure>
         <div class="route"></div>
-        <figure class="desk">${plan(cs, i)}${image('stairs')}<figcaption>${t('Dispatcher', 'Dispečer')}</figcaption></figure>
+        <figure class="desk">${plan(cs, i)}${image('cyclist')}<figcaption>${t('Dispatcher', 'Dispečer')}</figcaption></figure>
       </div>`
       } else if (kind === 'map') {
         design = `${copy}<div class="window">${plan(cs, i)}</div>`
       } else if (kind === 'integration') {
         design = `${copy}<div class="evidence"><figure>${plan(cs, i)}<figcaption>${t('Caller location', 'Poloha volající')}</figcaption></figure>
-        <figure>${image('stairs')}<figcaption>${t('Live video', 'Živé video')}</figcaption></figure></div>`
+        <figure>${image('cyclist')}<figcaption>${t('Live video', 'Živé video')}</figcaption></figure></div>`
       } else if (kind === 'confirm') {
         design = `<div class="conversation">
         <div>${image('dispatcher', true)}<div>${label(s.role)}${title(s.title, i)}</div></div>
@@ -88,6 +83,7 @@ export function artwork(format, language, { photos, white, red }) {
         count && kind !== 'end' ? `<span class="index">0${i + 1} / 0${story.length}</span>` : ''
       return `<section class="sheet scene-${kind}${reverse ? ' reverse' : ''}" data-seconds="${s.seconds || 0}">
       ${mark}${design}${position}
+      <small class="credit">${['map', 'chat', 'end'].includes(kind) ? t('Fictional example', 'Modelová situace') : t('Fictional call · AI imagery', 'Modelový hovor · Snímky AI')}</small>
     </section>`
     })
     .join('\n')

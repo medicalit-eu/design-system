@@ -83,7 +83,7 @@ for (const path of ['brand/', 'brand/cs/']) {
     await page.locator('#next').click()
     const chapter = page.locator('#media')
     await expect(chapter).toBeVisible()
-    await expect(chapter).toContainText(cs ? 'žluté schody' : 'yellow stairs')
+    await expect(chapter).toContainText(cs ? 'Zranil se ještě někdo?' : 'Is anyone else hurt?')
     await expect(chapter.locator(`a[href$="${media}#video"]`)).toBeVisible()
     for (const [id, file, ratio] of [
       ['slides', 'slide-3.webp', 16 / 9],

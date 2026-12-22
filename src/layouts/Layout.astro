@@ -38,6 +38,7 @@ const primary = logos.find((logo) => logo.id === 'primary-on-light')
 const reverse = logos.find((logo) => logo.id === 'white-on-dark')
 import { templates } from '../templates/index.mjs'
 const icons: Record<string, typeof House> = {
+  guide: BookOpen,
   home: House,
   story: Presentation,
   media: Clapperboard,
@@ -66,6 +67,7 @@ const { title, lead, group, home, path } = Astro.props
 const nav = menu.flatMap((section) => section.items)
 const current = path ?? Astro.url.pathname.replace(to(), '').replace(/^\//, '')
 const czechMedia = current === 'media/cs/'
+const cs = czechMedia || current === 'cs/'
 const search = [
   [
     'Media enquiries',
@@ -80,7 +82,12 @@ const search = [
     'error warning status states loading empty invalid chyba hlášení stav formulář pole načítání',
   ],
   ['Příběh značky', 'brand/cs/', 'story', 'prezentace značka příběh česky logo barvy písmo'],
-  ['Značka v praxi', 'media/cs/', 'media', 'ukázky prezentace video žluté schody sociální sítě příspěvky'],
+  [
+    'Značka v praxi',
+    'media/cs/',
+    'media',
+    'ukázky prezentace video cyklista živé video sociální sítě příspěvky',
+  ],
   [
     'Product lettering',
     'foundations/typography/#logotype',
@@ -119,7 +126,7 @@ const description =
 ---
 
 <!doctype html>
-<html lang={czechMedia ? 'cs' : 'en'}>
+<html lang={cs ? 'cs' : 'en'}>
   <head>
     <meta charset="utf-8" />
     <meta name="color-scheme" content="light dark" />
@@ -127,7 +134,7 @@ const description =
     <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#16191D" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{pageTitle}</title>
-    <Sharing title={pageTitle} description={description} path={current} cs={czechMedia} />
+    <Sharing title={pageTitle} description={description} path={current} cs={cs} />
     <meta name="description" content={description} />
     <link rel="canonical" href={url(current)} />
     <link rel="alternate" type="text/markdown" href={to('design-system.md')} title="Implementation guide" />

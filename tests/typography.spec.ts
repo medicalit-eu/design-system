@@ -104,7 +104,7 @@ test('the Compact specimen link shows the current figures in all ten styles', as
   await page.emulateMedia({ colorScheme: 'dark' })
   await page.goto('foundations/typography/?family=Compact#try')
   await expect(page.locator('#type-family')).toHaveValue('Compact')
-  await expect(page.locator('#spec-version')).toHaveText('0.920')
+  await expect(page.locator('#spec-version')).toHaveText('0.921')
   await expect(page.locator('#big')).toHaveText('Ověření polohy · 10:01')
   await expect(page.locator('#big')).toHaveCSS('font-family', /NG-SOS Compact/)
   const results = await page.evaluate(async () => {
@@ -129,5 +129,5 @@ test('the Compact specimen link shows the current figures in all ten styles', as
   for (const s of results) expect(s).toMatchObject({ face: 'NG-SOS Compact', uniform: true })
   await page.locator('#reset-type').click()
   await expect(page.locator('#type-family')).toHaveValue('Sans')
-  await expect(page.locator('#spec-version')).toHaveText('0.910')
+  await expect(page.locator('#spec-version')).toHaveText('0.911')
 })

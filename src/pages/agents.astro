@@ -2,11 +2,11 @@
 import Layout from '../layouts/Layout.astro'
 import { to, url } from '../data/site.mjs'
 import { Copy, Download, ArrowRight } from '@lucide/astro'
-import { brand, brandFonts, wordTemplate } from '../data/content.mjs'
+import { brand, brandFonts, wordTemplate, standKit } from '../data/content.mjs'
 const prompt =
   'Prepare a conference roll-up using ' +
   url() +
-  ' as the design reference. Read the implementation guide and adapt the editable roll-up. Return the source, a preview and any print details still needed.'
+  ' as the design reference. Read the implementation guide and use the partner-free roll-up kit. Return the source, a preview and any print details still needed.'
 ---
 
 <Layout
@@ -30,6 +30,12 @@ const prompt =
   </p>
   <section class="block">
     <h2>Try a conference roll-up</h2>
+    <p>
+      <a download href={to(standKit)}>
+        Download three editable layouts for Codex · ZIP
+      </a>{' '}
+      · <a href={to('templates/v1/roll-up.md')}>Print workflow</a>
+    </p>
     <div class="panel">
       <p>{prompt}</p>
       <button class="text-link" data-copy={prompt}>

@@ -16,169 +16,138 @@ export function stories(language) {
     kind: 'caller',
     role: caller,
     seconds: 6,
-    title: t(
-      'I’m at the hall.\nI can’t tell which\nentrance this is.',
-      'Jsem u haly.\nNevím, který\nje to vchod.',
-    ),
+    title: t('A cyclist fell.\nI’m with him.', 'Spadl tu cyklista.\nJsem u něj.'),
     note: t(
-      'Let the audience hear what the caller can say. Give them a moment to picture the place.',
-      'Začněte slovy volající. Nechte publikum chvíli přemýšlet, jak si místo představuje.',
+      'The caller says she is with the cyclist. A phone location alone cannot establish that.',
+      'Volající říká, že je u cyklisty. Ze samotné polohy telefonu to dispečer nepozná.',
     ),
   }
   const map = {
     kind: 'map',
-    role: t('Caller location', 'Poloha volající'),
+    role: t('Phone location', 'Poloha telefonu'),
     seconds: 6,
-    title: t('One building.\nTwo entrances.', 'Jedna hala.\nDva vchody.'),
+    title: t('By the\nsports hall?', 'Jste u sportovní\nhaly?'),
     body: t(
-      'The dispatcher can see the area on the map. Which door is she near?',
-      'Dispečer na mapě vidí okolí haly. U kterých dveří ale volající stojí?',
+      'The dispatcher checks the map. “Yes, on the cycle path,” she confirms.',
+      'Dispečer ověří údaj z mapy. „Ano, na cyklostezce,“ potvrzuje volající.',
     ),
     note: t(
-      'Point to the two entrances. The shaded area represents uncertainty in this illustration.',
-      'Ukažte na oba vchody. Kruh znázorňuje nejistotu polohy v téhle modelové situaci.',
+      'The circle indicates uncertainty. The caller confirms the place, so the dispatcher can focus on the cyclist.',
+      'Kruh naznačuje přesnost polohy. Místo potvrdila volající. Dispečer se teď může soustředit na cyklistu.',
     ),
   }
   const ask = {
     kind: 'dispatcher',
     role: dispatcher,
     seconds: 5,
-    title: t('Could you show\nme the entrance?', 'Můžete mi\nukázat vchod?'),
+    title: t('Can you show me\nthe cyclist?', 'Můžete mi ukázat\ncyklistu?'),
     body: t('The dispatcher requests live video.', 'Dispečer požádá o živé video.'),
     note: t(
-      'Give the caller a choice. On a supported phone she can accept the request or decline it.',
-      'Dejte volající možnost volby. Na podporovaném telefonu může žádost přijmout nebo odmítnout.',
+      'On a supported phone the caller can accept or decline. Keep the two steps separate.',
+      'Na podporovaném telefonu může volající žádost přijmout nebo odmítnout. Ukažte oba kroky zvlášť.',
     ),
   }
   const share = {
-    kind: 'stairs',
+    kind: 'cyclist',
     role: t('Live video', 'Živé video'),
     seconds: 5,
-    title: t('She chooses\nto share video.', 'Volající povolí\nsdílení videa.'),
-    body: t('Now they can both see the yellow stairs.', 'Teď oba vidí žluté schody.'),
+    title: t('She agrees to\nshare video.', 'Volající povolí\nsdílení videa.'),
+    body: t(
+      'The dispatcher sees the cyclist sitting beside his bike.',
+      'Dispečer vidí, že muž sedí na zemi vedle kola.',
+    ),
     note: t(
-      'Keep the landmark visible. Allow the audience to spot it before you name it.',
-      'Nechte publikum všimnout si schodů. Teprve pak je pojmenujte.',
+      'Describe only what is visible. The view is limited to the caller’s camera.',
+      'Popište jen to, co je na záběru vidět. Mimo obraz může být další člověk.',
     ),
   }
   const confirm = {
     kind: 'confirm',
     role: dispatcher,
     seconds: 6,
-    title: t('Are you by the\nyellow stairs?', 'Stojíte u těch\nžlutých schodů?'),
-    answer: t('Yes, right below them.', 'Ano, přímo pod nimi.'),
+    title: t('Is anyone else\nhurt?', 'Zranil se ještě\nněkdo?'),
+    answer: t('No, just him.', 'Ne, jen on.'),
     note: t(
-      'Pause for the reply. The caller confirms the entrance in her own words.',
-      'Přečtěte otázku a po krátké pauze odpověď. Místo potvrdila sama volající.',
+      'The dispatcher asks about people outside the frame. Only the caller can answer.',
+      'Počet zraněných ze záběru nevyčteme. Dispečer se proto zeptá přímo volající.',
     ),
   }
   const integration = {
     kind: 'integration',
     role: t('Dispatch integration', 'Integrace do dispečinku'),
     seconds: 7,
-    title: t('One call on the dispatcher’s screen.', 'Jeden hovor na obrazovce dispečera.'),
+    title: t('The map and video stay together.', 'Mapa i video u jednoho hovoru.'),
     body: t(
-      'NG-SOS can bring location and live video into the dispatch system your team uses.',
-      'NG-SOS umí předat polohu a živé video do systému, ve kterém dispečer pracuje.',
+      'The dispatcher can see the caller’s location and live video in the system the team already uses.',
+      'Dispečer může sledovat video vedle polohy volající v systému, ve kterém už pracuje.',
     ),
     note: t(
-      'For an integration meeting, show where the two views fit. Switch to a cleared demo for the actual controls.',
-      'Při jednání o integraci ukažte, kam obě informace patří. Ovládání předveďte ve schváleném demu.',
+      'For an integration meeting, explain which data the local system receives. Use an approved demo to show controls.',
+      'Při jednání o integraci upřesněte, která data místní systém přijímá. Ovládání předveďte ve schváleném demu.',
     ),
   }
   const end = {
     kind: 'end',
-    title: 'Listen first.',
+    title: t('Try a call.', 'Zkuste si hovor.'),
     seconds: 4,
-    body: t('Try the call from both sides.', 'Vyzkoušejte si hovor z obou stran.'),
+    body: t('Take turns as caller and dispatcher.', 'Vystřídejte se v roli volajícího a dispečera.'),
     note: t(
-      'Invite two people to take the roles in a training call. Leave the address on screen.',
-      'Nabídněte dvěma lidem, aby si v ukázkovém hovoru vyzkoušeli obě role. Nechte na plátně adresu.',
+      'Invite the audience to a training call in the demo environment.',
+      'Pozvěte účastníky k testovacímu hovoru v ukázkovém prostředí.',
     ),
   }
   const transfer = {
+    ...share,
     kind: 'transfer',
-    role: t('Live video', 'Živé video'),
-    seconds: 6,
     title: t('The caller agrees to share video.', 'Volající povolí sdílení videa.'),
-    body: t('The dispatcher sees the entrance during the call.', 'Dispečer během hovoru vidí vchod.'),
+    seconds: 6,
   }
-  const question = t('Which entrance?', 'Který vchod?')
   return {
     slides: [start, map, ask, share, confirm, integration, end],
-    video: [
-      start,
-      {
-        ...map,
-        body: t(
-          'The map shows the hall. Which door is she near?',
-          'Na mapě je hala. U kterých dveří stojí volající?',
-        ),
-      },
-      { ...ask, seconds: 6 },
-      transfer,
-      confirm,
-      {
-        ...integration,
-        body: t(
-          'NG-SOS can bring both views into the dispatch system.',
-          'NG-SOS umí oba pohledy předat do dispečerského systému.',
-        ),
-      },
-      { ...end, body: t('A shared view of the scene.', 'Společný pohled na místo události.') },
-    ],
+    video: [start, map, { ...ask, seconds: 6 }, transfer, confirm, integration, end],
     reel: [
-      { ...start, title: t('I can’t see a\ndoor number.', 'Nevidím číslo\nvchodu.'), seconds: 4 },
+      { ...start, title: t('A cyclist fell.', 'Spadl tu cyklista.'), seconds: 4 },
       {
         ...ask,
         body: '',
-        title: t('Could you show me\nthe entrance?', 'Můžete mi\nukázat vchod?'),
+        title: t('Can you show\nme the cyclist?', 'Můžete mi\nukázat cyklistu?'),
         seconds: 4,
       },
-      {
-        ...share,
-        title: t('She agrees to\nshare video.', 'Volající povolí\nsdílení videa.'),
-        body: '',
-        seconds: 4,
-      },
-      {
-        ...confirm,
-        title: t('By the yellow stairs?', 'U žlutých schodů?'),
-        answer: t('Yes, right below.', 'Ano, přímo pod nimi.'),
-        seconds: 5,
-      },
+      { ...share, body: '', seconds: 4 },
+      { ...confirm, seconds: 5 },
       { ...end, body: '', seconds: 3 },
     ],
     posts: [
       {
         ...start,
-        title: question,
+        title: t('A cyclist fell.', 'Spadl tu cyklista.'),
         body: t(
-          'I’m at the sports hall. I can’t see a door number.',
-          'Jsem u sportovní haly. Číslo vchodu nevidím.',
+          '“I’m with him, on the cycle path by the sports hall.”',
+          '„Jsem u něj, na cyklostezce vedle sportovní haly.“',
         ),
       },
       {
         ...share,
-        role: t('What the caller sees', 'Pohled volající'),
-        title: t('Two doors.\nOne staircase.', 'Dva vchody.\nJedny schody.'),
+        title: t('What can the\ndispatcher see?', 'Co vidí\ndispečer?'),
         body: t(
-          'The dispatcher asks for video. The caller agrees to share her view.',
-          'Dispečer požádá o video. Volající se rozhodne ukázat mu vchod.',
+          'The caller accepts a video request. The dispatcher sees a man sitting beside his bike.',
+          'Volající povolila sdílení videa. Dispečer vidí muže sedícího vedle kola.',
         ),
       },
       {
         ...ask,
-        role: dispatcher,
-        title: t('By the yellow stairs?', 'U žlutých schodů?'),
-        body: t('“Yes, right below them,” the caller confirms.', '„Ano, přímo pod nimi,“ potvrdí volající.'),
+        title: t('Is anyone\nelse hurt?', 'Zranil se ještě\nněkdo?'),
+        body: t(
+          '“No, just him.” The caller can see beyond the camera frame.',
+          '„Ne, jen on.“ Volající vidí i to, co se do záběru nevejde.',
+        ),
       },
     ],
     chat: [
       {
         kind: 'chat',
         role: t('Chat translation', 'Překlad chatu'),
-        title: t('One entrance.\nTwo languages.', 'Jeden vchod.\nDva jazyky.'),
+        title: t('One question.\nTwo languages.', 'Jedna otázka.\nDva jazyky.'),
       },
     ],
   }
@@ -188,42 +157,41 @@ export function captions(language) {
   return language === 'cs'
     ? {
         posts:
-          '„U kterého vchodu jste?“ Když člověk volá o pomoc, nemusí znát název ulice ani číslo na dveřích. V naší ukázce vidí dispečer na mapě sportovní halu. Požádá o video a volající ho povolí. Teď se může zeptat na něco, co oba vidí. „Stojíte u těch žlutých schodů?“ „Ano, přímo pod nimi.“',
-        chat: 'Volající píše anglicky, dispečer česky. V chatu NG-SOS vidí oba překlad a mohou si upřesnit, o kterém vchodu mluví. Takhle vypadá krátká výměna zpráv z modelového hovoru.',
-        reel: 'Dva vchody u stejné haly. Jak si volající a dispečer upřesní, který to je? Ukázka sdílení videa během hovoru s NG-SOS.',
+          '„Spadl tu cyklista. Jsem u něj.“ Volající potvrdí místo na cyklostezce a povolí sdílení videa. Dispečer vidí muže vedle kola. Co se děje mimo záběr, se dozví od ní. Modelový hovor, snímky vytvořila AI.',
+        chat: 'Co když volající mluví anglicky? V přeloženém chatu si s dispečerem upřesní, kolik lidí se zranilo. Modelová situace.',
+        reel: 'Na záběru je jeden cyklista. Je ještě někdo zraněný? Odpověď dá volající. Modelový hovor, snímky vytvořila AI.',
       }
     : {
         posts:
-          '“Which entrance are you at?” Someone calling for help may not know the street name or the door number. In this example the dispatcher sees the sports hall on a map and asks for video. The caller agrees. Now the dispatcher can ask about something they both see. “Are you by the yellow stairs?” “Yes, right below them.”',
-        chat: 'The caller writes in English and the dispatcher in Czech. With translation in NG-SOS chat, each can read the other’s message and confirm which entrance they mean. Here’s a short exchange from a sample call.',
-        reel: 'Two doors at the same sports hall. How do you know which one the caller means? Watch the caller and dispatcher use live video during a call with NG-SOS.',
+          '“A cyclist fell. I’m with him.” The caller confirms the location and agrees to share video. The dispatcher sees a man sitting next to his bike. The caller can tell him what is outside the frame. Fictional call, AI-generated images.',
+        chat: 'What if the caller and dispatcher speak different languages? They can use translated chat to confirm how many people are hurt. Fictional example.',
+        reel: 'One cyclist is visible. Is anyone else hurt? The caller can answer. Fictional call, AI-generated images.',
       }
 }
-
 export function describe(s, language) {
   const scene =
     language === 'cs'
       ? {
           caller: 'Žena s telefonem u haly.',
           dispatcher: 'Dispečer se sluchátky.',
-          map: 'Na plánku haly jsou vchody A a B v jednom kruhu.',
-          stairs: 'Šedé dveře pod žlutými schody.',
-          transfer: 'Záběr žlutých schodů z telefonu se objeví vedle mapy u dispečera.',
-          integration: 'Plánek haly a snímek vchodu vedle sebe.',
-          chat: 'Dispečer se ptá, který vchod volající vidí. Anglickou odpověď o žlutých schodech vidí přeloženou do češtiny.',
+          map: 'Poloha telefonu poblíž sportovní haly.',
+          cyclist: 'Cyklista sedí vedle kola.',
+          transfer: 'Po souhlasu volající se obraz z jejího telefonu zobrazí vedle mapy.',
+          integration: 'Poloha telefonu a záběr cyklisty vedle sebe.',
+          chat: 'Dispečer se ptá, jestli se zranil i někdo další. Volající odpoví anglicky, že jen cyklista. Dispečer čte překlad.',
         }
       : {
-          caller: 'A woman on the phone at the hall.',
+          caller: 'A woman calling near a sports hall.',
           dispatcher: 'A dispatcher wearing a headset.',
-          map: 'The circle on the map includes entrances A and B.',
-          stairs: 'A grey door under yellow stairs.',
-          transfer: 'The phone’s view of the yellow stairs appears alongside the dispatcher’s map.',
-          integration: 'Map and entrance side by side.',
-          chat: 'The dispatcher asks which entrance the caller can see. Her reply about the yellow stairs is translated from English into Czech.',
+          map: 'The phone location near a sports hall.',
+          cyclist: 'A cyclist sitting by his bike.',
+          transfer: 'With permission, the phone video appears beside the map.',
+          integration: 'Phone location and video of the cyclist side by side.',
+          chat: 'The dispatcher asks in Czech if anyone else is hurt. The caller replies in English that only the cyclist is hurt. The dispatcher reads the translation.',
         }
   return [
     scene[s.kind],
-    s.role ? s.role + ' ·' : '',
+    s.role,
     s.title.replaceAll('\n', ' '),
     s.body,
     s.answer ? (language === 'cs' ? 'Volající · ' : 'Caller · ') + s.answer : '',

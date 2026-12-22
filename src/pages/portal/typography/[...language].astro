@@ -5,7 +5,7 @@ import BrandFonts from '../../../components/BrandFonts.astro'
 import PortalFocus from '../../../components/typography/PortalFocus.astro'
 import PortalScene from '../../../components/typography/PortalScene.astro'
 import { to, url } from '../../../data/site.mjs'
-import { compactVersion } from '../../../data/type-versions.mjs'
+import { compactVersion, textVersion } from '../../../data/type-versions.mjs'
 import press from '../../../generated/press.json'
 import '../../../generated/tokens.css'
 import '../../../styles/theme.css'
@@ -30,7 +30,7 @@ const scenes = [
 ]
 const families = [
   ['open', 'Open Sans', t('Baseline', 'Výchozí vzorek')],
-  ['sans', 'NG-SOS Sans', '0.910'],
+  ['sans', 'NG-SOS Sans', textVersion],
   ['compact', 'NG-SOS Compact', compactVersion],
 ]
 const logo = (id: string) => to(press.logos.find((mark) => mark.id === id)!.svg)

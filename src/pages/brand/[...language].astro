@@ -33,7 +33,7 @@ const description = t(
 )
 const story = t('Brand story', 'Příběh značky')
 const parts = [
-  ['intro', 'Listen first.'],
+  ['intro', 'NG-SOS'],
   ['call', t('The caller', 'Volající')],
   ['logo', t('Our logo', 'Naše logo')],
   ['color', t('Color', 'Barvy')],
@@ -52,8 +52,8 @@ const preview = (id: string) => {
   return to(file.replace('.html', id === 'roll-up' && cs ? '.cs.preview.html' : '.preview.html'))
 }
 const samples = [
-  ['Sans', t('Reading', 'Souvislý text'), t('Can you see the entrance?', 'Vidíte hlavní vchod?')],
-  ['Signal', t('Headlines', 'Velké nadpisy'), 'Listen first.'],
+  ['Sans', t('Reading', 'Souvislý text'), t('Are you with the cyclist?', 'Jste u cyklisty?')],
+  ['Signal', t('NG-SOS AI headline', 'Titulek NG-SOS AI'), 'Listen first.'],
   [
     'Compact',
     t('Labels and times', 'Popisky a časy'),
@@ -76,7 +76,7 @@ const formats = [
     file: 'slide-3.webp',
     width: 16,
     height: 9,
-    alt: t('The dispatcher asks to see the entrance.', 'Dispečer prosí volající, aby mu ukázala vchod.'),
+    alt: t('The dispatcher asks to see the cyclist.', 'Dispečer žádá volající o záběr cyklisty.'),
   },
   {
     id: 'reel',
@@ -92,10 +92,7 @@ const formats = [
     file: 'post-2.png',
     width: 4,
     height: 5,
-    alt: t(
-      'The caller’s view of a grey door under yellow stairs.',
-      'Volající ukazuje šedé dveře pod žlutými schody.',
-    ),
+    alt: t('A cyclist seated beside his bicycle.', 'Cyklista sedí na zemi vedle kola.'),
   },
 ] as const
 const resources = [
@@ -164,11 +161,11 @@ const full = t('Enter full screen', 'Celá obrazovka')
       <section id="intro">
         <div class="inner">
           <p class="eyebrow">{t('The NG-SOS story', 'Příběh značky NG-SOS')}</p>
-          <h2 lang="en">Listen first.</h2>
+          <h2>NG-SOS</h2>
           <p class="intro-text">
             {t(
-              'Location and live video help dispatchers see what’s happening while they listen to the caller.',
-              'Díky poloze a živému videu dispečer vidí, co se na místě děje. Může se soustředit na to, co mu volající říká.',
+              'NG-SOS adds phone location, video, transcription and translation to emergency calls so dispatchers can focus on what’s happening.',
+              'NG-SOS doplňuje tísňový hovor o polohu a data z telefonu, živé video, přepis a překlad. Dispečer se může soustředit na to, co se děje.',
             )}
           </p>
         </div>
@@ -177,11 +174,11 @@ const full = t('Enter full screen', 'Celá obrazovka')
         <div class="inner split">
           <div>
             <p class="eyebrow">{t('A training call', 'Modelový hovor')}</p>
-            <h2>{t('“I’m outside the sports hall.”', '„Jsem u haly.“')}</h2>
+            <h2>{t('“A cyclist fell.”', '„Spadl tu cyklista.“')}</h2>
             <p>
               {t(
-                '“I’m not sure which entrance this is.” The dispatcher sees the caller’s location on the map and asks if she can share live video. She agrees and shows him the entrance.',
-                '„Nevím, který je to vchod.“ Dispečer na mapě vidí polohu volající a požádá ji o živé video. Volající souhlasí a ukáže mu vchod.',
+                '“I’m with him.” The phone location puts the caller by the sports hall. She confirms the cycle path and agrees to share video. The dispatcher sees a man sitting beside his bike.',
+                '„Jsem u něj.“ Telefon ukáže polohu u haly. Volající potvrdí, že je na cyklostezce, a povolí video. Dispečer vidí muže sedícího vedle kola.',
               )}
             </p>
             <p>
@@ -309,14 +306,14 @@ const full = t('Enter full screen', 'Celá obrazovka')
         <div class="inner">
           <div class="caption">
             <div>
-              <h2>{t('Which entrance?', 'Který je to vchod?')}</h2>
+              <h2>{t('Outside the frame', 'Co není v záběru')}</h2>
               <a class="more" href={media + '#video'}>
                 {t('Watch the product video', 'Podívat se na produktové video')} <ArrowUpRight size={17} />
               </a>
             </div>
             <p>
-              <span>{t('“Are you by the yellow stairs?”', '„Vidím žluté schody. Stojíte u nich?“')}</span>
-              <span>{t('“Yes, right below them.”', '„Ano, přímo pod nimi.“')}</span>
+              <span>{t('“Is anyone else hurt?”', '„Zranil se ještě někdo?“')}</span>
+              <span>{t('“No, just the cyclist.”', '„Ne, jen cyklista.“')}</span>
               {t('Fictional call. AI-generated images.', 'Modelový hovor. Snímky vytvořila AI.')}
             </p>
           </div>
@@ -342,8 +339,8 @@ const full = t('Enter full screen', 'Celá obrazovka')
             <h2>{t('One place to start.', 'Vše na jednom místě.')}</h2>
             <p>
               {t(
-                'Use the logo and typefaces for finished materials. For shared work, start with the Word template in Arial. Save a DOCX that colleagues can edit without installing fonts.',
-                'Pro grafiku si stáhněte logo a naše písma. Pro společnou práci ve Wordu máme jednu šablonu v Arialu. Hotový soubor DOCX může upravit i kolega bez našich písem.',
+                'Build presentations in NG-SOS Slides. Share Word documents in Arial as DOCX files. Use the new company footer from 1 January 2027.',
+                'Prezentace tvoříme v NG-SOS Slides. Dokumenty ve Wordu sdílíme jako DOCX v Arialu. Nové firemní zápatí použijte od 1. ledna 2027.',
               )}
             </p>
             <div class="files">

@@ -34,8 +34,8 @@ export async function writeMedia({ tokens, fonts, artwork: master }) {
   if (!white.svgData || !red.svgData) throw new Error('Review both NG-SOS logos before generating media')
   const css = await readFile('src/media/artwork.css', 'utf8')
   const photos = {}
-  for (const name of ['caller', 'stairs', 'dispatcher']) {
-    const bytes = await readFile('assets/examples/entrance/' + name + '.webp')
+  for (const name of ['caller', 'cyclist', 'dispatcher']) {
+    const bytes = await readFile('assets/examples/call/' + name + '.webp')
     photos[name] = 'data:image/webp;base64,' + bytes.toString('base64')
   }
   for (const lang of ['en', 'cs']) {
@@ -111,14 +111,47 @@ export async function mediaKits() {
     const story = stories(lang)
     const cs = lang === 'cs'
     const text = captions(lang)
+    // A portable NG-SOS Slides storyboard. Each slide uses the deck's blank layout with no extra marks.
+    const deck = story.slides
+      .map((slide, i) => {
+        const title = slide.title.replaceAll('\n', ' ')
+        const head =
+          i === 0 ? ['theme: ../../theme', 'lang: ' + lang, 'aspectRatio: 16/9', 'zachranka: false'] : []
+        const alt = describe(slide, lang).replaceAll('&', '&amp;').replaceAll('"', '&quot;')
+        return [
+          '---',
+          ...head,
+          'title: ' + JSON.stringify(title),
+          'layout: blank',
+          'logos: false',
+          '---',
+          '',
+          '<img src="./frames/slide-' +
+            (i + 1) +
+            '.webp" alt="' +
+            alt +
+            '" style="position:absolute;inset:0;width:100%;height:100%;object-fit:contain;margin:0" />',
+          '',
+          '<!--',
+          slide.note,
+          '-->',
+          '',
+        ].join('\n')
+      })
+      .join('\n')
+    files['slides.md'] = strToU8(deck)
+    for (const i of story.slides.keys()) {
+      const file = 'slide-' + (i + 1) + '.webp'
+      files['frames/' + file] = [await bytes('public/media/v1/' + lang + '/' + file), { level: 0 }]
+    }
     const readme = [
-      '# NG-SOS · ' + (cs ? 'Žluté schody' : 'The yellow stairs'),
+      '# NG-SOS · ' + (cs ? 'Pád cyklisty' : 'A cyclist fell'),
       cs
         ? 'Návrh pro tým. Snímky lidí a místa vznikly pomocí AI. Modelový hovor a schémata neobsahují soukromé záznamy.'
         : 'Design proposal for the team. The people and scene are AI-generated. The sample call and diagrams contain no private records.',
       cs
-        ? 'Otevřete slides.html a vyberte Promítat. Listujte šipkami nebo klepnutím na pravou či levou stranu snímku. Klávesou Esc se vraťte k ovládání. Při tisku zapněte pozadí a vypněte záhlaví. Pro úpravy najděte v HTML souborech EDIT HERE. Neměňte logo ani licenční poznámky.'
-        : 'Open slides.html and select Present. Navigate with the arrow keys or tap the right or left side. Press Esc to return to the controls. Print with backgrounds enabled and headers off. To edit, find EDIT HERE in the HTML files. Keep the logo intact and preserve license notices.',
+        ? 'Pro NG-SOS Slides patří slides.md a složka frames do jedné nové složky v decks/. Snímky jsou obrázky s poznámkami řečníka. Upravujte zdroj v slides.html a exportujte změněné snímky v rozměru 1920 × 1080. Pro náhled otevřete slides.html a vyberte Promítat. Listujte šipkami nebo klepnutím na pravou či levou stranu snímku. Klávesou Esc se vraťte k ovládání. Při tisku zapněte pozadí a vypněte záhlaví. Pro úpravy najděte v HTML souborech EDIT HERE. Neměňte logo ani licenční poznámky.'
+        : 'For NG-SOS Slides put slides.md and frames together in a new folder under decks/. This is an image-based storyboard with speaker notes. Edit slides.html and re-export the affected frames at 1920 × 1080. For a preview, open slides.html and select Present. Navigate with the arrow keys or tap the right or left side. Press Esc to return to the controls. Print with backgrounds enabled and headers off. To edit, find EDIT HERE in the HTML files. Keep the logo intact and preserve license notices.',
       cs ? '## Poznámky k prezentaci' : '## Presentation notes',
       ...story.slides.map((s, i) => i + 1 + '. ' + s.note),
     ]

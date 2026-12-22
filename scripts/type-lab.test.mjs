@@ -5,7 +5,7 @@ import { join } from 'node:path'
 import test from 'node:test'
 import { unzipSync } from 'fflate'
 import { buildTypeLab } from './type-lab.mjs'
-import { compactVersion } from '../src/data/type-versions.mjs'
+import { compactVersion, fontRevision } from '../src/data/type-versions.mjs'
 import letterforms from '../src/data/letterforms.json' with { type: 'json' }
 
 const brand = ['regular', 'medium', 'semibold', 'bold', 'extrabold']
@@ -76,7 +76,7 @@ test('type lab kits package only the reviewed OFL families and match their web s
     )
     assert.match(readme, /Use Arial directly/)
     const css = Buffer.from(files['fonts.css']).toString()
-    const revision = family === 'compact' ? '?v=' + compactVersion : ''
+    const revision = ['sans', 'signal', 'compact'].includes(family) ? fontRevision(family) : ''
     if (family === 'compact') {
       assert.ok(readme.includes('NG-SOS Compact ' + compactVersion))
       assert.ok(readme.includes('plain oval zero'))

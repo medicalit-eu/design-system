@@ -4,7 +4,7 @@ import Layout from '../layouts/Layout.astro'
 import { paths, brand } from '../data/content.mjs'
 import { to } from '../data/site.mjs'
 import press from '../generated/press.json'
-import catalog from '../generated/catalog.json'
+import { swatches } from '../data/swatches'
 const reverse = press.logos.find((logo) => logo.id === 'white-on-dark')!
 const symbols = [CodeXml, Files, Newspaper, Sparkles]
 ---
@@ -79,8 +79,8 @@ const symbols = [CodeXml, Files, Newspaper, Sparkles]
     <div class="two samples">
       <a href={to('foundations/color/')}>
         <div class="palette">
-          {catalog.colors.slice(0, 5).map((c) => (
-            <i style={'background:var(--ng-color-' + c.id + ')'}></i>
+          {swatches.slice(0, 5).map((c) => (
+            <i style={'background:' + c.background}></i>
           ))}
         </div>
         <h3>
@@ -103,8 +103,9 @@ const symbols = [CodeXml, Files, Newspaper, Sparkles]
     <h2>Using this guide</h2>
     <p>{brand.source}</p>
     <p>
-      Designing a web app? Try the <a href={to('portal/')}>Portal training workspace</a>. Find a closed
-      incident from the list or preview a pin on the map.
+      Building an application? Read <a href={to('core-and-apps/')}>Core and apps</a> to see which defaults
+      you can change. Try the <a href={to('portal/')}>app patterns</a> or check the{' '}
+      <a href={to('applications/')}>application registry</a>.
     </p>
     <p>
       Preparing for a conference? Open the <a href={to('templates/roll-up/')}>roll-up template</a> or give

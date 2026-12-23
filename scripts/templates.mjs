@@ -3,7 +3,7 @@ import { writeKits } from './brand-kits.mjs'
 import { verifyRollupFonts } from './rollup-proof.mjs'
 import { PDFDocument } from 'pdf-lib'
 import { existsSync } from 'node:fs'
-import { writeWorkspace } from './portal-template.mjs'
+import { writeWorkspace } from './workspace-template.mjs'
 import { mkdir, readFile, rm, writeFile } from 'node:fs/promises'
 import { dirname } from 'node:path'
 import { templates } from '../src/templates/index.mjs'
@@ -113,7 +113,7 @@ ${tokens}
   .row { display: flex; align-items: center; justify-content: space-between; gap: 1em }
   /* The padding is generous layout space for these examples. Recheck one N on every side after edits. */
   img.mark { box-sizing: content-box; flex: none; display: block; width: var(--logo-width); height: auto; padding: calc(var(--logo-width) * .18) }
-  .gradient { color: var(--ng-color-maroon) }
+  .gradient { color: var(--ng-emphasis) }
   @supports (background-clip: text) {
     @media screen and (forced-colors: none) {
       .gradient { background: var(--ng-gradient); background-clip: text; color: transparent }
@@ -122,7 +122,7 @@ ${tokens}
   button, input, summary { font: inherit; color: inherit; cursor: pointer }
   :focus-visible { outline: 3px solid var(--ng-focus); outline-offset: 3px }
   .guide { max-width: 46rem; margin: 0 auto; padding: 1rem; color: var(--ng-text) }
-  .guide summary { color: var(--ng-color-maroon); font-weight: var(--ng-weight-demi) }
+  .guide summary { color: var(--ng-emphasis); font-weight: var(--ng-weight-demi) }
   .guide p { margin-top: .75rem }
   .frame { container-type: inline-size; margin: auto }
   .sheet { aspect-ratio: ${item.aspect}; background: var(--ng-surface) }

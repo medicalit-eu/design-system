@@ -32,7 +32,7 @@ Kit v2.1 used the larger hyphen from pages 3 and 4 of manual v2.0. Those pages, 
 
 The [documentation header](https://ng-sos.dev/) and Portal use the same eight phone paths. The [documentation logo](https://ng-sos.dev/img/logo.svg) matches its source file byte for byte. Its red phone is on a transparent ground. The Portal version reverses the phone to white on opaque red. Both use the existing product red `#D82F36` and 48 × 40 frames. The phone extends slightly below those frames. The 48 × 48 documentation favicon fits the full phone and preserves those eight paths. Its SHA-256 starts with `5ba8a5557116`.
 
-The icon is a documented product exception. The Portal example renders the unchanged 48 × 48 favicon in white next to the application name on the demo tenant’s red bar. Keep this tenant color separate from the manual palette. Use the full released logo for editorial and brand applications. The phone is excluded from the press ZIP.
+The icon is a documented product exception. The app example uses the unchanged favicon on a light tile next to the application name. Keep the sample tenant theme separate from the manual palette. Use the full released logo for editorial and brand applications. The phone is excluded from the press ZIP.
 
 ## Source register
 

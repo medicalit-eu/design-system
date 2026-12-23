@@ -5,7 +5,7 @@ import { logos } from '../src/generated/press.json'
 
 // Storybook's manager needs resolved colors for its own theme calculations.
 const palette = Object.fromEntries(colors.map((item) => [item.id, item.hex]))
-const role = Object.fromEntries(roles.map((item) => [item.id, palette[item.color]]))
+const role = Object.fromEntries(roles.map((item) => [item.id, item.hex]))
 
 const scheme = window.matchMedia('(prefers-color-scheme: dark)')
 function guideTheme(dark: boolean) {
@@ -33,10 +33,6 @@ function guideTheme(dark: boolean) {
 }
 
 addons.setConfig({
-  layoutCustomisations: {
-    showPanel: (state, defaultValue) =>
-      state.storyId?.startsWith('portal-workspace--') ? false : defaultValue,
-  },
   theme: guideTheme(scheme.matches),
 })
 scheme.addEventListener('change', ({ matches }) => addons.setConfig({ theme: guideTheme(matches) }))

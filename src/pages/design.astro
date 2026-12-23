@@ -12,8 +12,8 @@ import { ArrowRight, ArrowUpRight } from '@lucide/astro'
   lead="Start a page with the shared colors and type, then test components with the content and screen sizes your audience will use."
 >
   <div class="actions">
-    <a class="action" href={to('portal/')}>
-      Portal & web apps <ArrowRight size={17} />
+    <a class="action" href={to('core-and-apps/')}>
+      Core and apps <ArrowRight size={17} />
     </a>
     <a class="action secondary" href={to('templates/web/')}>
       Public website <ArrowRight size={17} />
@@ -30,15 +30,15 @@ import { ArrowRight, ArrowUpRight } from '@lucide/astro'
           Load the <a href={to('tokens/')}>font stylesheets and token CSS</a>. Use NG-SOS Sans for body text,
           Signal for display headlines and Compact for short labels. Set the page to <code>--ng-surface</code>{' '}
           and body copy to <code>--ng-text</code>. For primary actions use <code>--ng-accent</code> on public
-          pages and <code>--ng-app-action</code> in the Portal demo. Underline links in prose.
+          pages and <code>--ng-app-action</code> in an app. Underline links in prose.
         </p>
       </div>
       <div class="entry">
         <h3>02 · Choose a layout</h3>
         <p>
           Start with the <a href={to('templates/web/')}>public web page</a> or the{' '}
-          <a href={to('templates/app/')}>Portal training archive</a>. In the archive, keep the list beside a
-          large map on desktop. Try the single-pane view below 992 px.
+          <a href={to('portal/')}>app patterns</a>. Check the{' '}
+          <a href={to('applications/')}>application registry</a> for version and override information.
         </p>
       </div>
       <div class="entry">
@@ -54,7 +54,7 @@ import { ArrowRight, ArrowUpRight } from '@lucide/astro'
         Open Storybook <ArrowUpRight size={17} />
       </a>
       <a class="action secondary" href={to('components/')}>
-        Component library <ArrowRight size={17} />
+        Reference components <ArrowRight size={17} />
       </a>
     </div>
   </section>

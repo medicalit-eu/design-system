@@ -12,9 +12,9 @@ function artwork({ svgData, variant }) {
     </symbol>
     <symbol id="message" viewBox="0 0 744 340">
       <linearGradient id="headline">
-        <stop stop-color="var(--ng-color-maroon)"/>
-        <stop offset=".5" stop-color="var(--ng-color-dark-red)"/>
-        <stop offset="1" stop-color="var(--ng-color-primary-red)"/>
+        <stop stop-color="var(--ng-emphasis)"/>
+        <stop offset=".5" stop-color="var(--ng-accent)"/>
+        <stop offset="1" stop-color="var(--ng-brand)"/>
       </linearGradient>
       <!-- EDIT HERE. Check the line length in NG-SOS Signal before printing. -->
       <text x="372" y="207" text-anchor="middle" font-family="var(--ng-font-signal)"
@@ -24,8 +24,8 @@ function artwork({ svgData, variant }) {
 
 // The porcelain, cotton, shadows and trim belong to the mockup only.
 const studio = `<radialGradient id="studio" cx=".28" cy=".2" r=".92">
-      <stop stop-color="var(--ng-color-background)"/>
-      <stop offset="1" stop-color="var(--ng-color-text-light)"/>
+      <stop stop-color="var(--ng-surface-subtle)"/>
+      <stop offset="1" stop-color="var(--ng-border)"/>
     </radialGradient>
     <filter id="diffuse" x="-60%" y="-100%" width="220%" height="300%"><feGaussianBlur stdDeviation="19"/></filter>
     <filter id="contact" x="-60%" y="-100%" width="220%" height="300%"><feGaussianBlur stdDeviation="5"/></filter>`
@@ -33,53 +33,53 @@ const studio = `<radialGradient id="studio" cx=".28" cy=".2" r=".92">
 const mug = `
       <defs>
         <linearGradient id="glaze">
-          <stop stop-color="var(--ng-color-text-muted)"/>
-          <stop offset=".048" stop-color="var(--ng-color-text-light)"/>
-          <stop offset=".16" stop-color="var(--ng-color-background)"/>
-          <stop offset=".25" stop-color="var(--ng-color-white)"/>
-          <stop offset=".65" stop-color="var(--ng-color-white)"/>
-          <stop offset=".85" stop-color="var(--ng-color-text-light)"/>
-          <stop offset=".97" stop-color="var(--ng-color-text-muted)"/>
-          <stop offset="1" stop-color="var(--ng-color-text-light)"/>
+          <stop stop-color="var(--ng-muted)"/>
+          <stop offset=".048" stop-color="var(--ng-border)"/>
+          <stop offset=".16" stop-color="var(--ng-surface-subtle)"/>
+          <stop offset=".25" stop-color="var(--ng-on-accent)"/>
+          <stop offset=".65" stop-color="var(--ng-on-accent)"/>
+          <stop offset=".85" stop-color="var(--ng-border)"/>
+          <stop offset=".97" stop-color="var(--ng-muted)"/>
+          <stop offset="1" stop-color="var(--ng-border)"/>
         </linearGradient>
         <linearGradient id="inside" x1=".15" y1=".45" x2=".95" y2=".6">
-          <stop stop-color="var(--ng-color-maroon)"/>
-          <stop offset=".72" stop-color="var(--ng-color-dark-red)"/>
-          <stop offset="1" stop-color="var(--ng-color-primary-red)"/>
+          <stop stop-color="var(--ng-emphasis)"/>
+          <stop offset=".72" stop-color="var(--ng-accent)"/>
+          <stop offset="1" stop-color="var(--ng-brand)"/>
         </linearGradient>
         <linearGradient id="handle" x1=".13" y1=".08" x2=".79" y2=".9">
-          <stop stop-color="var(--ng-color-text-muted)"/>
-          <stop offset=".23" stop-color="var(--ng-color-white)"/>
-          <stop offset=".65" stop-color="var(--ng-color-background)"/>
-          <stop offset="1" stop-color="var(--ng-color-text-muted)"/>
+          <stop stop-color="var(--ng-muted)"/>
+          <stop offset=".23" stop-color="var(--ng-on-accent)"/>
+          <stop offset=".65" stop-color="var(--ng-surface-subtle)"/>
+          <stop offset="1" stop-color="var(--ng-muted)"/>
         </linearGradient>
         <radialGradient id="foot" cx=".5" cy="0" r="1" gradientTransform="translate(-.14 0) scale(1.28 1)">
-          <stop offset=".92" stop-color="var(--ng-color-text-primary)" stop-opacity="0"/>
-          <stop offset=".97" stop-color="var(--ng-color-text-primary)" stop-opacity=".06"/>
-          <stop offset=".994" stop-color="var(--ng-color-text-primary)" stop-opacity=".27"/>
+          <stop offset=".92" stop-color="var(--ng-text)" stop-opacity="0"/>
+          <stop offset=".97" stop-color="var(--ng-text)" stop-opacity=".06"/>
+          <stop offset=".994" stop-color="var(--ng-text)" stop-opacity=".27"/>
         </radialGradient>
         <path id="porcelain" d="M183 180H675L660 608C659 650 620 681 429 681S199 650 198 608Z"/>
         <path id="grip" d="M650 280C770 214 868 265 835 391C818 455 752 531 644 538"/>
       </defs>
       <g class="ceramic">
-        <g fill="var(--ng-color-text-primary)">
+        <g fill="var(--ng-text)">
           <ellipse cx="534" cy="677" rx="283" ry="38" opacity=".17" filter="url(#diffuse)"/>
           <ellipse cx="439" cy="671" rx="186" ry="22" opacity=".37" filter="url(#contact)"/>
         </g>
         <g fill="none">
-          <use href="#grip" stroke="var(--ng-color-text-muted)" stroke-width="65"/>
+          <use href="#grip" stroke="var(--ng-muted)" stroke-width="65"/>
           <use href="#grip" stroke="url(#handle)" stroke-width="64" transform="translate(1 -2)"/>
-          <use href="#grip" stroke="var(--ng-color-white)" stroke-width="26" opacity=".8" transform="translate(10 -10)" filter="url(#contact)"/>
-          <path d="M750 226C811 224 869 262 866 348" stroke="var(--ng-color-white)" stroke-width="4" opacity=".65" stroke-linecap="round"/>
+          <use href="#grip" stroke="var(--ng-on-accent)" stroke-width="26" opacity=".8" transform="translate(10 -10)" filter="url(#contact)"/>
+          <path d="M750 226C811 224 869 262 866 348" stroke="var(--ng-on-accent)" stroke-width="4" opacity=".65" stroke-linecap="round"/>
         </g>
         <ellipse cx="429" cy="663" rx="177" ry="23" fill="url(#glaze)"/>
         <use href="#porcelain" fill="url(#glaze)"/>
         <use href="#porcelain" fill="url(#foot)"/>
-        <path d="M204 193L218 585L227 592L217 199ZM237 207L246 584L262 587L253 209Z" fill="var(--ng-color-white)" opacity=".55" filter="url(#contact)"/>
-        <ellipse cx="429" cy="180" rx="246" ry="51" fill="var(--ng-color-white)"/>
+        <path d="M204 193L218 585L227 592L217 199ZM237 207L246 584L262 587L253 209Z" fill="var(--ng-on-accent)" opacity=".55" filter="url(#contact)"/>
+        <ellipse cx="429" cy="180" rx="246" ry="51" fill="var(--ng-on-accent)"/>
         <ellipse cx="429" cy="180" rx="229" ry="41" fill="url(#inside)"/>
-        <path d="M221 164C295 135 575 134 641 165" fill="none" stroke="var(--ng-color-maroon)" opacity=".22" stroke-width="4"/>
-        <path d="M563 154Q577 185 576 209L595 205Q591 171 578 157Z" fill="var(--ng-color-white)" opacity=".24" filter="url(#contact)"/>
+        <path d="M221 164C295 135 575 134 641 165" fill="none" stroke="var(--ng-emphasis)" opacity=".22" stroke-width="4"/>
+        <path d="M563 154Q577 185 576 209L595 205Q591 171 578 157Z" fill="var(--ng-on-accent)" opacity=".24" filter="url(#contact)"/>
       </g>
       <use class="front" href="#artwork" x="241" y="351" width="376" height="172"/>
       <use class="back" href="#message" x="383" y="351" width="376" height="172"/>`
@@ -87,24 +87,24 @@ const mug = `
 const shirt = `
       <defs>
         <linearGradient id="cotton">
-          <stop stop-color="var(--ng-color-text-light)"/>
-          <stop offset=".11" stop-color="var(--ng-color-white)"/>
-          <stop offset=".2" stop-color="var(--ng-color-background)"/>
-          <stop offset=".22" stop-color="var(--ng-color-text-light)"/>
-          <stop offset=".29" stop-color="var(--ng-color-white)"/>
-          <stop offset=".7" stop-color="var(--ng-color-white)"/>
-          <stop offset=".77" stop-color="var(--ng-color-background)"/>
-          <stop offset=".79" stop-color="var(--ng-color-text-light)"/>
-          <stop offset=".85" stop-color="var(--ng-color-white)"/>
-          <stop offset="1" stop-color="var(--ng-color-text-light)"/>
+          <stop stop-color="var(--ng-border)"/>
+          <stop offset=".11" stop-color="var(--ng-on-accent)"/>
+          <stop offset=".2" stop-color="var(--ng-surface-subtle)"/>
+          <stop offset=".22" stop-color="var(--ng-border)"/>
+          <stop offset=".29" stop-color="var(--ng-on-accent)"/>
+          <stop offset=".7" stop-color="var(--ng-on-accent)"/>
+          <stop offset=".77" stop-color="var(--ng-surface-subtle)"/>
+          <stop offset=".79" stop-color="var(--ng-border)"/>
+          <stop offset=".85" stop-color="var(--ng-on-accent)"/>
+          <stop offset="1" stop-color="var(--ng-border)"/>
         </linearGradient>
         <linearGradient id="collar" x2="0" y2="1">
-          <stop stop-color="var(--ng-color-text-muted)"/>
-          <stop offset="1" stop-color="var(--ng-color-text-light)"/>
+          <stop stop-color="var(--ng-muted)"/>
+          <stop offset="1" stop-color="var(--ng-border)"/>
         </linearGradient>
         <linearGradient id="crease" x1="0" y1=".45" x2=".8" y2=".5">
-          <stop stop-color="var(--ng-color-text-primary)" stop-opacity=".23"/>
-          <stop offset="1" stop-color="var(--ng-color-text-muted)" stop-opacity="0"/>
+          <stop stop-color="var(--ng-text)" stop-opacity=".23"/>
+          <stop offset="1" stop-color="var(--ng-muted)" stop-opacity="0"/>
         </linearGradient>
         <filter id="jersey">
           <feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="2"/>
@@ -113,8 +113,8 @@ const shirt = `
         <path id="blank" d="M415 93Q498 119 585 93L732 146Q754 153 771 177L904 354Q844 403 771 424L733 356C727 503 739 560 736 633L742 713Q655 721 589 717T443 719Q337 725 258 713L263 602C257 504 271 454 267 356L229 424Q156 403 96 354L229 177Q246 153 268 146Z"/>
         <clipPath id="body"><use href="#blank"/></clipPath>
         <g id="arm">
-          <path d="M238 170C260 224 279 274 267 356" fill="none" stroke="var(--ng-color-text-muted)" stroke-opacity=".38" stroke-width="2"/>
-          <path d="M108 337Q170 384 240 404M111 333Q173 380 243 400" fill="none" stroke="var(--ng-color-text-muted)" stroke-width="1.5" stroke-dasharray="2 2"/>
+          <path d="M238 170C260 224 279 274 267 356" fill="none" stroke="var(--ng-muted)" stroke-opacity=".38" stroke-width="2"/>
+          <path d="M108 337Q170 384 240 404M111 333Q173 380 243 400" fill="none" stroke="var(--ng-muted)" stroke-width="1.5" stroke-dasharray="2 2"/>
           <g fill="url(#crease)" filter="url(#contact)">
             <path d="M263 354Q258 318 222 247Q260 278 266 301Q266 268 248 217L286 274L269 401Z"/>
             <path d="M267 362Q271 464 348 529Q302 461 268 344Z"/>
@@ -123,7 +123,7 @@ const shirt = `
           </g>
         </g>
       </defs>
-      <g fill="var(--ng-color-text-primary)">
+      <g fill="var(--ng-text)">
         <use href="#blank" opacity=".22" transform="translate(4 14)" filter="url(#diffuse)"/>
         <use href="#blank" opacity=".16" transform="translate(1 5)" filter="url(#contact)"/>
       </g>
@@ -136,15 +136,15 @@ const shirt = `
           <path d="M274 155Q370 128 446 145L417 92Z"/>
           <path d="M735 156Q646 147 570 182L596 95Z" opacity=".4"/>
         </g>
-        <path d="M260 695Q337 708 443 701T589 699Q655 703 741 695M260 690Q337 703 443 696T589 694Q655 698 741 690" fill="none" stroke="var(--ng-color-text-muted)" stroke-width="1.5" stroke-dasharray="2 2"/>
+        <path d="M260 695Q337 708 443 701T589 699Q655 703 741 695M260 690Q337 703 443 696T589 694Q655 698 741 690" fill="none" stroke="var(--ng-muted)" stroke-width="1.5" stroke-dasharray="2 2"/>
         <g class="front">
           <path d="M415 92Q500 118 585 92C575 177 425 177 415 92" fill="url(#collar)"/>
-          <path d="M415 96Q500 124 585 96" fill="none" stroke="var(--ng-color-primary-red)" stroke-width="7"/>
-          <path d="M405 94C415 192 585 192 595 94" fill="none" stroke="var(--ng-color-background)" stroke-width="19"/>
-          <path d="M415 93C425 179 575 179 585 93" fill="none" stroke="var(--ng-color-text-muted)" stroke-width="2.5"/>
-          <path d="M392 100C410 215 590 215 608 100" fill="none" stroke="var(--ng-color-text-muted)" stroke-width="1.5" stroke-dasharray="2 2"/>
+          <path d="M415 96Q500 124 585 96" fill="none" stroke="var(--ng-brand)" stroke-width="7"/>
+          <path d="M405 94C415 192 585 192 595 94" fill="none" stroke="var(--ng-surface-subtle)" stroke-width="19"/>
+          <path d="M415 93C425 179 575 179 585 93" fill="none" stroke="var(--ng-muted)" stroke-width="2.5"/>
+          <path d="M392 100C410 215 590 215 608 100" fill="none" stroke="var(--ng-muted)" stroke-width="1.5" stroke-dasharray="2 2"/>
         </g>
-        <path class="back" d="M394 94Q500 153 606 94" fill="none" stroke="var(--ng-color-text-muted)" stroke-width="2" stroke-dasharray="2 2"/>
+        <path class="back" d="M394 94Q500 153 606 94" fill="none" stroke="var(--ng-muted)" stroke-width="2" stroke-dasharray="2 2"/>
         <rect width="1000" height="800" filter="url(#jersey)" opacity=".07"/>
       </g>
       <use class="front" href="#artwork" x="303" y="223" width="394" height="180"/>

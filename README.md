@@ -2,17 +2,18 @@
 
 English and Czech team guidance, a versioned press kit, design tokens, editable examples and a static React Storybook. Designed by NG-SOS.
 
-[Open the guide](https://design.ng-sos.dev/) · [Use it with an agent](https://design.ng-sos.dev/design-system.md) · [Try the Portal archive](https://design.ng-sos.dev/portal/) · [Browse Storybook](https://design.ng-sos.dev/storybook/) · [Download press resources](https://design.ng-sos.dev/press/)
+[Open the guide](https://design.ng-sos.dev/) · [Use it with an agent](https://design.ng-sos.dev/design-system.md) · [Try app patterns](https://design.ng-sos.dev/portal/) · [Browse Storybook](https://design.ng-sos.dev/storybook/) · [Download press resources](https://design.ng-sos.dev/press/)
 
 - [Pravidla česky](https://design.ng-sos.dev/cs/) · [Team guide](https://design.ng-sos.dev/team/) · [Benešov series](https://design.ng-sos.dev/templates/roll-up/#benesov)
 - [Source inventory, rights and migration order](docs/asset-audit.md)
+- [App patterns and review](docs/product-audit.md)
 - [NG-SOS.dotx for shared Word documents](https://design.ng-sos.dev/type-examples/NG-SOS.dotx) · Czech A4 template with Word styles in Arial and a new footer for use from 1 January 2027
 - [Brand story for team presentations](https://design.ng-sos.dev/brand/) · Present directly in the browser
 - [Brand in use](https://design.ng-sos.dev/media/) · [Značka v praxi](https://design.ng-sos.dev/media/cs/) · Slides, silent film, Reel and social posts with editable sources
 - [Product logo generator](https://design.ng-sos.dev/foundations/logo/#generator) · [Generátor produktových log](https://design.ng-sos.dev/cs/#generator)
 - [Typography](https://design.ng-sos.dev/foundations/typography/) · [NG-SOS brand fonts (ZIP)](https://design.ng-sos.dev/downloads/type-lab/v1/ng-sos-brand-fonts.zip)
 - [Portal font comparison](https://design.ng-sos.dev/portal/typography/) · [Písmo v Portálu](https://design.ng-sos.dev/portal/typography/cs/)
-- [Product stack and review](docs/product-audit.md)
+- [App patterns and review](docs/product-audit.md)
 - [Templates and supplier evidence](docs/templates-audit.md)
 - [Release and verification](docs/release.md)
 
@@ -53,8 +54,9 @@ A push to `main` runs the checks and deploys a single GitHub Pages artifact. Pul
 | `src/logo/lettering.json` and `src/logo/product.ts` | NG-SOS Logotype 0.200 outlines, horizontal ink bounds, advances and kerning rows in the 116 × 30 logo coordinate system. Rows can group letters with identical adjustments. Use the same press master and verify the four example names after edits. |
 | `assets/type-lab/` and `scripts/type-lab.mjs` | Sans, Signal and Compact, separate research files and licenses in `downloads/type-lab/v1/`. Review [the font inventory](docs/asset-audit.md#fonts-and-utility-icons) before replacing a file. |
 | `src/data/content.mjs`, `src/data/site.mjs` | Shared rules, routes and canonical URLs. Output includes plain Markdown, llms.txt and an optional SKILL.md. |
-| `src/product/` | Shared React controls, Portal workspace and stories. The workspace also powers the offline app via `scripts/portal-template.mjs`. Keep examples fictional and test all states. |
+| `src/product/` | Reference controls, generic app patterns and stories. The workspace also powers the offline app via `scripts/workspace-template.mjs`. Keep examples fictional and test all states. |
 | `src/templates/` | Catalogue, editable offline HTML, inline art and previews. Keep media-specific production details in the catalogue. |
+| `src/data/applications.ts` | Cleared application metadata only. Keep drafts and private Storybook URLs outside the public repository. |
 | `src/pages/` | Routes, release status and changelog. |
 
 Run `npm run generate` after changing inputs. Never edit generated public files or `src/generated` directly. Keep changes focused. Use Git history to track changes and update the changelog for releases. Keep private records out of the repository.
@@ -64,3 +66,7 @@ Run `npm run generate` after changing inputs. Never edit generated public files 
 The original PDF is a historical reference. Follow press kit v2.2 for the logo and the [site typography guide](https://design.ng-sos.dev/foundations/typography/) for NG-SOS Sans, Signal and Compact. Use Arial in shared Word documents and the three brand families in NG-SOS Slides. The Portal retains Open Sans. This release changes the Design System site only.
 
 The public repository grants no open-source license to NG-SOS code. See [usage and rights](LICENSE). The manual and approved artwork belong to NG-SOS. Follow the published usage notes with each version. Preserve the SIL Open Font License and credits in the font packages. The dependency notices for Space Mono, Open Sans, Nunito Sans and Lucide are distributed with their respective assets. Partner marks, customer material and photographs require separate permission.
+
+## Application guides
+
+Read the [core guide](https://design.ng-sos.dev/design-system.md) and the target application’s own guide. Keep the completed [guide template](https://design.ng-sos.dev/application-guide.md) with the application. Update public metadata only after the owner clears it. Edit `src/data/content.mjs` and `scripts/guides.mjs`, then run `npm run generate`.

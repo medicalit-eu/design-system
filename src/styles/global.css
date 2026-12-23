@@ -162,7 +162,7 @@ footer a,
 }
 .search:hover,
 .action.secondary:hover {
-  border-color: var(--ng-color-text-muted);
+  border-color: var(--ng-muted);
 }
 .search kbd::after {
   content: 'K';
@@ -343,7 +343,7 @@ h3 {
   margin-bottom: 26px;
 }
 .crumb span {
-  color: var(--ng-color-text-muted);
+  color: var(--ng-muted);
 }
 .lead {
   font-size: clamp(18px, 1.52vw, 22px);

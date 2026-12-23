@@ -196,6 +196,22 @@ test('press and token links serve the released files directly', async ({ page, r
   }
 })
 
+test('the ten manual swatches resolve through roles to their advertised colors', async ({ page }) => {
+  await page.goto('foundations/color/')
+  const samples = page.locator('.swatches article')
+  await expect(samples).toHaveCount(10)
+  for (const sample of await samples.all()) {
+    const hex = await sample.locator('button').getAttribute('data-copy')
+    const rgb = hex!
+      .slice(1)
+      .match(/../g)!
+      .map((channel) => parseInt(channel, 16))
+    const color = sample.locator('div')
+    await expect(color).toHaveCSS('background-color', 'rgb(' + rgb.join(', ') + ')')
+    await expect(color).not.toHaveAttribute('style', /--ng-color-/)
+  }
+})
+
 test('sharing, sitemap and fallback page use the configured public origin', async ({ page, request }) => {
   await page.goto('./')
   const base = (await page.locator('[rel="canonical"]').getAttribute('href'))!
@@ -238,7 +254,7 @@ test('links preserve word boundaries and search matches Czech without accents', 
   }
 })
 
-test('the archive and its standalone HTML contain Open Sans for Czech text', async ({ page }) => {
+test('app patterns and their standalone HTML contain Open Sans for Czech text', async ({ page }) => {
   for (const route of ['portal/', 'templates/v1/app.html']) {
     await page.goto(route)
     for (const weight of [400, 600]) {

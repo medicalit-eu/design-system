@@ -1,8 +1,9 @@
 import { readFileSync, writeFileSync } from 'node:fs'
 import {
+  appGuide,
   brand,
   examples,
-  portalStates,
+  workspaceStates,
   chapters,
   steps,
   wordTemplate,
@@ -15,7 +16,7 @@ import { templates } from '../src/templates/index.mjs'
 import { contrast } from '../src/data/contrast.mjs'
 
 const read = (name) => JSON.parse(readFileSync('src/generated/' + name + '.json', 'utf8'))
-const { colors, roles, version: tokenVersion } = read('catalog')
+const { colors, roles, permissions, version: tokenVersion } = read('catalog')
 const press = read('press')
 const white = colors.find((c) => c.id === 'white')
 const tokenBase = 'tokens/v' + tokenVersion + '/'
@@ -66,9 +67,13 @@ const keyFiles = [
   ['Color and role tokens · DTCG JSON', tokenBase + 'ng-sos.tokens.json'],
   ['CSS variables', tokenBase + 'tokens.css'],
   ['All editable templates', 'templates/'],
-  ['Portal and web apps', 'portal/'],
-  ['Portal font comparison', 'portal/typography/'],
-  ['Full Portal training workspace', app.file],
+  ['Core and apps', 'core-and-apps/'],
+  ['Applications', 'applications/'],
+  ['Application guide template', 'application-guide.md'],
+  ['Application theme CSS', tokenBase + 'app.css'],
+  ['Application roles · JSON', tokenBase + 'app.json'],
+  ['App patterns', 'portal/'],
+  ['App patterns · offline example', app.file],
   ['Component usage', 'components/'],
   ['Interactive Storybook', 'storybook/'],
   ['Changelog', 'changelog/'],
@@ -84,7 +89,7 @@ const kits = [
   link('Benešov examples', 'templates/roll-up/#benesov'),
 ].join(' · ')
 const instructions =
-  'Fetch the implementation guide first. Choose a matching template and retain its approved assets. Confirm event copy before publication. Use only fictional records for product examples. Return editable source, a rendered preview and any unresolved permissions or production settings. No login, JavaScript or skill is needed to read the guide.'
+  'Read the core guide first. For app work, identify the application and read its own guide too. For publications, choose a matching template and retain its approved assets. Confirm event copy before publication. Use only fictional records for product examples. Return editable source, a rendered preview and any unresolved permissions or production settings. No login, JavaScript or skill is needed to read the guide.'
 const index = [
   '# NG-SOS Design System',
   '> ' + instructions,
@@ -181,7 +186,7 @@ const guide = [
       )
       .join('\n'),
   '### Proposed semantic aliases',
-  list(roles, (role) => '--ng-' + role.id + ' → --ng-color-' + role.color + ' · ' + role.purpose),
+  list(roles, (role) => '--ng-' + role.id + ' → --' + role.target + ' · ' + role.purpose),
   brand.gradient,
   '### Design System typography',
   brand.type,
@@ -203,14 +208,9 @@ const guide = [
   wordGuide,
   'For automation, create a document from the template. Preserve style IDs, the header image, table styles, page fields and relationships. Write a DOCX document content type in the output package. Changing the extension alone leaves a template. Remove the sample text and check the rendered document.',
   'Check line breaks in the receiving editor. For read-only delivery, check the fonts embedded in the exported PDF.',
-  '### Portal and type studies',
+  '### Type research',
   brand.typeTrials,
-  typeLink('Portal studies', 'portal') +
-    ' · ' +
-    link('Compare Portal fonts', 'portal/typography/') +
-    ' · ' +
-    link('Czech comparison', 'portal/typography/cs/') +
-    '. Compare Open Sans, NG-SOS Sans and NG-SOS Compact across the same training records. Review readability changes separately. Keep Open Sans in the Portal pending operator evaluation. Dispatch is an earlier experiment.',
+  typeLink('Archived typography specimens', 'portal'),
   typeLink('Product lettering', 'logotype') +
     ' — use the product set for AI, Portal and Admin. For Nexus or a custom name, use the ' +
     link('product logo generator', 'foundations/logo/#generator') +
@@ -292,21 +292,56 @@ const guide = [
       t.exportGuide,
     ].join('\n\n'),
   ),
-  '## Portal and web apps · proposed',
+  '## Core and application layers',
+  appGuide.start,
+  appGuide.authority,
+  appGuide.process,
+  'Check the override field under $extensions["dev.ng-sos"] on each token. Unspecified permissions default to fixed. The proposed core version is ' +
+    tokenVersion +
+    '.',
+  list(
+    [
+      ['none', 'Fixed by the core'],
+      ['app', 'An application can override these defaults'],
+      ['tenant', 'An application or its customer can override these defaults'],
+    ],
+    ([level, label]) =>
+      label +
+      ' (`' +
+      level +
+      '`) — ' +
+      permissions
+        .filter((t) => t.override === level)
+        .map((t) => '`' + t.path + '`')
+        .join(', '),
+  ),
+  'Take application defaults from the ' +
+    link('standalone CSS', tokenBase + 'app.css') +
+    ', ' +
+    link('Sass variables', tokenBase + '_app.scss') +
+    ', ' +
+    link('JSON values', tokenBase + 'app.json') +
+    ' or ' +
+    link('TypeScript values', tokenBase + 'app.ts') +
+    '.',
+  appGuide.review,
+  'For an exception, record the reason, affected rule, evidence, owner and review date in your ' +
+    link('application guide', 'application-guide.md') +
+    '. Obtain approval before relying on the exception.',
+  '## Application patterns · proposed',
   brand.app,
   brand.appSizing,
   link('Workspace guide', 'portal/') +
     ' · ' +
-    link('Full training workspace · offline HTML', app.file) +
+    link('Document library · offline HTML', app.file) +
     ' · ' +
     link('Open Sans license', 'licenses/open-sans.txt'),
-  'The demo uses `--ng-app-bar` for the red navigation bar and `--ng-app-action` for the slate Filter button. Keep `--ng-app-font`, `--ng-app-muted`, `--ng-app-control-height`, `--ng-app-row-height` and `--ng-app-radius` scoped to the workspace. Allow taller entries for long names, translations and zoom.',
-  'Keep Date from, Date to, Phone no., Caller’s name and Note in that order. Apply Filter and update Total, With video, the list and the map together. Each incident link shows a name or number, the time and elapsed time, then the location. Keep every location available as text.',
-  'Test with fictional records only. Filter Note by “entrance”. Press Enter on a result, review the caller details, map and chat history, then choose Back to archive. Check focus and scroll recovery. Repeat from a map pin using Go to incident. At 951 px wide, open the filter dialog and check the Caller, Map, Video, Chat and More tabs in the read-only detail.',
+  link('Core and apps', 'core-and-apps/') + ' · ' + link('Applications', 'applications/'),
+  'Use fictional data. Apply the tenant theme to the header. Check that the action color stays the same, then open a record and return to the same search and keyboard focus.',
   list(
-    portalStates,
+    workspaceStates,
     ([name, id, note]) =>
-      link(name, 'storybook/?path=/story/portal-workspace--' + id + '&full=1') + ' — ' + note,
+      link(name, 'storybook/?path=/story/patterns-workspace--' + id + '&full=1') + ' — ' + note,
   ),
   '## Interface references',
   brand.product,
@@ -348,15 +383,41 @@ const skill = [
   '',
   brand.gradient,
   '',
-  'For dispatcher tools start with ' +
-    url('portal/') +
-    '. Keep the large desktop map beside the incident list. Preserve the existing filters, direct links to closed incidents and return focus. Use only fictional data in the training workspace. For conference materials use ' +
+  appGuide.start,
+  appGuide.authority,
+  appGuide.review,
+  'Check ' +
+    url('core-and-apps/') +
+    ' and ' +
+    url('applications/') +
+    '. Use ' +
+    url('application-guide.md') +
+    ' to document missing local guidance with its owner. For conference materials use ' +
     url(standKit) +
     '.',
   '',
   brand.rights,
 ].join('\n')
+const application = [
+  '# [Application name] · design guide',
+  'Keep this file with the application. Replace each prompt with reviewed information and remove any unused rows.',
+  '## Core version',
+  'Record the platform, exact installed package version, lockfile, app theme, guide version, owner and review date. Link to the ' +
+    link('core guide', 'design-system.md') +
+    ' and to the application’s own Storybook where access permits.',
+  '## Overrides',
+  '| Token path | Layer | Core value | Local value | Reason and test |\n|---|---|---|---|---|\n| [role] | [app or tenant] | [default] | [override] | [evidence] |',
+  'List the customer configuration boundary and verified color pairs. Keep customer-specific values private. Document the validator command and the CI check.',
+  '## Local patterns',
+  'List application-specific tokens, layout behavior, keyboard paths, responsive states and translations. Link to relevant stories and journey tests. Include loading, empty, error and recovery behavior.',
+  '## Exceptions',
+  '| Rule | Reason and scope | Evidence | Owner | Approval and review date |\n|---|---|---|---|---|\n| [rule] | [reason] | [test] | [team] | [decision] |',
+  'Record missing decisions as open questions and identify the owner. Describe how to retire each exception.',
+  '## Verification',
+  appGuide.review,
+].join('\n\n')
 for (const [file, text] of [
+  ['application-guide.md', application],
   ['design-system.md', guide],
   ['llms.txt', index],
   ['SKILL.md', skill],

@@ -46,7 +46,7 @@ export function web({ status }, { image }) {
   #preview:target .web { font-size: 1.33333cqw }
   .web header { flex-wrap: wrap; padding: 1.4em 6% }
   .web header:has(.mark) { --logo-width: min(7.5em, 32cqw); padding: 0 6% 0 max(0px, calc(6% - var(--logo-width) * .18)) }
-  .web .mono { font-size: .79em; color: var(--ng-color-maroon) }
+  .web .mono { font-size: .79em; color: var(--ng-emphasis) }
   .web .hero { padding: 5.35em 6% 5.75em; background: var(--ng-gradient); color: var(--ng-on-accent) }
   .web h1 { font-size: 7em; line-height: 1; letter-spacing: -.035em }
   .web h1 + p { font-size: 2em; letter-spacing: -.025em; margin-top: .45em; line-height: 1.15 }
@@ -59,7 +59,7 @@ export function web({ status }, { image }) {
   .web summary::after { margin-left: auto; content: '+'; color: var(--ng-accent); font: var(--ng-weight-regular) 1.3em/1 var(--ng-font-sans) }
   .web [open] summary::after { content: '−' }
   .web details p { padding-bottom: 1.25em }
-  .web footer { flex-wrap: wrap; padding: 1.15em 6%; background: var(--ng-color-pink-light); font-weight: var(--ng-weight-demi) }
+  .web footer { flex-wrap: wrap; padding: 1.15em 6%; background: var(--ng-tint); font-weight: var(--ng-weight-demi) }
   @container (max-width: 65rem) {
     body:not(:target) .web h1 { font-size: clamp(2.6em, 12cqw, 6em) }
   }

@@ -12,7 +12,7 @@ const preview: Preview = {
     options: {
       storySort: {
         order: [
-          'Portal',
+          'Patterns',
           'Reference',
           ['Buttons', 'Inputs', 'Feedback', 'Cards', 'Tables', 'Dialogs', 'Patterns'],
         ],

@@ -1,0 +1,16 @@
+{
+  "$extensions": { "dev.ng-sos": { "namespace": "example", "coreVersion": "2.0.0" } },
+  "app": {
+    "gap": {
+      "$value": "{space.3}",
+      "$extensions": { "dev.ng-sos": { "override": "none", "status": "Proposed" } }
+    }
+  },
+  "example": {
+    "padding": {
+      "$type": "dimension",
+      "$value": "{app.gap}",
+      "$extensions": { "dev.ng-sos": { "override": "none", "status": "Proposed" } }
+    }
+  }
+}

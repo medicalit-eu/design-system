@@ -21,18 +21,14 @@ export const templates = [
     id: 'app',
     masters: [],
     title: 'App screen',
-    summary:
-      'A Portal training archive with a scrollable incident list, a large map and read-only details for closed incidents.',
+    summary: 'A fictional document library with a responsive list and detail view, a tenant header and recovery states.',
     format: 'Responsive HTML',
     width: 1280,
     height: 720,
-    logo: 'Keep the white phone icon beside the NG-SOS Portal name in the red navigation bar. Reserve the standalone phone for application icons.',
-    typography:
-      'Use Open Sans at 400 and 600. Keep labels and supporting text at 13 px. Let long names and locations wrap when users zoom in.',
-    spacing:
-      'Allow 500 px including padding for the list and give the map the remaining width. Below 992 px, open filters in a dialog and use bottom tabs in the incident detail.',
-    exportGuide:
-      'Edit the JSON in the script with id="sample-exercises" using fictional records only. Reopen the file with JavaScript enabled. Open a record from the list, then from a map pin. Check that the archive restores filters, scroll position and keyboard focus on return.',
+    logo: 'The application icon sits beside a visible app name. Use the complete approved logo for brand materials.',
+    typography: 'The example loads Open Sans at 400 and 600. Allow names and descriptions to wrap when text grows.',
+    spacing: 'Use the available space for a readable detail view. Show one pane at a time in a narrow container.',
+    exportGuide: 'Edit the fictional items in the sample-documents JSON block. Keep IDs unique and reopen the file with JavaScript enabled. Search by title, open a result and check that Back to list restores focus.',
   },
   {
     id: 'a4',

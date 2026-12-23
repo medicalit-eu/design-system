@@ -34,7 +34,7 @@ const { item, large } = Astro.props
     display: block;
     width: min(100%, calc((clamp(235px, 22vw, 330px) - 48px) * var(--proportion)));
     pointer-events: none;
-    box-shadow: 0 6px 24px #21252916;
+    box-shadow: 0 6px 24px color-mix(in srgb, var(--ng-text) 9%, transparent);
     max-height: 100%;
   }
   .stage.large {

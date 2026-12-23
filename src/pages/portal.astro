@@ -1,21 +1,21 @@
 ---
 import Layout from '../layouts/Layout.astro'
-import { brand, portalStates } from '../data/content.mjs'
+import { brand, workspaceStates } from '../data/content.mjs'
 import { to, repo } from '../data/site.mjs'
-import { Portal } from '../product/Portal'
+import { Workspace } from '../product/Workspace'
 import '@fontsource/open-sans/400.css'
 import '@fontsource/open-sans/600.css'
 import { ArrowUpRight, Download } from '@lucide/astro'
 ---
 
 <Layout
-  title="Portal & web apps"
+  title="App patterns"
   group="App proposals"
-  lead="Find a closed incident in the training archive, check the caller’s location and return to the same place in the list."
+  lead="Search a fictional document library, open a result and return to the same place. Try a narrow window to see the list and detail switch to a single pane."
 >
   <div class="actions">
     <a class="action" href={to('templates/v1/app.html')}>
-      Full workspace <ArrowUpRight size={17} />
+      Full example <ArrowUpRight size={17} />
     </a>
     <a class="action secondary" download href={to('templates/v1/app.html')}>
       Offline HTML <Download size={17} />
@@ -25,61 +25,32 @@ import { ArrowUpRight, Download } from '@lucide/astro'
     </a>
     <span class="tag">Proposed</span>
   </div>
-  <div class="demo-portal">
-    <Portal client:load />
+  <div class="demo">
+    <Workspace client:load />
   </div>
-  <p class="small">
-    This example uses fictional incidents and a schematic map. Open the full workspace at 1280 × 720 to review
-    the desktop layout.
-  </p>
-  <section class="block">
-    <h2>Try the archive</h2>
-    <div class="entries">
-      <div class="entry">
-        <h3>Filter the archive</h3>
-        <p>
-          On a narrow screen, open the filter dialog from the date range above the list. Enter “entrance” in{' '}
-          <strong>Note</strong> and choose <strong>Filter</strong>. The counters should show 2 under{' '}
-          <strong>Total</strong> and 0 under <strong>With video</strong>.
-        </p>
-      </div>
-      <div class="entry">
-        <h3>Open from the list</h3>
-        <p>
-          Each link shows the caller’s name or phone number, the call time, elapsed time and location. Click
-          to open the incident directly. With a keyboard, Tab to a result, move with ↑ or ↓ and press Enter.
-        </p>
-      </div>
-      <div class="entry">
-        <h3>Open from the map</h3>
-        <p>
-          On desktop, select a pin to preview the caller and time. Choose <strong>Go to incident</strong>
-          to open the same detail view. Use the zoom controls and map layers to check the location.
-        </p>
-      </div>
-      <div class="entry">
-        <h3>Review a closed incident</h3>
-        <p>
-          Read the caller details, map and message history side by side. The record is read-only. On narrow
-          screens, use the bottom tabs to switch between Caller, Map, Video, Chat and More.
-        </p>
-      </div>
-      <div class="entry">
-        <h3>Return to the list</h3>
-        <p>
-          Choose <strong>Back to archive</strong> or press Escape. Check that the “entrance” filter and scroll
-          position are preserved. Focus returns to the link or pin you used.
-        </p>
-      </div>
-    </div>
+  <section class="block copy">
+    <h2>App shell</h2>
+    <p>
+      Turn on <strong>Sample tenant header</strong>. The title and application icon stay in place while the
+      header uses the tenant’s background and foreground roles. Actions and feedback keep their app colors.
+      Check the <a href={to('core-and-apps/')}>override permissions</a> before adapting the example.
+    </p>
+    <p>
+      Search for “guide” and press Enter on a result. Choose <strong>Back to list</strong> or press Escape.
+      Check the search term and focus. {brand.appSizing}
+    </p>
+    <p class="notice">
+      {brand.app} Find published version information in <a href={to('applications/')}>Applications</a>.
+    </p>
   </section>
   <section class="block">
-    <h2>Workspace states in Storybook</h2>
+    <h2>Patterns in Storybook</h2>
+    <p>Use the example state menu above or open a story to test a specific interaction.</p>
     <div class="entries">
-      {portalStates.map(([label, id, note]) => (
+      {workspaceStates.map(([label, id, note]) => (
         <div class="entry">
           <h3>
-            <a href={to('storybook/?path=/story/portal-workspace--' + id + '&full=1')}>
+            <a href={to('storybook/?path=/story/patterns-workspace--' + id)}>
               {label} <ArrowUpRight size={16} />
             </a>
           </h3>
@@ -88,48 +59,18 @@ import { ArrowUpRight, Download } from '@lucide/astro'
       ))}
     </div>
     <p>
-      <a href={repo + '/tree/main/src/product'}>React source and scoped CSS</a> ·{' '}
+      <a href={repo + '/tree/main/src/product'}>React examples and CSS</a> ·{' '}
       <a href={to('templates/app/')}>Edit the sample data</a>
     </p>
   </section>
-  <section class="block copy">
-    <h2>Keep the working layout</h2>
-    <p>{brand.app}</p>
-    <p>{brand.appSizing}</p>
-    <p>
-      Use the <a href={to('tokens/')}>app tokens</a> for the Portal theme. The demo pairs a red navigation bar
-      (<code>--ng-app-bar</code>) with a slate Filter button (<code>--ng-app-action</code>). Set
-      <a href={to('foundations/typography/#portal')}>Open Sans</a> at 13 px for labels and supporting text.
-      Keep a text location available for every map pin.
-    </p>
-    <h2>Before adoption</h2>
-    <p>
-      Compare one workflow at a time with the deployed application. Observe experienced operators finding the
-      same record, switching panes and resuming a task. Check zoom, keyboard order, screen reader
-      announcements and high contrast with the product team before rollout.
-    </p>
-    <p class="notice">{brand.product}</p>
-  </section>
 </Layout>
 <style>
-  .demo-portal {
-    color-scheme: only light;
-    margin: 28px 0 12px;
-  }
-  .demo-portal :global(.ng-portal) {
-    height: calc(100dvh - var(--bar) - 24px);
-  }
-  @media (min-width: 901px) {
-    .demo-portal {
-      margin-inline: calc(12px - var(--gutter));
-    }
+  .demo {
+    margin-top: var(--ng-space-6);
   }
   .entry a {
     display: inline-flex;
     align-items: center;
-    gap: 5px;
-  }
-  .copy h2 + p {
-    margin-top: 16px;
+    gap: var(--ng-space-1);
   }
 </style>

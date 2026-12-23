@@ -4,10 +4,10 @@ export const brandFonts = 'downloads/type-lab/v1/ng-sos-brand-fonts.zip'
 export const paths = [
   [
     'Design & Development',
-    'Build a public page or a workspace for dispatchers.',
+    'Choose a theme for a public website or an app.',
     'design/',
     'web',
-    'tokens CSS UI Storybook Portal archive dispatcher',
+    'CSS UI Storybook themes apps',
   ],
   [
     'Documents & Print',
@@ -69,12 +69,9 @@ export const menu = [
   {
     group: 'App proposals',
     items: [
-      [
-        'Portal & web apps',
-        'portal/',
-        'layout',
-        'dispatcher workspace incident archive filters phone caller note map pin detail video chat Open Sans keyboard training',
-      ],
+      ['Core and apps', 'core-and-apps/', 'layers', 'layers tokens overrides permission app tenant exceptions'],
+      ['Applications', 'applications/', 'apps', 'registry technology version Storybook exceptions'],
+      ['App patterns', 'portal/', 'layout', 'shell workspace list detail loading empty error tenant Open Sans'],
       [
         'Components',
         'components/',
@@ -105,9 +102,9 @@ export const brand = {
     'Describe what NG-SOS adds to an emergency call. Show the caller’s choice, the information the dispatcher receives and what they can ask next. Reserve “Listen first.” for NG-SOS Call Taking and NG-SOS AI. There is no approved platform-wide slogan.',
   campaign:
     'NG-SOS adds phone location, live video, transcription and translation to emergency calls. Dispatchers can check where help is needed and focus on what’s happening.',
-  app: 'Keep the Portal navigation and filters in their familiar order. Dispatchers can open an incident directly from the list or preview a pin on the map. On return, restore the filters, scroll position and keyboard focus. Preserve product labels, shortcuts, roles and tenant settings.',
+  app: 'Start each application with the app theme. Keep product workflows, components and screen layouts in the application. Check the app’s own Storybook for the current behavior.',
   appSizing:
-    'At 1280 × 720, reserve 500 px including padding for the archive list. Keep the full 762 × 551 px map surface beside the list at that size. On larger displays, let the map fill the remaining space. Use a 50 px navigation bar, 38 px fields and a 42 px Filter button. Give each incident at least 93 px for the caller, time and location. Below 992 px of workspace width, show the list first and open filters in a dialog.',
+    'Let the available space and the content determine when to stack a list and its detail. Keep search terms, selection and keyboard focus when switching views. Allow controls to grow with longer labels and larger text.',
   clear:
     'Measure the N in the master at its final size. Leave at least one N width on each side and one N height above and below. Keep text, images and the edge of the finished piece outside that zone.',
   minimum:
@@ -126,7 +123,7 @@ export const brand = {
   wordWorkflow:
     'Use the new NG-SOS, s.r.o. footer from 1 January 2027. Create each document from the same Czech A4 template. Use its built-in Word styles and save your work as a new .docx file.',
   typeTrials:
-    'Keep Open Sans in the Portal. NG-SOS Dispatch 0.100 is a legibility study. NG-SOS Office 0.920 is archived design research only. Always use the approved SVG for the logo.',
+    'Application typography follows the app theme. NG-SOS Dispatch 0.100 is a legibility study. NG-SOS Office 0.920 is archived design research only. Always use the approved SVG for the logo.',
   license:
     'The NG-SOS font packages include desktop TTF files, web WOFF2 files and a stylesheet. Keep each family’s copyright notice and SIL Open Font License with the files you distribute.',
   icons:
@@ -142,14 +139,14 @@ export const brand = {
   rights:
     'Usage guidance does not grant reproduction rights. Use only a released master in its permitted context. Never substitute a partner logo, a mark from an older deck or personal contact details. If a rule or permission is missing, leave space and request a decision from the brand owner.',
   product:
-    'The React examples use fictional exercises and document drafts. Product and accessibility review is pending. Never infer operational severity, urgency or incident states from brand colors or these samples.',
+    'The React examples use fictional documents. Product and accessibility review is pending. Never infer operational severity, urgency or incident states from brand colors or these samples.',
 }
-export const portalStates = [
-  ['Archive', 'archive', 'Filter incidents and compare the totals, list and map pins.'],
-  ['Detail', 'detail', 'Review the caller, map and message history for a closed incident.'],
-  ['Loading', 'loading', 'Announce progress and keep the workspace in place.'],
-  ['Empty', 'empty', 'Explain that no incidents match and offer to clear the filters.'],
-  ['Error', 'error', 'Keep the error visible and offer to retry loading the archive.'],
+export const workspaceStates = [
+  ['List', 'list', 'Search by title. Announce the result count as the list changes.'],
+  ['Detail', 'detail', 'Open a document. Return to its button with the same search and keyboard focus.'],
+  ['Loading', 'loading', 'Announce progress and keep the app header in place.'],
+  ['Empty', 'empty', 'Show the search term and offer to clear it when nothing matches.'],
+  ['Error', 'error', 'Explain what failed and let the reader try again.'],
 ]
 export const examples = [
   [
@@ -182,7 +179,7 @@ export const examples = [
 export const steps = [
   [
     'Token',
-    'Edit the DTCG source once, regenerate CSS and check the guide and Storybook. Mark experiments as proposed.',
+    'Set the override permission in the DTCG source. Cite the manual page or mark the choice Proposed and list current uses. Regenerate all formats. Check the guide, Storybook and validator before release.',
   ],
   [
     'Asset',
@@ -190,7 +187,7 @@ export const steps = [
   ],
   [
     'Component',
-    'Add a reusable control and stories for its states. Check wording and behavior with the people who use it. Test touch, keyboard, screen reader and zoom.',
+    'Build each control in its application and cover its states in that Storybook. Share generic examples with fictional data here. Check touch, keyboard, screen reader and zoom.',
   ],
   [
     'Template',
@@ -198,5 +195,15 @@ export const steps = [
   ],
 ]
 
+export const appGuide = {
+  start:
+    'Identify the application and platform. Read the core guide and the application guide in the owning repository. Check the installed core version and consult that application’s Storybook before editing a screen.',
+  authority:
+    'The core governs fixed rules. The application guide governs approved overrides and local patterns. Customers can change only tenant roles through application configuration. If either guide is missing or they disagree about a fixed rule, record the question and ask the responsible owner.',
+  process:
+    'Use the brand theme for publications and the app theme for interfaces. Read roles in components. Keep local tokens under the application namespace. When a second application needs the same meaning, propose a shared role with examples from both teams.',
+  review:
+    'Validate the application file and each tenant overlay against the pinned core. Compare the same states at desktop and phone widths, including loading, empty and error states. Check contrast, keyboard focus and text scaling. Keep product data and screenshots in the owning repository.',
+}
 export const productKit = 'downloads/brand/v1/ng-sos-products.zip'
 export const standKit = 'downloads/brand/v1/ng-sos-roll-ups.zip'

@@ -24,9 +24,13 @@ const snippet =
 
 <Layout
   title="Design tokens"
-  lead="Use a role for a purpose, such as text or surface. Use a primitive when you need an exact brand color. The guide, templates and Storybook all consume the same generated CSS."
+  lead="Use roles such as text, surface and action in styles and components. The core maps these roles to primitives and provides separate defaults for brand materials and applications."
 >
   <TokenLinks />
+  <p class="notice">
+    See <a href={to('core-and-apps/')}>Core and apps</a> for the override permission on each token.
+    Check <a href={to('applications/')}>Applications</a> for adoption by version.
+  </p>
   <p class="notice">
     Token release v{version} · <a href="https://www.designtokens.org/tr/2025.10/format/">DTCG 2025.10</a>. The
     color primitives and gradient sequence come from the manual. This release adds the NG-SOS families used on
@@ -66,7 +70,7 @@ const snippet =
               <td>
                 <code>--ng-{role.id}</code>
               </td>
-              <td>{colors.find((c) => c.id === role.color)?.name}</td>
+              <td>{colors.find((c) => c.id === role.color)?.name ?? role.hex}</td>
               <td>{role.purpose}</td>
             </tr>
           ))}

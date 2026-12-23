@@ -2,11 +2,11 @@
 
 All seven v1 templates are **Proposed**. The public web page, A4 brief and slides introduce a simulated call. Reserve “Listen first.” for NG-SOS AI and NG-SOS Call Taking. Explain the platform through location, live video, transcription and translation. The brand gradient carries across these layouts. Replace the fictional event details (14 May 2027, 10:00, Studio B) before use. The A4 footer uses the owner-confirmed contact info@ng-sos.com.
 
-The Portal example uses the same workspace component as the product guide and Storybook. Its 1280 × 720 preview keeps the filters above a 500 px list and a large map. Each incident link opens a closed record directly. A map pin opens a preview first. Below 992 px the filters move into a dialog and the incident detail uses five bottom tabs. The archive is read-only and all records are fictional. The standalone HTML includes Open Sans Latin at 400 and 600, Lucide icons, React and license notices.
+The app example uses the same component as the guide and Storybook. A fictional document library shows the app shell, tenant header and responsive list and detail. The standalone HTML includes Open Sans Latin and Latin Extended at 400 and 600, Lucide icons, React and license notices.
 
 The mug and T-shirt show the full red master on white. A red interior on the mug and red neck tape on the shirt carry the brand color beyond the print. The reverse sets “ng-sos.com” in the brand gradient. The reverse SVG includes NG-SOS Signal 600. Check that the selected print software renders the lettering and gradient correctly.
 
-The web page and merchandise use the primary master. The Portal uses the white phone from the public favicon as an application icon beside the product name on the red bar. Its catalogue entry therefore has no press master. The A4 header and slide cover prefer white on a solid dark or red field and can switch to the primary master on white. The roll-up places the white master at the dark end of the same full-width gradient used on the website. On the print sheet the gradient covers the 5 mm bleed on each side. Use only the matching release from the press index. If a master is unavailable, the merchandise shows a pending label and disables SVG export. Recheck clear space against the actual N after any change.
+The web page and merchandise use the primary master. The app shell uses the public favicon beside a fictional library name on a plain header. Its catalogue entry therefore has no press master. The A4 header and slide cover prefer white on a solid dark or red field and can switch to the primary master on white. The roll-up places the white master at the dark end of the same full-width gradient used on the website. On the print sheet the gradient covers the 5 mm bleed on each side. Use only the matching release from the press index. If a master is unavailable, the merchandise shows a pending label and disables SVG export. Recheck clear space against the actual N after any change.
 
 ## Brand in use
 
@@ -41,17 +41,17 @@ The short file identifiers below are SHA-256 prefixes for the reviewed copies.
 ## Review sequence
 
 1. Verify the selected press release, logo terms, font licenses and fallback stacks. Check the master’s clear space on the final background.
-2. Review the Portal with experienced users and the product and accessibility teams. Compare filter order, incident links, map size, pin previews and return focus with the established workflow. Check keyboard navigation and readable text at increased zoom.
-3. Use the [Brand story](https://design.ng-sos.dev/brand/) to present the identity in the browser. Shared Word documents use Arial. Build team decks in NG-SOS Slides using the brand families. Review line breaks and pagination on the target machines. Keep historical decks intact.
+2. Check the app example with both header themes. Try each example state and its recovery action. Check keyboard navigation and readable text at increased zoom.
+3. Review the brief and slide deck with their document owners. Check branded typography and page breaks on the target machines. Keep historical decks intact.
 4. Get a fresh roll-up dieline and proof. Obtain separate mug and shirt specifications for placement, print method and minimum reproducible detail. Retire superseded artwork only after approved replacements exist.
 
 ## Editing and verification
 
 For media, generate the localized HTML with `npm run generate`. Run `npm run render:media` with Chromium and FFmpeg available to refresh the previews, PNG files and MP4s in `public/media/v1/`. Review both languages at projector and phone sizes. Check legibility with audio off and verify that the request comes before the caller chooses to share.
 
-Edit guidance in `src/templates/index.mjs` and change the relevant renderer in that directory. The Portal uses `src/product/Portal.tsx` and `scripts/portal-template.mjs`. Rebuild with `npm run generate`. The files under `public/templates/v1/` inline the generated CSS tokens. The gallery embeds an inert `.preview.html` snapshot from the same source. Choose “Open full preview” to use the controls or download the editable HTML. Retain prior approved downloads under their versioned paths.
+Edit guidance in `src/templates/index.mjs` and change the relevant renderer in that directory. The app uses `src/product/Workspace.tsx` and `scripts/workspace-template.mjs`. Rebuild with `npm run generate`. The files under `public/templates/v1/` inline the generated CSS tokens. The gallery embeds an inert `.preview.html` snapshot from the same source. Choose “Open full preview” to use the controls or download the editable HTML. Retain prior approved downloads under their versioned paths.
 
-In the downloaded Portal HTML, edit only the fictional JSON records in `<script type="application/json" id="sample-exercises">`. Keep IDs unique and use percentages for the map coordinates. The sample clock is fixed at 11 AM on 22 September 2026. Reopen the file with JavaScript enabled. Filter by the fictional phone number and press Enter on a result. Review the caller details, map and chat history. Choose Back to archive and verify that the filter, scroll position and keyboard focus are restored. Repeat from a map pin using Go to incident.
+In the downloaded app HTML, edit the fictional documents in the `sample-documents` JSON script. Use unique IDs. Reopen the file with JavaScript enabled. Search by document title, open a result with Enter, then check the search term and focus after using Back to list or Escape.
 
 For either product, select “Flat artwork” and “Save SVG” for the front. Select “Show reverse” and save the back separately. Both proofs use a proportional artboard. Place them on the supplier’s dieline before checking size, placement, ink and material.
 

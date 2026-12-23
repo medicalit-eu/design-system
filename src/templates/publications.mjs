@@ -45,8 +45,8 @@ export function a4({ status }, { image, lightSurface }) {
   .brief h2 { font-size: 1.45em; margin: 5cqw 0 1.5cqw }
   .brief dl { display: grid; grid-template-columns: 15% 1fr; margin: .25em 0 0 }
   .brief dl > * { margin: 0; border-top: 1px solid var(--ng-border); padding: 1.7cqw 0 }
-  .brief dt { color: var(--ng-color-maroon) }
-  .brief aside { margin-top: 3cqw; background: var(--ng-color-pink-light); border-left: .5cqw solid var(--ng-accent); padding: 2cqw 3cqw }
+  .brief dt { color: var(--ng-emphasis) }
+  .brief aside { margin-top: 3cqw; background: var(--ng-tint); border-left: .5cqw solid var(--ng-accent); padding: 2cqw 3cqw }
   .brief footer { margin-top: auto; padding-top: 1.6cqw; border-top: 1px solid var(--ng-accent); font-size: .9em }
   .brief footer strong { color: var(--ng-accent) }`,
   }

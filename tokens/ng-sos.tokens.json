@@ -262,7 +262,30 @@
   "type": {
     "sans": {
       "$type": "fontFamily",
-      "$value": "Articulat CF",
+      "$value": "NG-SOS Sans",
+      "$description": "Body text, headings and interface elements on the design site.",
+      "$extensions": {
+        "dev.ng-sos": {
+          "status": "Approved",
+          "override": "none"
+        }
+      }
+    },
+    "signal": {
+      "$type": "fontFamily",
+      "$value": "NG-SOS Signal",
+      "$description": "Short headlines and large display text.",
+      "$extensions": {
+        "dev.ng-sos": {
+          "status": "Approved",
+          "override": "none"
+        }
+      }
+    },
+    "compact": {
+      "$type": "fontFamily",
+      "$value": "NG-SOS Compact",
+      "$description": "Short labels, times and codes.",
       "$extensions": {
         "dev.ng-sos": {
           "status": "Approved",
@@ -273,6 +296,7 @@
     "mono": {
       "$type": "fontFamily",
       "$value": "Space Mono",
+      "$description": "Short metadata and code.",
       "$extensions": {
         "dev.ng-sos": {
           "status": "Approved",
@@ -308,12 +332,30 @@
             "override": "none"
           }
         }
+      },
+      "bold": {
+        "$value": 700,
+        "$extensions": {
+          "dev.ng-sos": {
+            "status": "Approved",
+            "override": "none"
+          }
+        }
+      },
+      "extrabold": {
+        "$value": 800,
+        "$extensions": {
+          "dev.ng-sos": {
+            "status": "Approved",
+            "override": "none"
+          }
+        }
       }
     },
     "$extensions": {
       "dev.ng-sos": {
-        "status": "Approved",
-        "page": 12
+        "scope": "NG-SOS Design System",
+        "reference": "NG-SOS type family 0.910"
       }
     }
   },

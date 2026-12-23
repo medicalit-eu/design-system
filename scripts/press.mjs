@@ -209,8 +209,8 @@ export async function buildPress(root = process.cwd(), siteUrl = site.href) {
   for (const entry of entries) {
     if (!expected.has(entry.name)) throw new Error(`Uncleared source in assets/press: ${entry.name}`)
   }
-  // Previously shared 2.0 links serve the current approved artwork, never a retired copy.
-  for (const kitVersion of new Set([version, '2.0'])) {
+  // Previously shared 2.0 and 2.1 links serve the current approved artwork, never a retired copy.
+  for (const kitVersion of new Set([version, '2.0', '2.1'])) {
     const target = join(root, 'public', releasePath(kitVersion))
     await mkdir(target, { recursive: true })
     for (const [name, data] of Object.entries(files)) await writeFile(join(target, name), data)

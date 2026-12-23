@@ -1,0 +1,258 @@
+---
+import { ChevronDown, Copy, MapPin, PencilLine, Phone, Radio, X } from '@lucide/astro'
+const calls: [string, string, string[]][] = [
+  ['+1 202 555 0142', '10:42, před 18 minutami', ['Apple EED']],
+  ['+1 202 555 0141', '10:37, před 23 minutami', ['AML', 'Google ELS']],
+]
+---
+
+<div class="focus" lang="cs">
+  <div class="incident">
+    <div class="heading">
+      EX-1041 · Hala B <ChevronDown size={18} />
+    </div>
+    <div class="field">
+      <span>čas přijetí</span>
+      <span>
+        22.09.2026 10:37<span class="live">, před 23 minutami</span>
+      </span>
+    </div>
+    <div class="field closed-time">
+      <span>čas uzavření</span>
+      <span>22.09.2026 10:45</span>
+    </div>
+    <div class="field">
+      <span>poznámka</span>
+      <span data-sample="note">Volající potvrdil východní vchod u haly B.</span>
+      <PencilLine class="live" size={16} />
+    </div>
+    <div class="field">
+      <span>telefon</span>
+      <span>+1 202 555 0141</span>
+      <Copy size={15} />
+    </div>
+    <div class="located">
+      <div class="field">
+        <span>souřadnice</span>
+        <span>50° 0' 3"N 15° 0' 7"E</span>
+        <Copy size={15} />
+      </div>
+      <div class="field">
+        <span>přibližná adresa</span>
+        <span data-sample="address">Hala B, východní vchod, areál</span>
+      </div>
+    </div>
+    <div class="missing">
+      <strong>Zjišťuji polohu volajícího…</strong>
+      <div data-sample="hint">
+        Zadejte pravým kliknutím do mapy nebo vyberte jednu z následujících možností.
+      </div>
+    </div>
+    <div class="messages">
+      <div class="bubble" data-sample="chat">
+        <div data-sample="timestamp">před 21 minutami</div>Východní vchod. Je tu modrá brána s číslem 10.
+      </div>
+      <div class="bubble">
+        <div data-sample="timestamp">před 21 minutami</div>Děkuji. Polohu vidím na mapě.
+      </div>
+    </div>
+    <div class="live actions">
+      <span data-sample="connection">
+        <Radio size={19} />
+        Uživatel je připojen
+      </span>
+      <span data-sample="close">
+        <X size={17} />
+        Uzavřít incident
+      </span>
+    </div>
+  </div>
+  <div class="cards">
+    <div class="heading queue">Otevřené incidenty</div>
+    <div class="heading archive">Archiv incidentů</div>
+    {['Severní brána, výcvikový areál', 'Hala B, výcvikový areál', 'Západní vchod, výcvikový areál'].map(
+      (address, i) => (
+        <div class="entry">
+          <MapPin size={20} />
+          <div>
+            {i !== 2 && <strong>{i === 0 ? 'EX-1042 · Hala C' : 'EX-1041 · Hala B'}</strong>}
+            <strong>{calls[i]?.[0] ?? '+1 202 555 0140'}</strong>
+            <div>{calls[i]?.[1] ?? '10:25, před 35 minutami'}</div>
+            <div data-sample="address">{address}</div>
+          </div>
+        </div>
+      ),
+    )}
+  </div>
+  <div class="calls">
+    <div class="heading">Příchozí hovory</div>
+    {calls.map(([phone, time, sources]) => (
+      <div class="entry">
+        <Phone size={20} />
+        <div>
+          <strong>{phone}</strong>
+          <div class="sources">
+            {sources.map((label) => (
+              <span data-sample="source">{label}</span>
+            ))}
+          </div>
+          <div>{time}</div>
+        </div>
+      </div>
+    ))}
+  </div>
+</div>
+<style>
+  .focus {
+    font: 400 14px/1.5 var(--sample-font);
+    font-variant-numeric: tabular-nums;
+    color: #212529;
+    background: white;
+    color-scheme: only light;
+    overflow-wrap: anywhere;
+    font-synthesis: none;
+  }
+  :global([data-scene]:not([data-scene='detail'])) .closed-time,
+  .cards,
+  .calls,
+  .missing,
+  .archive,
+  :global([data-scene='detail']) .live,
+  :global([data-scene='list']) .incident,
+  :global([data-scene='archive']) .incident,
+  :global([data-scene='calls']) .incident,
+  :global([data-scene='detailactive-missing']) .located,
+  :global([data-scene='archive']) .queue {
+    display: none;
+  }
+  :global([data-scene='list']) .cards,
+  :global([data-scene='archive']) .cards,
+  :global([data-scene='calls']) .calls,
+  :global([data-scene='detailactive-missing']) .missing {
+    display: block;
+  }
+  .heading,
+  :global([data-scene='archive']) .archive {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-weight: 600;
+    font-size: 20px;
+    line-height: 24px;
+    background: #f8f9fa;
+    padding: 9px 10px;
+    border-radius: 4px;
+  }
+  .field {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    min-height: 36px;
+    padding: 5px;
+  }
+  .field > span:first-child {
+    color: rgba(33, 37, 41, 0.75);
+    font-size: 13px;
+    overflow-wrap: normal;
+    flex-shrink: 0;
+    max-width: 39%;
+  }
+  .field > span:nth-child(2) {
+    margin-left: auto;
+    text-align: right;
+    min-width: 0;
+  }
+  [data-sample='address'] {
+    font-size: 13px;
+  }
+  .field :global(svg) {
+    color: #384951;
+  }
+  .missing {
+    padding: 10px;
+    background: #f8f9fa;
+  }
+  [data-sample='hint'] {
+    color: var(--sample-hint);
+    font-size: 13px;
+    margin-top: 6px;
+  }
+  .messages {
+    padding: 10px 0;
+    border-top: 1px solid #dee2e6;
+  }
+  .bubble {
+    width: 75%;
+    padding: 5px;
+    background: #f8f9fa;
+    border-radius: 8px 8px 8px 0;
+    font-size: 16px;
+    line-height: 24px;
+  }
+  .bubble + .bubble {
+    margin: 5px 0 0 auto;
+    background: #cff4fc;
+    border-radius: 8px 8px 0 8px;
+  }
+  [data-sample='timestamp'] {
+    font-size: var(--sample-time-size);
+    line-height: 15px;
+    color: rgba(33, 37, 41, 0.75);
+  }
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 6px;
+    font-size: 16px;
+  }
+  .actions span {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  [data-sample='connection'] {
+    color: var(--sample-online);
+  }
+  [data-sample='close'] {
+    color: var(--sample-danger);
+    border: 1px solid currentColor;
+    border-radius: 3px;
+    padding: 8px 10px;
+  }
+  .entry {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 10px 12px;
+    border-bottom: 1px solid #ced4da;
+    font-size: 13px;
+    line-height: 1.5;
+  }
+  .entry strong {
+    display: block;
+    font-weight: 600;
+    font-size: 16px;
+  }
+  .entry strong + div,
+  .entry div + div {
+    margin-top: 4px;
+  }
+  .sources {
+    display: flex;
+    gap: 5px;
+    flex-wrap: wrap;
+    min-height: 22px;
+    align-items: center;
+  }
+  [data-sample='source'] {
+    background: #6c757d;
+    color: white;
+    font-size: var(--sample-badge-size);
+    line-height: 1;
+    font-weight: 600;
+    padding: var(--sample-badge-pad) 5px;
+    border-radius: 5px;
+  }
+</style>

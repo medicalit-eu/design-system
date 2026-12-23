@@ -27,7 +27,7 @@ const roads = [
   'M-50 700 L270 580 L519 600 L750 551 L1100 517',
 ]
 
-const Campus = memo(function Campus() {
+export const Campus = memo(function Campus() {
   return (
     <svg viewBox="0 0 1000 720" preserveAspectRatio="none" aria-hidden="true">
       <path

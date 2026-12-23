@@ -1,0 +1,271 @@
+---
+import { ArrowLeft, ArrowUpRight, Columns3, Maximize, Monitor, ScanSearch, RotateCcw } from '@lucide/astro'
+import Sharing from '../../../components/Sharing.astro'
+import BrandFonts from '../../../components/BrandFonts.astro'
+import PortalFocus from '../../../components/typography/PortalFocus.astro'
+import PortalScene from '../../../components/typography/PortalScene.astro'
+import { to, url } from '../../../data/site.mjs'
+import { compactVersion, textVersion } from '../../../data/type-versions.mjs'
+import press from '../../../generated/press.json'
+import '../../../generated/tokens.css'
+import '../../../styles/theme.css'
+import '../../../styles/portal-type.css'
+import '@fontsource/open-sans/400.css'
+import '@fontsource/open-sans/600.css'
+
+export function getStaticPaths() {
+  return [undefined, 'cs'].map((language) => ({ params: { language } }))
+}
+const cs = Astro.params.language === 'cs'
+const t = (en: string, cz: string) => (cs ? cz : en)
+const route = 'portal/typography/'
+const title = t('Portal typography', 'Písmo v Portálu')
+const scenes = [
+  ['detailactive', t('Open incident', 'Otevřený incident')],
+  ['list', t('Incident queue', 'Přehled událostí')],
+  ['calls', t('Incoming calls', 'Příchozí hovory')],
+  ['detailactive-missing', t('Waiting for location', 'Čekání na polohu')],
+  ['archive', t('Incident archive', 'Archiv incidentů')],
+  ['detail', t('Closed incident', 'Uzavřený incident')],
+]
+const families = [
+  ['open', 'Open Sans', t('Baseline', 'Výchozí vzorek')],
+  ['sans', 'NG-SOS Sans', textVersion],
+  ['compact', 'NG-SOS Compact', compactVersion],
+]
+const logo = (id: string) => to(press.logos.find((mark) => mark.id === id)!.svg)
+const lead = t(
+  'Compare the same Czech training incident in three fonts. Adjust contrast and small text independently.',
+  'Porovnejte tři písma na stejném cvičném incidentu. Kontrast a velikost drobných textů můžete změnit zvlášť.',
+)
+const changes = [
+  [
+    t('Chat times', 'Časy v chatu'),
+    t(
+      '10 → 12 px on the same 15 px line. Messages stay at 16/24 px.',
+      '10 → 12 px při výšce řádku 15 px. Zprávy zůstávají na 16/24 px.',
+    ),
+  ],
+  [
+    t('Call sources', 'Zdroje hovorů'),
+    t(
+      '9.75 → 12 px. Vertical padding changes from 5 to 4.75 px to keep the row height.',
+      '9,75 → 12 px. Svislé odsazení se zmenší z 5 na 4,75 px kvůli zachování výšky řádku.',
+    ),
+  ],
+  [
+    t('Connection status', 'Stav připojení'),
+    t(
+      'Darker green on white. Contrast increases from 2.70∶1 to 5.93∶1.',
+      'Tmavší zelená na bílé zvyšuje kontrast z 2,70 ∶ 1 na 5,93 ∶ 1.',
+    ),
+  ],
+  [
+    t('Location help', 'Pokyny k poloze'),
+    t(
+      'Darker instructions on the light grey panel. Contrast increases from 3.94∶1 to 6.59∶1.',
+      'Tmavší pokyny na světle šedém pozadí zvyšují kontrast z 3,94 ∶ 1 na 6,59 ∶ 1.',
+    ),
+  ],
+  [
+    t('Close incident', 'Uzavřít incident'),
+    t(
+      'Darker red text and outline on white. Contrast increases from 4.53∶1 to 6.44∶1.',
+      'Tmavší červený text a obrys na bílé zvyšují kontrast ze 4,53 ∶ 1 na 6,44 ∶ 1.',
+    ),
+  ],
+]
+---
+
+<!doctype html>
+<html lang={t('en', 'cs')}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title} · NG-SOS Design System</title>
+    <meta name="description" content={lead} />
+    <Sharing title={title + ' · NG-SOS Design System'} description={lead} path={route + t('', 'cs/')} {cs} />
+    <link rel="canonical" href={url(route + t('', 'cs/'))} />
+    <link rel="alternate" hreflang="cs" href={url(route + 'cs/')} />
+    <link rel="alternate" hreflang="en" href={url(route)} />
+    <link rel="icon" href={to('favicon.svg')} />
+    <BrandFonts />
+  </head>
+  <body>
+    <header class="mast">
+      <a href={to()} aria-label="NG-SOS Design System">
+        <picture>
+          <source media="screen and (prefers-color-scheme: dark)" srcset={logo('white-on-dark')} />
+          <img width="103" height="27" src={logo('primary-on-light')} alt="NG-SOS" />
+        </picture>
+        <span>Design System</span>
+      </a>
+      <a href={to('foundations/typography/#portal')}>
+        <ArrowLeft size={16} /> {t('Typography', 'Typografie')}
+      </a>
+      <a id="language" lang={t('cs', 'en')} href={to(route + t('cs/', ''))}>
+        {t('Česky', 'English')}
+      </a>
+    </header>
+    <main id="lab" data-scene="detailactive" data-layout="focus" data-family-choice="all">
+      <div class="intro">
+        <h1>{title}</h1>
+        <p>{lead}</p>
+      </div>
+      <noscript>
+        {t('Enable JavaScript to change the comparison.', 'Přepínání variant vyžaduje JavaScript.')}
+      </noscript>
+      <div class="controls">
+        <select id="scene" aria-label={t('Scenario', 'Scénář')}>
+          {scenes.map(([id, label]) => (
+            <option value={id}>{label}</option>
+          ))}
+        </select>
+        <div class="segments" role="group" aria-label={t('View', 'Zobrazení')}>
+          <button data-view="focus" aria-pressed="true">
+            <ScanSearch size={17} />
+            {t('Text detail', 'Detail písma')}
+          </button>
+          <button data-view="full" aria-pressed="false">
+            <Monitor size={17} />
+            {t('Full Portal', 'Celý Portál')}
+          </button>
+        </div>
+        <label class="readable">
+          <input id="readable" type="checkbox" />
+          {t('Readability adjustments', 'Úpravy čitelnosti')}
+        </label>
+        <button
+          id="reset"
+          title={t('Reset settings', 'Obnovit nastavení')}
+          aria-label={t('Reset settings', 'Obnovit nastavení')}
+        >
+          <RotateCcw size={17} />
+        </button>
+      </div>
+      <div class="controls second">
+        <div class="segments fonts" role="group" aria-label={t('Fonts', 'Písma')}>
+          <button data-font="all" aria-pressed="true">
+            <Columns3 size={17} />
+            {t('Side by side', 'Vedle sebe')}
+          </button>
+          {families.map(([key, name]) => (
+            <button data-font={key} aria-pressed="false">
+              {name}
+            </button>
+          ))}
+        </div>
+        <div class="panel-size">
+          <label for="width">{t('Panel width', 'Šířka panelu')}</label>
+          <input type="range" id="width" min="240" max="420" value="358" step="1" />
+          <output for="width" id="width-value">
+            358 px
+          </output>
+        </div>
+        <button id="zoom" aria-pressed="false">
+          <Maximize size={16} />
+          {t('Actual size', 'Měřítko 1 ∶ 1')}
+        </button>
+      </div>
+      <div id="canvas">
+        {families.map(([key, name, version]) => (
+          <article data-family={key}>
+            <div class="caption">
+              <h2>{name}</h2>
+              <span>{version}</span>
+            </div>
+            <div class="paper">
+              <PortalFocus />
+            </div>
+            <div
+              class="viewport"
+              role="region"
+              aria-label={name + ' · ' + t('Portal preview', 'Náhled Portálu')}
+            >
+              <div class="frame">
+                <PortalScene />
+              </div>
+            </div>
+            <div class="metrics"></div>
+          </article>
+        ))}
+      </div>
+      <p class="measure-help">
+        {t(
+          'Pixel widths show the text on one line. The line count reflects the current panel width. Lists use the first address.',
+          'Šířka v pixelech odpovídá textu bez zalomení. Počet řádků závisí na šířce panelu. V seznamu měříme první adresu.',
+        )}
+      </p>
+      <p class="full-note">
+        {t(
+          'Czech training mock-up at 1440 × 900. Use Actual size to judge the type. The controls inside the preview are illustrative.',
+          'Cvičná ukázka má 1440 × 900 px. Pro posouzení písma zvolte měřítko 1 ∶ 1. Ovládací prvky uvnitř náhledu jsou ilustrační.',
+        )}
+      </p>
+      <p id="status" role="status"></p>
+      <div class="resources">
+        <details id="custom">
+          <summary>{t('Try your own note and address', 'Vlastní poznámka a adresa')}</summary>
+          <p>
+            {t(
+              'Use fictional text. Changes stay on this page and reset on reload.',
+              'Použijte cvičné údaje. Vlastní text zůstane jen na této stránce a při obnovení se smaže.',
+            )}
+          </p>
+          <label>
+            {t('Note', 'Poznámka')}
+            <input
+              type="text"
+              id="note"
+              autocomplete="off"
+              maxlength="96"
+              value="Volající potvrdil východní vchod u haly B."
+            />
+          </label>
+          <label id="address-field">
+            {t('Approximate address', 'Přibližná adresa')}
+            <input
+              type="text"
+              id="address"
+              autocomplete="off"
+              maxlength="78"
+              value="Hala B, východní vchod, areál"
+            />
+          </label>
+        </details>
+        <details id="changes">
+          <summary>{t('What changes with readability on?', 'Co mění úpravy čitelnosti?')}</summary>
+          <dl>
+            {changes.map(([term, text]) => (
+              <>
+                <dt>{term}</dt>
+                <dd>{text}</dd>
+              </>
+            ))}
+          </dl>
+          <p>
+            {t(
+              'Try Open incident, Incoming calls and Waiting for location. The queue and archive have no affected fields.',
+              'Vyzkoušejte otevřený incident, příchozí hovory a čekání na polohu. Přehled a archiv tyto prvky neobsahují.',
+            )}
+          </p>
+        </details>
+      </div>
+      <div class="review">
+        <p>
+          {t(
+            'Try finding the entrance, then the time of the last message. Repeat after a break. Fewer lines alone cannot predict reading comfort over a shift.',
+            'Najděte správný vchod a čas poslední zprávy. Zkuste to znovu po přestávce. Samotný počet řádků nevypovídá o pohodlí při čtení po celou směnu.',
+          )}
+        </p>
+        <a href={to('portal/')}>
+          {t('Portal workspace', 'Ukázka Portálu')} <ArrowUpRight size={16} />
+        </a>
+      </div>
+    </main>
+    <script>
+      import '../../../components/typography/portal-type'
+    </script>
+  </body>
+</html>

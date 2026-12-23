@@ -1,5 +1,5 @@
 {
-  "version": "2.1",
+  "version": "2.2",
   "manual": {
     "version": "2.0",
     "sha256": "f67b425bbb904566352ff70dc892d2c129b323118277bc2bfa31b0470c8dce32",
@@ -15,10 +15,10 @@
       "id": "primary-on-light",
       "label": "Primary red on white",
       "usage": "Use the full red lockup on a clean white background for an article. The manual also shows red on dark.",
-      "sha256": "ce5814bbcc32f13e6e2da4d7435a73701af01177921718ada68d9fa612e971e5",
+      "sha256": "6c532ff73879c2350b49271f5211151e4feaf1bc7afcf2f177da4e4450df5889",
       "clearance": {
         "status": "Approved",
-        "reference": "NG-SOS owner approval, 18 December 2026. Original vector artwork from manual v2.0, page 3, with the larger hyphen.",
+        "reference": "NG-SOS brand owner approval, 19 December 2026, of the refined horizontal mark for kit v2.2, including the matching S outlines and separate signal arcs. Supersedes the artwork in manual v2.0.",
         "publicRedistribution": true,
         "pngExport": true,
         "terms": "Use the supplied mark for NG-SOS materials and editorial coverage of NG-SOS. Preserve its colors, proportions and clear space."
@@ -28,10 +28,10 @@
       "id": "white-on-dark",
       "label": "White on dark",
       "usage": "Use the white version on a solid dark or brand red background.",
-      "sha256": "18a114377e97d97148bec54155295efa61b9eaba40f110defe8f5a3e798ac77e",
+      "sha256": "6ce4d0e160055b9abe0a111a02f470da1d900e3e2eb7731028b5b9ba0821df8c",
       "clearance": {
         "status": "Approved",
-        "reference": "NG-SOS owner approval, 18 December 2026. Original vector artwork from manual v2.0, page 4, with the larger hyphen.",
+        "reference": "NG-SOS brand owner approval, 19 December 2026, of the refined horizontal mark for kit v2.2, including the matching S outlines and separate signal arcs. Supersedes the artwork in manual v2.0.",
         "publicRedistribution": true,
         "pngExport": true,
         "terms": "Use the supplied mark for NG-SOS materials and editorial coverage of NG-SOS. Preserve its colors, proportions and clear space."
@@ -41,10 +41,10 @@
       "id": "dark-on-light",
       "label": "Dark on white",
       "usage": "Use the Text Primary version for single-color layouts on white. Request a proof for black-only printing.",
-      "sha256": "f16f45038c4caa5cf8cac791c8517e07a0d4829dcac5b254eb7f6427904ac6e5",
+      "sha256": "ad2f628729bce7cfec5c1cb0a4966eea3ac0c836272fe01af71e225ff74e19ea",
       "clearance": {
         "status": "Approved",
-        "reference": "NG-SOS owner approval, 18 December 2026. Original vector artwork from manual v2.0, page 4, with the larger hyphen.",
+        "reference": "NG-SOS brand owner approval, 19 December 2026, of the refined horizontal mark for kit v2.2, including the matching S outlines and separate signal arcs. Supersedes the artwork in manual v2.0.",
         "publicRedistribution": true,
         "pngExport": true,
         "terms": "Use the supplied mark for NG-SOS materials and editorial coverage of NG-SOS. Preserve its colors, proportions and clear space."

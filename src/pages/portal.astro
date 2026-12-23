@@ -3,13 +3,14 @@ import Layout from '../layouts/Layout.astro'
 import { brand, portalStates } from '../data/content.mjs'
 import { to, repo } from '../data/site.mjs'
 import { Portal } from '../product/Portal'
-import '@fontsource/open-sans/latin-400.css'
-import '@fontsource/open-sans/latin-600.css'
+import '@fontsource/open-sans/400.css'
+import '@fontsource/open-sans/600.css'
 import { ArrowUpRight, Download } from '@lucide/astro'
 ---
 
 <Layout
   title="Portal & web apps"
+  group="App proposals"
   lead="Find a closed incident in the training archive, check the caller’s location and return to the same place in the list."
 >
   <div class="actions">
@@ -18,6 +19,9 @@ import { ArrowUpRight, Download } from '@lucide/astro'
     </a>
     <a class="action secondary" download href={to('templates/v1/app.html')}>
       Offline HTML <Download size={17} />
+    </a>
+    <a class="action secondary" href={to('portal/typography/')}>
+      Compare Portal fonts
     </a>
     <span class="tag">Proposed</span>
   </div>
@@ -95,8 +99,8 @@ import { ArrowUpRight, Download } from '@lucide/astro'
     <p>
       Use the <a href={to('tokens/')}>app tokens</a> for the Portal theme. The demo pairs a red navigation bar
       (<code>--ng-app-header</code>) with a slate Filter button (<code>--ng-app-action</code>). Set
-      <a href={to('foundations/typography/')}>Open Sans</a> at 13 px for labels and supporting text. Keep a
-      text location available for every map pin.
+      <a href={to('foundations/typography/#portal')}>Open Sans</a> at 13 px for labels and supporting text.
+      Keep a text location available for every map pin.
     </p>
     <h2>Before adoption</h2>
     <p>
@@ -109,6 +113,7 @@ import { ArrowUpRight, Download } from '@lucide/astro'
 </Layout>
 <style>
   .demo-portal {
+    color-scheme: only light;
     margin: 28px 0 12px;
   }
   .demo-portal :global(.ng-portal) {

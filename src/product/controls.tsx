@@ -1,3 +1,4 @@
+import { CircleAlert, Hourglass, SearchX } from 'lucide-react'
 import { useId, useRef } from 'react'
 import type { ComponentProps, KeyboardEvent, ReactNode } from 'react'
 
@@ -129,7 +130,16 @@ export function Table({
           {message ? (
             <tr>
               <td colSpan={columns.length}>
-                <span role={error && !loading ? 'alert' : 'status'}>{message}</span>
+                <span className="ng-result" role={error && !loading ? 'alert' : 'status'}>
+                  {loading ? (
+                    <Hourglass aria-hidden="true" size={18} />
+                  ) : error ? (
+                    <CircleAlert aria-hidden="true" size={18} />
+                  ) : (
+                    <SearchX aria-hidden="true" size={18} />
+                  )}
+                  {message}
+                </span>
               </td>
             </tr>
           ) : (

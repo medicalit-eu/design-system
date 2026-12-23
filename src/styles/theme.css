@@ -1,0 +1,34 @@
+/* Guide chrome only. Brand samples, product demos and exports keep their own colors. */
+:root {
+  color-scheme: light dark;
+  --ui-surface: var(--ng-surface);
+  --ui-subtle: var(--ng-surface-subtle);
+  --ui-text: var(--ng-text);
+  --ui-border: var(--ng-border);
+  --ui-accent: var(--ng-accent);
+  --ui-hover: var(--ng-accent-hover);
+  --ui-focus: var(--ng-focus);
+  --ui-emphasis: var(--ng-color-maroon);
+  --ui-tint: var(--ng-color-pink-light);
+  --ui-overlay: rgb(24 26 33 / 35%);
+}
+
+@media screen and (prefers-color-scheme: dark) {
+  :root {
+    --ui-surface: #16191d;
+    --ui-subtle: var(--ng-color-text-primary);
+    --ui-text: var(--ng-color-background);
+    --ui-border: #64717e;
+    --ui-accent: #ff8393;
+    --ui-hover: var(--ng-color-pink);
+    --ui-focus: var(--ui-accent);
+    --ui-emphasis: #ffb4bf;
+    --ui-tint: #411c27;
+    --ui-overlay: rgb(0 0 0 / 65%);
+  }
+}
+@media print {
+  :root {
+    color-scheme: only light;
+  }
+}

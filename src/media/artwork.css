@@ -1,0 +1,593 @@
+/* Each .frame is a viewport. Keep the ratio, never stretch a scene into another format. */
+* {
+  box-sizing: border-box;
+}
+body,
+h1,
+h2,
+p,
+figure {
+  margin: 0;
+}
+body {
+  background: var(--ng-surface-subtle);
+  color: var(--ng-text);
+  font: 400 1rem/1.5 var(--ng-font-sans);
+}
+.frame {
+  margin: auto;
+  container-type: inline-size;
+  width: min(100%, max(300px, calc((100dvh - 5.2rem) * var(--aspect))));
+}
+.sheet {
+  --progress: clamp(0, calc(var(--time, 1) * 1.25), 1);
+  --finish: calc(1 - (1 - var(--progress)) * (1 - var(--progress)));
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  aspect-ratio: var(--aspect);
+  background: var(--ng-surface);
+  text-rendering: geometricPrecision;
+  color: var(--ng-text);
+}
+.logo {
+  --width: 14cqw;
+  position: absolute;
+  z-index: 2;
+  left: calc(5.5cqw - 0.18 * var(--width));
+  top: calc(4.5cqw - 0.18 * var(--width));
+  box-sizing: content-box;
+  width: var(--width);
+  padding: calc(0.18 * var(--width));
+}
+.reverse {
+  color: var(--ng-surface);
+}
+.reverse::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0 40% 0 0;
+  background: var(--ng-gradient);
+}
+.window {
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: 51%;
+  clip-path: polygon(21% 0, 100% 0, 100% 100%, 0 100%);
+}
+.photo,
+.plan {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.plan {
+  background: #ebeff2;
+}
+.role,
+.index,
+figcaption {
+  font: 400 1.78cqw/1.22 var(--ng-font-compact);
+  letter-spacing: 0.085em;
+  text-transform: uppercase;
+}
+.role {
+  display: flex;
+  align-items: center;
+  gap: 1cqw;
+  margin-bottom: 1.75cqw;
+  color: var(--ng-color-maroon);
+}
+.role:before {
+  content: '';
+  width: calc(1cqw + 2.2cqw * var(--finish));
+  height: 0.56cqw;
+  background: var(--ng-gradient);
+  transform: skewX(-11deg);
+}
+.reverse .role {
+  color: inherit;
+}
+.reverse .role:before {
+  background: var(--ng-surface);
+}
+.words {
+  position: absolute;
+  left: 5.5cqw;
+  top: 51%;
+  width: 46.5cqw;
+  transform: translateY(-46%);
+}
+.title {
+  font: 600 5.8cqw/1.06 var(--ng-font-signal);
+  letter-spacing: -0.043em;
+  text-wrap: balance;
+}
+.scene-caller .title {
+  font-size: 6.16cqw;
+}
+html:lang(en) .slides .scene-caller .title,
+html:lang(en) .video .scene-caller .title {
+  font-size: 5.3cqw;
+}
+.scene-dispatcher .title {
+  font-size: 5.28cqw;
+}
+.scene-cyclist .title {
+  font-size: 5.48cqw;
+}
+.body {
+  margin-top: 2.1cqw;
+  font-size: 2.32cqw;
+  line-height: 1.34;
+  letter-spacing: -0.014em;
+  width: 92%;
+  text-wrap: pretty;
+}
+.index {
+  position: absolute;
+  left: 5.5cqw;
+  bottom: 4.2cqw;
+  font-size: 1.5cqw;
+}
+.scene-map .window {
+  width: 47%;
+  inset: 0 0 0 auto;
+  clip-path: none;
+}
+.radius {
+  transform-box: fill-box;
+  transform-origin: center;
+  transform: scale(calc(0.38 + 0.62 * var(--finish)));
+}
+.conversation {
+  position: absolute;
+  inset: 11cqw 6cqw 7.6cqw 5.5cqw;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 2.5cqw;
+}
+.conversation > div {
+  display: flex;
+  align-items: center;
+  gap: 3.3cqw;
+}
+.conversation img {
+  width: 14.3cqw;
+  height: 14.3cqw;
+  border-radius: 50%;
+}
+.conversation .role {
+  margin-bottom: 0.82cqw;
+}
+.conversation .title {
+  font-size: 4.55cqw;
+}
+.conversation > div + div {
+  align-self: flex-end;
+  flex-direction: row-reverse;
+  color: var(--ng-color-maroon);
+  opacity: var(--finish);
+}
+.conversation > div + div .role {
+  justify-content: end;
+}
+.conversation br {
+  display: none;
+}
+.scene-confirm .title br {
+  display: block;
+}
+:is(.scene-integration, .scene-transfer) .words {
+  width: 90%;
+  top: 12cqw;
+  transform: none;
+}
+:is(.scene-integration, .scene-transfer) .title {
+  font-size: 4.3cqw;
+}
+:is(.scene-integration, .scene-transfer) .role {
+  position: absolute;
+  top: -7.1cqw;
+  right: 1cqw;
+}
+:is(.scene-integration, .scene-transfer) .body {
+  font-size: 2.12cqw;
+  margin-top: 1cqw;
+  max-width: 80cqw;
+}
+.evidence {
+  position: absolute;
+  inset: auto 5.5cqw 5.1cqw;
+  height: 25cqw;
+  display: flex;
+  gap: 1cqw;
+}
+.evidence figure {
+  position: relative;
+  flex: 1;
+  overflow: hidden;
+  background: var(--ng-surface-subtle);
+}
+.evidence .plan {
+  object-position: center 65%;
+}
+.evidence figcaption {
+  position: absolute;
+  inset: 0 auto auto 0;
+  background: var(--ng-color-maroon);
+  color: white;
+  padding: 0.86cqw 1.46cqw;
+  font-size: 1.38cqw;
+}
+.scene-integration .index {
+  bottom: 1.6cqw;
+}
+.scene-end:before {
+  right: 0;
+}
+.scene-end .words {
+  width: 90%;
+  transform: translateY(-50%);
+}
+.scene-end .title {
+  font-size: 9.5cqw;
+}
+.scene-end .body {
+  font-size: 3cqw;
+}
+.domain {
+  position: absolute;
+  bottom: 4.1cqw;
+  left: 5.5cqw;
+  font-size: 2.25cqw;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+}
+
+.handoff {
+  position: absolute;
+  inset: 23cqw 6cqw auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.handoff figure {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  height: 25cqw;
+}
+.handoff .phone img {
+  width: 13.6cqw;
+  object-position: 52% 50%;
+  border: 0.62cqw solid var(--ng-text);
+  border-radius: 2.4cqw;
+}
+.handoff .desk {
+  border: 0.38cqw solid var(--ng-text);
+  border-radius: 0.8cqw;
+  gap: 0.22cqw;
+  background: var(--ng-text);
+}
+.handoff .desk .plan {
+  width: 31cqw;
+}
+.handoff .desk img {
+  width: 13.6cqw;
+  clip-path: inset(0 calc(100% - var(--finish) * 100%) 0 0);
+  opacity: var(--finish);
+}
+.handoff figcaption {
+  position: absolute;
+  top: calc(100% + 1.3cqw);
+  font-size: 1.55cqw;
+}
+.route {
+  position: relative;
+  width: 14cqw;
+  height: 0.42cqw;
+  background: var(--ng-border);
+  margin: 0 2cqw;
+}
+.route:before,
+.route:after {
+  content: '';
+  position: absolute;
+}
+.route:before {
+  inset: 0;
+  background: var(--ng-gradient);
+  transform: scaleX(var(--finish));
+  transform-origin: left;
+}
+.route:after {
+  background: var(--ng-accent);
+  border-radius: 50%;
+  width: 1.7cqw;
+  height: 1.7cqw;
+  top: 50%;
+  left: calc(var(--finish) * 100%);
+  transform: translate(-50%, -50%);
+}
+:is(.video, .reel) .scene-confirm .conversation > div + div {
+  translate: 0 calc((1 - var(--finish)) * 2cqw);
+}
+:is(.video, .reel) .scene-end .words {
+  clip-path: inset(0 calc(100% - var(--finish) * 100%) 0 0);
+}
+:is(.video, .reel) .scene-end .domain {
+  opacity: var(--finish);
+}
+:is(.video, .reel) :is(.scene-dispatcher, .scene-cyclist, .scene-caller) .words {
+  opacity: calc(0.4 + 0.6 * var(--finish));
+  translate: 0 calc(2.5cqw * (1 - var(--finish)));
+}
+.video .evidence figure + figure {
+  clip-path: inset(0 calc(100% - var(--finish) * 100%) 0 0);
+}
+/* In portrait format the split turns horizontal. No type sits on a face or landmark. */
+:is(.posts, .reel) .window {
+  inset: 0 0 auto;
+  width: 100%;
+  height: 62cqw;
+  clip-path: polygon(0 0, 100% 0, 100% 84%, 0 100%);
+}
+:is(.posts, .reel) .reverse:before {
+  inset: 40% 0 0;
+}
+:is(.posts, .reel) .photo {
+  object-position: center 36%;
+}
+:is(.posts, .reel) .cyclist {
+  object-position: center 61%;
+}
+.posts .words {
+  top: 64cqw;
+  transform: none;
+  left: 7.6cqw;
+  width: 85cqw;
+}
+.posts .role {
+  font-size: 3cqw;
+  gap: 2cqw;
+  margin-bottom: 2.4cqw;
+}
+.posts .title {
+  font-size: 7.9cqw;
+}
+.posts .body {
+  font-size: 3.62cqw;
+  line-height: 1.25;
+  width: 100%;
+  margin-top: 2.5cqw;
+}
+.posts .logo {
+  --width: 20cqw;
+  top: auto;
+  bottom: 2.4cqw;
+  left: 4cqw;
+}
+.posts .index {
+  left: auto;
+  right: 47cqw;
+  bottom: 6.8cqw;
+  font-size: 3cqw;
+}
+.reel .window {
+  height: 94cqw;
+}
+.reel .reverse:before {
+  inset: 40% 0 0;
+}
+.reel .scene-end:before {
+  inset: 0;
+}
+.reel .words {
+  left: 8cqw;
+  top: 94cqw;
+  width: 77cqw;
+  transform: none;
+}
+.reel .title {
+  font-size: 8.1cqw;
+}
+.reel .role {
+  font-size: 3.6cqw;
+  gap: 2cqw;
+  margin-bottom: 3.2cqw;
+}
+:is(.reel, .posts, .chat) .role:before {
+  width: calc(2cqw + 4cqw * var(--finish));
+  height: 1.1cqw;
+}
+.reel .logo {
+  --width: 24cqw;
+  top: 136cqw;
+  left: 3.68cqw;
+}
+.reel .conversation {
+  inset: 27cqw 14cqw 50cqw 8cqw;
+  gap: 9cqw;
+}
+.reel .conversation > div {
+  align-self: start;
+  align-items: start;
+  gap: 3cqw;
+  flex-direction: column;
+}
+.reel .conversation > div + div .role {
+  justify-content: start;
+}
+.reel .conversation .title {
+  font-size: 7.7cqw;
+}
+.reel .conversation img {
+  width: 18cqw;
+  height: 18cqw;
+}
+.reel .scene-end .words {
+  top: 75cqw;
+}
+.reel .scene-end .title {
+  font-size: 10cqw;
+  line-height: 1.02;
+}
+.reel .domain {
+  top: 108cqw;
+  left: 8cqw;
+  font-size: 5cqw;
+}
+.reel .scene-end .logo {
+  top: 24cqw;
+  --width: 38cqw;
+  left: 1.16cqw;
+}
+.chat .logo {
+  --width: 21cqw;
+  top: 3.2cqw;
+  left: 3.2cqw;
+}
+.chat .words {
+  position: static;
+  transform: none;
+}
+.chat .words .role {
+  position: absolute;
+  top: 7.7cqw;
+  right: 7cqw;
+  font-size: 3cqw;
+}
+.chat .title {
+  position: absolute;
+  left: 7cqw;
+  top: 19cqw;
+  color: var(--ng-color-maroon);
+  font-size: 7.5cqw;
+}
+.exchange {
+  position: absolute;
+  inset: 41cqw 7cqw auto;
+  display: grid;
+  gap: 3.1cqw;
+}
+.exchange > div {
+  padding: 3cqw 4cqw;
+  background: var(--ng-surface-subtle);
+  border-left: 0.7cqw solid var(--ng-accent);
+  justify-self: start;
+}
+.exchange > div + div {
+  justify-self: end;
+  background: var(--ng-gradient);
+  color: white;
+  border: none;
+}
+.exchange .role {
+  font-size: 2.55cqw;
+  color: inherit;
+  margin: 0 0 1cqw;
+}
+.exchange .role:before {
+  display: none;
+}
+.exchange p[lang] {
+  font-size: 3.76cqw;
+  line-height: 1.34;
+  font-weight: 600;
+}
+.exchange p[lang] + p {
+  font-size: 3.32cqw;
+  font-weight: 400;
+}
+@media (forced-colors: active) {
+  .logo {
+    background: #fff;
+    forced-color-adjust: none;
+  }
+  .reverse .logo {
+    background: #50000d;
+  }
+}
+/* Avoid a flash of additional slides while the inline photographs stream in. */
+@media screen and (scripting: enabled) {
+  .sheet:first-child:not([hidden]) ~ .sheet {
+    display: none;
+  }
+}
+@media screen {
+  #preview:target {
+    display: flex;
+    align-items: center;
+    min-height: 100dvh;
+    background: #212529;
+    cursor: pointer;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+  #preview:target .frame,
+  .snapshot .frame {
+    width: min(100%, calc(100dvh * var(--aspect)));
+    max-width: none;
+  }
+  #preview:target .controls,
+  .snapshot .controls,
+  .snapshot .sheet ~ .sheet {
+    display: none;
+  }
+}
+@media print {
+  * {
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+  .frame {
+    width: 100%;
+    max-width: none;
+  }
+  .controls {
+    display: none !important;
+  }
+  .sheet {
+    display: block !important;
+    break-inside: avoid;
+  }
+  .sheet + .sheet {
+    break-before: page;
+  }
+}
+
+.credit {
+  position: absolute;
+  z-index: 3;
+  right: 2cqw;
+  bottom: 1.5cqw;
+  padding: 0.36em 0.65em;
+  border-radius: 0.3em;
+  font: 600 1.38cqw/1.2 var(--ng-font-compact);
+  color: var(--ng-surface);
+  background: rgb(25 28 32 / 88%);
+}
+:is(.posts, .reel, .chat) .credit {
+  font-size: 2.7cqw;
+  right: 6cqw;
+  bottom: 1.4cqw;
+}
+.posts .credit {
+  right: 7.6cqw;
+  bottom: 6.4cqw;
+}
+.reel .credit {
+  right: 16cqw;
+  bottom: 32.5cqw;
+}
+.scene-integration .credit,
+.scene-transfer .credit {
+  bottom: auto;
+  top: 2cqw;
+  left: 28cqw;
+  right: auto;
+}

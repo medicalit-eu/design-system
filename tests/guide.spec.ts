@@ -11,6 +11,8 @@ import manifest from '../assets/press/manifest.json' with { type: 'json' }
 import press from '../src/generated/press.json' with { type: 'json' }
 
 const routes = [
+  'brand/cs/',
+  'media/cs/',
   ...menu.flatMap((section) => section.items.map(([, path]) => path)),
   ...templates.map(({ id }) => 'templates/' + id + '/'),
 ]
@@ -60,9 +62,10 @@ test('guide pages fit a phone and internal links stay inside the deployed base',
   for (const href of targets) {
     const url = new URL(href)
     expect(href.startsWith(base.href), href).toBe(true)
-    if (url.hash && url.pathname.endsWith('/')) expect(ids.has(href), href).toBe(true)
-    url.hash = ''
+    // A specimen preset changes the controls on the same static HTML page.
     url.search = ''
+    if (url.hash && url.pathname.endsWith('/')) expect(ids.has(url.href), href).toBe(true)
+    url.hash = ''
     if (loaded.has(url.href)) continue
     const response = await request.get(url.href)
     expect.soft(response.status(), href).toBe(200)
@@ -103,23 +106,37 @@ test('keyboard search, focus recovery and mobile navigation', async ({ page }) =
   await expect(menuButton).toHaveAttribute('aria-expanded', 'false')
 })
 
-test('logo guidance uses the released artwork and the N from manual v2.0', async ({ page }) => {
+test('logo guidance uses the released artwork and the N in the current master', async ({ page }) => {
   const logo = press.logos.find((item) => item.id === 'primary-on-light')
   if (!logo) return
   await page.goto('foundations/logo/')
   await expect(page.locator('.lockup img')).toHaveAttribute('src', new RegExp(logo.svg + '$'))
   await expect(page.locator('main')).toContainText('Version ' + manifest.manual.version + ', April 2026')
-  for (const width of [360, 1280]) {
+  await expect(page.locator('main')).toContainText('press kit v' + press.version)
+  const copies = page.locator('.zone .unit svg')
+  await expect(copies).toHaveCount(4)
+  for (const copy of await copies.all()) {
+    await expect(copy).toHaveAttribute('viewBox', '39.24 6.22 15.35572 15.56')
+    await expect(copy.locator('image')).toHaveAttribute('href', new RegExp(logo.svg + '$'))
+  }
+  for (const width of [320, 360, 1280]) {
     await page.setViewportSize({ width, height: 900 })
+    await expect(page.getByText('N width', { exact: true })).toBeVisible()
+    await expect(page.getByText('N height', { exact: true })).toBeVisible()
     const zone = (await page.locator('.zone').boundingBox())!
     const mark = (await page.locator('.lockup img').boundingBox())!
-    const scale = mark.width / 401.891
-    expect(Math.abs(mark.height - scale * 103.938)).toBeLessThan(1)
+    const scale = mark.width / 116
+    expect(Math.abs(mark.height - scale * 30)).toBeLessThan(1)
+    for (const copy of await copies.all()) {
+      const n = (await copy.boundingBox())!
+      expect(Math.abs(n.width - scale * 15.35572)).toBeLessThan(0.1)
+      expect(Math.abs(n.height - scale * 15.56)).toBeLessThan(0.1)
+    }
     for (const margin of [mark.x - zone.x, zone.x + zone.width - mark.x - mark.width]) {
-      expect(Math.abs(margin - scale * 55.433)).toBeLessThan(1)
+      expect(Math.abs(margin - scale * 15.35572)).toBeLessThan(1)
     }
     for (const margin of [mark.y - zone.y, zone.y + zone.height - mark.y - mark.height]) {
-      expect(Math.abs(margin - scale * 51.968)).toBeLessThan(1)
+      expect(Math.abs(margin - scale * 15.56)).toBeLessThan(1)
     }
   }
 })
@@ -176,5 +193,60 @@ test('press and token links serve the released files directly', async ({ page, r
     expect(file.status()).toBe(200)
     if (name.endsWith('.json')) expect(await file.json()).toEqual(tokens)
     else expect(await file.text()).toBe(await readFile('src/generated/tokens.css', 'utf8'))
+  }
+})
+
+test('sharing, sitemap and fallback page use the configured public origin', async ({ page, request }) => {
+  await page.goto('./')
+  const base = (await page.locator('[rel="canonical"]').getAttribute('href'))!
+  const image = new URL('share.png', base).href
+  await expect(page.locator('[property="og:image"]')).toHaveAttribute('content', image)
+  await expect(page.locator('[name="twitter:image"]')).toHaveAttribute('content', image)
+  expect(await sharp(await (await request.get('share.png')).body()).metadata()).toMatchObject({
+    width: 1200,
+    height: 630,
+    format: 'png',
+  })
+  const icon = await (await request.get('favicon.ico')).body()
+  expect(icon.readUInt16LE(2)).toBe(1)
+  expect(icon.readUInt32LE(18)).toBe(22)
+  expect(await (await request.get('robots.txt')).text()).toContain('Sitemap: ' + base + 'sitemap.xml')
+  const sitemap = await (await request.get('sitemap.xml')).text()
+  for (const path of [...routes, 'portal/typography/', 'portal/typography/cs/']) {
+    expect(sitemap).toContain('<loc>' + new URL(path, base).href + '</loc>')
+  }
+  expect(sitemap).not.toContain('404.html')
+  await page.goto('404.html')
+  await expect(page.locator('main h1')).toHaveText('Page not found')
+  await expect(page.locator('meta[name=robots]')).toHaveAttribute('content', 'noindex')
+  await page.locator('main').getByRole('link', { name: 'Logo files' }).click()
+  await expect(page).toHaveURL(/\/press\/$/)
+})
+
+test('links preserve word boundaries and search matches Czech without accents', async ({ page }) => {
+  await page.goto('agents/')
+  await expect(page.locator('main')).toContainText('Present the Brand story in your browser.')
+  await page.keyboard.press('Control+k')
+  const dialog = page.getByRole('dialog')
+  for (const [term, target] of [
+    ['pribeh znacky', 'Příběh značky'],
+    ['email', 'Media enquiries'],
+    ['error', 'Errors and feedback'],
+  ]) {
+    await dialog.getByRole('searchbox').fill(term)
+    await expect(dialog.getByRole('link', { name: target, exact: true })).toBeVisible()
+  }
+})
+
+test('the archive and its standalone HTML contain Open Sans for Czech text', async ({ page }) => {
+  for (const route of ['portal/', 'templates/v1/app.html']) {
+    await page.goto(route)
+    for (const weight of [400, 600]) {
+      const loaded = await page.evaluate(
+        async (w) => (await document.fonts.load(w + ' 16px "Open Sans"', 'Příliš žluťoučký kůň')).length,
+        weight,
+      )
+      expect(loaded).toBeGreaterThanOrEqual(2)
+    }
   }
 })

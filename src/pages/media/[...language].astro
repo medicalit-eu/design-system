@@ -1,0 +1,321 @@
+---
+import Layout from '../../layouts/Layout.astro'
+import MediaSequence from '../../components/MediaSequence.astro'
+import MediaFilm from '../../components/MediaFilm.astro'
+import MediaCaption from '../../components/MediaCaption.astro'
+import { Download, ArrowUpRight, Languages } from '@lucide/astro'
+import { to } from '../../data/site.mjs'
+import { describe, stories } from '../../media/story.mjs'
+export function getStaticPaths() {
+  return [undefined, 'cs'].map((language) => ({ params: { language } }))
+}
+const cs = Astro.params.language === 'cs'
+const lang = cs ? 'cs' : 'en'
+const t = (en: string, cz: string) => (cs ? cz : en)
+const path = cs ? 'media/cs/' : 'media/'
+const assets = to('media/v1/' + lang + '/')
+const source = (format: string) => to('templates/v1/' + format + '.' + lang + '.html')
+const targets = [
+  ['slides', t('Presentation', 'Prezentace')],
+  ['video', 'Video'],
+  ['reel', 'Reel'],
+  ['social', t('Social posts', 'Příspěvky')],
+  ['rules', t('Design rules', 'Pravidla')],
+]
+const rules = [
+  [
+    t('Start with what someone says', 'Začněte slovy volajícího'),
+    t(
+      '“A cyclist fell. I’m with him.” Establish that the caller is at the scene before using her phone location.',
+      '„Spadl tu cyklista. Jsem u něj.“ Než ukážete polohu telefonu, dejte divákům vědět, že volající je přímo u události.',
+    ),
+  ],
+  [
+    t('Keep one detail in focus', 'Držte se jednoho detailu'),
+    t(
+      'Let the viewer see the cyclist sitting beside the bike. Keep type off faces and use the tilt of the logo to separate the image from the text.',
+      'Nechte diváka všimnout si, že cyklista sedí vedle kola. Tváře nechte bez textu. Snímek a text oddělte šikmou hranou ve sklonu telefonu z loga.',
+    ),
+  ],
+  [
+    t('Give each voice a place', 'Dejte každému hlasu místo'),
+    t(
+      'In the exchange, a white logo on the gradient introduces the caller. A red logo on white introduces the dispatcher. Keep the speaker’s name or role in the frame so color never has to identify them alone.',
+      'Pro volající použijte červený gradient s bílým logem, pro dispečera bílou plochu s červeným logem. Vždy také napište, kdo právě mluví.',
+    ),
+  ],
+  [
+    t('Make room for the product', 'Nechte vyniknout produkt'),
+    t(
+      'Show one change per shot. In a training video, use a cleared demo and enlarge the control, then its result. For integration talks show where the information lands. Keep familiar screen layouts and protect personal data.',
+      'V jednom záběru ukažte jednu změnu. Při školení použijte schválené demo. Zvětšete ovládací prvek a pak výsledek. Při vysvětlování integrace ukažte, kam údaj přijde. Zachovejte známé rozložení obrazovky a chraňte osobní údaje.',
+    ),
+  ],
+  [
+    t('Let the audience see the result', 'Ukažte, co se změnilo'),
+    t(
+      'The camera only shows part of the scene. The caller confirms in translated chat that nobody else is hurt. Pause before revealing her answer.',
+      'Kamera zabírá jen část místa události. Až odpověď volající v přeloženém chatu potvrdí, že se nikdo další nezranil. Před odpovědí se na chvíli zastavte.',
+    ),
+  ],
+  [
+    t('Make time to read', 'Dejte divákům čas na čtení'),
+    t(
+      'Use NG-SOS Signal for a short sentence, Sans for explanation and Compact for roles and time. Give a longer translation another second or another frame. Check the smallest phone and the back row of the room.',
+      'Na krátkou větu použijte NG-SOS Signal, na vysvětlení Sans, na role a časy Compact. Delší překlad nechte na obrazovce déle nebo ho rozdělte do dvou záběrů. Ověřte čitelnost na malém telefonu i z poslední řady.',
+    ),
+  ],
+]
+---
+
+<Layout
+  title={t('Brand in use', 'Značka v praxi')}
+  group="Resources"
+  path={path}
+  lead={t(
+    'A cyclist has fallen. See how the dispatcher checks the location with the caller, requests live video and asks about people outside the frame.',
+    'U sportovní haly spadl cyklista. Dispečer s volající ověří místo, požádá o video a zeptá se, jestli se nezranil i někdo mimo záběr.',
+  )}
+>
+  <div class="media-guide">
+    <div class="jump">
+      {targets.map(([id, text]) => (
+        <a href={'#' + id}>{text}</a>
+      ))}
+      <a download href={to('downloads/media/v1/ng-sos-' + lang + '.zip')}>
+        <Download size={16} />
+        {t('All examples', 'Všechny ukázky')} · ZIP
+      </a>
+      <a id="media-language" lang={cs ? 'en' : 'cs'} href={to(cs ? 'media/' : 'media/cs/')}>
+        <Languages size={17} />
+        {cs ? 'English' : 'Česky'}
+      </a>
+    </div>
+    <section class="format" id="slides">
+      <header>
+        <div>
+          <p class="kicker">01 / 16:9 · {t('7 slides', '7 snímků')}</p>
+          <h2>{t('Presentation', 'Prezentace')}</h2>
+        </div>
+        <a class="action secondary" download href={source('slides')}>
+          <Download size={17} />
+          {t('Editable HTML', 'Šablona HTML')}
+        </a>
+      </header>
+      <MediaSequence {lang} format="slides" />
+      <p class="guidance">
+        {t(
+          'For a short introduction, tell the story through the first five slides. For a technical audience, pause on slide six and show how the map and video fit into their dispatch system. Close by offering a demo.',
+          'Pro krátké představení použijte prvních pět snímků. S technickým publikem se zastavte na šestém a ukažte, kde dispečer ve svém systému uvidí mapu a video. Na závěr nabídněte ukázku.',
+        )}
+      </p>
+    </section>
+    <MediaFilm {lang} format="video" />
+    <MediaFilm {lang} format="reel">
+      <MediaCaption {lang} format="reel" />
+    </MediaFilm>
+    <section class="format" id="social">
+      <header>
+        <div>
+          <p class="kicker">04 / 4:5 · 1:1</p>
+          <h2>{t('Social posts', 'Příspěvky na sociální sítě')}</h2>
+        </div>
+      </header>
+      <div class="social-grid">
+        <article>
+          <h3>{t('Three images from one call', 'Jeden hovor ve třech obrázcích')}</h3>
+          <p>
+            {t(
+              'Start with the call, show the cyclist after consent and let the caller answer the last question.',
+              'Začněte hovorem. Po souhlasu volající ukažte cyklistu a poslední otázku nechte zodpovědět volající.',
+            )}
+          </p>
+          <MediaSequence {lang} format="posts" />
+          <a class="text-link" href={source('posts')} download>
+            <Download size={16} /> {t('Carousel source', 'Zdroj série')} · HTML
+          </a>
+          <MediaCaption {lang} format="posts" />
+        </article>
+        <article>
+          <h3>{t('Two languages in one post', 'Dva jazyky v jednom příspěvku')}</h3>
+          <p>
+            {t(
+              'Show the original and translation together so that either reader can follow the conversation.',
+              'Dejte vedle sebe původní zprávu a překlad. Průběh rozhovoru tak pochopí obě strany.',
+            )}
+          </p>
+          <img
+            class="chat"
+            src={assets + 'chat.png'}
+            alt={describe(stories(lang).chat[0], lang)}
+            loading="lazy"
+            width="1080"
+            height="1080"
+          />
+          <div class="links">
+            <a class="text-link" href={assets + 'chat.png'} download>
+              <Download size={16} /> PNG · 1080 × 1080
+            </a>
+            <a class="text-link" href={source('chat')} download>
+              <Download size={16} /> {t('Source', 'Zdroj')} · HTML
+            </a>
+          </div>
+          <MediaCaption {lang} format="chat" />
+        </article>
+      </div>
+    </section>
+    <section class="format" id="rules">
+      <header>
+        <h2>{t('Making the next story', 'Jak připravit další příběh')}</h2>
+      </header>
+      <dl>
+        {rules.map(([term, text]) => (
+          <div>
+            <dt>{term}</dt>
+            <dd>{text}</dd>
+          </div>
+        ))}
+      </dl>
+      <div class="kit">
+        <h3>{t('Start with the examples', 'Začněte s ukázkami')}</h3>
+        <p>
+          {t(
+            'Create team decks in NG-SOS Slides. The kit includes slides.md with seven stills and speaker notes, an offline HTML preview, storyboards, both silent videos, images and suggested copy for social posts.',
+            'Týmové prezentace tvoříme v NG-SOS Slides. V balíčku je slides.md se sedmi obrázky a poznámkami řečníka, náhled v HTML, obrázkové scénáře, obě videa bez zvuku, obrázky a návrhy textů pro sociální sítě.',
+          )}
+        </p>
+        <div class="actions">
+          <a class="action" download href={to('downloads/media/v1/ng-sos-' + lang + '.zip')}>
+            <Download size={17} />
+            {t('English kit', 'Český balíček')} · ZIP
+          </a>
+          <a class="text-link" href={to(cs ? 'brand/cs/#media' : 'brand/#media')}>
+            {t('Brand story', 'Příběh značky')} <ArrowUpRight size={16} />
+          </a>
+        </div>
+      </div>
+      <p class="small">
+        {t(
+          'Design proposal. The people and location are AI-generated. The conversation, map and data flow illustrate one supported scenario. Available features depend on the phone and control room. No real call data or customer screens are shown.',
+          'Návrh pro diskusi. Snímky lidí a místa vznikly pomocí AI. Rozhovor, plánek i schéma přenosu ilustrují jednu modelovou situaci. Dostupnost funkcí závisí na telefonu a pracovišti. Ukázky neobsahují záznamy hovorů ani obrazovky zákazníků.',
+        )}
+      </p>
+    </section>
+  </div>
+</Layout>
+<script>
+  const link = document.querySelector<HTMLAnchorElement>('#media-language')!
+  const keepPart = () => (link.hash = location.hash)
+  keepPart()
+  window.addEventListener('hashchange', keepPart)
+</script>
+<style>
+  .jump,
+  .jump a,
+  .links {
+    display: flex;
+    align-items: center;
+    gap: 8px 22px;
+    flex-wrap: wrap;
+  }
+  .jump {
+    border-block: 1px solid var(--line);
+    padding: 10px 0;
+    margin: -8px 0 32px;
+  }
+  .jump a {
+    gap: 7px;
+    min-height: 36px;
+    font-weight: 600;
+    font-size: 15px;
+  }
+  #media-language {
+    margin-left: auto;
+    color: var(--ui-emphasis);
+  }
+  .media-guide :global(.format > header) {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 22px;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .media-guide :global(.kicker) {
+    font: 500 15px var(--ng-font-compact);
+    letter-spacing: 0.07em;
+    color: var(--ui-emphasis);
+    margin-bottom: 8px;
+    text-transform: uppercase;
+  }
+  .media-guide :global(.format ~ .format) {
+    border-top: 1px solid var(--line);
+    padding-top: 46px;
+    margin-top: 54px;
+  }
+  .guidance,
+  .kit p {
+    max-width: 70ch;
+    line-height: 1.55;
+    margin-top: 24px;
+    color: var(--muted);
+  }
+  .social-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(24px, 4vw, 55px);
+  }
+  article > p {
+    margin: 10px 0 24px;
+    color: var(--muted);
+    max-width: 46ch;
+  }
+  .social-grid .text-link {
+    min-height: 40px;
+  }
+  .chat {
+    width: 100%;
+    height: auto;
+    display: block;
+    outline: 1px solid var(--line);
+    outline-offset: -1px;
+    margin-bottom: 12px;
+  }
+  dl > div {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    gap: 22px;
+    padding: 20px 0;
+    border-top: 1px solid var(--line);
+  }
+  dt {
+    font-size: 19px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
+  .kit {
+    margin: 28px 0 20px;
+    background: var(--ui-subtle);
+    padding: clamp(20px, 3vw, 40px);
+    border-radius: 16px;
+  }
+  .kit p {
+    margin-top: 12px;
+  }
+  @media (max-width: 750px) {
+    .jump {
+      gap: 3px 19px;
+    }
+    .social-grid,
+    dl > div {
+      grid-template-columns: 1fr;
+    }
+    dl > div {
+      gap: 8px;
+    }
+    .media-guide :global(.format ~ .format) {
+      margin-top: 32px;
+      padding-top: 32px;
+    }
+  }
+</style>

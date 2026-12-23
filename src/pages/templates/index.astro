@@ -3,13 +3,40 @@ import Layout from '../../layouts/Layout.astro'
 import Preview from '../../components/Preview.astro'
 import { templates } from '../../templates/index.mjs'
 import { to } from '../../data/site.mjs'
-import { ArrowUpRight } from '@lucide/astro'
+import { wordTemplate } from '../../data/content.mjs'
+import { Download, ArrowUpRight } from '@lucide/astro'
 ---
 
 <Layout
   title="Templates"
-  lead="Choose an example, open the preview and download the editable HTML. Each file works offline. All seven layouts are proposals for review."
+  lead="Use the Word template for shared documents. Explore the seven HTML examples below for screen, print and merchandise. Each example works offline."
 >
+  <section class="panel word">
+    <div>
+      <h2>Shared Word document</h2>
+      <p>
+        One A4 template in Arial, with the NG-SOS letterhead, built-in styles and an editable table. Use the
+        NG-SOS, s.r.o. footer from 1 January 2027.
+        <a href={to('foundations/typography/#documents')}>Preview and instructions</a>
+      </p>
+    </div>
+    <a class="action" download href={to(wordTemplate)}>
+      <Download size={18} /> Word template · DOTX
+    </a>
+  </section>
+  <a class="media" href={to('media/')}>
+    <img src={to('media/v1/en/slide-1.webp')} width="320" height="180" alt="" />
+    <div>
+      <h2>
+        One call, four formats <ArrowUpRight size={20} />
+      </h2>
+      <p>
+        What happened to the cyclist? Follow the caller and dispatcher through a presentation, a silent film,
+        a Reel and social posts.
+      </p>
+      <span class="text-link">Explore the English and Czech examples</span>
+    </div>
+  </a>
   <div class="filter" role="group" aria-label="Filter templates">
     {['All', 'Screen', 'Documents & print', 'Merchandise'].map((name, i) => (
       <button type="button" aria-pressed={i === 0} data-group={i}>
@@ -52,6 +79,61 @@ import { ArrowUpRight } from '@lucide/astro'
   )
 </script>
 <style>
+  .word {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 22px;
+    flex-wrap: wrap;
+    background: var(--ui-subtle);
+    padding: 24px;
+    margin-bottom: 32px;
+  }
+  .word h2 {
+    font-size: 23px;
+    margin-bottom: 8px;
+  }
+  .word div {
+    flex: 1 1 410px;
+    max-width: 62ch;
+  }
+  .word p {
+    color: var(--muted);
+  }
+  .media {
+    display: grid;
+    grid-template-columns: minmax(0, 34%) 1fr;
+    align-items: center;
+    gap: clamp(20px, 3vw, 40px);
+    padding-bottom: 32px;
+    margin-bottom: 32px;
+    border-bottom: 1px solid var(--line);
+  }
+  .media img {
+    width: 100%;
+    height: auto;
+    border-radius: 12px;
+  }
+  .media h2 {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    font-size: clamp(22px, 2vw, 30px);
+  }
+  .media p {
+    color: var(--muted);
+    max-width: 56ch;
+    margin: 10px 0;
+  }
+  .media:hover .text-link {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+  @media (max-width: 700px) {
+    .media {
+      grid-template-columns: 1fr;
+    }
+  }
   .gallery {
     gap: 34px 20px;
   }
@@ -69,12 +151,12 @@ import { ArrowUpRight } from '@lucide/astro'
     font-size: 14px;
   }
   .filter button[aria-pressed='true'] {
-    color: var(--ng-surface);
-    background: var(--ng-text);
-    border-color: var(--ng-text);
+    color: var(--ui-surface);
+    background: var(--ui-text);
+    border-color: var(--ui-text);
   }
   .filter button:hover {
-    border-color: var(--ng-text);
+    border-color: var(--ui-text);
   }
   .example .inline {
     margin: 17px 0 6px;
@@ -83,6 +165,6 @@ import { ArrowUpRight } from '@lucide/astro'
     font-size: 22px;
   }
   .example:hover :global(.stage) {
-    border-color: var(--ng-accent);
+    border-color: var(--ui-accent);
   }
 </style>

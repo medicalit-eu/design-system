@@ -8,13 +8,16 @@
 
 | Area | Release decision | Remaining owner or reviewer action |
 | --- | --- | --- |
-| Identity | Manual 2.0 and documented rules approved | Confirm any minimum sizes and dedicated short brand copy before adding them. |
-| Logo files | Manual v2.0 artwork with the larger hyphen. Primary Red, White and Text Primary variants approved for SVG, PNG and ZIP release in kit v2.1 | Use the [source comparison](asset-audit.md) for the application icon exception. Obtain a proof for black-only print. |
-| Type | Family and weights documented. Space Mono and the Portal’s Open Sans distributed with OFL | Check Articulat CF licensing for each medium. Proposed system fallbacks need review. |
+| Identity | Manual 2.0 is a historical reference. Press kit v2.2 and this site’s type guide supersede its logo and typography. | Confirm any minimum sizes and dedicated short brand copy before adding them. |
+| Logo files | Refined horizontal mark with matching S outlines and separate signal arcs. Primary Red, White and Text Primary variants approved for SVG, PNG and ZIP release in kit v2.2 | Use the [source comparison](asset-audit.md) for the application icon exception. Obtain a proof for black-only print. |
+| Type | The Design System uses NG-SOS Sans for titles and body text, Signal for short display headlines, Compact for short labels and numerals and Space Mono for metadata. Keep Open Sans in the Portal and Arial throughout shared Word documents. Use the brand fonts in NG-SOS Slides. | Verify the three family stylesheets and 30 styles in the brand ZIP. Keep the OFL notices with each family. |
+| Brand story | [Browser presentation](https://design.ng-sos.dev/brand/) on the Design System site | Check presenter controls and keyboard navigation. |
+| Word | One Czech A4 template, [NG-SOS.dotx](https://design.ng-sos.dev/type-examples/NG-SOS.dotx), with native styles in Arial and a footer for use from 1 January 2027 | Check that new documents retain the styles and the original template stays unchanged. |
+| Font trials | Dispatch remains a study. Product artwork ships separately from the press kit. NG-SOS Office is archived research. | Review brand use and character coverage. Test Dispatch with operators before any product change. |
 | Press | Owner-designated info@ng-sos.com | Keep contact details current through the rebrand. |
 | UI | Five Portal states, seven general component groups and semantic mappings proposed | Confirm keyboard and screen reader behavior, labels, transitions and severity with the product team. |
 | Layouts | Seven editable v1 examples proposed | Check supplier specifications and approve proofs individually. |
-| Third-party content | Excluded | Obtain separate clearance before adding partner marks or images. |
+| Partner marks | The NG-SOS owner confirmed use of Záchranka and Vodafone Foundation in the Platform roll-up example only. Both SVGs are currently in the public example source. | Keep these marks out of the press kit. Confirm rights separately before standalone distribution or reuse in another layout. |
 
 ## Publication
 
@@ -32,7 +35,7 @@ See [Astro deployment](https://docs.astro.build/en/guides/deploy/github/), [stat
 
 ## Anonymous agent smoke test
 
-Give a fresh client only the homepage URL. Ask it to prepare a conference roll-up and a matching web page using this system. Follow the static HTML links to the index and guide. From the guide alone fetch the CSS, token JSON, logo variants and source templates. Replace the event name and venue. Confirm that the proposed label, clear space and native artwork survive. Render a web preview and a one-page roll-up PDF. Flag missing event information, supplier sign-off, any unavailable asset and any unverified type rights.
+Give a fresh client only the homepage URL. Ask it to prepare a conference roll-up and a matching web page using this system. Follow the static HTML links to the index and guide. From the guide alone fetch the CSS, token JSON, brand fonts, logo variants and source templates. Replace the event name and venue. Confirm that the proposed label, clear space and native artwork survive. Render a web preview and a one-page roll-up PDF. Flag missing event information, supplier sign-off and unavailable assets. Verify font use and preserve the license notices.
 
 The automated test in `tests/agent.spec.ts` discovers these resources over HTTP without a login, edits the two examples and renders with JavaScript off. It tests discovery and usability, not the editorial judgment of every AI client. Printed output still requires a proof. The guide, templates and Storybook tests cover direct links, screen widths, keyboard focus, contrast, controls, page sizes, the token source and approved download integrity. Automated checks cannot replace assistive technology or product-team review.
 

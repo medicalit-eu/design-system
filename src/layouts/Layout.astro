@@ -1,5 +1,7 @@
 ---
 import {
+  Presentation,
+  Clapperboard,
   Search,
   Menu,
   X,
@@ -22,17 +24,24 @@ import {
   BookOpen,
   Command,
 } from '@lucide/astro'
+import Sharing from '../components/Sharing.astro'
+import BrandFonts from '../components/BrandFonts.astro'
 import '@fontsource/space-mono/latin-400.css'
 import '../generated/tokens.css'
+import '../styles/theme.css'
 import '../styles/global.css'
 import { menu } from '../data/content.mjs'
 import { to, url, version, repo } from '../data/site.mjs'
 import press from '../generated/press.json'
 const logos: { id: string; svg: string }[] = press.logos
 const primary = logos.find((logo) => logo.id === 'primary-on-light')
+const reverse = logos.find((logo) => logo.id === 'white-on-dark')
 import { templates } from '../templates/index.mjs'
 const icons: Record<string, typeof House> = {
+  guide: BookOpen,
   home: House,
+  story: Presentation,
+  media: Clapperboard,
   web: CodeXml,
   logo: PenTool,
   color: SwatchBook,
@@ -57,34 +66,87 @@ interface Props {
 const { title, lead, group, home, path } = Astro.props
 const nav = menu.flatMap((section) => section.items)
 const current = path ?? Astro.url.pathname.replace(to(), '').replace(/^\//, '')
+const czechMedia = current === 'media/cs/'
+const cs = czechMedia || current === 'cs/'
 const search = [
+  [
+    'Media enquiries',
+    'press/#contact',
+    'press',
+    'email e-mail kontakt dotaz journalist press contact info@ng-sos.com',
+  ],
+  [
+    'Errors and feedback',
+    'components/#feedback',
+    'components',
+    'error warning status states loading empty invalid chyba hlášení stav formulář pole načítání',
+  ],
+  ['Příběh značky', 'brand/cs/', 'story', 'prezentace značka příběh česky logo barvy písmo'],
+  [
+    'Značka v praxi',
+    'media/cs/',
+    'media',
+    'ukázky prezentace video cyklista živé video sociální sítě příspěvky',
+  ],
+  [
+    'Product lettering',
+    'foundations/typography/#logotype',
+    'type',
+    'AI Portal Admin názvy produktů lettering wordmark',
+  ],
+
+  [
+    'Word template',
+    'foundations/typography/#documents',
+    'templates',
+    'NG-SOS.dotx Arial DOCX Czech A4 šablona sablona dokument sdílený shared editable document microsoft 365',
+  ],
+  [
+    'Portal font comparison',
+    'portal/typography/',
+    'type',
+    'Readability Open Sans NG-SOS Sans Compact notes addresses chat size contrast',
+  ],
+  [
+    'Písmo v Portálu',
+    'portal/typography/cs/',
+    'type',
+    'čitelnost písmo porovnání kontrast typografie poznámka adresa',
+  ],
   ...nav,
   ...templates.map((t) => [t.title, 'templates/' + t.id + '/', 'templates', t.summary]),
   ['Storybook', 'storybook/', 'components', 'UI stories controls'],
   ['Implementation guide', 'design-system.md', 'tokens', 'Markdown'],
   ['Logo usage notes', 'press/', 'press', 'README'],
 ]
+const pageTitle = home ? 'NG-SOS Design System' : title + ' · NG-SOS Design System'
 const description =
   lead ??
-  'The English guide to the NG-SOS visual identity, with design tokens, interface examples, templates and logo guidance.'
+  'Explore the NG-SOS brand story, logo, typefaces and colors. Download the Word template and find examples for print and digital products.'
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang={cs ? 'cs' : 'en'}>
   <head>
     <meta charset="utf-8" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#FEFEFE" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#16191D" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{home ? 'NG-SOS Design System' : title+' · NG-SOS Design System'}</title>
+    <title>{pageTitle}</title>
+    <Sharing title={pageTitle} description={description} path={current} cs={cs} />
     <meta name="description" content={description} />
     <link rel="canonical" href={url(current)} />
     <link rel="alternate" type="text/markdown" href={to('design-system.md')} title="Implementation guide" />
+    <BrandFonts />
+    <slot name="head" />
     <link rel="icon" href={to('favicon.svg')} type="image/svg+xml" />
   </head>
   <body>
-    <a class="skip" href="#content">
+    <a class="skip" href="#content" lang="en">
       Skip to content
     </a>
-    <header class="top">
+    <header class="top" lang="en">
       <div class="top-inner">
         <button
           class="plain mobile-toggle"
@@ -95,7 +157,14 @@ const description =
           <Menu size={23} />
         </button>
         <a class="brand" href={to()}>
-          {primary ? <img src={to(primary.svg)} width="103" height="27" alt="NG-SOS" /> : <b>NG-SOS</b>}
+          {primary ? (
+            <picture>
+              {reverse && <source media="screen and (prefers-color-scheme: dark)" srcset={to(reverse.svg)} />}
+              <img src={to(primary.svg)} width="103" height="27" alt="NG-SOS" />
+            </picture>
+          ) : (
+            <b>NG-SOS</b>
+          )}
           <span>Design System</span>
         </a>
         <div class="top-right">
@@ -120,15 +189,16 @@ const description =
       </div>
     </header>
     <div class="shell">
-      <aside id="sidebar">
+      <aside id="sidebar" lang="en">
         <nav aria-label="Guide">
           {menu.map(({ group, items }) => (
             <div>
               {group && <div class="nav-group mono">{group}</div>}
               {items.map(([label, href, key]) => {
                 const Icon = icons[key]
+                const target = key === 'media' && czechMedia ? current : href
                 return (
-                  <a href={to(href)} aria-current={current === href ? 'page' : undefined}>
+                  <a href={to(target)} aria-current={current === target ? 'page' : undefined}>
                     <Icon size={18} stroke-width={1.75} />
                     {label}
                   </a>
@@ -147,7 +217,7 @@ const description =
         <main id="content" tabindex="-1">
           {!home && (
             <header class="page-head">
-              <div class="crumb mono">
+              <div class="crumb mono" lang="en">
                 <a href={to()}>Start here</a>
                 <span>/</span>
                 {group ?? 'Resources'}
@@ -158,7 +228,7 @@ const description =
           )}
           <slot />
         </main>
-        <footer>
+        <footer lang="en">
           <span>NG-SOS Design System · v{version}</span>
           <a href={to('design-system.md')}>Markdown</a>
           <a href={to('contribute/')}>Contribute</a>
@@ -168,10 +238,10 @@ const description =
         </footer>
       </div>
     </div>
-    <dialog id="find" aria-label="Search the guide">
+    <dialog id="find" lang="en" aria-label="Search the guide">
       <form method="dialog">
         <Search size={20} />
-        <input autofocus type="search" aria-label="Search pages" placeholder="Search pages and resources…" />
+        <input autofocus type="search" aria-label="Search pages" placeholder="Search the guide…" />
         <button class="plain" aria-label="Close search">
           <X size={20} />
         </button>
@@ -215,8 +285,11 @@ const description =
           nav(false)
       })
       function filter() {
-        const terms = input.value.toLowerCase().trim().split(/\s+/)
-        results.forEach((a) => (a.hidden = !terms.every((term) => a.dataset.terms?.includes(term))))
+        const normalize = (text: string) => text.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase()
+        const terms = normalize(input.value).trim().split(/\s+/)
+        results.forEach(
+          (a) => (a.hidden = !terms.every((term) => normalize(a.dataset.terms ?? '').includes(term))),
+        )
         dialog.querySelector('p')!.hidden = results.some((a) => !a.hidden)
       }
       function show() {

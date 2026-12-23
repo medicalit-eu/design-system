@@ -64,6 +64,24 @@ test('the 1.2.0 release remains byte identical and manual colors only add overri
   assert.deepEqual(manual, JSON.parse(read('tokens/releases/v1.2.0/ng-sos.tokens.json')).color)
 })
 
+test('the published brand type stacks and 1.3.0 downloads remain available', () => {
+  for (const [family, stack] of Object.entries({
+    sans: '"NG-SOS Sans", Arial, sans-serif',
+    signal: '"NG-SOS Signal", var(--ng-font-sans)',
+    compact: '"NG-SOS Compact", var(--ng-font-sans)',
+    mono: '"Space Mono", ui-monospace, monospace',
+  })) assert.equal(declarations['--ng-font-' + family], stack)
+  for (const [name, hash] of Object.entries({
+    'tokens.css': 'b344b3060693f85ad05c59e9c91972a06e0a7727838699826aa0e021b4b3ca7f',
+    'ng-sos.tokens.json': '8cc24e11bf115705f8946b98224883936364da961b0418e727fd82b9946b9ea9',
+  })) {
+    for (const dir of ['tokens/releases', 'public/tokens']) {
+      const file = read(dir + '/v1.3.0/' + name)
+      assert.equal(createHash('sha256').update(file).digest('hex'), hash)
+    }
+  }
+})
+
 const app = JSON.parse(read('tokens/examples/app.tokens.json'))
 const tenant = JSON.parse(read('tokens/examples/tenant.tokens.json'))
 const color = (value) => ({ $value: value })

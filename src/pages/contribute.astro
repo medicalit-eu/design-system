@@ -8,7 +8,7 @@ import { ArrowUpRight } from '@lucide/astro'
 <Layout
   title="Contribute"
   group="About"
-  lead="Start with the intended use, the current example and the change you need. Include the relevant source, version and rights decision."
+  lead="Bring an example to the team meeting or send your suggestion to info@ng-sos.com. Tell us where you use it and what you want to improve."
 >
   <div class="copy">
     <p>{brand.source}</p>
@@ -19,7 +19,7 @@ import { ArrowUpRight } from '@lucide/astro'
     </a>
   </div>
   <section class="block">
-    <h2>One source per change</h2>
+    <h2>Updating the guide</h2>
     <dl class="entries">
       {steps.map(([name, detail]) => (
         <div class="entry">
@@ -32,17 +32,14 @@ import { ArrowUpRight } from '@lucide/astro'
     </dl>
   </section>
   <section class="block copy">
-    <h2>Review and release</h2>
+    <h2>How changes reach the site</h2>
     <p>
-      Open a small pull request. Describe the affected media, provide before and after examples, and mark new
-      work Proposed. Keep personal information, internal links, customer material and licensing records out of
-      public issues and commits.
+      Git records the author and changes. Checks run on the main branch before GitHub Pages publishes the
+      site. Keep personal information, internal links and customer records out of public commits.
     </p>
     <p>
-      Have the brand owner confirm visual changes and usage rights. Require the relevant product or print
-      reviewer for that medium. After checks pass, version changed files, update the{' '}
-      <a href={to('changelog/')}>changelog</a> and verify the published links. Migrate earlier copies one use
-      at a time.
+      The website’s source is publicly readable. NG-SOS reserves rights to its own code. Fonts and third-party
+      components keep their licenses. For logo use, check the <a href={to('press/')}>press kit</a>.
     </p>
   </section>
 </Layout>

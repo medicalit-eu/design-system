@@ -35,6 +35,50 @@ test('standalone templates fit narrow screens and gallery frames', async ({ page
   }
 })
 
+test('offline examples and gallery frames use the packaged brand fonts', async ({ page }) => {
+  const fonts = [
+    ['sans', 'regular', 'NG-SOS Sans', 400],
+    ['sans', 'semibold', 'NG-SOS Sans', 600],
+    ['signal', 'semibold', 'NG-SOS Signal', 600],
+    ['compact', 'regular', 'NG-SOS Compact', 400],
+  ] as const
+  const files = await Promise.all(
+    fonts.map(async ([family, cut]) => {
+      const file = await readFile(`assets/type-lab/${family}/${cut}.woff2`)
+      return 'data:font/woff2;base64,' + file.toString('base64')
+    }),
+  )
+  for (const { id, file } of templates) {
+    for (const path of [file, file.replace('.html', '.preview.html')]) {
+      await test.step(path, async () => {
+        await page.goto(path)
+        if (id === 'app') {
+          await expect(page.locator('body')).toHaveCSS('font-family', /^"Open Sans"/)
+          return
+        }
+        const css = await page.locator('style[id$="-font"]').allTextContents()
+        expect(css).toHaveLength(3)
+        for (const source of css) expect(source).toContain('SIL OPEN FONT LICENSE Version 1.1')
+        for (const url of files) expect(css.some((text) => text.includes(url))).toBe(true)
+        const loaded = await page.evaluate(
+          async (faces) =>
+            Promise.all(
+              faces.map(async ([, , family, weight]) => {
+                const matches = await document.fonts.load(`${weight} 32px "${family}"`, 'Příjezd 10:21')
+                return matches.length === 1 && matches[0].status === 'loaded'
+              }),
+            ),
+          fonts,
+        )
+        expect(loaded.every(Boolean)).toBe(true)
+        await expect(page.locator('body')).toHaveCSS('font-family', /^"NG-SOS Sans"/)
+        const headline = id === 'mug' || id === 't-shirt' ? '#message text' : 'h1'
+        await expect(page.locator(headline)).toHaveCSS('font-family', /^"NG-SOS Signal"/)
+      })
+    }
+  }
+})
+
 test('each embedded logo is the unchanged released variant', async ({ page, request }) => {
   const { logos }: { logos: { id: string; svg: string }[] } = JSON.parse(
     await readFile('src/generated/press.json', 'utf8'),
@@ -91,12 +135,12 @@ test('the demo page and slides respond to keyboard input', async ({ page }) => {
 
   await page.goto('templates/v1/slides.html')
   await page.keyboard.press('ArrowRight')
-  await expect(page.getByRole('heading', { name: 'Caller location' })).toBeVisible()
-  await expect(page.getByRole('heading', { name: 'Live video' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: /By the.*sports hall/ })).toBeVisible()
+  await expect(page.getByRole('img', { name: /Approximate phone location/ })).toBeVisible()
   await page.getByRole('button', { name: 'Next' }).click()
-  await expect(page.getByRole('status')).toHaveText('3 / 3')
+  await expect(page.getByRole('status')).toHaveText('3 / 7')
   await page.keyboard.press('ArrowLeft')
-  await expect(page.getByRole('status')).toHaveText('2 / 3')
+  await expect(page.getByRole('status')).toHaveText('2 / 7')
 })
 
 test('standalone Portal reads edited records and deep-links to the archived note', async ({ page }) => {
@@ -159,8 +203,13 @@ test('mug and T-shirt show and export each side independently', async ({ page })
     await expect(page.locator('.flat .front')).toBeHidden()
     await expect(page.locator('.flat .back')).toBeVisible()
     const reverse = await proof('reverse')
-    expect(reverse).toContain('Listen first.')
+    expect(reverse).toContain('ng-sos.com')
     expect(reverse).toContain('linearGradient')
+    expect(reverse).toContain('NG-SOS Signal')
+    expect(reverse).toContain('SIL OPEN FONT LICENSE Version 1.1')
+    expect(
+      reverse.includes((await readFile('assets/type-lab/signal/semibold.woff2')).toString('base64')),
+    ).toBe(true)
     expect(reverse).not.toContain(master)
   }
 })
@@ -170,12 +219,16 @@ test('print layouts keep the intended page count and size', async ({ page, brows
   // Chromium writes a MediaBox in points per page. Allow 1 point for rounding.
   for (const [id, count, width, height] of [
     ['a4', 1, 595.28, 841.89],
-    ['roll-up', 1, 2409.45, 5669.29],
-    ['slides', 3, 720, 405],
+    ['roll-up', 1, 2494.49, 6222.05],
+    ['slides', 7, 720, 405],
   ] as const) {
     await page.goto(`templates/v1/${id}.html`)
     const pdf = await page.pdf({ preferCSSPageSize: true, printBackground: true })
-    const pages = [...pdf.toString('latin1').matchAll(/\/MediaBox\s*\[0 0 ([\d.]+) ([\d.]+)\]/g)]
+    const output = pdf.toString('latin1')
+    for (const face of ['NGSOSSignal-SemiBold', 'NGSOSSans-Regular', 'NGSOSSans-SemiBold']) {
+      expect(output.includes(face), id + ' embeds ' + face).toBe(true)
+    }
+    const pages = [...output.matchAll(/\/MediaBox\s*\[0 0 ([\d.]+) ([\d.]+)\]/g)]
     expect(pages, id).toHaveLength(count)
     for (const [, w, h] of pages) {
       expect(Math.abs(Number(w) - width)).toBeLessThan(1)

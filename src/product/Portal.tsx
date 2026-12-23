@@ -1,5 +1,8 @@
 import { useLayoutEffect, useRef, useState } from 'react'
 import {
+  CircleAlert,
+  Hourglass,
+  SearchX,
   ChevronDown,
   ChevronRight,
   Clock,
@@ -582,7 +585,14 @@ export function Portal({ records = sampleRecords, initial = 'archive' }: PortalP
                   })}
                 </ul>
               ) : (
-                <div className="portal-recovery">
+                <div className="portal-recovery" data-state={phase}>
+                  {phase === 'loading' ? (
+                    <Hourglass aria-hidden="true" />
+                  ) : phase === 'error' ? (
+                    <CircleAlert aria-hidden="true" />
+                  ) : (
+                    <SearchX aria-hidden="true" />
+                  )}
                   <p role={phase === 'error' ? 'alert' : 'status'}>
                     {phase === 'loading'
                       ? 'Loading sample incidents…'

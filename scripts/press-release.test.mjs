@@ -36,7 +36,7 @@ test('the published files match the current owner-approved manifest', async (t) 
     assert.equal(release.zip, null)
     return
   }
-  assert.equal(release.zip, 'downloads/press/v2.1/ng-sos-press-kit-v2.1.zip')
+  assert.equal(release.zip, 'downloads/press/v2.2/ng-sos-press-kit-v2.2.zip')
   const archive = unzipSync(await read(release.zip))
   assert.equal(Object.keys(archive).length, 1 + 2 * cleared.length)
   assert.deepEqual(Buffer.from(archive['README.txt']), await read(release.readme))
@@ -49,22 +49,13 @@ test('the published files match the current owner-approved manifest', async (t) 
     const { width, height, hasAlpha } = await sharp(png).metadata()
     assert.deepEqual([width, height], [1600, 414])
     assert.ok(hasAlpha)
-    // The manual uses different source units for the dark artwork on page 4.
-    const dark = logo.id === 'dark-on-light'
-    const frame = dark ? '102.819 26.592' : '401.891 103.938'
-    assert.ok(
-      svg
-        .toString()
-        .match(/viewBox="([^"]+)"/)[1]
-        .endsWith(' ' + frame),
-    )
+    assert.match(svg.toString(), /viewBox="0 0 116 30"/)
     const paths = Array.from(svg.toString().matchAll(/ d="([^"]+)"/g), (match) => match[1])
-    assert.equal(paths.length, 14, 'Use the original vector paths from pages 3 and 4 of the manual')
+    assert.equal(paths.length, 14)
+    // All variants use the exact same approved 2.2 outlines, including both identical S shapes.
     assert.equal(
       digest(JSON.stringify(paths)),
-      dark
-        ? '2d2fd7443051a698ed0a56ed84934277f59ef8ea4b47e75074c6c1518b496f05'
-        : '031a483df59799f3449f81d2b228f8d99961191f03f3ec17f751d5cb53447624',
+      'cf9bc4cf4eedf8834baff2924e43b984880e711627cb277442a4e04e002405f3',
     )
     const { data } = await sharp(png).ensureAlpha().raw().toBuffer({ resolveWithObject: true })
     // Sample alpha down the center of the larger hyphen. Allow one pixel of antialiasing.
@@ -72,7 +63,16 @@ test('the published files match the current owner-approved manifest', async (t) 
     for (let y = 0; y < height; y++) {
       if (data[(y * width + 1008) * 4 + 3] >= 128) hyphenHeight++
     }
-    assert.ok(Math.abs(hyphenHeight - 42) <= 1, 'Expected the thicker manual hyphen')
+    assert.ok(Math.abs(hyphenHeight - 42) <= 1, 'Expected the approved hyphen')
+    // The white gaps on either side of the phone must survive rasterization.
+    for (const [x, y] of [
+      [7.2, 18.9],
+      [25.45, 8.1],
+    ]) {
+      const px = Math.floor((x * width) / 116)
+      const py = Math.floor((y * height) / 30)
+      assert.equal(data[(py * width + px) * 4 + 3], 0)
+    }
     const offset = data.findIndex((value, i) => i % 4 === 3 && value === 255)
     assert.ok(offset > 0)
     assert.equal(

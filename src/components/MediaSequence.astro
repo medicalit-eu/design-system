@@ -1,0 +1,228 @@
+---
+import { ArrowLeft, ArrowRight, Download, Maximize2 } from '@lucide/astro'
+import { stories, describe } from '../media/story.mjs'
+import { to } from '../data/site.mjs'
+
+interface Props {
+  lang: string
+  format: 'slides' | 'posts'
+}
+const { lang, format } = Astro.props
+const cs = lang === 'cs'
+const t = (en: string, cz: string) => (cs ? cz : en)
+const slides = format === 'slides'
+const list = stories(lang)[format]
+const src = (i: number) =>
+  to('media/v1/' + lang + '/' + (slides ? 'slide-' + (i + 1) + '.webp' : 'post-' + (i + 1) + '.png'))
+const noun = slides ? t('Slide', 'Snímek') : t('Post', 'Příspěvek')
+---
+
+<div
+  class:list={['sequence', { posts: !slides }]}
+  role="group"
+  aria-label={
+    slides ? t('Presentation preview', 'Náhled prezentace') : t('Social carousel', 'Série příspěvků')
+  }
+>
+  <div class="frames" aria-live="polite">
+    {list.map((scene, i) => (
+      <figure>
+        <img
+          src={src(i)}
+          width={slides ? 1920 : 1080}
+          height={slides ? 1080 : 1350}
+          loading={slides && i === 0 ? 'eager' : 'lazy'}
+          alt={describe(scene, lang)}
+        />
+        {slides && 'note' in scene && (
+          <figcaption>
+            <strong>{t('Speaker note', 'Pro řečníka')}</strong> {scene.note}
+          </figcaption>
+        )}
+      </figure>
+    ))}
+  </div>
+  <div class="transport" hidden>
+    <button class="prev" type="button" aria-label={t('Previous', 'Předchozí')}>
+      <ArrowLeft size={20} />
+    </button>
+    <output>1 / {list.length}</output>
+    <button class="next" type="button" aria-label={t('Next', 'Další')}>
+      <ArrowRight size={20} />
+    </button>
+    {slides && (
+      <a href={to('templates/v1/slides.' + lang + '.html#preview')}>
+        <Maximize2 size={16} />
+        {t('Present', 'Promítat')}
+      </a>
+    )}
+  </div>
+  {slides ? (
+    <div class="strip" hidden>
+      {list.map((_, i) => (
+        <button type="button" aria-label={noun + ' ' + (i + 1)}>
+          <img loading="lazy" src={src(i)} alt="" />
+        </button>
+      ))}
+    </div>
+  ) : (
+    <div class="save">
+      {list.map((_, i) => (
+        <a href={src(i)} download aria-label={'PNG ' + (i + 1) + ' · ' + noun + ' ' + (i + 1)}>
+          <Download size={15} />
+          PNG {i + 1}
+        </a>
+      ))}
+    </div>
+  )}
+</div>
+<script>
+  for (const seq of document.querySelectorAll<HTMLElement>('.sequence')) {
+    const frames = [...seq.querySelectorAll('figure')]
+    const tabs = [...seq.querySelectorAll<HTMLButtonElement>('.strip button')]
+    const back = seq.querySelector<HTMLButtonElement>('.prev')!
+    const next = seq.querySelector<HTMLButtonElement>('.next')!
+    const output = seq.querySelector('output')!
+    let index = 0
+    function go(to: number) {
+      index = (to + frames.length) % frames.length
+      frames.forEach((frame, i) => (frame.hidden = i !== index))
+      tabs.forEach((button, i) => button.setAttribute('aria-pressed', String(i === index)))
+      output.value = index + 1 + ' / ' + frames.length
+    }
+    back.onclick = () => go(index - 1)
+    next.onclick = () => go(index + 1)
+    tabs.forEach((tab, i) => (tab.onclick = () => go(i)))
+    seq.addEventListener('keydown', (event) => {
+      if (event.altKey || event.ctrlKey || event.metaKey || !['ArrowLeft', 'ArrowRight'].includes(event.key))
+        return
+      event.preventDefault()
+      go(index + (event.key === 'ArrowRight' ? 1 : -1))
+      if (tabs.includes(document.activeElement as HTMLButtonElement)) tabs[index].focus()
+    })
+    for (const ctl of seq.querySelectorAll<HTMLElement>('.transport,.strip')) ctl.hidden = false
+    go(0)
+  }
+</script>
+<style>
+  .frames img,
+  .strip img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .frames img {
+    outline: 1px solid #21252914;
+    outline-offset: -1px;
+  }
+  .sequence {
+    min-width: 0;
+  }
+  .frames {
+    display: grid;
+    gap: 12px;
+  }
+  .transport,
+  .save,
+  .transport a,
+  .save a {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    flex-wrap: wrap;
+  }
+  .transport {
+    margin-top: 14px;
+  }
+  button {
+    background: var(--ui-surface);
+    border: 1px solid var(--ui-border);
+    padding: 0;
+  }
+  .transport button {
+    width: 42px;
+    height: 42px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+  }
+  button:hover,
+  .strip button[aria-pressed='true'] {
+    color: var(--ui-accent);
+    border-color: var(--ui-accent);
+  }
+  .transport a,
+  .save a {
+    color: var(--ui-emphasis);
+    font-weight: 600;
+    min-height: 40px;
+    font-size: 15px;
+  }
+  .transport a {
+    margin-left: auto;
+  }
+  .transport a:hover,
+  .save a:hover {
+    text-decoration: underline;
+  }
+  output {
+    font: 500 17px var(--ng-font-compact);
+    min-width: 48px;
+    text-align: center;
+  }
+  .strip {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: clamp(4px, 0.75vw, 12px);
+    margin-top: 18px;
+  }
+  .strip button {
+    padding: 3px;
+    border-radius: 5px;
+  }
+  .strip button[aria-pressed='true'] {
+    box-shadow: 0 0 0 1px var(--ui-accent);
+  }
+  figcaption {
+    color: var(--muted);
+    font-size: 15px;
+    line-height: 1.55;
+    padding: 14px 0 0;
+    min-height: 62px;
+  }
+  figcaption strong {
+    font-weight: 600;
+    color: var(--ui-emphasis);
+    margin-right: 8px;
+  }
+  .save {
+    gap: 4px 18px;
+    margin-top: 8px;
+    justify-content: center;
+  }
+  .posts .transport {
+    justify-content: center;
+  }
+  @media (max-width: 620px) {
+    .strip {
+      display: none;
+    }
+    figcaption {
+      min-height: 86px;
+    }
+    .transport {
+      margin-top: 8px;
+    }
+  }
+  @media print {
+    .transport,
+    .strip,
+    .save {
+      display: none;
+    }
+    .frames figure {
+      display: block !important;
+      break-inside: avoid;
+    }
+  }
+</style>

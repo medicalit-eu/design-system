@@ -1,0 +1,148 @@
+---
+import { Download, Maximize2 } from '@lucide/astro'
+import { to } from '../../data/site.mjs'
+import { wordTemplate } from '../../data/content.mjs'
+---
+
+<section id="documents" aria-labelledby="word-title">
+  <div>
+    <p class="mono">Everyday use · Word</p>
+    <h2 id="word-title">One template for shared documents</h2>
+    <p>
+      Create a document from this template in desktop Word. Replace the Czech sample text and share the new{' '}
+      <strong>.docx</strong> file.
+    </p>
+    <div class="actions">
+      <a class="action" download href={to(wordTemplate)}>
+        <Download size={18} /> Word template · DOTX
+      </a>
+      <span class="small">A4 · Czech · NG-SOS, s.r.o. footer from 1 January 2027</span>
+    </div>
+    <p class="small">
+      The letterhead, table and page numbers are ready. Use Word’s Styles menu as you write. All styles use
+      Arial, so the team can skip installing fonts.
+    </p>
+    <details>
+      <summary>Word style sizes</summary>
+      <dl>
+        {[
+          ['Title and subtitle', '24 and 13 pt'],
+          ['Headings 1, 2 and 3', '16, 13 and 11 pt'],
+          ['Body text and lists', '11 pt'],
+          ['Table text', '10 pt'],
+          ['Captions and footer', '9 pt'],
+        ].map(([label, size]) => (
+          <div>
+            <dt>{label}</dt>
+            <dd>{size}</dd>
+          </div>
+        ))}
+      </dl>
+    </details>
+  </div>
+  <a
+    class="sheet"
+    href={to('type-examples/NG-SOS.png')}
+    aria-label="View a full-size preview of the Word template"
+  >
+    <img
+      src={to('type-examples/NG-SOS.png')}
+      alt="An A4 page with the NG-SOS letterhead, headings, text and a table"
+    />
+    <span>
+      <Maximize2 size={16} />
+    </span>
+  </a>
+</section>
+<style>
+  #documents {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) min(26%, 210px);
+    gap: clamp(20px, 4vw, 70px);
+    align-items: center;
+    padding: clamp(20px, 3vw, 34px);
+    background: var(--ui-subtle);
+    border: 1px solid var(--line);
+    border-radius: var(--ng-radius-lg);
+  }
+  h2 {
+    margin: 8px 0 14px;
+  }
+  .mono {
+    color: var(--ui-emphasis);
+  }
+  p:not(.mono) {
+    color: var(--muted);
+    max-width: 63ch;
+  }
+  #documents p.small {
+    margin-top: 20px;
+  }
+  #documents details {
+    border: 0;
+    margin: 0;
+  }
+  #documents summary {
+    font-size: 14px;
+    padding: 12px 0 0;
+  }
+  dl {
+    margin-top: 12px;
+    max-width: 440px;
+    font:
+      14px Arial,
+      sans-serif;
+  }
+  dl div {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 6px 12px;
+    padding: 8px 0;
+    border-top: 1px solid var(--line);
+  }
+  .sheet {
+    width: 100%;
+    position: relative;
+    display: block;
+    aspect-ratio: 210/297;
+    background: var(--ui-surface);
+    box-shadow: 0 3px 14px color-mix(in srgb, var(--ui-text) 10%, transparent);
+  }
+  .sheet span {
+    position: absolute;
+    bottom: 8px;
+    right: 8px;
+    background: var(--ui-surface);
+    border: 1px solid var(--line);
+    padding: 8px;
+    border-radius: var(--ng-radius-sm);
+  }
+  .sheet:hover span {
+    color: var(--ui-surface);
+    background: var(--ui-text);
+  }
+  img {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+  @media (max-width: 720px) {
+    #documents {
+      grid-template-columns: 1fr;
+    }
+    .sheet {
+      max-width: 240px;
+      justify-self: center;
+    }
+  }
+  @media print {
+    #documents {
+      break-inside: avoid;
+    }
+    .actions,
+    .sheet span {
+      display: none;
+    }
+  }
+</style>

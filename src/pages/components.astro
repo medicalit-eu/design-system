@@ -9,6 +9,7 @@ import { ArrowUpRight } from '@lucide/astro'
 
 <Layout
   title="Components"
+  group="App proposals"
   lead="Try the incident list and map together in the Portal workspace. Use the document library below to explore individual controls and forms."
 >
   <div class="actions">
@@ -27,7 +28,7 @@ import { ArrowUpRight } from '@lucide/astro'
       Filter the drafts, select Rename and press Enter to save. Tab through the row actions. On small screens
       the table scrolls horizontally. Reload to reset the sample.
     </p>
-    <div class="demo">
+    <div class="demo reference-surface">
       <Patterns client:load />
     </div>
   </section>
@@ -35,7 +36,7 @@ import { ArrowUpRight } from '@lucide/astro'
     <h2>Component stories</h2>
     <div class="entries">
       {examples.map(([label, id, usage]) => (
-        <div class="entry">
+        <div class="entry" id={id}>
           <h3>
             <a href={to('storybook/?path=/story/reference-' + id + '--example')}>
               {label} <ArrowUpRight size={17} />

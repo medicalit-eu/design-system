@@ -48,7 +48,9 @@ const white = colors.find((c) => c.id === 'white')!
     <h2>Gradient</h2>
     <p>{brand.gradient}</p>
     <div class="gradient"></div>
-    <h3 class="example">A gradient headline</h3>
+    <div class="headline-sample reference-surface">
+      <h3 class="example">A gradient headline</h3>
+    </div>
     <p class="small">
       Proposed CSS treatment based on pp. 11 and 13 · <code>background: var(--ng-gradient)</code>
     </p>
@@ -131,9 +133,18 @@ const white = colors.find((c) => c.id === 'white')!
     border-radius: 16px;
     background: var(--ng-gradient);
   }
-  .example {
-    font-size: clamp(28px, 4vw, 58px);
+  .headline-sample {
+    border-radius: 16px;
     margin-bottom: 10px;
+  }
+  @media screen and (prefers-color-scheme: dark) {
+    .headline-sample {
+      padding: clamp(16px, 3vw, 36px);
+    }
+  }
+  .example {
+    font-family: var(--ng-font-signal);
+    font-size: clamp(28px, 4vw, 58px);
     width: fit-content;
     color: var(--ng-color-maroon);
   }

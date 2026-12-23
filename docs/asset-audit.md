@@ -1,6 +1,6 @@
 # Asset register and migration
 
-**Decision of 18 December 2026.** NG-SOS confirmed ownership of the manual and marks and selected the horizontal artwork with the larger hyphen from pages 3 and 4 of the April 2026 manual. This decision supersedes the earlier website selection. Use the complete horizontal logo in the [press kit](../assets/press/manifest.json). Follow the manual for placement, clear space and the visual foundations. Keep the separate phone symbol in its existing application and favicon role.
+**Decision of 19 December 2026.** NG-SOS approved the refined horizontal mark for public use. It replaces the version from the April 2026 manual and the earlier website artwork. Use the complete horizontal logo in the [press kit](../assets/press/manifest.json). Follow the manual for placement, clear space and color. The [site typography guide](https://design.ng-sos.dev/foundations/typography/) supersedes the manual’s type examples. Keep the separate phone symbol in its existing application and favicon role.
 
 **Approved** covers rules from the manual and decisions confirmed by NG-SOS. **Proposed** identifies implementation choices awaiting review. **Legacy** identifies earlier material kept for context. Approval applies to the recorded use of each asset.
 
@@ -10,23 +10,23 @@ The owner cleared the three SVGs, transparent PNG exports and ZIP for NG-SOS mat
 
 | File | Approved use | Evidence |
 | --- | --- | --- |
-| [Primary red](../assets/press/ng-sos-primary-on-light.svg) | Articles and general use on white | Manual p. 3, Primary Red from p. 9 |
-| [White](../assets/press/ng-sos-white-on-dark.svg) | Dark or brand red backgrounds | Manual p. 4, White from p. 10 |
-| [Dark](../assets/press/ng-sos-dark-on-light.svg) | Single-color layouts on white | Manual p. 4, Text Primary from p. 10 |
-| [Original Czech manual](../assets/press/ng-sos-manual-v2.0.pdf) | Public reference, v2.0, April 2026, 19 pages | Designed by NG-SOS. The unchanged PDF retains its historical X Production imprint. |
+| [Primary red](../assets/press/ng-sos-primary-on-light.svg) | Articles and general use on white | Approved v2.2 artwork, Primary Red from p. 9 |
+| [White](../assets/press/ng-sos-white-on-dark.svg) | Dark or brand red backgrounds | Approved v2.2 artwork, White from p. 10 |
+| [Dark](../assets/press/ng-sos-dark-on-light.svg) | Single-color layouts on white | Approved v2.2 artwork, Text Primary from p. 10 |
+| [Original Czech manual](../assets/press/ng-sos-manual-v2.0.pdf) | Historical reference, v2.0, April 2026, 19 pages | Designed by NG-SOS. The unchanged PDF retains its historical X Production imprint. |
 | [Application icon](../public/favicon.svg) | Favicon only in this guide | Exact copy of the [documentation favicon](https://ng-sos.dev/img/favicon.svg) |
 
-The filename `dark-on-light` denotes Text Primary. For a black-only print job, request a proof before conversion. The kit contains no black master. NG-SOS designated [info@ng-sos.com](mailto:info@ng-sos.com) for press inquiries. The release excludes partner marks, photos, testimonials, personal contact details outside the original document and any standalone font files from the PDF. No approved press boilerplate was supplied.
+The filename `dark-on-light` denotes Text Primary. For a black-only print job, request a proof before conversion. The kit contains no black master. NG-SOS designated [info@ng-sos.com](mailto:info@ng-sos.com) for press inquiries. The press release excludes partner marks, photos, testimonials, personal contact details outside the original document and any standalone font files from the PDF. No approved press boilerplate was supplied.
 
 ## Master comparison
 
 ### Horizontal logo
 
-Kit v2.1 preserves the original 14 filled vector paths of each logo. The primary artwork is the large red mark on page 3. White comes from the large reversed mark on page 4 and dark from the lower right mark on that page. Each SVG keeps the PDF coordinates, translations and cubic curves. The vertical axis flips to SVG coordinates. The frame fits the artwork bounds rounded outward to 0.001 source units. No raster tracing, font substitution or individual edits were used.
+Kit v2.2 uses one approved set of 14 vector paths for all three colors. The phone frame and inner details retain the original perspective. Each signal arc clears the frame. The two S outlines match, the O has stronger sides and the N and hyphen share an 11.5° slant. Replace the whole horizontal mark when updating layouts.
 
-The primary frame measures 401.891 × 103.938 units. The N measures 55.433 × 51.968, and the hyphen measures 24.252 × 10.431. The [release test](../scripts/press-release.test.mjs) verifies the paths, PNG dimensions, hyphen and archive content. The small dark mark uses a different coordinate scale.
+The viewBox is 116 × 30 units. The N measures 15.35572 × 15.56 and the hyphen measures 7.12 × 3.04. Each S measures 12.38 × 16. The [release test](../scripts/press-release.test.mjs) verifies the approved paths, transparency around the phone, hyphen and archive content.
 
-At 1,000 px logo width the approved hyphen measures about 60 × 26 px. The previous website logo measured about 56 × 23 px and the 2025 export about 46 × 16 px. The phone, center oval, camera dot and letters also differ. Replace the whole horizontal mark when updating layouts. Treat the older website and slide art as Legacy.
+Kit v2.1 used the larger hyphen from pages 3 and 4 of manual v2.0. Those pages, earlier website artwork and older slide exports are legacy references. The original PDF is unchanged.
 
 ### Application symbol
 
@@ -38,18 +38,22 @@ The icon is a documented product exception. The Portal example renders the uncha
 
 | Source and version | Status | Finding and publication decision |
 | --- | --- | --- |
-| Manual pages 3–7 | Approved artwork and placement rules | Keep the symbol on the left. Leave one N width on each side and one N height above and below, measured in the final master. Page 5 is a construction diagram. Page 7 prohibits alterations. No numeric minimum is specified. |
-| Manual pages 9–13 | Approved | Ten named colors with HEX and CMYK values, a three-color gradient and a gradient heading. RGB is calculated from HEX. Articulat CF at 400, 500, 600 and Space Mono. No stop positions, fallback family, complete type scale or print profile is specified. |
+| Manual pages 3–7 | Legacy artwork and approved placement rules | Keep the symbol on the left. Leave one N width on each side and one N height above and below, measured in the final master. Page 5 is a construction diagram. Page 7 prohibits alterations. No numeric minimum is specified. |
+| Manual pages 9–13 | Approved colors and historical type examples | Ten named colors with HEX and CMYK values, a three-color gradient and a gradient heading. RGB is calculated from HEX. Follow the current site type scale and retain Space Mono for metadata. No stop positions or print profile are specified. |
 | Manual pages 15–18 | Approved examples | Six circular icons with scope for additions, a business card, letterhead and email. No separate icon set or editable production files are supplied. Confirm the registered name for the issue date before preparing official correspondence. |
 | Communications library red, white and black SVG/PNG pairs, revision 1.0, 10 September 2025 | Legacy | The 161.3 × 41.2 files have a thinner hyphen and a different red. Exclude all three pairs. |
 | WebApp, Identity and Admin snapshot, 16 November 2026, and historical archive, September 2024 | Legacy | Older artwork omits the hyphen or adds a product label. Keep these versions out of new materials. |
-| Print examples and presentation sources, 2026 | Legacy references and Proposed templates | See the [template review](templates-audit.md). Historical slides, client images, headshots, roll-ups, co-branded and personalized artwork have no separate public release. |
+| Print examples and presentation sources, 2026 | Legacy references and Proposed templates | See the [template review](templates-audit.md). The owner cleared the Záchranka and Vodafone Foundation marks on 18 December 2026 for the adapted Platform roll-up only. Original presentations, photographs and print files remain private. |
 | Portal, December 2026 review, and guide v0.3.0 | Existing product conventions and Proposed examples | See the [product review](product-audit.md). Preserve compact working layouts, tenant settings and operational behavior. Private UI code, case data and domain-specific illustrations remain outside this distribution. |
 
 ### Fonts and utility icons
 
-- **Approved typeface, restricted binaries.** Acquire [Articulat CF](https://fonts.adobe.com/fonts/articulat-cf) for the intended medium. A designer’s activated desktop copy does not establish self-hosting or app rights. Check the [Adobe licensing FAQ](https://helpx.adobe.com/fonts/web/font-licensing/font-licensing.html) or obtain terms from the foundry. Helvetica Neue, Arial and generic sans-serif are proposed local fallbacks.
-- **Licensed packages.** The guide uses the manual’s Space Mono and the Portal examples use Open Sans. Both Fontsource 5.3.1 packages carry the SIL Open Font License 1.1. Preserve their copyright and license notices, copied by the build to `licenses/space-mono.txt` and `licenses/open-sans.txt`.
+- **Design System typography.** The [brand kit](https://design.ng-sos.dev/downloads/type-lab/v1/ng-sos-brand-fonts.zip) contains 30 styles across NG-SOS Sans and Signal 0.911 and Compact 0.921, derived from Manrope. Use Sans for titles and body text, Signal for short, large headlines and Compact for short labels and numerals. Preserve the SIL Open Font License 1.1 and each family’s credits when distributing the desktop or web files.
+- **Compact 0.921.** The round O and o carry through to accented forms. The oval zero has a clear centre. The one, capital I and lowercase l have plain stems. Digits have equal advance widths. The I and l now share the advance of i, and the kerning before ř in Tř leaves room for the caron. The proportional faces also restore space in .1. The source in `assets/type-lab-source/manrope/` is the original Manrope 4.505 variable font with its OFL notice. The site distributes only the derived NG-SOS styles from `assets/type-lab/compact/`. With Python 3.12, fontTools 4.69.1 and Brotli 1.2.1, run `python scripts/compact.py --check` to verify a clean build. To regenerate, run `python scripts/compact.py` and `python scripts/letterforms.py` before rebuilding the site, media and roll-up proofs. Keep the revision in `src/data/type-versions.mjs` aligned with the font version.
+- **Licensed packages.** The guide uses Space Mono for metadata and code. The Portal examples retain Open Sans. Both Fontsource 5.3.1 packages carry the SIL Open Font License 1.1. Preserve their copyright and license notices, copied by the build to `licenses/space-mono.txt` and `licenses/open-sans.txt`.
+- **Shared documents.** Use [NG-SOS.dotx](https://design.ng-sos.dev/type-examples/NG-SOS.dotx) for every Word document. The Czech A4 template uses native Word styles in Arial throughout. Save a new document for each project and keep the original template unchanged. Use the new footer from 1 January 2027. The team creates decks in NG-SOS Slides.
+- **Research archive.** NG-SOS Dispatch 0.100 adapts Open Sans for a legibility study. NG-SOS Office 0.920 is archived research on letter widths based on Liberation Sans. The [full archive](https://design.ng-sos.dev/downloads/type-lab/v1/ng-sos-type-lab.zip) adds these studies to the three site families. It excludes Arial and NG-SOS Logotype.
+- **Product marks.** AI, Portal and Admin have a separate set of red and white SVGs. Both gaps measure 6.60 on a base width of 116. The press kit contains only the base logo.
 - **Proposed utility icons.** Lucide Astro and Lucide React 1.94.0 supply interface icons. Keep their ISC and Feather MIT notices in `licenses/lucide.txt`. The manual’s own icon drawings remain distinct.
 
 ## Release a verified file
@@ -57,7 +61,7 @@ The icon is a documented product exception. The Portal example renders the uncha
 1. Confirm the exact source, applicable backgrounds, editorial terms and permission for publishing in Git, web distribution, PNG export and ZIP packaging. Verify the original manual separately. Record the decision privately. Keep pending material outside Git history.
 2. Compare the artwork to the approved paths and its placement to manual pages 3–7. Inspect metadata and verify the SHA-256 against the approved bytes. Place only released files next to `assets/press/manifest.json`. Use `ng-sos-<id>.svg` for the appropriate variant and `ng-sos-manual-v2.0.pdf` for this edition.
 3. Set `sha256` to the lowercase hex digest. Set `clearance.status` to `Approved`, record a public-safe `reference` and the owner’s `terms`, and set `publicRedistribution` to true. SVGs also require `pngExport` to be true. Have a reviewer verify the underlying permission. Keep private links and correspondence out of the manifest.
-4. Run `npm run generate` and `node --test scripts/press*.test.mjs` with the project Node version. Build with the target `SITE_URL`. Kit `downloads/press/v2.1/` includes a ZIP with three SVGs, three transparent 1600 × 414 px PNGs and a usage README. The unchanged manual stays at its v2.0 URL. Earlier v2.0 logo and ZIP links also serve the current files so saved links cannot distribute retired artwork.
+4. Run `npm run generate` and `node --test scripts/press*.test.mjs` with the project Node version. Build with the target `SITE_URL`. Kit `downloads/press/v2.2/` includes a ZIP with three SVGs, three transparent 1600 × 414 px PNGs and a usage README. The unchanged manual stays at its v2.0 URL. Earlier v2.0 and v2.1 logo and ZIP links also serve the current files so saved links cannot distribute retired artwork.
 5. Check every download, its terms and its checksum on the target host. Compare PNG and SVG at several sizes over white, red and dark surfaces. Confirm alpha, clear bounds, print suitability, filenames and keyboard access. Record releases or withdrawals in the changelog. For withdrawal, remove the source from the current revision, set clearance back to null and run `npm run generate` to refresh template embeds, guides and the kit together. Rebuild and redeploy. Previously distributed copies and history require separate review.
 
 ## Migration order

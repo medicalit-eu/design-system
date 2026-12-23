@@ -1,6 +1,6 @@
 {
   "name": "design-system",
-  "version": "0.5.1",
+  "version": "0.12.0",
   "private": true,
   "type": "module",
   "dependencies": {
@@ -25,6 +25,7 @@
     "@types/react-dom": "19.3.0",
     "esbuild": "0.28.2",
     "fflate": "0.8.4",
+    "pdf-lib": "1.17.1",
     "prettier": "3.10.3",
     "prettier-plugin-astro": "1.1.2",
     "saxes": "6.0.0",
@@ -37,7 +38,7 @@
     "node": ">=24.24.0"
   },
   "scripts": {
-    "generate": "node scripts/tokens.mjs && node scripts/press.mjs && node scripts/templates.mjs && node scripts/guides.mjs",
+    "generate": "node scripts/tokens.mjs && node scripts/type-lab.mjs && node scripts/press.mjs && node scripts/templates.mjs && node scripts/guides.mjs",
     "dev": "npm run generate && astro dev",
     "storybook": "npm run generate && storybook dev -p 6006",
     "build:storybook": "storybook build -o dist/storybook --disable-telemetry",
@@ -46,6 +47,8 @@
     "preview": "astro preview",
     "check": "npm run generate && astro check && node --test scripts/*.test.mjs",
     "test": "playwright test",
+    "proof:roll-up": "node scripts/rollup-proof.mjs",
+    "render:media": "node scripts/templates.mjs --source-only && node scripts/render-media.mjs",
     "pack:tokens": "npm run generate && node scripts/package.mjs && npm pack ./output/design-tokens --pack-destination output",
     "test:package": "npm run generate && node --test scripts/package.test.mjs"
   },

@@ -16,9 +16,9 @@ function artwork({ svgData, variant }) {
         <stop offset=".5" stop-color="var(--ng-accent)"/>
         <stop offset="1" stop-color="var(--ng-brand)"/>
       </linearGradient>
-      <!-- EDIT HERE. Check the line length with the licensed typeface before printing. -->
-      <text x="372" y="207" text-anchor="middle" font-family="var(--ng-font-sans)"
-        font-size="107" font-weight="var(--ng-weight-demi)" letter-spacing="-4" fill="url(#headline)">Listen first.</text>
+      <!-- EDIT HERE. Check the line length in NG-SOS Signal before printing. -->
+      <text x="372" y="207" text-anchor="middle" font-family="var(--ng-font-signal)"
+        font-size="92" font-weight="var(--ng-weight-demi)" letter-spacing="-4" fill="url(#headline)">ng-sos.com</text>
     </symbol>`
 }
 
@@ -170,6 +170,11 @@ if (save) {
     const note = document.createElementNS(svg.namespaceURI, 'desc')
     note.textContent = document.querySelector('#terms').textContent
     svg.append(note)
+    if (reverse.checked) {
+      const face = document.createElementNS(svg.namespaceURI, 'style')
+      face.textContent = document.querySelector('#signal-font').textContent
+      svg.append(face)
+    }
     for (const child of source.children) svg.append(child.cloneNode(true))
     const tokens = getComputedStyle(document.documentElement)
     for (const node of svg.querySelectorAll('*')) {
@@ -215,7 +220,7 @@ export function merchandise({ id, title, status }, master = {}) {
   ${
     logo
       ? `<button hidden type="button" id="save" data-item="${id}">Save SVG</button>
-  <span hidden id="terms">Proposed NG-SOS ${title} proof. No physical dimensions implied. Confirm type rights and supplier specifications. ${master.terms}</span>`
+  <span hidden id="terms">Proposed NG-SOS ${title} proof. No physical dimensions implied. Confirm supplier specifications before production. ${master.terms}</span>`
       : ''
   }
 </div>`,

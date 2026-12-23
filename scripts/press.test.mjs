@@ -97,33 +97,37 @@ test('verified vectors pass through, PNGs have transparency and ZIP contents mat
   await assert.rejects(read(updated.manual), /ENOENT/)
 })
 
-test('a new logo release keeps the manual URL and refreshes the 2.0 downloads', async (t) => {
+test('a new logo release keeps the manual URL and refreshes both earlier kits', async (t) => {
   const { allowLogo, build, read, logo, manual, manifest, source } = await setup(t)
   await allowLogo()
   manual.version = '2.0'
   manual.clearance = approval
   await writeFile(join(source, 'ng-sos-manual-v2.0.pdf'), pdf)
+  const first = await build()
+  manifest.version = '2.1'
   const previous = await build()
 
-  manifest.version = '2.1'
+  manifest.version = '2.2'
   const replacement = svg.replace('#222', '#777')
   await allowLogo(replacement)
   const current = await build()
-  assert.equal(current.zip, 'downloads/press/v2.1/ng-sos-press-kit-v2.1.zip')
+  assert.equal(current.zip, 'downloads/press/v2.2/ng-sos-press-kit-v2.2.zip')
   assert.equal(current.manualVersion, '2.0')
   assert.equal(current.manual, previous.manual)
   assert.equal((await read(current.manual)).toString(), pdf)
-  await assert.rejects(read('downloads/press/v2.1/ng-sos-manual-v2.1.pdf'), /ENOENT/)
+  await assert.rejects(read('downloads/press/v2.2/ng-sos-manual-v2.2.pdf'), /ENOENT/)
   assert.equal((await read(current.logos[0].svg)).toString(), replacement)
-  for (const key of ['readme', 'zip']) assert.deepEqual(await read(previous[key]), await read(current[key]))
-  for (const key of ['svg', 'png']) {
-    assert.deepEqual(await read(previous.logos[0][key]), await read(current.logos[0][key]))
+  for (const legacy of [first, previous]) {
+    for (const key of ['readme', 'zip']) assert.deepEqual(await read(legacy[key]), await read(current[key]))
+    for (const key of ['svg', 'png']) {
+      assert.deepEqual(await read(legacy.logos[0][key]), await read(current.logos[0][key]))
+    }
   }
 
   logo.clearance = null
   await rm(join(source, 'ng-sos-dot-on-light.svg'))
   await build()
-  for (const release of [previous, current]) {
+  for (const release of [first, previous, current]) {
     for (const file of [release.zip, release.logos[0].svg, release.logos[0].png]) {
       await assert.rejects(read(file), /ENOENT/)
     }

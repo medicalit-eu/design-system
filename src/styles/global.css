@@ -1,13 +1,13 @@
 :root {
-  --line: color-mix(in srgb, var(--ng-border) 68%, transparent);
-  --quiet: color-mix(in srgb, var(--ng-text) 69%, var(--ng-surface));
-  --muted: color-mix(in srgb, var(--ng-text) 76%, var(--ng-surface));
+  --line: color-mix(in srgb, var(--ui-border) 68%, transparent);
+  --quiet: color-mix(in srgb, var(--ui-text) 69%, var(--ui-surface));
+  --muted: color-mix(in srgb, var(--ui-text) 76%, var(--ui-surface));
   --bar: 74px;
   --rail: 257px;
   --gutter: clamp(32px, 4.2vw, 72px);
   font-family: var(--ng-font-sans);
-  color: var(--ng-text);
-  background: var(--ng-surface);
+  color: var(--ui-text);
+  background: var(--ui-surface);
   font-synthesis: weight;
   -webkit-font-smoothing: antialiased;
   scroll-padding-top: calc(var(--bar) + 32px);
@@ -37,6 +37,8 @@ dd {
   text-wrap: pretty;
 }
 button,
+select,
+textarea,
 input {
   font: inherit;
   color: inherit;
@@ -49,7 +51,7 @@ a {
   text-decoration: none;
 }
 a:hover {
-  color: var(--ng-accent);
+  color: var(--ui-accent);
 }
 svg {
   display: block;
@@ -60,7 +62,7 @@ a:focus-visible,
 summary:focus-visible,
 input:focus-visible,
 [tabindex='0']:focus-visible {
-  outline: 3px solid var(--ng-focus);
+  outline: 3px solid var(--ui-focus);
   outline-offset: 3px;
 }
 [hidden] {
@@ -84,7 +86,7 @@ pre {
   top: -100px;
   z-index: 100;
   padding: 10px 24px;
-  background: var(--ng-surface);
+  background: var(--ui-surface);
 }
 .skip:focus {
   top: 8px;
@@ -92,7 +94,7 @@ pre {
 .top {
   position: sticky;
   top: 0;
-  background: var(--ng-surface);
+  background: var(--ui-surface);
   border-bottom: 1px solid var(--line);
   z-index: 10;
 }
@@ -137,12 +139,12 @@ footer a,
 .brand b {
   font-weight: 750;
   font-size: 24px;
-  color: var(--ng-accent);
+  color: var(--ui-accent);
   letter-spacing: -0.055em;
 }
 .brand span {
   padding: 2px 0 2px 17px;
-  border-left: 1px solid var(--ng-border);
+  border-left: 1px solid var(--ui-border);
 }
 .top-right {
   gap: 28px;
@@ -151,7 +153,7 @@ footer a,
   gap: 10px;
   border: 1px solid var(--line);
   padding: 0 9px 0 12px;
-  background: var(--ng-surface-subtle);
+  background: var(--ui-subtle);
   border-radius: 9px;
   height: 40px;
   width: clamp(210px, 19vw, 300px);
@@ -173,7 +175,7 @@ kbd {
   border: 1px solid var(--line);
   border-radius: 5px;
   font-size: 12px;
-  background: var(--ng-surface);
+  background: var(--ui-surface);
 }
 .storybook {
   font-weight: 500;
@@ -203,7 +205,7 @@ aside {
   top: var(--bar);
   overflow: auto;
   border-right: 1px solid var(--line);
-  background: var(--ng-surface);
+  background: var(--ui-surface);
   scrollbar-width: thin;
 }
 nav {
@@ -226,12 +228,12 @@ nav a + a {
 }
 nav a:hover,
 .results a:hover {
-  background: var(--ng-surface-subtle);
-  color: var(--ng-text);
+  background: var(--ui-subtle);
+  color: var(--ui-text);
 }
 nav a[aria-current='page'] {
-  background: var(--ng-tint);
-  color: var(--ng-emphasis);
+  background: var(--ui-tint);
+  color: var(--ui-emphasis);
   font-weight: 600;
 }
 .nav-group {
@@ -274,13 +276,13 @@ footer a {
   border: 1px solid var(--line);
   border-radius: 16px;
   margin: 12vh auto 0;
-  color: var(--ng-text);
-  background: var(--ng-surface);
-  box-shadow: 0 20px 70px color-mix(in srgb, var(--ng-text) 14%, transparent);
+  color: var(--ui-text);
+  background: var(--ui-surface);
+  box-shadow: 0 20px 70px #0002;
 }
 #find::backdrop,
 .shade {
-  background: color-mix(in srgb, var(--ng-text) 35%, transparent);
+  background: var(--ui-overlay);
 }
 #find form {
   padding: 12px 16px 12px 24px;
@@ -293,6 +295,10 @@ footer a {
   border: 0;
   outline: none;
   background: transparent;
+}
+#find input::placeholder {
+  color: var(--quiet);
+  opacity: 1;
 }
 .results {
   padding: 8px;
@@ -391,8 +397,8 @@ td a,
 .tag {
   display: inline-flex;
   font: 12px var(--ng-font-mono);
-  color: var(--ng-emphasis);
-  background: var(--ng-tint);
+  color: var(--ui-emphasis);
+  background: var(--ui-tint);
   border-radius: 6px;
   padding: 5px 10px;
   white-space: nowrap;
@@ -400,7 +406,7 @@ td a,
 }
 .tag.neutral {
   color: var(--muted);
-  background: var(--ng-surface-subtle);
+  background: var(--ui-subtle);
   border: 1px solid var(--line);
 }
 .actions {
@@ -422,24 +428,28 @@ td a,
   font-weight: 500;
   border-radius: 9px;
 }
-.action:hover {
+.action:not(.secondary):hover {
   color: var(--ng-on-accent);
   background: var(--ng-accent-hover);
+  border-color: var(--ui-accent);
+}
+.action:focus-visible {
+  outline-offset: 4px;
 }
 .action.secondary {
-  background: var(--ng-surface);
-  color: var(--ng-text);
-  border-color: var(--ng-border);
+  background: var(--ui-surface);
+  color: var(--ui-text);
+  border-color: var(--ui-border);
 }
 .text-link {
   display: inline-flex;
   gap: 8px;
   font-size: 15px;
   font-weight: 600;
-  color: var(--ng-accent);
+  color: var(--ui-accent);
 }
 .text-link:hover {
-  color: var(--ng-accent-hover);
+  color: var(--ui-hover);
 }
 .inline {
   justify-content: space-between;
@@ -448,7 +458,7 @@ td a,
 }
 .notice {
   padding: 24px 28px;
-  background: var(--ng-surface-subtle);
+  background: var(--ui-subtle);
   border-radius: 14px;
   font-size: 15px;
   margin-top: 26px;
@@ -520,8 +530,8 @@ table.guide {
 }
 pre.code {
   overflow: auto;
-  color: var(--ng-on-accent);
-  background: var(--ng-text);
+  color: var(--ng-color-white);
+  background: var(--ng-color-text-primary);
   padding: 24px;
   border-radius: 14px;
   font-size: 14px;
@@ -618,7 +628,7 @@ p code {
     width: 40px;
     border: 0;
     justify-content: center;
-    color: var(--ng-text);
+    color: var(--ui-text);
   }
   .search svg {
     width: 21px;
@@ -678,6 +688,16 @@ p code {
   display: block;
   width: 103px;
   height: auto;
+}
+/* Proofs, live reference components and document frames preserve their actual output. */
+iframe,
+.reference-surface {
+  color-scheme: only light;
+}
+.reference-surface {
+  color: var(--ng-text);
+  background-color: var(--ng-surface);
+  --ui-focus: var(--ng-focus);
 }
 /* Keep keyboard outlines outside the N-based clear space. */
 .brand:has(img):focus-visible {

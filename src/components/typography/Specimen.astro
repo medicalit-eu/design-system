@@ -1,0 +1,540 @@
+---
+import { RotateCcw, Download, Italic } from '@lucide/astro'
+import { to } from '../../data/site.mjs'
+import { compactVersion, textVersion } from '../../data/type-versions.mjs'
+
+const families = [
+  [
+    'Sans',
+    'Headings and paragraphs',
+    'A two-storey a, oval dots and angled terminals. Use it for articles, documents for print and slide headings.',
+  ],
+  [
+    'Signal',
+    'Posters and roll-ups',
+    'A wider rhythm and a single-storey a. Keep the line short and test it from across the room.',
+  ],
+  [
+    'Compact',
+    'Short data labels',
+    'Rounded letters and a plain oval zero. Equal digit widths keep times aligned as the numbers change.',
+  ],
+]
+const swatches = [
+  ['gradient', 'Brand gradient'],
+  ['paper', 'Light background'],
+  ['ink', 'Dark background'],
+  ['gradient-text', 'Gradient text on white'],
+]
+const examples = [
+  ['NG-SOS AI', 'Listen first.', 'en'],
+  ['English', 'See what the caller sees.', 'en'],
+  ['Česky', 'Příjezd k východní bráně', 'cs'],
+  ['Slovensky', 'Ste pri cyklistovi?', 'sk'],
+  ['Digits', '09:41 → 10:02', 'en'],
+  ['Label', 'Ověření polohy · 10:01', 'cs', 'Compact'],
+]
+---
+
+<section id="try" aria-label="Try the NG-SOS fonts">
+  <div class="studio">
+    <div id="specimen" data-paper="gradient">
+      <div class="studio-top">
+        <span class="mono" id="face-name">
+          NG-SOS Sans / Bold
+        </span>
+        <div class="swatches" role="group" aria-label="Specimen colors" hidden>
+          {swatches.map(([tone, label], i) => (
+            <button type="button" aria-label={label} title={label} aria-pressed={i === 0} data-tone={tone}>
+              <span aria-hidden="true">{tone === 'gradient-text' && <b>A</b>}</span>
+            </button>
+          ))}
+        </div>
+      </div>
+      <div class="stage-text" id="big">
+        Listen first.
+      </div>
+      <div class="studio-bottom">
+        <span>
+          NG-SOS type · <span id="spec-version">{textVersion}</span>
+        </span>
+        <span id="spec-info">700</span>
+      </div>
+    </div>
+    <div id="type-controls" hidden>
+      <div class="settings">
+        <label>
+          Family
+          <select id="type-family">
+            {families.map(([name]) => (
+              <option value={name} data-version={name === 'Compact' ? compactVersion : textVersion}>
+                NG-SOS {name}
+              </option>
+            ))}
+          </select>
+        </label>
+        <label>
+          Weight
+          <select id="type-weight">
+            {['Regular', 'Medium', 'SemiBold', 'Bold', 'ExtraBold'].map((name, i) => (
+              <option value={400 + 100 * i} selected={i === 3}>
+                {name}
+              </option>
+            ))}
+          </select>
+        </label>
+        <button type="button" id="italic" aria-label="Italic" aria-pressed="false">
+          <Italic size={19} />
+        </button>
+        <label class="sizing">
+          <span>
+            Size <span id="size-label">96 px</span>
+          </span>
+          <input type="range" min="14" max="152" value="96" step="1" id="size" aria-label="Specimen size" />
+        </label>
+        <button type="button" id="reset-type" aria-label="Reset preview" title="Reset preview">
+          <RotateCcw size={17} />
+        </button>
+      </div>
+      <div class="sample-text">
+        <label for="custom-text">Sample text</label>
+        <input
+          type="text"
+          id="custom-text"
+          autocomplete="off"
+          spellcheck="false"
+          maxlength="96"
+          value="Listen first."
+          placeholder="Type a headline or a name"
+        />
+      </div>
+      <div class="examples" role="group" aria-label="Sample phrases">
+        {examples.map(([label, sample, language, preset], i) => (
+          <button
+            type="button"
+            data-phrase={sample}
+            data-preset={preset}
+            lang={language}
+            aria-pressed={i === 0}
+          >
+            {label}
+          </button>
+        ))}
+      </div>
+      <p class="small local">
+        Your text stays in this browser. The three previews below share the same words, weight and style.
+      </p>
+    </div>
+  </div>
+  <div class="variants">
+    {families.map(([name, use, desc]) => (
+      <article>
+        <div>
+          <h3>NG-SOS {name}</h3>
+          <p class="small">{use}</p>
+        </div>
+        <div class="family-text" style={'font-family:"NG-SOS ' + name + '",sans-serif'}>
+          <p data-preview>Listen first.</p>
+          <p class="alphabet">Aa Gg Oo Rr 0123456789</p>
+        </div>
+        <div>
+          <p>{desc}</p>
+          <a class="dl" href={to('downloads/type-lab/v1/' + name.toLowerCase() + '.zip')} download>
+            <Download size={15} /> {name} · 10 styles
+          </a>
+        </div>
+      </article>
+    ))}
+  </div>
+</section>
+<script>
+  const lab = document.getElementById('try')!
+  const get = <T extends HTMLElement>(id: string) => lab.querySelector<T>('#' + id)!
+  const stage = get('specimen')
+  const phrase = get<HTMLInputElement>('custom-text')
+  const size = get<HTMLInputElement>('size')
+  const family = get<HTMLSelectElement>('type-family')
+  const weight = get<HTMLSelectElement>('type-weight')
+  const italic = get('italic')
+  const tones = lab.querySelectorAll<HTMLButtonElement>('[data-tone]')
+  const examples = lab.querySelectorAll<HTMLButtonElement>('[data-phrase]')
+  const start = Math.min(116, Math.max(34, Math.round(stage.clientWidth * 0.126)))
+  function paint() {
+    const words = phrase.value.trim() || 'Listen first.'
+    const lang = [...examples].find((e) => e.dataset.phrase === words)?.lang || 'en'
+    stage.style.fontFamily = '"NG-SOS ' + family.value + '", sans-serif'
+    const slant = italic.getAttribute('aria-pressed') === 'true'
+    lab.style.setProperty('--weight', weight.value)
+    lab.style.setProperty('--slant', slant ? 'italic' : 'normal')
+    stage.style.setProperty('--size', size.valueAsNumber / 16 + 'rem')
+    get('size-label').textContent = size.value + ' px'
+    size.setAttribute('aria-valuetext', size.value + ' pixels')
+    get('face-name').textContent =
+      'NG-SOS ' + family.value + ' / ' + weight.selectedOptions[0].text + (slant ? ' Italic' : '')
+    get('spec-info').textContent = weight.value + '   /   ' + size.value + ' px'
+    get('spec-version').textContent = family.selectedOptions[0].dataset.version!
+    lab.querySelectorAll<HTMLElement>('#big,[data-preview]').forEach((node) => {
+      node.textContent = words
+      node.lang = lang
+    })
+    examples.forEach((e) => e.setAttribute('aria-pressed', String(e.dataset.phrase === words)))
+  }
+  function paper(name: string) {
+    stage.dataset.paper = name
+    tones.forEach((t) => t.setAttribute('aria-pressed', String(t.dataset.tone === name)))
+  }
+  function reset() {
+    family.value = 'Sans'
+    weight.value = '700'
+    size.value = String(start)
+    phrase.value = 'Listen first.'
+    italic.setAttribute('aria-pressed', 'false')
+    paper('gradient')
+    paint()
+  }
+  examples.forEach((e) =>
+    e.addEventListener('click', () => {
+      phrase.value = e.dataset.phrase!
+      size.value = String(Math.round(Math.min(start, (stage.clientWidth * 1.52) / phrase.value.length)))
+      paint()
+    }),
+  )
+  tones.forEach((e) => e.addEventListener('click', () => paper(e.dataset.tone!)))
+  italic.addEventListener('click', () => {
+    italic.setAttribute('aria-pressed', String(italic.getAttribute('aria-pressed') !== 'true'))
+    paint()
+  })
+  get('reset-type').addEventListener('click', reset)
+  for (const field of [phrase, size, family, weight]) field.addEventListener('input', paint)
+  get('type-controls').hidden = false
+  lab.querySelector<HTMLElement>('.swatches')!.hidden = false
+  reset()
+  const requestedFamily = new URLSearchParams(location.search).get('family')
+  if (requestedFamily && Array.from(family.options).some((option) => option.value === requestedFamily)) {
+    family.value = requestedFamily
+    const example = [...examples].find((button) => button.dataset.preset === requestedFamily)
+    if (example) {
+      weight.value = '600'
+      example.click()
+    } else paint()
+  }
+</script>
+<style>
+  .studio {
+    border: 1px solid var(--line);
+    border-radius: var(--ng-radius-lg);
+    background: var(--ui-surface);
+    container-type: inline-size;
+  }
+  #specimen {
+    background: var(--ng-gradient);
+    color: var(--ng-on-accent);
+    padding: clamp(16px, 3cqw, 35px) clamp(18px, 4cqw, 52px);
+    border-radius: var(--ng-radius-lg) var(--ng-radius-lg) 0 0;
+    font-family: 'NG-SOS Sans', sans-serif;
+  }
+  #specimen[data-paper='paper'] {
+    background: var(--ng-surface-subtle);
+    color: var(--ng-text);
+  }
+  #specimen[data-paper='ink'] {
+    background: var(--ng-text);
+  }
+  #specimen[data-paper='gradient-text'] {
+    background: var(--ng-color-white);
+    color: var(--ng-text);
+  }
+  #specimen[data-paper='gradient-text'] #big {
+    /* Fit the gradient to the words and allow for italic overhang. */
+    width: fit-content;
+    padding-inline: 0.15em;
+    margin-inline: -0.15em;
+    color: var(--ng-color-maroon);
+  }
+  @supports (background-clip: text) or (-webkit-background-clip: text) {
+    @media (forced-colors: none) {
+      #specimen[data-paper='gradient-text'] #big,
+      .swatches b {
+        background: var(--ng-gradient);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+      }
+    }
+  }
+  .studio-top,
+  .studio-bottom,
+  .swatches,
+  .settings,
+  .examples,
+  .dl {
+    display: flex;
+    align-items: center;
+  }
+  .studio-top,
+  .studio-bottom {
+    justify-content: space-between;
+    gap: 12px;
+    min-height: 32px;
+  }
+  .studio-top {
+    flex-wrap: wrap;
+  }
+  .studio-bottom {
+    font: 500 14px var(--ng-font-sans);
+  }
+  #spec-info {
+    font: 13px var(--ng-font-mono);
+    white-space: pre;
+  }
+  #specimen[data-paper='gradient'] #spec-info {
+    background: var(--ng-color-maroon);
+    padding: 4px 10px;
+    border-radius: var(--ng-radius-sm);
+  }
+  .stage-text {
+    font-size: var(--size, 12cqw);
+    font-style: var(--slant, normal);
+    font-weight: var(--weight, 700);
+    font-synthesis: none;
+    letter-spacing: -0.025em;
+    line-height: 1.22;
+    overflow-wrap: anywhere;
+    min-height: clamp(126px, 19cqw, 240px);
+    padding: 0.26em 0;
+    display: grid;
+    align-content: center;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .swatches {
+    gap: 4px;
+  }
+  button {
+    border: 1px solid transparent;
+    background: none;
+    border-radius: 8px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .swatches button {
+    height: 36px;
+    width: 36px;
+    padding: 4px;
+    border-radius: 100%;
+  }
+  .swatches button:is(:hover, [aria-pressed='true']) {
+    border-color: currentColor;
+  }
+  .swatches button:focus-visible {
+    outline-color: currentColor;
+  }
+  .swatches span {
+    width: 24px;
+    height: 24px;
+    border: 1px solid color-mix(in srgb, currentColor 70%, transparent);
+    border-radius: 50%;
+    background: var(--ng-gradient);
+  }
+  [data-tone='ink'] span {
+    background: var(--ng-text);
+  }
+  [data-tone='paper'] span,
+  [data-tone='gradient-text'] span {
+    background: var(--ng-color-white);
+  }
+  [data-tone='gradient-text'] span {
+    display: grid;
+    place-items: center;
+    color: var(--ng-color-maroon);
+    font:
+      800 17px/1 'NG-SOS Sans',
+      sans-serif;
+  }
+  .swatches b {
+    font-weight: inherit;
+  }
+  #type-controls {
+    padding: clamp(14px, 2.7cqw, 29px) clamp(15px, 3.3cqw, 40px);
+  }
+  .settings {
+    display: grid;
+    grid-template-columns: 1.35fr 1fr 42px 1.4fr 42px;
+    gap: 12px;
+    align-items: end;
+  }
+  label,
+  .sample-text label {
+    display: grid;
+    font-size: 13px;
+    color: var(--muted);
+    gap: 6px;
+    min-width: 0;
+    font-weight: 500;
+  }
+  select,
+  input[type='text'],
+  .settings button {
+    font: 500 16px var(--ng-font-sans);
+    background: var(--ui-surface);
+    border: 1px solid var(--ui-border);
+    border-radius: 8px;
+    color: var(--ui-text);
+    min-height: 42px;
+    width: 100%;
+    min-width: 0;
+    padding: 0 12px;
+  }
+  select:focus-visible {
+    outline: 3px solid var(--ui-focus);
+    outline-offset: 3px;
+  }
+  .settings button:hover,
+  select:hover {
+    border-color: var(--ui-text);
+  }
+  .sizing {
+    margin-inline: 8px;
+  }
+  .sizing > span {
+    display: flex;
+    justify-content: space-between;
+  }
+  input[type='range'] {
+    accent-color: var(--ui-accent);
+    height: 42px;
+    margin: 0;
+    width: 100%;
+    cursor: pointer;
+  }
+  .sample-text {
+    margin-top: 16px;
+    display: grid;
+    gap: 6px;
+  }
+  .examples {
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 12px;
+  }
+  .examples button {
+    font-size: 14px;
+    padding: 6px 12px;
+    border-radius: 99px;
+    background: var(--ui-subtle);
+    border-color: var(--line);
+  }
+  .examples button:hover {
+    border-color: var(--ui-text);
+  }
+  .examples [aria-pressed='true'],
+  .settings [aria-pressed='true'] {
+    background: var(--ui-text);
+    color: var(--ui-surface);
+    border-color: var(--ui-text);
+  }
+  .local {
+    margin-top: 14px;
+    font-size: 13px;
+  }
+  .variants article {
+    display: grid;
+    align-items: center;
+    grid-template-columns: 1.04fr 2fr 1.46fr;
+    gap: clamp(14px, 2.1vw, 36px);
+    padding: 28px 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .variants h3 {
+    margin-bottom: 5px;
+    font-size: 18px;
+  }
+  .variants article > div:last-child {
+    font-size: 14px;
+    color: var(--muted);
+  }
+  .family-text {
+    font-synthesis: none;
+    font-weight: var(--weight, 700);
+    font-style: var(--slant, normal);
+    font-size: clamp(28px, 2.6vw, 43px);
+    line-height: 1.24;
+    overflow-wrap: anywhere;
+    min-width: 0;
+  }
+  .alphabet {
+    font-size: 17px;
+    margin-top: 8px;
+    color: var(--quiet);
+  }
+  .dl {
+    color: var(--ui-emphasis);
+    gap: 6px;
+    font-weight: 600;
+    margin-top: 12px;
+    width: fit-content;
+  }
+  .dl:hover {
+    text-decoration: underline;
+  }
+  @container (max-width:680px) {
+    .settings {
+      grid-template-columns: minmax(0, 1fr) 42px;
+      gap: 10px;
+    }
+    .settings label:first-child {
+      grid-column: span 2;
+    }
+    .sizing {
+      margin: 0;
+    }
+    .studio-top .mono {
+      font-size: 11px;
+    }
+    .studio-bottom {
+      font-size: 12px;
+    }
+    #spec-info {
+      font-size: 11px;
+    }
+  }
+  @media (max-width: 1150px) {
+    .variants article {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 12px 26px;
+    }
+    .family-text {
+      grid-column: 1;
+      grid-row: 2;
+    }
+    .variants article > div:last-child {
+      grid-column: 2;
+      grid-row: 1 / span 2;
+    }
+  }
+  @media (max-width: 620px) {
+    .variants article {
+      display: flex;
+      align-items: start;
+      flex-direction: column;
+      gap: 15px;
+    }
+    .family-text {
+      max-width: 100%;
+    }
+  }
+  @media print {
+    #type-controls,
+    .swatches,
+    .dl {
+      display: none !important;
+    }
+    .studio,
+    .variants article {
+      break-inside: avoid;
+    }
+    #specimen {
+      print-color-adjust: exact;
+    }
+  }
+</style>

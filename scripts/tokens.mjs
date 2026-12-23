@@ -31,7 +31,9 @@ function format(path, value, references = false) {
     return 'var(--' + name(token.$value.slice(1, -1)) + ')'
   if (type === 'dimension') return value.value === 0 ? '0' : value.value + value.unit
   if (type === 'fontFamily') {
-    if (path === 'type.sans') return fontStack([value, 'Helvetica Neue', 'Arial', 'sans-serif'])
+    if (path === 'type.sans') return fontStack([value, 'Arial', 'sans-serif'])
+    if (path === 'type.signal' || path === 'type.compact')
+      return fontStack(references ? [value, 'var(--ng-font-sans)'] : [value, source.type.sans.$value, 'Arial', 'sans-serif'])
     if (path === 'type.mono') return fontStack([value, 'ui-monospace', 'monospace'])
     return fontStack([value].flat())
   }

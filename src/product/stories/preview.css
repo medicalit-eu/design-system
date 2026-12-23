@@ -21,6 +21,10 @@ body.sb-show-main {
   letter-spacing: -0.035em;
 }
 
+.story-layout > header h1 {
+  font-family: var(--ng-font-signal);
+}
+
 .story-kicker {
   color: var(--ng-accent);
   font: var(--ng-weight-regular) 0.8rem/1.4 var(--ng-font-mono);

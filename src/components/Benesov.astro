@@ -1,0 +1,104 @@
+---
+import { to } from '../data/site.mjs'
+import { standKit } from '../data/content.mjs'
+import { Download, ArrowUpRight } from '@lucide/astro'
+const { cs = false } = Astro.props
+const t = (en: string, cz: string) => (cs ? cz : en)
+const panels = [
+  ['roll-up', 'roll-up.cs', t('Platform', 'Platforma')],
+  ['roll-up-location', 'roll-up-location', t('Location & data', 'Poloha a data')],
+  ['roll-up-tanr', 'roll-up-tanr', t('AI support for CPR calls', 'AI podpora TANR')],
+]
+---
+
+<section class="block" id="benesov">
+  <h2>{t('Benešov conference series', 'Roll-upy z Benešova')}</h2>
+  <p>
+    {t(
+      'Three Czech conference panels in the current identity. Open each panel to inspect it at a larger size. The figures, feature comparison and examples reflect the conference material. Verify them before reuse.',
+      'Tři konferenční panely v novém vizuálu. Kliknutím zvětšíte každý z nich. Čísla, srovnání funkcí i příklady vycházejí z konferenčních podkladů. Před další akcí je ověřte.',
+    )}
+  </p>
+  <div class="trio">
+    {panels.map(([file, preview, label]) => (
+      <a href={to('templates/v1/' + file + '.html')}>
+        <iframe
+          loading="lazy"
+          src={to('templates/v1/' + preview + '.preview.html')}
+          title={label}
+          aria-hidden="true"
+          inert
+          tabindex="-1"
+        ></iframe>
+        <span>
+          {label} <ArrowUpRight size={17} />
+        </span>
+      </a>
+    ))}
+  </div>
+  <h3>{t('Prepare the next stand with Codex', 'Zadání pro Codex')}</h3>
+  <p>
+    {t(
+      'Give Codex the event, audience, language, message and printer’s specification. The kit contains three editable layouts, fonts, artwork, instructions and dimensions. Only the original Platform example includes partner logos.',
+      'Předejte Codexu název akce, publikum, jazyk, hlavní sdělení a specifikaci tiskárny. V sadě jsou tři upravitelné předlohy, písma, grafika, postup a rozměry. Loga partnerů patří jen k ukázce Platformy.',
+    )}
+  </p>
+  <p class="small">
+    {t(
+      'Visible area 850 × 2000 mm · top rail 15 mm · cassette 150 mm · bleed 5 mm per edge. Confirm for each stand.',
+      'Viditelná plocha 850 × 2000 mm · horní lišta 15 mm · kazeta 150 mm · spad 5 mm ze všech stran. U každého stojanu ověřte rozměry.',
+    )}
+  </p>
+  <div class="actions">
+    <a class="action secondary" download href={to(standKit)}>
+      <Download size={17} />
+      {t('Roll-up kit · ZIP', 'Sada pro Codex · ZIP')}
+    </a>
+    <a href={to('templates/v1/roll-up.md')}>{t('Production notes', 'Postup pro tisk (EN)')}</a>
+    {cs && <a href={to('templates/roll-up/')}>Nátisk a ořez</a>}
+  </div>
+</section>
+<style>
+  .trio {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(0.65rem, 2vw, 1.6rem);
+    margin: 1.75rem 0 2.5rem;
+  }
+  .trio iframe {
+    display: block;
+    width: 100%;
+    aspect-ratio: 850/2000;
+    height: auto;
+    border: 0;
+    box-shadow: 0 2px 12px #1112;
+    pointer-events: none;
+    background: white;
+  }
+  .trio a {
+    display: block;
+    text-decoration: none;
+  }
+  .trio a:hover span {
+    text-decoration: underline;
+  }
+  .trio span {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 0.85rem;
+    font-weight: 600;
+    gap: 0.2rem;
+  }
+  .trio span :global(svg) {
+    flex: none;
+  }
+  @media (max-width: 620px) {
+    .trio {
+      grid-template-columns: 1fr;
+      gap: 2rem;
+      max-width: 19rem;
+      margin-inline: auto;
+    }
+  }
+</style>

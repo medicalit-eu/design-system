@@ -39,13 +39,16 @@ export async function writeWorkspace(path, item, tokens, master) {
     legalComments: 'inline',
     define: { 'process.env.NODE_ENV': '"production"' },
   })
+  const unicode = JSON.parse(await readFile('node_modules/@fontsource/open-sans/unicode.json', 'utf8'))
   const fonts = await Promise.all(
-    [400, 600].map(async (weight) => {
-      const bytes = await readFile(
-        `node_modules/@fontsource/open-sans/files/open-sans-latin-${weight}-normal.woff2`,
-      )
-      return `@font-face { font-family: "Open Sans"; font-weight: ${weight}; font-display: swap; src: url(data:font/woff2;base64,${bytes.toString('base64')}) format("woff2") }`
-    }),
+    [400, 600].flatMap((weight) =>
+      ['latin-ext', 'latin'].map(async (subset) => {
+        const bytes = await readFile(
+          `node_modules/@fontsource/open-sans/files/open-sans-${subset}-${weight}-normal.woff2`,
+        )
+        return `@font-face { font-family: "Open Sans"; font-weight: ${weight}; font-display: swap; unicode-range: ${unicode[subset]}; src: url(data:font/woff2;base64,${bytes.toString('base64')}) format("woff2") }`
+      }),
+    ),
   )
   const notices = await Promise.all(
     ['@fontsource/open-sans', 'lucide-react', 'react', 'react-dom', 'scheduler'].map(
@@ -64,6 +67,7 @@ export async function writeWorkspace(path, item, tokens, master) {
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta name="color-scheme" content="only light">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <title>NG-SOS Library · Proposed app patterns</title>
@@ -103,7 +107,7 @@ main { box-sizing:border-box; max-width:none; width:${item.width}px; transform-o
 <p>Save this file, open it in a text editor and find “EDIT HERE”. Edit the fictional documents in JSON and reopen the file with JavaScript enabled. Without scripts you see the original example. Choose a state to try loading, empty results and recovery. The tenant switch affects only the header.</p>
 <p>${item.logo} ${item.typography} ${item.spacing}</p>
 <p>${master.terms ?? ''} ${item.exportGuide}</p>
-<p>Open Sans Latin, Lucide and React are included. License notices are in the HTML source.</p>
+<p>Open Sans Latin and Latin Extended, Lucide and React are included. License notices are in the HTML source.</p>
 </details></footer>
 ${preview ? '' : '<script>' + bundle.outputFiles[0].text + '</script>'}
 <!--

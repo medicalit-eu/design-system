@@ -1,3 +1,6 @@
+export const wordTemplate = 'type-examples/NG-SOS.dotx'
+export const brandFonts = 'downloads/type-lab/v1/ng-sos-brand-fonts.zip'
+
 export const paths = [
   [
     'Design & Development',
@@ -8,7 +11,7 @@ export const paths = [
   ],
   [
     'Documents & Print',
-    'Start with a slide deck, letterhead or print layout.',
+    'Start with the Word template, a slide deck or a print layout.',
     'templates/',
     'print',
     'A4 roll-up slides mug shirt merchandise',
@@ -31,24 +34,14 @@ export const paths = [
 export const chapters = [
   ['Logo', 'foundations/logo/', 'logo', 'clear space backgrounds variants minimum size monochrome'],
   ['Color', 'foundations/color/', 'color', 'palette swatches gradients contrast HEX RGB CMYK'],
-  ['Typography', 'foundations/typography/', 'type', 'Articulat CF Space Mono Open Sans licensing fonts'],
+  [
+    'Typography',
+    'foundations/typography/',
+    'type',
+    'Space Mono Open Sans Arial Microsoft 365 Word template shared documents DOTX A4 Czech fonts licensing download type scale WOFF2 TTF NG-SOS Sans Signal Compact Dispatch Office Logotype lettering glyphs digits diacritics',
+  ],
   ['Icons & imagery', 'foundations/imagery/', 'icons', 'photos circular check photography illustration'],
   ['Layout & spacing', 'foundations/layout/', 'layout', 'grid dimensions print margins breakpoints radii'],
-]
-export const tools = [
-  ['Core and apps', 'core-and-apps/', 'layers', 'layers override permission app tenant exceptions'],
-  ['Applications', 'applications/', 'apps', 'registry technology version Storybook exceptions'],
-  ['App patterns', 'portal/', 'layout', 'shell workspace list detail loading empty error tenant Open Sans'],
-  ['Design tokens', 'tokens/', 'tokens', 'JSON DTCG CSS variables primitives roles'],
-  [
-    'Components',
-    'components/',
-    'components',
-    'inputs buttons alerts status badges cards dialogs tables keyboard accessibility',
-  ],
-  ['Templates', 'templates/', 'templates', paths[1][4]],
-  ['Press kit', 'press/', 'press', paths[2][4]],
-  ['AI Agents', 'agents/', 'agents', paths[3][4]],
 ]
 export const meta = [
   ['Changelog', 'changelog/', 'history', 'releases versions manual updates'],
@@ -59,23 +52,56 @@ export const menu = [
     group: '',
     items: [
       ['Start here', '', 'home', 'home getting started'],
-      ['Design & Development', 'design/', 'web', 'build website app'],
+      ['Brand story', 'brand/', 'story', 'presentation team identity brand NG-SOS overview Příběh značky'],
+      ['Team guide', 'team/', 'guide', 'brand guide templates product marks Word team'],
+      ['Pravidla česky', 'cs/', 'guide', 'příručka pro tým značka logo barvy pravidla šablony čeština'],
+      ['Templates', 'templates/', 'templates', paths[1][4]],
+      [
+        'Brand in use',
+        'media/',
+        'media',
+        'presentation slides deck film video Reel Reels social media posts carousel chat translation cyclist phone location cyklista poloha přepis MP4 PNG Czech prezentace příspěvky',
+      ],
+      ['Press kit', 'press/', 'press', paths[2][4]],
     ],
   },
   { group: 'Foundations', items: chapters },
-  { group: 'Resources', items: tools },
+  {
+    group: 'App proposals',
+    items: [
+      ['Core and apps', 'core-and-apps/', 'layers', 'layers tokens overrides permission app tenant exceptions'],
+      ['Applications', 'applications/', 'apps', 'registry technology version Storybook exceptions'],
+      ['App patterns', 'portal/', 'layout', 'shell workspace list detail loading empty error tenant Open Sans'],
+      [
+        'Components',
+        'components/',
+        'components',
+        'inputs buttons alerts status badges cards dialogs tables keyboard accessibility',
+      ],
+    ],
+  },
+  {
+    group: 'Technical',
+    items: [
+      ['AI Agents', 'agents/', 'agents', paths[3][4]],
+      ['Design tokens', 'tokens/', 'tokens', 'JSON DTCG CSS variables primitives roles'],
+      ['Design & Development', 'design/', 'web', 'build website app'],
+    ],
+  },
   { group: 'About', items: meta },
 ]
 export const brand = {
   source:
-    'The NG-SOS visual manual, version 2.0, April 2026, is the reference for this guide. Approved identifies rules from the manual or decisions confirmed by NG-SOS. Proposed identifies implementation choices awaiting review. Legacy identifies earlier work kept for context.',
+    'The April 2026 manual (v2.0) is a historical reference. Press kit v2.2 and this site’s typography guide supersede its logo and type examples. “Approved” means NG-SOS has confirmed a rule. “Proposed” choices await review. “Legacy” material provides historical context.',
   naming:
-    'Use NG-SOS and ng-sos.com in new materials. The transition from Medical Information Technologies to NG-SOS s.r.o. is planned for 1 January 2027. The manual preserves earlier company details. Confirm the registered name for the issue date before preparing official correspondence.',
+    'Use NG-SOS in text and ng-sos.com for the website. The registered name supplied for correspondence from 1 January 2027 is NG-SOS, s.r.o. Check the effective date before issuing a document. Keep older company details in the historical manual only.',
   logo: 'Use the complete horizontal NG-SOS logo from the press kit. The phone and lettering form one piece of artwork. Scale it proportionally. Never type the name in place of a logo or reconstruct it from the manual.',
   logoSource:
-    'Use the logo with the larger hyphen shown on pages 3 and 4 of the NG-SOS manual v2.0. The press kit preserves the original vector paths for the phone, letters and hyphen. Replace older website or slide copies as you update materials. The standalone phone remains an application icon.',
+    'NG-SOS approved the updated logo in press kit v2.2. Both S letters now have the same shape and the signal arcs are separate from the phone. Use these files in place of earlier copies, including the artwork on pages 3 and 4 of manual v2.0. Reserve the standalone phone for app icons and favicons. The primary red on white is the default. The black-only version awaits a physical proof.',
+  voice:
+    'Describe what NG-SOS adds to an emergency call. Show the caller’s choice, the information the dispatcher receives and what they can ask next. Reserve “Listen first.” for NG-SOS Call Taking and NG-SOS AI. There is no approved platform-wide slogan.',
   campaign:
-    'NG-SOS brings the caller’s location and live video into the control room so dispatchers can focus on what’s happening at the scene.',
+    'NG-SOS adds phone location, live video, transcription and translation to emergency calls. Dispatchers can check where help is needed and focus on what’s happening.',
   app: 'Start each application with the app theme. Keep product workflows, components and screen layouts in the application. Check the app’s own Storybook for the current behavior.',
   appSizing:
     'Let the available space and the content determine when to stack a list and its detail. Keep search terms, selection and keyboard focus when switching views. Allow controls to grow with longer labels and larger text.',
@@ -90,14 +116,20 @@ export const brand = {
     'Avoid busy images and backgrounds outside the defined palette.',
   ],
   gradient:
-    'Blend Maroon through Dark Red to Primary Red. The manual shows this sequence in a horizontal field and a display headline. It gives no numeric angles or stops. The CSS example uses 90° and evenly spaced stops. Keep body copy solid.',
-  type: 'Use Articulat CF Regular (400), Medium (500) and Demi Bold (600). The manual also shows Space Mono in uppercase. It sets no type scale or fallback family.',
+    'Choose one background for each panel. Fill the entire panel with a solid color or the brand gradient. Do not add a gradient strip to a solid background. The gradient runs from Maroon through Dark Red to Primary Red. The manual also shows it in a short headline. The CSS example uses 90° and evenly spaced stops. Keep body copy solid.',
+  type: 'Use NG-SOS Sans for titles and body text. Choose NG-SOS Signal for short headlines at large sizes and NG-SOS Compact for short labels and numerals. Use Space Mono for metadata and code.',
+  sharedFiles:
+    'Use Arial throughout shared editable Word documents in Microsoft 365. Create team presentations in NG-SOS Slides with NG-SOS Sans, Signal and Compact.',
+  wordWorkflow:
+    'Use the new NG-SOS, s.r.o. footer from 1 January 2027. Create each document from the same Czech A4 template. Use its built-in Word styles and save your work as a new .docx file.',
+  typeTrials:
+    'Keep Open Sans in the Portal. NG-SOS Dispatch 0.100 is a legibility study. NG-SOS Office 0.920 is archived design research only. Always use the approved SVG for the logo.',
   license:
-    'Use Articulat CF Regular, Medium and Demi Bold. Each designer needs access through an eligible Adobe Fonts account or a desktop license. For a website use an authorized Adobe embed or a self-hosting web license. Check separate terms for app embedding and unattended document generation. Before releasing artwork, verify all three styles in the export. If a style is missing, label the layout as a draft and identify the substitution. Keep commercial font files out of public repositories and editable downloads. Never extract fonts from a PDF. This guide uses locally available Articulat CF, then Helvetica Neue, Arial and generic sans-serif as proposed fallbacks. Space Mono is available under the SIL Open Font License.',
+    'The NG-SOS font packages include desktop TTF files, web WOFF2 files and a stylesheet. Keep each family’s copyright notice and SIL Open Font License with the files you distribute.',
   icons:
     'The manual shows six circular symbols for messages, a pin, video playback, phone, Red Point and White Point. Both point examples use a check. Extensions may follow the circular style. Pair meaningful icons with text. Hide decorative icons from assistive technology.',
   photos:
-    'Choose a quiet image with a clear subject and permission for the intended use. Keep the logo on a solid palette panel. Use synthetic data for screens. Omit identifiable people, records and partner marks unless their use has been cleared.',
+    'Choose a quiet image with a clear subject and permission for the intended use. Keep the logo on a solid palette panel. Use synthetic data for screens. Illustrate a fictional call with a diagram or AI-generated image. Keep the simulation and image credit on the exported asset. Use documented, permission-cleared footage for real stories. Omit identifiable records and partner marks unless their use has been cleared.',
   layout:
     'The manual gives no universal grid or spacing scale. For a screen, try a 4 px step, 16 px mobile gutters and 24 px between related sections. Stack columns when they no longer fit. Measure logo clear space separately from the spacing scale.',
   print:
@@ -151,7 +183,7 @@ export const steps = [
   ],
   [
     'Asset',
-    'Record the master, version, checksum, usage terms and written release. Verify transparent exports against both light and dark surfaces. Only then enable the matching press entry.',
+    'Keep the master, version, checksum and usage terms together. Verify transparent exports on both light and dark surfaces before publishing.',
   ],
   [
     'Component',
@@ -159,6 +191,9 @@ export const steps = [
   ],
   [
     'Template',
-    'Update the editable source and its catalogue entry together. Rebuild the preview and agent guidance. For print, attach the supplier specification and proof to the review.',
+    'Update the editable source and its catalogue entry together. Rebuild the preview and agent guidance. For print, check a physical proof against the supplier’s specifications.',
   ],
 ]
+
+export const productKit = 'downloads/brand/v1/ng-sos-products.zip'
+export const standKit = 'downloads/brand/v1/ng-sos-roll-ups.zip'

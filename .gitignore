@@ -19,3 +19,5 @@ public/licenses/
 
 # Local proofs and confidential working notes
 output/
+
+__pycache__/

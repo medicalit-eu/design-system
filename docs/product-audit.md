@@ -18,6 +18,10 @@ Use the exports in `src/product/index.ts` with React 19 and include the generate
 
 Before adopting a reference in production, record the owner, version and public redistribution decision. Test a cleared adapter beside the existing control, including tenant themes, narrow screens, translations, zoom, keyboard order, focus recovery, screen readers and forced colors. Keep existing product feedback intact until the product and accessibility reviewers confirm labels, urgency, announcements, recovery actions and state transitions. Treat time-critical warnings, connectivity, map accuracy and severity as separate reviews. Validate the equivalent native interaction on mobile. Document the decision in the changelog and update the story and shared guidance together.
 
+## Typography specimens
+
+The [English](https://design.ng-sos.dev/portal/typography/) and [Czech](https://design.ng-sos.dev/portal/typography/cs/) comparison pages retain inert, fictional scenes for type and contrast research. Their map is an illustration. The application owns the workflow, screen dimensions and operational examples.
+
 ## Product and accessibility review
 
 These are **Proposed** interactions. Use fictional documents and exercise each linked story with the keyboard, then with a screen reader on the target browser. The checks below describe the intended behavior. Product and accessibility reviewers have yet to sign off.

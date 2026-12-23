@@ -1,6 +1,8 @@
 .ng-workspace {
   container: workspace / inline-size;
+  color-scheme: only light;
   color: var(--ng-app-text);
+  background: var(--ng-app-surface);
   font: var(--ng-app-weight-regular) 1rem/1.5 var(--ng-app-font);
   overflow-wrap: anywhere;
 }

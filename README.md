@@ -9,6 +9,7 @@ English and Czech team guidance, a versioned press kit, design tokens, editable 
 - [NG-SOS.dotx for shared Word documents](https://design.ng-sos.dev/type-examples/NG-SOS.dotx) · Czech A4 template with Word styles in Arial and a new footer for use from 1 January 2027
 - [Brand story for team presentations](https://design.ng-sos.dev/brand/) · Present directly in the browser
 - [Brand in use](https://design.ng-sos.dev/media/) · [Značka v praxi](https://design.ng-sos.dev/media/cs/) · Slides, silent film, Reel and social posts with editable sources
+- [Product logo generator](https://design.ng-sos.dev/foundations/logo/#generator) · [Generátor produktových log](https://design.ng-sos.dev/cs/#generator)
 - [Typography](https://design.ng-sos.dev/foundations/typography/) · [NG-SOS brand fonts (ZIP)](https://design.ng-sos.dev/downloads/type-lab/v1/ng-sos-brand-fonts.zip)
 - [Portal font comparison](https://design.ng-sos.dev/portal/typography/) · [Písmo v Portálu](https://design.ng-sos.dev/portal/typography/cs/)
 - [Product stack and review](docs/product-audit.md)
@@ -49,6 +50,7 @@ A push to `main` runs the checks and deploys a single GitHub Pages artifact. Pul
 | --- | --- |
 | `tokens/ng-sos.tokens.json` | DTCG reference, CSS, visual palette and Storybook theme. Bump the token version when changing public values. |
 | `assets/press/manifest.json` and approved originals | Versioned manual, SVGs, PNG exports, usage notes and ZIP. See the asset register before adding a file. |
+| `src/logo/lettering.json` and `src/logo/product.ts` | NG-SOS Logotype 0.200 outlines, horizontal ink bounds, advances and kerning rows in the 116 × 30 logo coordinate system. Rows can group letters with identical adjustments. Use the same press master and verify the four example names after edits. |
 | `assets/type-lab/` and `scripts/type-lab.mjs` | Sans, Signal and Compact, separate research files and licenses in `downloads/type-lab/v1/`. Review [the font inventory](docs/asset-audit.md#fonts-and-utility-icons) before replacing a file. |
 | `src/data/content.mjs`, `src/data/site.mjs` | Shared rules, routes and canonical URLs. Output includes plain Markdown, llms.txt and an optional SKILL.md. |
 | `src/product/` | Shared React controls, Portal workspace and stories. The workspace also powers the offline app via `scripts/portal-template.mjs`. Keep examples fictional and test all states. |

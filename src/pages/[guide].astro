@@ -1,5 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro'
+import ProductLogo from '../components/ProductLogo.astro'
 import Benesov from '../components/Benesov.astro'
 import { to } from '../data/site.mjs'
 import { brandFonts, productKit, wordTemplate } from '../data/content.mjs'
@@ -38,6 +39,7 @@ const media = t('media/', 'media/cs/')
 const story = t('brand/', 'brand/cs/')
 const chapters = [
   ['logo', 'Logo'],
+  ...(cs ? [['generator', 'Generátor log']] : []),
   ['colors', t('Color', 'Barvy')],
   ['type', t('Type', 'Písmo')],
   ['story', t('Slides & video', 'Prezentace a video')],
@@ -111,12 +113,16 @@ const chapters = [
       )}
     </p>
     <div class="actions">
+      <a class="action" href={cs ? '#generator' : to('foundations/logo/#generator')}>
+        {t('Create a product logo', 'Vytvořit produktové logo')}
+      </a>
       <a download href={to(productKit)}>
         {t('Product marks · 6 SVGs in ZIP', 'Produktová sada · 6 SVG v ZIP')}
       </a>
       <a href={to('foundations/typography/#logotype')}>{t('View spacing', 'Zobrazit rozestupy')}</a>
     </div>
   </section>
+  {cs && <ProductLogo cs />}
   <section class="block" id="colors">
     <h2>{t('One background per panel', 'Jedna plocha, jedna výplň')}</h2>
     <div class="swatch" aria-hidden="true"></div>

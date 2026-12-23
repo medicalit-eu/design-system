@@ -78,6 +78,7 @@ const kits = [
   link('Team guide', 'team/'),
   link('Pravidla česky', 'cs/'),
   link('Product logos · 6 SVGs', productKit),
+  link('Product logo generator · SVG outlines', 'foundations/logo/#generator'),
   link('Codex roll-up kit · three partner-free layouts', standKit),
   link('Roll-up instructions', 'templates/v1/roll-up.md'),
   link('Benešov examples', 'templates/roll-up/#benesov'),
@@ -211,7 +212,9 @@ const guide = [
     link('Czech comparison', 'portal/typography/cs/') +
     '. Compare Open Sans, NG-SOS Sans and NG-SOS Compact across the same training records. Review readability changes separately. Keep Open Sans in the Portal pending operator evaluation. Dispatch is an earlier experiment.',
   typeLink('Product lettering', 'logotype') +
-    ' — use the product set for AI, Portal and Admin. Keep both internal gaps at 6.60 units on a base width of 116. For articles use the ' +
+    ' — use the product set for AI, Portal and Admin. For Nexus or a custom name, use the ' +
+    link('product logo generator', 'foundations/logo/#generator') +
+    ' to export a transparent SVG with outlined lettering. Keep both internal gaps at 6.60 units on a base width of 116. For articles use the ' +
     link('released logo files', 'press/') +
     ' in published work.',
   link('Full font archive with OFL notices', fonts + 'ng-sos-type-lab.zip') +

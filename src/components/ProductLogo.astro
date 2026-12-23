@@ -1,0 +1,393 @@
+---
+import { Download } from '@lucide/astro'
+import { to } from '../data/site.mjs'
+import { productKit } from '../data/content.mjs'
+
+interface Props {
+  cs?: boolean
+}
+const { cs = false } = Astro.props
+const t = (en: string, cz: string) => (cs ? cz : en)
+---
+
+<section class="block" id="generator" aria-labelledby="generator-title">
+  <h2 id="generator-title">{t('Product logo generator', 'Generátor produktových log')}</h2>
+  <p>
+    {t(
+      'Choose a product or type a new name. The SVG includes the clear space and works without fonts.',
+      'Vyberte produkt nebo napište vlastní název. SVG obsahuje ochranný prostor a funguje bez instalace písma.',
+    )}
+  </p>
+  <noscript>
+    <p>
+      {t('Enable JavaScript to create a logo or', 'Pro vytvoření loga zapněte JavaScript nebo')}{' '}
+      <a href={to(productKit)} download>
+        {t('download the product set', 'stáhněte sadu produktových log')}
+      </a>
+      .
+    </p>
+  </noscript>
+  <div
+    class="editor"
+    data-error={t('Unsupported characters', 'Nepodporované znaky')}
+    data-failure={t(
+      'Could not load the letter shapes. Reload the page to try again.',
+      'Kresbu písmen se nepodařilo načíst. Zkuste obnovit stránku.',
+    )}
+  >
+    <fieldset disabled>
+      <legend>{t('Product logo', 'Produktové logo')}</legend>
+      <div class="controls">
+        <label for="product-name">
+          {t('Product name', 'Název produktu')}
+          <span class="entry-field">
+            <span aria-hidden="true">NG-SOS</span>
+            <input
+              id="product-name"
+              type="text"
+              value="Nexus"
+              spellcheck="false"
+              autocomplete="off"
+              autocapitalize="off"
+              aria-describedby="product-error"
+            />
+          </span>
+        </label>
+        <div class="samples" role="group" aria-labelledby="presets">
+          <span id="presets">{t('Examples', 'Vyzkoušet název')}</span>
+          <div class="choices">
+            {['Nexus', 'Portal', 'Admin', 'AI'].map((name) => (
+              <button type="button" aria-pressed={name === 'Nexus'}>
+                {name}
+              </button>
+            ))}
+          </div>
+        </div>
+        <p id="product-error" role="alert"></p>
+      </div>
+      <div class="stage">
+        <div class="output"></div>
+      </div>
+      <div class="tools">
+        <div class="choices inks" role="group" aria-label={t('Logo color', 'Barva loga')}>
+          <button type="button" aria-pressed="true" data-color="red">
+            {t('Red', 'Červené')}
+          </button>
+          <button type="button" aria-pressed="false" data-color="white">
+            {t('White', 'Bílé')}
+          </button>
+        </div>
+        <label class="show-space">
+          <input type="checkbox" />
+          {t('Show clear space', 'Ochranný prostor')}
+        </label>
+        <button type="button" class="action">
+          <Download size={18} />
+          {t('Download SVG outlines', 'Stáhnout SVG v křivkách')}
+        </button>
+      </div>
+    </fieldset>
+  </div>
+</section>
+<script>
+  const editor = document.querySelector<HTMLElement>('#generator .editor')!
+  const error = editor.querySelector<HTMLElement>('#product-error')!
+
+  async function activate() {
+    const { productLogo } = await import('../logo/product')
+    const name = editor.querySelector<HTMLInputElement>('#product-name')!
+    const samples = editor.querySelectorAll<HTMLButtonElement>('.samples button')
+    const inks = editor.querySelectorAll<HTMLButtonElement>('.inks button')
+    const guides = editor.querySelector<HTMLInputElement>('[type=checkbox]')!
+    const button = editor.querySelector<HTMLButtonElement>('.action')!
+    const stage = editor.querySelector<HTMLElement>('.stage')!
+    const output = editor.querySelector<HTMLElement>('.output')!
+    let white = false
+    let download: { svg: string; filename: string } | undefined
+    function update() {
+      const result = productLogo(name.value, white)
+      samples.forEach((b) =>
+        b.setAttribute('aria-pressed', String(b.textContent?.trim() === name.value.trim())),
+      )
+      inks.forEach((b) => b.setAttribute('aria-pressed', String((b.dataset.color === 'white') === white)))
+      stage.classList.toggle('reverse', white)
+      error.textContent = result.missing ? editor.dataset.error + ' · ' + result.missing.join(' ') : ''
+      button.disabled = !!result.missing
+      name.setAttribute('aria-invalid', String(!!result.missing))
+      if (result.missing) {
+        download = undefined
+        output.replaceChildren()
+        return
+      }
+      download = result
+      output.style.setProperty('--mx', result.marginX * 100 + '%')
+      output.style.setProperty('--my', result.marginY * 100 + '%')
+      output.style.maxWidth = result.width * 4.5 + 'px'
+      const doc = new DOMParser().parseFromString(result.svg, 'image/svg+xml')
+      output.replaceChildren(document.importNode(doc.documentElement, true))
+    }
+    name.addEventListener('input', update)
+    name.addEventListener('focus', () => name.select())
+    samples.forEach((b) =>
+      b.addEventListener('click', () => {
+        name.value = b.textContent!.trim()
+        update()
+      }),
+    )
+    inks.forEach((b) =>
+      b.addEventListener('click', () => {
+        white = b.dataset.color === 'white'
+        update()
+      }),
+    )
+    guides.addEventListener('change', () => output.classList.toggle('guides', guides.checked))
+    button.addEventListener('click', () => {
+      if (!download) return
+      const url = URL.createObjectURL(new Blob([download.svg], { type: 'image/svg+xml;charset=utf-8' }))
+      const link = document.createElement('a')
+      link.href = url
+      link.download = download.filename
+      document.body.append(link)
+      link.click()
+      link.remove()
+      setTimeout(() => URL.revokeObjectURL(url), 30000)
+    })
+    update()
+    editor.querySelector('fieldset')!.disabled = false
+  }
+
+  // Load the cacheable outline data only when the generator comes into view.
+  const observer = new IntersectionObserver(
+    (entries) => {
+      if (!entries.some((entry) => entry.isIntersecting)) return
+      observer.disconnect()
+      activate().catch(() => {
+        error.textContent = editor.dataset.failure!
+      })
+    },
+    { rootMargin: '320px' },
+  )
+  observer.observe(editor)
+</script>
+<style>
+  .editor {
+    container-type: inline-size;
+    margin-top: 1.35rem;
+    border-radius: 16px;
+    background: var(--ui-subtle);
+    border: 1px solid var(--ui-border);
+  }
+  fieldset {
+    border: 0;
+    margin: 0;
+    padding: 0;
+    min-width: 0;
+  }
+  legend {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .controls,
+  .tools {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px 24px;
+    padding: clamp(14px, 3cqw, 26px);
+    align-items: flex-end;
+  }
+  .controls {
+    font-size: 14px;
+    font-weight: 600;
+  }
+  .controls label {
+    flex: 1 1 270px;
+    min-width: 0;
+  }
+  .entry-field,
+  .choices,
+  .show-space {
+    display: flex;
+    align-items: center;
+  }
+  .entry-field {
+    margin-top: 8px;
+    padding: 0 14px;
+    gap: 12px;
+    border: 1px solid var(--quiet);
+    border-radius: 9px;
+    background: var(--ui-surface);
+    font-size: 18px;
+  }
+  .entry-field:focus-within {
+    outline: 3px solid var(--ui-focus);
+    outline-offset: 2px;
+  }
+  .entry-field span {
+    white-space: nowrap;
+    padding-right: 12px;
+    border-right: 1px solid var(--ui-border);
+    color: var(--muted);
+    font-weight: 400;
+  }
+  .entry-field input {
+    width: 100%;
+    min-width: 0;
+    height: 44px;
+    background: transparent;
+    border: none;
+    outline: none;
+    padding: 0;
+  }
+  #product-error {
+    width: 100%;
+    overflow-wrap: anywhere;
+    color: var(--ui-accent);
+  }
+  #product-error:empty {
+    display: none;
+  }
+  .samples .choices {
+    margin-top: 8px;
+    min-height: 46px;
+  }
+  .choices {
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .choices button {
+    flex: auto;
+    padding: 8px 14px;
+    min-height: 42px;
+    border-radius: 8px;
+    background: var(--ui-surface);
+    border: 1px solid var(--ui-border);
+    font-size: 14px;
+    font-weight: 600;
+  }
+  .choices button:hover,
+  .choices [aria-pressed='true'] {
+    border-color: var(--ui-accent);
+    color: var(--ui-accent);
+  }
+  .choices [aria-pressed='true'] {
+    background: var(--ui-tint);
+    box-shadow: inset 0 0 0 1px var(--ui-accent);
+    color: var(--ui-emphasis);
+  }
+  .stage {
+    border-block: 1px solid var(--ui-border);
+    background: var(--ng-surface);
+    min-height: clamp(146px, 31cqw, 325px);
+    padding: clamp(12px, 2.4cqw, 24px) 4%;
+    display: grid;
+    place-items: center;
+    grid-template-columns: minmax(0, 1fr);
+    color-scheme: only light;
+    forced-color-adjust: none;
+    --guide: #64717e;
+  }
+  .stage.reverse {
+    background: var(--ng-gradient);
+    --guide: white;
+  }
+  .output {
+    position: relative;
+    width: 100%;
+  }
+  .output :global(svg) {
+    width: 100%;
+    height: auto;
+  }
+  .guides:not(:empty) {
+    outline: 1px dashed var(--guide);
+  }
+  .guides:not(:empty):after {
+    content: '';
+    position: absolute;
+    inset: var(--my) var(--mx);
+    border: 1px dashed var(--guide);
+    pointer-events: none;
+  }
+  .tools {
+    align-items: center;
+    font-size: 14px;
+  }
+  .inks button {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+  }
+  .inks button:before {
+    content: '';
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--ng-color-primary-red);
+    border: 1px solid #0002;
+  }
+  .inks [data-color='white']:before {
+    background: var(--ng-color-white);
+    border-color: #929aa2;
+  }
+  .show-space {
+    cursor: pointer;
+    gap: 8px;
+    min-height: 42px;
+  }
+  .show-space input {
+    width: 17px;
+    height: 17px;
+    accent-color: var(--ng-accent);
+    margin: 0;
+  }
+  .action {
+    margin-left: auto;
+  }
+  .action:disabled {
+    opacity: 0.55;
+    cursor: default;
+  }
+  @container (max-width:670px) {
+    .samples {
+      width: 100%;
+    }
+    .tools .action {
+      width: 100%;
+    }
+    .controls,
+    .tools {
+      gap: 12px;
+      justify-content: space-between;
+    }
+  }
+  @container (max-width:428px) {
+    .choices button {
+      padding: 8px 6px;
+    }
+    .stage {
+      padding-inline: 1.5%;
+    }
+    .tools .inks {
+      width: 100%;
+    }
+    .entry-field {
+      padding: 0 10px;
+      gap: 9px;
+      font-size: 16px;
+    }
+    .samples .choices {
+      margin-top: 0;
+    }
+    #presets {
+      position: absolute;
+      clip-path: inset(50%);
+    }
+    .tools {
+      gap: 8px;
+    }
+  }
+</style>

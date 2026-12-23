@@ -1,5 +1,6 @@
 ---
 import Layout from '../../layouts/Layout.astro'
+import ProductLogo from '../../components/ProductLogo.astro'
 import Variants from '../../components/Variants.astro'
 import ProtectiveSpace from '../../components/ProtectiveSpace.astro'
 import Manual from '../../components/Manual.astro'
@@ -13,7 +14,7 @@ const primary = logos.find((logo) => logo.id === 'primary-on-light')
 <Layout group="Foundations" title="Logo" lead={brand.logo}>
   <h2>Logo variants</h2>
   <p class="small">
-    See the <a href={to('foundations/typography/#logotype')}>product marks</a> for AI, Portal and Admin.
+    Use the <a href="#generator">product logo generator</a> for a named product.
     Choose the primary red logo on white for articles, documents and other brand materials. The black-only
     version is awaiting a physical print proof.
   </p>
@@ -21,6 +22,7 @@ const primary = logos.find((logo) => logo.id === 'primary-on-light')
   <p class="small">
     {brand.logoSource} See the <a href={to('press/')}>press kit</a> for terms and downloads.
   </p>
+  <ProductLogo />
   <section class="block" id="protective-space">
     <h2>Protective space</h2>
     <p>{brand.clear}</p>

@@ -1,0 +1,506 @@
+---
+import {
+  ArrowLeft,
+  ArrowRight,
+  ArrowUpRight,
+  ChevronLeft,
+  Download,
+  Maximize,
+  Minimize,
+  Printer,
+  RotateCcw,
+} from '@lucide/astro'
+import Sharing from '../../components/Sharing.astro'
+import BrandFonts from '../../components/BrandFonts.astro'
+import '../../generated/tokens.css'
+import '../../styles/theme.css'
+import '../../styles/story.css'
+import press from '../../generated/press.json'
+import catalog from '../../generated/catalog.json'
+import { to, url } from '../../data/site.mjs'
+import { wordTemplate } from '../../data/content.mjs'
+import { templates } from '../../templates/index.mjs'
+
+export function getStaticPaths() {
+  return [undefined, 'cs'].map((language) => ({ params: { language } }))
+}
+const cs = Astro.params.language === 'cs'
+const t = (en: string, cz: string) => (cs ? cz : en)
+const path = cs ? 'brand/cs/' : 'brand/'
+const description = t(
+  'See the new NG-SOS logo, colors and typography in the materials our team uses every day.',
+  'Představení loga, barev a nových písem NG-SOS na materiálech, se kterými tým pracuje každý den.',
+)
+const story = t('Brand story', 'Příběh značky')
+const parts = [
+  ['intro', 'NG-SOS'],
+  ['call', t('The caller', 'Volající')],
+  ['logo', t('Our logo', 'Naše logo')],
+  ['color', t('Color', 'Barvy')],
+  ['type', t('Typography', 'Písmo')],
+  ['materials', t('In use', 'V praxi')],
+  ['media', t('One call, four formats', 'Jeden hovor, čtyři formáty')],
+  ['start', t('Team resources', 'Pro tým')],
+]
+const master = to(press.logos.find((item) => item.id === 'primary-on-light')!.svg)
+const reverse = to(press.logos.find((item) => item.id === 'white-on-dark')!.svg)
+const colors = ['maroon', 'dark-red', 'primary-red'].map((id) =>
+  catalog.colors.find((item) => item.id === id)!,
+)
+const preview = (id: string) => {
+  const file = templates.find((item) => item.id === id)!.file
+  return to(file.replace('.html', id === 'roll-up' && cs ? '.cs.preview.html' : '.preview.html'))
+}
+const samples = [
+  ['Sans', t('Reading', 'Souvislý text'), t('Are you with the cyclist?', 'Jste u cyklisty?')],
+  ['Signal', t('NG-SOS AI headline', 'Titulek NG-SOS AI'), 'Listen first.'],
+  [
+    'Compact',
+    t('Labels and times', 'Popisky a časy'),
+    t('Gate 04   /   10:38:01', 'Brána 04   /   10:38:01'),
+  ],
+]
+const gallery = [
+  ['t-shirt', t('T-shirt', 'Tričko')],
+  ['mug', t('Mug', 'Hrnek')],
+  ['roll-up', 'Roll-up'],
+]
+const detail = (id: string) =>
+  to('templates/' + id + '/' + (id === 'roll-up' ? '?lang=' + t('en', 'cs') : ''))
+const media = to(t('media/', 'media/cs/'))
+const artwork = to('media/v1/' + t('en/', 'cs/'))
+const formats = [
+  {
+    id: 'slides',
+    title: t('Presentation', 'Prezentace'),
+    file: 'slide-3.webp',
+    width: 16,
+    height: 9,
+    alt: t('The dispatcher asks to see the cyclist.', 'Dispečer žádá volající o záběr cyklisty.'),
+  },
+  {
+    id: 'reel',
+    title: 'Reel',
+    file: 'reel.webp',
+    width: 9,
+    height: 16,
+    alt: t('A woman calling from outside the sports hall.', 'Žena telefonuje před sportovní halou.'),
+  },
+  {
+    id: 'social',
+    title: t('Social post', 'Příspěvek'),
+    file: 'post-2.png',
+    width: 4,
+    height: 5,
+    alt: t('A cyclist seated beside his bicycle.', 'Cyklista sedí na zemi vedle kola.'),
+  },
+] as const
+const resources = [
+  [wordTemplate, t('Word template', 'Šablona pro Word'), 'DOTX'],
+  [press.zip, t('Logos for print and screen', 'Loga pro tisk a web'), 'SVG + PNG'],
+  [
+    'downloads/type-lab/v1/ng-sos-brand-fonts.zip',
+    t('Three type families', 'Tři rodiny písem'),
+    'TTF + WOFF2',
+  ],
+]
+const number = (n: number) => String(n).padStart(2, '0')
+const printLabel = t('Print or save the story as PDF', 'Vytisknout nebo uložit jako PDF')
+const full = t('Enter full screen', 'Celá obrazovka')
+---
+
+<!doctype html>
+<html lang={t('en', 'cs')}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#FEFEFE" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#16191D" />
+    <title>{story} · NG-SOS Design System</title>
+    <meta name="description" content={description} />
+    <Sharing title={story + ' · NG-SOS Design System'} {description} {path} {cs} />
+    <link rel="canonical" href={url(path)} />
+    <link rel="alternate" hreflang="en" href={url('brand/')} />
+    <link rel="alternate" hreflang="cs" href={url('brand/cs/')} />
+    <link rel="icon" type="image/svg+xml" href={to('favicon.svg')} />
+    <BrandFonts />
+  </head>
+  <body>
+    <header>
+      <a class="exit" href={to()} aria-label={t('Back to Design System', 'Zpět na Design System')}>
+        <ChevronLeft size={17} />
+        <picture>
+          <source media="screen and (prefers-color-scheme: dark)" srcset={reverse} />
+          <img src={master} width="116" height="30" alt="NG-SOS" />
+        </picture>
+        <span>Design System</span>
+      </a>
+      <div class="top-tools">
+        <a id="language" lang={t('cs', 'en')} href={to(cs ? 'brand/' : 'brand/cs/')}>
+          {t('Česky', 'English')}
+        </a>
+        <button type="button" aria-label={printLabel} title={printLabel} id="print" hidden>
+          <Printer size={19} />
+        </button>
+        <button
+          id="full"
+          type="button"
+          aria-label={full}
+          title={full}
+          data-leave={t('Exit full screen', 'Ukončit celou obrazovku')}
+          hidden
+        >
+          <Maximize size={19} />
+          <Minimize size={19} />
+        </button>
+      </div>
+    </header>
+    <main tabindex="0" aria-label={story}>
+      <h1 class="title">{story} · NG-SOS</h1>
+      <section id="intro">
+        <div class="inner">
+          <p class="eyebrow">{t('The NG-SOS story', 'Příběh značky NG-SOS')}</p>
+          <h2>NG-SOS</h2>
+          <p class="intro-text">
+            {t(
+              'NG-SOS adds phone location, video, transcription and translation to emergency calls so dispatchers can focus on what’s happening.',
+              'NG-SOS doplňuje tísňový hovor o polohu a data z telefonu, živé video, přepis a překlad. Dispečer se může soustředit na to, co se děje.',
+            )}
+          </p>
+        </div>
+      </section>
+      <section id="call">
+        <div class="inner split">
+          <div>
+            <p class="eyebrow">{t('A training call', 'Modelový hovor')}</p>
+            <h2>{t('“A cyclist fell.”', '„Spadl tu cyklista.“')}</h2>
+            <p>
+              {t(
+                '“I’m with him.” The phone location puts the caller by the sports hall. She confirms the cycle path and agrees to share video. The dispatcher sees a man sitting beside his bike.',
+                '„Jsem u něj.“ Telefon ukáže polohu u haly. Volající potvrdí, že je na cyklostezce, a povolí video. Dispečer vidí muže sedícího vedle kola.',
+              )}
+            </p>
+            <p>
+              {t(
+                'A familiar list, a large map and Open Sans stay in the Portal. The new fonts begin here in the Design System.',
+                'V Portálu zůstává známý seznam, velká mapa i Open Sans. Nová písma představujeme nejdřív tady v Design Systemu.',
+              )}
+            </p>
+            <a class="more" href={to('portal/')}>
+              {t('Explore app patterns', 'Prohlédnout vzory aplikací')} <ArrowUpRight size={17} />
+            </a>
+          </div>
+          <figure class="portal">
+            <iframe
+              src={preview('app')}
+              title={t(
+                'Sample document library with a list and detail',
+                'Ukázková knihovna se seznamem a detailem',
+              )}
+              inert
+              tabindex="-1"
+              aria-hidden="true"
+            ></iframe>
+            <figcaption>
+              {t(
+                'App patterns · fictional documents',
+                'Vzory aplikací · smyšlené dokumenty',
+              )}
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+      <section id="logo">
+        <div class="inner">
+          <div class="logo-art">
+            <img width="116" height="30" src={master} alt="NG-SOS" />
+          </div>
+          <div class="caption">
+            <h2>{t('The phone stays.', 'Telefon zůstává.')}</h2>
+            <div>
+              <p>
+                {t(
+                  'People know us by the phone. We gave the signal arcs room, lengthened the hyphen and matched the two S shapes. The same logo now belongs on a letterhead and a conference stand.',
+                  'Podle telefonu nás lidé poznají. Oblouky signálu jsme od něj trochu odsadili, prodloužili spojovník a sjednotili tvar obou S. Stejné logo teď patří na hlavičkový papír i na stánek.',
+                )}
+              </p>
+              <a class="more" href={to('foundations/logo/#protective-space')}>
+                {t('See how the N sets the clear space', 'Jak písmeno N určuje ochrannou zónu')}{' '}
+                <ArrowUpRight size={17} />
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section id="color">
+        <div class="inner">
+          <h2 class="gradient">{t('Three reds.', 'Tři odstíny červené.')}</h2>
+          <p>
+            {t(
+              'Fill each panel with one color or a full gradient. Short headlines can use the gradient too. Keep longer text solid.',
+              'Celou plochu vyplňte jednou barvou nebo přechodem. Přechod se hodí i pro krátký nadpis. Delší text pište jednou barvou.',
+            )}
+          </p>
+          <div class="chips">
+            {colors.map((c) => (
+              <div style={'--tone:' + c.hex}>
+                <div></div>
+                <b>{c.name}</b>
+                <span>{c.hex}</span>
+              </div>
+            ))}
+          </div>
+          <a class="more" href={to('foundations/color/')}>
+            {t('See the full palette', 'Zobrazit celou paletu')} <ArrowUpRight size={17} />
+          </a>
+        </div>
+      </section>
+      <section id="type">
+        <div class="inner">
+          <h2>{t('Three faces of NG-SOS', 'Tři písma NG-SOS')}</h2>
+          <div class="samples">
+            {samples.map(([face, role, text]) => (
+              <div>
+                <div>
+                  <h3>NG-SOS {face}</h3>
+                  <span>{role}</span>
+                </div>
+                <p lang={face === 'Signal' ? 'en' : undefined} class={face.toLowerCase()}>
+                  {text}
+                </p>
+              </div>
+            ))}
+          </div>
+          <a class="more" href={to('foundations/typography/#try')}>
+            {t('Try your own words', 'Vyzkoušet vlastní text')} <ArrowUpRight size={17} />
+          </a>
+        </div>
+      </section>
+      <section id="materials">
+        <div class="inner">
+          <div class="caption">
+            <h2>{t('At a conference', 'Na konferenci')}</h2>
+            <p>
+              {t(
+                'We set the Benešov roll-up in NG-SOS Signal and Sans. The T-shirt and mug share the same logo and colors.',
+                'Roll-up z Benešova jsme nově vysázeli písmy NG-SOS Signal a Sans. Stejné logo a barvy najdete i na tričku a hrnku.',
+              )}
+            </p>
+          </div>
+          <div class="gallery">
+            {gallery.map(([id, title]) => (
+              <a href={detail(id)} class={id}>
+                <div>
+                  <iframe title={title} src={preview(id)} inert tabindex="-1" aria-hidden="true"></iframe>
+                </div>
+                <span>
+                  {title} <ArrowUpRight size={17} />
+                </span>
+              </a>
+            ))}
+          </div>
+        </div>
+      </section>
+      <section id="media">
+        <div class="inner">
+          <div class="caption">
+            <div>
+              <h2>{t('Outside the frame', 'Co není v záběru')}</h2>
+              <a class="more" href={media + '#video'}>
+                {t('Watch the product video', 'Podívat se na produktové video')} <ArrowUpRight size={17} />
+              </a>
+            </div>
+            <p>
+              <span>{t('“Is anyone else hurt?”', '„Zranil se ještě někdo?“')}</span>
+              <span>{t('“No, just the cyclist.”', '„Ne, jen cyklista.“')}</span>
+              {t('Fictional call. AI-generated images.', 'Modelový hovor. Snímky vytvořila AI.')}
+            </p>
+          </div>
+          <div class="formats">
+            {formats.map(({ id, title, file, width, height, alt }) => (
+              <a href={media + '#' + id}>
+                <img src={artwork + file} alt={alt} width={width} height={height} />
+                <span>
+                  {title} <ArrowUpRight size={16} />
+                  <small>
+                    {width}:{height}
+                  </small>
+                </span>
+              </a>
+            ))}
+          </div>
+        </div>
+      </section>
+      <section id="start">
+        <div class="inner split">
+          <div>
+            <p class="eyebrow">design.ng-sos.dev</p>
+            <h2>{t('One place to start.', 'Vše na jednom místě.')}</h2>
+            <p>
+              {t(
+                'Build presentations in NG-SOS Slides. Share Word documents in Arial as DOCX files. Use the new company footer from 1 January 2027.',
+                'Prezentace tvoříme v NG-SOS Slides. Dokumenty ve Wordu sdílíme jako DOCX v Arialu. Nové firemní zápatí použijte od 1. ledna 2027.',
+              )}
+            </p>
+            <div class="files">
+              {resources.map(([file, label, ext]) => (
+                <a href={to(file)} download>
+                  {label}
+                  <span>{ext}</span>
+                  <Download size={18} />
+                </a>
+              ))}
+            </div>
+            <a class="more" href={to()}>
+              {t('Open the Design System', 'Otevřít Design System')} <ArrowUpRight size={17} />
+            </a>
+          </div>
+          <a class="paper" href={to('foundations/typography/#documents')}>
+            <img
+              src={to('type-examples/NG-SOS.png')}
+              width="1001"
+              height="1415"
+              alt={t('Preview the Czech Word template', 'Náhled české šablony pro Word')}
+            />
+          </a>
+        </div>
+      </section>
+    </main>
+    <footer hidden>
+      <div class="position" role="status" aria-atomic="true">
+        <span id="counter"></span>
+        <span id="part"></span>
+      </div>
+      <nav aria-label={t('Sections', 'Kapitoly')}>
+        {parts.map(([id, title], i) => (
+          <a href={'#' + id} title={title} aria-label={number(i + 1) + ' · ' + title}></a>
+        ))}
+      </nav>
+      <div class="controls">
+        <button type="button" aria-label={t('Previous', 'Předchozí')} id="previous">
+          <ArrowLeft size={21} />
+        </button>
+        <button
+          type="button"
+          aria-label={t('Next', 'Další')}
+          id="next"
+          data-restart={t('Restart', 'Od začátku')}
+        >
+          <ArrowRight size={21} />
+          <RotateCcw size={19} />
+        </button>
+      </div>
+    </footer>
+    <script>
+      const main = document.querySelector('main')!
+      const items = [...main.querySelectorAll('section')]
+      const footer = document.querySelector('footer')!
+      const links = [...footer.querySelectorAll('a')]
+      const previous = document.querySelector<HTMLButtonElement>('#previous')!
+      const next = document.querySelector<HTMLButtonElement>('#next')!
+      const language = document.querySelector<HTMLAnchorElement>('#language')!
+      const nextLabel = next.getAttribute('aria-label')!
+      const full = document.querySelector<HTMLButtonElement>('#full')!
+      const fullLabel = full.title
+      let current = 0
+      const count = items.length
+      function show() {
+        current = Math.max(
+          0,
+          items.findIndex((el) => el.id === location.hash.slice(1)),
+        )
+        items.forEach((section, i) => {
+          section.hidden = i !== current
+          if (i === current) links[i].setAttribute('aria-current', 'step')
+          else links[i].removeAttribute('aria-current')
+        })
+        footer.querySelector('#counter')!.textContent =
+          String(current + 1).padStart(2, '0') + ' / ' + String(count).padStart(2, '0')
+        footer.querySelector('#part')!.textContent = links[current].title
+        previous.disabled = current === 0
+        const last = current === count - 1
+        next.dataset.last = String(last)
+        next.title = last ? next.dataset.restart! : nextLabel
+        next.setAttribute('aria-label', next.title)
+        language.hash = current ? items[current].id : ''
+        main.scrollTop = 0
+        if (document.activeElement?.closest('section[hidden]')) main.focus()
+      }
+      function move(index: number) {
+        if (index < 0 || index >= count) return
+        history.replaceState(null, '', '#' + items[index].id)
+        show()
+      }
+      links.forEach((link, i) =>
+        link.addEventListener('click', (e) => {
+          if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return
+          e.preventDefault()
+          move(i)
+        }),
+      )
+      previous.onclick = () => move(current - 1)
+      next.onclick = () => move((current + 1) % count)
+      window.addEventListener('hashchange', show)
+      document.addEventListener('keydown', (e) => {
+        if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return
+        // With zoom or a small window, reading a slide takes priority over flipping pages.
+        const scrollable = main.scrollHeight > main.clientHeight + 1
+        if (scrollable && ['PageDown', 'PageUp', 'Home', 'End', ' '].includes(e.key)) return
+        const keys: Record<string, number> = {
+          ArrowRight: current + 1,
+          ArrowLeft: current - 1,
+          PageDown: current + 1,
+          PageUp: current - 1,
+          Home: 0,
+          End: count - 1,
+        }
+        if (e.key === ' ' && !(e.target as Element).closest('button,a')) keys[' '] = current + 1
+        if (Object.hasOwn(keys, e.key)) {
+          e.preventDefault()
+          move(keys[e.key])
+        }
+      })
+      let touch: Touch | undefined
+      main.addEventListener(
+        'touchstart',
+        (e) => {
+          touch = e.touches.length === 1 ? e.touches[0] : undefined
+        },
+        { passive: true },
+      )
+      main.addEventListener(
+        'touchend',
+        (e) => {
+          if (!touch || e.touches.length) return
+          const dx = e.changedTouches[0].clientX - touch.clientX,
+            dy = e.changedTouches[0].clientY - touch.clientY
+          if (Math.abs(dx) > 65 && Math.abs(dx) > 2 * Math.abs(dy)) move(current + (dx < 0 ? 1 : -1))
+          touch = undefined
+        },
+        { passive: true },
+      )
+      if (document.fullscreenEnabled) {
+        full.hidden = false
+        full.onclick = async () => {
+          try {
+            if (document.fullscreenElement) await document.exitFullscreen()
+            else await document.documentElement.requestFullscreen()
+          } catch {
+            full.hidden = true
+          }
+        }
+        document.addEventListener('fullscreenchange', () => {
+          full.title = document.fullscreenElement ? full.dataset.leave! : fullLabel
+          full.setAttribute('aria-label', full.title)
+        })
+      }
+      const print = document.querySelector<HTMLButtonElement>('#print')!
+      print.hidden = false
+      print.onclick = () => window.print()
+      footer.hidden = false
+      document.body.classList.add('present')
+      show()
+    </script>
+  </body>
+</html>

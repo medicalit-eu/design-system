@@ -3,6 +3,7 @@ import Layout from '../layouts/Layout.astro'
 import Manual from '../components/Manual.astro'
 import { to, version } from '../data/site.mjs'
 import press from '../generated/press.json'
+import { wordTemplate } from '../data/content.mjs'
 import catalog from '../generated/catalog.json'
 ---
 
@@ -12,7 +13,7 @@ import catalog from '../generated/catalog.json'
   lead="Track the guide, the identity manual and downloadable files separately. Each release states what is ready to use and what still needs review."
 >
   <section class="block copy">
-    <h2>Guide v{version} · 18 December 2026</h2>
+    <h2>Guide v{version} · 23 December 2026</h2>
     <p>
       Separated the core implementation guide from application-specific guidance. The agent skill now starts
       by identifying the application and loading both guides. Added a reusable application guide template and
@@ -20,7 +21,7 @@ import catalog from '../generated/catalog.json'
     </p>
   </section>
   <section class="block copy">
-    <h2>Guide v0.6.0 · 18 December 2026</h2>
+    <h2>Guide v0.13.0 · 23 December 2026</h2>
     <p>
       Added Core and apps, the Applications register and shared app patterns. The previous workspace URL and
       offline template now open a fictional library with a list, detail and recovery states. Each application
@@ -28,35 +29,134 @@ import catalog from '../generated/catalog.json'
     </p>
   </section>
   <section class="block copy">
-    <h2>Guide v0.5.1 · 18 December 2026</h2>
+    <h2>Guide v0.12.0 · 23 December 2026</h2>
     <p>
-      Added a standalone token package with typed exports, a Bootstrap 5.3 Sass bridge and an offline
-      validation command. A manual workflow prepares an archive for review. Registry distribution and
-      licensing still need approval.
+      The standalone token package includes typed exports, a Bootstrap 5.3 Sass bridge and offline
+      validation. A manual workflow prepares an archive for review.
     </p>
   </section>
   <section class="block copy">
-    <h2>Guide v0.5.0 · 18 December 2026</h2>
+    <h2>Guide v0.11.0 · 23 December 2026</h2>
     <p>
-      Tokens v{catalog.version} separate brand roles from application defaults. Each token declares who may
-      change it. Version 2 moves header customization into a tenant example, moves row sizing out of the core
-      and separates button and field radii. Existing versioned downloads remain available.
+      Tokens v{catalog.version} separate brand roles from shared application defaults. Each token declares
+      who may change it. The sample tenant header and Portal archive dimensions have their own scope.
+      The published 1.x token downloads remain available.
+    </p>
+  </section>
+  <section class="block copy">
+    <h2>Guide v0.10.0 · 22 December 2026</h2>
+    <p>
+      Read the <a href={to('team/')}>team guide</a> in English or{' '}
+      <a lang="cs" href={to('cs/')}>
+        česky
+      </a>
+      . This release includes NG-SOS Sans and Signal 0.911, Compact 0.921, a separate product logo set and a
+      Word footer for use from 1 January 2027.
+    </p>
+    <p>
+      See the three <a href={to('templates/roll-up/#benesov')}>Benešov layouts</a> and the updated
+      <a href={to('media/')}>cyclist story</a> for NG-SOS Slides and social media. “Listen first.” is reserved
+      for NG-SOS Call Taking and NG-SOS AI.
+    </p>
+  </section>
+  <section class="block copy">
+    <h2>Guide v0.9.2 · 22 December 2026</h2>
+    <p>
+      The brand story supports keyboard scrolling at high zoom. The guide preserves spaces around links, finds
+      Czech search terms without accents and includes previews for shared links. Portal examples include Czech
+      characters in Open Sans and identify the original comparison baseline.
+    </p>
+  </section>
+  <section class="block copy">
+    <h2>Guide v0.9.1 · 21 December 2026</h2>
+    <p>
+      The home page centers the white logo on a solid maroon panel. The
+      <a href={to('foundations/color/')}>color guide</a> now specifies a single fill for each panel, either
+      one color or a continuous gradient.
+    </p>
+  </section>
+  <section class="block copy">
+    <h2>Guide v0.9.0 · 20 December 2026</h2>
+    <p>
+      Compare Open Sans, NG-SOS Sans and NG-SOS Compact across six Portal scenarios in
+      <a href={to('portal/typography/')}>English</a> or <a href={to('portal/typography/cs/')}>Czech</a>. Try a
+      longer address, adjust the panel width and check the map at actual size. Larger timestamps and call
+      sources, clearer prompts and stronger status colors have a separate switch. The production font remains
+      Open Sans.
+    </p>
+  </section>
+  <section class="block copy">
+    <h2>Guide v0.8.0 · 20 December 2026</h2>
+    <p>
+      The guide follows your device’s light or dark appearance. Logos, swatches, print layouts and Portal
+      samples keep their specified colors in both modes.
+    </p>
+    <p>
+      <a href={to('foundations/typography/?family=Compact#try')}>NG-SOS Compact 0.920</a> has a rounder O, a
+      plain oval zero and a one without a foot. The digits still have equal widths. All ten styles are
+      available in the <a href={to('foundations/typography/#downloads')}>font downloads</a>.
+    </p>
+  </section>
+  <section class="block copy">
+    <h2>Guide v0.7.0 · 20 December 2026</h2>
+    <p>
+      <a href={to('media/')}>Brand in use</a> follows one fictional call from a sports hall. The caller and
+      dispatcher use the yellow stairs to confirm which entrance she means. Compare seven slides, a silent
+      film, a vertical Reel and a carousel. A separate square post illustrates chat translation.
+    </p>
+    <p>
+      The proposed examples are available in <a href={to('media/')}>English</a> and{' '}
+      <a href={to('media/cs/')}>Czech</a>. Download the editable HTML with embedded brand fonts. Keep Arial
+      for shared Microsoft 365 files.
+    </p>
+  </section>
+  <section class="block copy">
+    <h2>Guide v0.6.1 · 20 December 2026</h2>
+    <ul>
+      <li>
+        The <a href={to('templates/roll-up/')}>Benešov Platform roll-up</a> keeps the Czech text, curved edge
+        and layout of the conference display. It uses the current logo, NG-SOS Signal and Sans, and the brand
+        gradient. The 850 × 2000 mm preview shows the visible panel. Download the Czech or English PDF to
+        check the full sheet with mounting allowances, bleed and crop marks.
+      </li>
+    </ul>
+  </section>
+  <section class="block copy">
+    <h2>Guide v0.6.0 · 20 December 2026</h2>
+    <p>
+      Present the <a href={to('brand/')}>Brand story</a> to your team directly in the browser. The{' '}
+      <a href={to('foundations/typography/#manual')}>Design System type scale</a> now uses NG-SOS Sans for
+      titles and body text, Signal for short headlines and Compact for labels and numerals.
+      <a href={to('tokens/v1.3.0/ng-sos.tokens.json')}>Tokens v1.3.0</a> give each family its own CSS variable. The{' '}
+      <a href={to('foundations/typography/#downloads')}>brand font kit</a> contains 30 styles.
+    </p>
+    <p>
+      The Portal still uses Open Sans. For shared files, keep Arial throughout and start Word documents from
+      the <a href={to('foundations/typography/#documents')}>Czech A4 template</a>.
+      <a href={to(wordTemplate)} download>
+        Download NG-SOS.dotx
+      </a>
+    </p>
+  </section>
+  <section class="block copy">
+    <h2>Guide v0.5.0 · 19 December 2026</h2>
+    <p>
+      <a href={to('press/')}>Press kit v{press.version}</a> introduces the approved NG-SOS logo with matching
+      S shapes, revised spacing and signal arcs that clear the phone. The guide, templates and agent downloads
+      use the same artwork. The <a href={to('foundations/logo/')}>clear space diagram</a> uses the updated N.
+      Previous kit links deliver the current files.
     </p>
   </section>
   <section class="block copy">
     <h2>Guide v0.4.0 · 18 December 2026</h2>
     <p>
-      <a href={to('press/')}>Press kit v{press.version}</a> uses the approved logo with the larger hyphen from
-      pages 3 and 4 of manual v{press.manualVersion}. The site, templates and agent guide use the same
-      artwork. The original manual and the standalone Portal icon are unchanged.
+      Press kit v2.1 introduced the larger hyphen from pages 3 and 4 of manual v{press.manualVersion}. The
+      original manual and the standalone Portal icon remain unchanged.
     </p>
   </section>
   <section class="block copy">
     <h2>Guide v0.3.1 · 18 December 2026</h2>
-    <p>
-      Added a <a href={to('foundations/typography/#check-fonts')}>local Articulat CF check</a> for all three
-      styles and instructions for acquiring and verifying fonts before exporting artwork.
-    </p>
+    <p>Added guidance for verifying the fonts in exported artwork.</p>
   </section>
   <section class="block copy">
     <h2>Guide v0.3.0 · 18 December 2026</h2>
@@ -130,13 +230,28 @@ import catalog from '../generated/catalog.json'
         </tr>
         <tr>
           <td>Manual</td>
-          <td>{press.manual ? 'Approved' : 'Pending'}</td>
-          <td>{press.manual ? 'Keep the original file intact.' : 'Await clearance.'}</td>
+          <td>{press.manual ? 'Historical' : 'Pending'}</td>
+          <td>{press.manual ? 'Use the current logo kit and type guide.' : 'Await clearance.'}</td>
         </tr>
         <tr>
           <td>Logo kit</td>
           <td>{press.zip ? 'Approved' : 'Pending'}</td>
           <td>{press.zip ? 'Follow usage terms.' : 'Verify the current vector masters.'}</td>
+        </tr>
+        <tr>
+          <td>Sans, Signal and Compact</td>
+          <td>Current on this site</td>
+          <td>Keep the font licenses with the files.</td>
+        </tr>
+        <tr>
+          <td>AI, Portal and Admin</td>
+          <td>Product marks</td>
+          <td>Keep the main press kit separate.</td>
+        </tr>
+        <tr>
+          <td>Dispatch</td>
+          <td>Study</td>
+          <td>Keep Open Sans in the Portal.</td>
         </tr>
         <tr>
           <td>UI and roles</td>

@@ -1,0 +1,63 @@
+---
+import { Copy } from '@lucide/astro'
+import { captions } from '../media/story.mjs'
+interface Props {
+  lang: string
+  format: 'reel' | 'posts' | 'chat'
+}
+const { lang, format } = Astro.props
+const cs = lang === 'cs'
+---
+
+<div class="caption">
+  <h4>{cs ? 'Text k příspěvku' : 'Suggested caption'}</h4>
+  <p>{captions(lang)[format]}</p>
+  <button type="button" class="text-link" hidden>
+    <Copy size={16} />
+    <span aria-live="polite">{cs ? 'Kopírovat text' : 'Copy caption'}</span>
+  </button>
+</div>
+<script>
+  for (const area of document.querySelectorAll<HTMLElement>('.caption')) {
+    const button = area.querySelector('button')!
+    const label = button.querySelector('span')!
+    const start = label.textContent
+    const cs = document.documentElement.lang === 'cs'
+    button.hidden = false
+    button.onclick = async () => {
+      const text = area.querySelector('p')!
+      try {
+        await navigator.clipboard.writeText(text.textContent.trim())
+        label.textContent = cs ? 'Zkopírováno' : 'Copied'
+      } catch {
+        const selection = getSelection()
+        selection?.selectAllChildren(text)
+        label.textContent = cs ? 'Text je vybraný. Použijte Kopírovat.' : 'Text selected. Use Copy.'
+      }
+      window.setTimeout(() => (label.textContent = start), 3000)
+    }
+  }
+</script>
+<style>
+  .caption {
+    padding: 18px 0 0;
+    border-top: 1px solid var(--line);
+    margin-top: 18px;
+  }
+  h4 {
+    font-size: 16px;
+    margin: 0 0 6px;
+    font-weight: 600;
+  }
+  p {
+    font-size: 15px;
+    line-height: 1.6;
+    color: var(--muted);
+  }
+  button {
+    border: 0;
+    background: transparent;
+    padding: 0;
+    min-height: 44px;
+  }
+</style>

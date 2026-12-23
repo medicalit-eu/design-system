@@ -1,0 +1,226 @@
+---
+import { to } from '../../data/site.mjs'
+import { Clock3, Radio, MapPin, Phone } from '@lucide/astro'
+import '@fontsource/open-sans/400.css'
+import '@fontsource/open-sans/600.css'
+---
+
+<section id="portal" class="chapter">
+  <h2>Reading through a 12-hour shift</h2>
+  <p>
+    Keep Open Sans 400 and 600 for the <a href={to('portal/')}>Portal</a>. A dispatcher moves between the
+    queue, the map, a live call and written messages. Preserve familiar cards, map area and control positions.
+    Compare how quickly you can read an incident number and find the latest timestamp.
+  </p>
+  <div class="actions">
+    <a class="action" href={to('portal/typography/')}>
+      Compare three Portal fonts
+    </a>
+    <a class="action secondary" lang="cs" href={to('portal/typography/cs/')}>
+      Porovnat česky
+    </a>
+  </div>
+  <p>
+    Read the same note, address and chat in Open Sans, NG-SOS Sans and NG-SOS Compact. Narrow the panel to
+    check line breaks. Switch to the full workspace to see how text sits beside the map. Toggle larger
+    timestamps, source labels and stronger contrast independently of the font.
+  </p>
+  <details id="dispatch-history">
+    <summary>Earlier study · Dispatch 0.100</summary>
+    <div class="modes" id="dispatch-controls" role="group" aria-label="Details to compare" hidden>
+      <button type="button" aria-pressed="true" data-mode="code">
+        Incident number
+      </button>
+      <button type="button" aria-pressed="false" data-mode="time">
+        Time and location
+      </button>
+      <button type="button" aria-pressed="false" data-mode="chat">
+        Chat and sources
+      </button>
+    </div>
+    <div class="pair" data-view="code">
+      {['Open Sans', 'Dispatch trial'].map((title, i) => (
+        <div>
+          <h3>{title}</h3>
+          <article class:list={['case', 'reference-surface', { trial: i === 1 }]}>
+            <div class="id">102 081 110</div>
+            <div class="reading">
+              <Phone size={16} /> <span>+1 202 555 0101</span>
+            </div>
+            <div class="reading time">
+              <Clock3 size={16} /> <span>10:01</span> <span>10:38</span> <span>11:11</span>
+            </div>
+            <div class="reading">
+              <MapPin size={16} /> <span>50° 0′ 3″N 15° 0′ 7″E</span>
+            </div>
+            <div class="reading source">
+              <Radio size={16} /> <strong>AML</strong> <strong>Google ELS</strong>
+            </div>
+            <div class="message">
+              <div class="time">2 minutes ago</div>I see a blue sign at the east gate.
+            </div>
+          </article>
+        </div>
+      ))}
+    </div>
+    <p id="dispatch-result" role="status">
+      Read the incident number in groups of three. The second sample shows the separate Dispatch trial. Names
+      and messages stay in Open Sans.
+    </p>
+    <p class="small">
+      Fictional training samples. The Dispatch example uses larger timestamps and source labels. These examples
+      illustrate the original study and may differ from the deployed Portal.
+    </p>
+    <details>
+      <summary>What changed in the Portal trial?</summary>
+      <p>
+        Dispatch 0.100 is an earlier experiment with a dotted zero and a foot on the one. It is separate from
+        NG-SOS Compact. Its CSS covers only 0–9, I and l. Load Open Sans first and use{' '}
+        <code>font-family: "NG-SOS Dispatch", var(--ng-app-font)</code> on identifiers. Use Open Sans at 13 px
+        for field labels and supporting text. The demo includes the{' '}
+        <a href={to('licenses/open-sans.txt')}>Open Sans license</a>.
+      </p>
+      <p>
+        Open Sans already has equal-width digits. Across 840 times from 10:00 to 23:59 at 13 px, both Open
+        Sans Regular and Dispatch measured 33.15 px. NG-SOS Sans ranged from 24.56 to 35.61 px. Its tabular
+        option held steady at 36.52 px. A relative timestamp or an extra digit can still change the line
+        length.
+      </p>
+      <p>
+        In a separate readability trial, chat times grew from 10 to 12 px on the same 15 px line. Call-source
+        labels grew from 9.75 to 12 px. Connection text on white improved from 2.70:1 to 5.93:1 and location
+        prompts from 3.94:1 to 6.59:1. Compare these with the{' '}
+        <a href="https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html">
+          WCAG minimum contrast guidance
+        </a>
+        .
+      </p>
+      <p>
+        Six states at eight widths from 390 to 1,920 px retained the measured map, card, panel and button
+        geometry in Chromium. Tests used local components, simulated data and a fixed clock. At 1,440 × 900
+        the queue map stayed 922 × 758 px and the open incident map stayed 618 × 764 px, rounded to the
+        nearest pixel.
+      </p>
+      <p>
+        To assess a full shift, repeat the same tasks at the start and end on training workstations. Alternate
+        the order of the variants. Check a caller ID, verify the map pin and coordinates, then find the last
+        message after looking at video. Record errors, corrections, time and perceived effort. Confirm any
+        improvements with dispatchers before rollout.
+      </p>
+    </details>
+  </details>
+</section>
+<script>
+  const controls = document.getElementById('dispatch-controls')!
+  const pair = document.querySelector<HTMLElement>('#portal .pair')!
+  const result = document.getElementById('dispatch-result')!
+  const notes = {
+    code: result.textContent,
+    time: 'Check the width of all three times. Dispatch keeps the same digit widths as Open Sans. Look for the most recent time after glancing away.',
+    chat: 'The trial enlarges source labels from 9.75 to 12 px and message times from 10 to 12 px. The message itself remains at 16 px in both samples.',
+  }
+  controls.hidden = false
+  const buttons = controls.querySelectorAll('button')
+  buttons.forEach((b) =>
+    b.addEventListener('click', () => {
+      const k = b.dataset.mode as keyof typeof notes
+      buttons.forEach((el) => el.setAttribute('aria-pressed', String(el === b)))
+      pair.dataset.view = k
+      result.textContent = notes[k]
+    }),
+  )
+</script>
+<style>
+  .pair {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    margin-block: 21px;
+  }
+  h3 {
+    margin-bottom: 13px;
+    font-size: 17px;
+  }
+  .case {
+    font-family: var(--ng-app-font);
+    padding: clamp(12px, 2.1vw, 27px);
+    border: 1px solid var(--ng-border);
+    border-radius: var(--ng-app-field-radius);
+    font-size: 16px;
+    line-height: 24px;
+    overflow-wrap: anywhere;
+    font-synthesis: none;
+  }
+  .id {
+    font-size: clamp(26px, 3vw, 39px);
+    line-height: 1.3;
+    font-weight: 600;
+    letter-spacing: 0;
+    padding: 12px 0;
+    margin-bottom: 8px;
+  }
+  .reading {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    font-size: 14px;
+    padding-block: 4px;
+  }
+  .reading svg {
+    color: var(--ng-app-action);
+  }
+  .time {
+    font-size: 13px;
+  }
+  .trial :is(.id, .reading:not(.source) span, .time) {
+    font-family: 'NG-SOS Dispatch', var(--ng-app-font);
+    font-variant-numeric: tabular-nums;
+  }
+  .source {
+    min-height: 32px;
+  }
+  .source strong {
+    background: var(--ng-app-action);
+    color: var(--ng-surface);
+    padding: 3px 6px;
+    border-radius: 4px;
+    font-size: 9.75px;
+    line-height: 14px;
+    font-weight: 600;
+  }
+  .message {
+    margin-top: 12px;
+    background: var(--ng-surface-subtle);
+    border-radius: 8px;
+    padding: 12px;
+    min-height: 88px;
+  }
+  .message .time {
+    font-size: 10px;
+    line-height: 15px;
+    margin-bottom: 3px;
+    color: var(--ng-app-muted);
+  }
+  .trial :is(.source strong, .message .time) {
+    font-size: 12px;
+  }
+  [data-view='code'] .id,
+  [data-view='time'] .reading:not(.source),
+  [data-view='chat'] :is(.message, .source) {
+    background: var(--ng-color-pink-light);
+    box-shadow:
+      -5px 0 0 var(--ng-color-pink-light),
+      5px 0 0 var(--ng-color-pink-light);
+  }
+  @media (max-width: 680px) {
+    .pair {
+      grid-template-columns: 1fr;
+    }
+  }
+  @media print {
+    .pair {
+      break-inside: avoid;
+    }
+  }
+</style>

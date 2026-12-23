@@ -1,5 +1,6 @@
 import { AxeBuilder } from '@axe-core/playwright'
 import { expect, test } from '@playwright/test'
+import press from '../src/generated/press.json' with { type: 'json' }
 
 const story = (name: string) => 'storybook/iframe.html?viewMode=story&id=reference-' + name
 
@@ -21,6 +22,35 @@ test('a direct manager link loads a story with the guide’s accent token', asyn
   await expect(frame.getByRole('button', { name: 'Saving…' })).toHaveAttribute('aria-busy', 'true')
   await expect(frame.getByRole('status')).toHaveText('Draft saved.')
   await expect(button).toBeFocused()
+})
+
+test('Storybook uses the released logo and renders all three NG-SOS families', async ({ page }) => {
+  await page.goto('storybook/?path=/story/reference-feedback--example')
+  const primary = press.logos.find((logo) => logo.id === 'primary-on-light')
+  expect(primary).toBeDefined()
+  const image = page.getByRole('img', { name: 'NG-SOS Design System' })
+  await expect(image).toBeVisible()
+  expect(
+    await image.evaluate(async (el: HTMLImageElement) => {
+      await el.decode()
+      return el.getAttribute('src')
+    }),
+  ).toBe('../' + primary!.svg)
+  await expect(page.locator('[data-item-id]').first()).toHaveCSS('font-family', /^"NG-SOS Sans"/)
+  const frame = page.frameLocator('#storybook-preview-iframe')
+  await expect(frame.locator('main h1')).toHaveCSS('font-family', /^"NG-SOS Signal"/)
+  await expect(frame.locator('.ng-button')).toHaveCSS('font-family', /^"NG-SOS Sans"/)
+  await expect(frame.locator('.ng-badge')).toHaveCSS('font-family', /^"NG-SOS Compact"/)
+  const loadedFamilies = async () => {
+    await document.fonts.ready
+    return Array.from(document.fonts)
+      .filter((face) => face.status === 'loaded')
+      .map((face) => face.family)
+  }
+  expect(await page.evaluate(loadedFamilies)).toContain('NG-SOS Sans')
+  expect(await frame.locator('main').evaluate(loadedFamilies)).toEqual(
+    expect.arrayContaining(['NG-SOS Sans', 'NG-SOS Signal', 'NG-SOS Compact']),
+  )
 })
 
 test('each story fits a narrow screen and passes automated checks in the example', async ({

@@ -19,8 +19,8 @@ export function web({ status }, { image }) {
     <span class="mono">${status} · Demo</span>
   </header>
   <div class="hero">
-    <h1>Listen first.</h1>
-    <p>See what the caller sees.</p>
+    <h1>Live video</h1>
+    <p>See the scene with the caller’s permission.</p>
   </div>
   <section>
     <div>
@@ -56,7 +56,7 @@ export function web({ status }, { image }) {
   .web details { border-bottom: 1px solid var(--ng-border) }
   .web summary { display: flex; align-items: center; gap: 1em; padding: .8em 0; font-size: 1.16em; font-weight: var(--ng-weight-demi) }
   .web summary::-webkit-details-marker { display:none }
-  .web summary::after { margin-left: auto; content: '+'; color: var(--ng-accent); font: var(--ng-weight-regular) 1.3em/1 var(--ng-font-mono) }
+  .web summary::after { margin-left: auto; content: '+'; color: var(--ng-accent); font: var(--ng-weight-regular) 1.3em/1 var(--ng-font-sans) }
   .web [open] summary::after { content: '−' }
   .web details p { padding-bottom: 1.25em }
   .web footer { flex-wrap: wrap; padding: 1.15em 6%; background: var(--ng-tint); font-weight: var(--ng-weight-demi) }

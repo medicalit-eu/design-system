@@ -1,5 +1,16 @@
 import { readFileSync, writeFileSync } from 'node:fs'
-import { appGuide, brand, examples, workspaceStates, chapters, steps } from '../src/data/content.mjs'
+import {
+  appGuide,
+  brand,
+  examples,
+  workspaceStates,
+  chapters,
+  steps,
+  wordTemplate,
+  brandFonts,
+  productKit,
+  standKit,
+} from '../src/data/content.mjs'
 import { url, version, contact } from '../src/data/site.mjs'
 import { templates } from '../src/templates/index.mjs'
 import { contrast } from '../src/data/contrast.mjs'
@@ -13,8 +24,44 @@ const link = (text, path) => '[' + text + '](' + url(path) + ')'
 const list = (items, render) => items.map((item) => '- ' + render(item)).join('\n')
 const roll = templates.find((t) => t.id === 'roll-up')
 const app = templates.find((t) => t.id === 'app')
+const htmlTitle = (template) => (template.id === 'a4' ? 'A4 print proof' : template.title)
+const typePage = 'foundations/typography/'
+const fonts = 'downloads/type-lab/v1/'
+const typeLink = (text, id) => link(text, typePage + '#' + id)
+const typeKit = link('NG-SOS brand fonts · 30 styles (ZIP)', brandFonts)
+const typeSummary = [brand.type, typeKit + ' · ' + typeLink('Try the fonts', 'try'), brand.typeTrials].join(
+  '\n\n',
+)
+const mediaIntro =
+  'For slides, video, Reels and social posts, open ' +
+  link('Brand in use', 'media/') +
+  ' or the ' +
+  link('Czech edition', 'media/cs/') +
+  '. Start with the caller’s words. Show the dispatcher asking for video and the caller choosing to share. Show how the caller can answer a question about someone outside the frame.'
+const mediaExamples = [
+  ['slides', 'slides', 'Seven slides · 16:9', ['slide-1.webp']],
+  ['video', 'video', 'Silent film · 16:9', ['video.mp4']],
+  ['reel', 'reel', 'Reel · 9:16', ['reel.mp4']],
+  ['social', 'posts', 'Carousel · 4:5', ['post-1.png', 'post-2.png', 'post-3.png']],
+  ['social', 'chat', 'Chat translation · 1:1', ['chat.png']],
+]
+const mediaFiles = (format, files, lang) =>
+  [
+    link('HTML', 'templates/v1/' + format + '.' + lang + '.html'),
+    ...files.map((file) => link(file, 'media/v1/' + lang + '/' + file)),
+  ].join(' · ')
+const wordGuide =
+  link('NG-SOS.dotx', wordTemplate) +
+  ' · ' +
+  typeLink('Word instructions', 'documents') +
+  '\n\n' +
+  brand.wordWorkflow +
+  ' ' +
+  brand.sharedFiles
 const keyFiles = [
   ['Implementation guide', 'design-system.md'],
+  ['Brand story · team presentation', 'brand/'],
+  ['Brand in use · slides, video, Reels and social posts', 'media/'],
   ['Conference roll-up · editable HTML', roll.file],
   ['Press kit and variant selection', 'press/'],
   ['Color and role tokens · DTCG JSON', tokenBase + 'ng-sos.tokens.json'],
@@ -32,30 +79,56 @@ const keyFiles = [
   ['Changelog', 'changelog/'],
   ['Optional agent skill', 'SKILL.md'],
 ]
+const kits = [
+  link('Team guide', 'team/'),
+  link('Pravidla česky', 'cs/'),
+  link('Product logos · 6 SVGs', productKit),
+  link('Codex roll-up kit · three partner-free layouts', standKit),
+  link('Roll-up instructions', 'templates/v1/roll-up.md'),
+  link('Benešov examples', 'templates/roll-up/#benesov'),
+].join(' · ')
 const instructions =
   'Read the core guide first. For app work, identify the application and read its own guide too. For publications, choose a matching template and retain its approved assets. Confirm event copy before publication. Use only fictional records for product examples. Return editable source, a rendered preview and any unresolved permissions or production settings. No login, JavaScript or skill is needed to read the guide.'
 const index = [
   '# NG-SOS Design System',
   '> ' + instructions,
+  kits,
+  brand.voice,
   '## Start here\n\n' + list(keyFiles, ([title, path]) => link(title, path)),
   '## Foundations\n\n' + list(chapters, ([title, path]) => link(title, path)),
-  '## Editable examples (proposed)\n\n' + list(templates, (t) => link(t.title, t.file) + ' — ' + t.format),
+  '## Shared Word documents\n\n' + wordGuide,
+  '## Design System typography\n\n' + typeSummary,
+  '## Product stories · proposed\n\n' + mediaIntro,
+  '## Editable HTML examples (proposed)\n\n' +
+    list(templates, (t) => link(htmlTitle(t), t.file) + ' — ' + t.format),
 ].join('\n\n')
 const guide = [
   '# NG-SOS Design System · v' + version,
   'Designed by NG-SOS. ' +
     link('Home', '') +
     ' · ' +
+    link('Brand story · team presentation', 'brand/') +
+    ' · ' +
     link('Index', 'llms.txt') +
     ' · ' +
     link('Changelog', 'changelog/'),
   brand.source,
   brand.naming,
+  kits,
+  '## Which rule applies?',
+  'Start with the approved rules for the medium. Use the current press kit for artwork. A proposed layout illustrates one use and cannot change an approved rule. When the examples disagree, follow the written rule for the output and flag unresolved questions to ' +
+    contact +
+    '.',
+  'For editable Word documents use Arial. For NG-SOS Slides and printed pieces, use NG-SOS Sans, Signal and Compact in the roles below. Keep training interfaces separate from public brand layouts.',
+  'The people and locations in the cyclist story are AI-generated illustrations of a fictional call. Identify them as such when showing the example. The Záchranka and Vodafone Foundation logos belong only to the Platform roll-up example. Omit partner artwork from new materials unless permission for that use has been confirmed.',
   '## A brief to a finished example',
   instructions,
   'For a conference roll-up, start with the ' +
-    link('editable roll-up', roll.file) +
-    '. Preserve the complete mark and its clear space. Substitute the event, headline, time, venue and call to action. Mark unknown details for confirmation. Render at full aspect ratio and check reading order at viewing distance. The visible panel is a review proof only. Reconfirm supplier settings before preparing production artwork.',
+    link('partner-free editable roll-up', 'templates/v1/roll-up-platform.html') +
+    '. The Benešov example opens in Czech and includes an English translation. Use the 850 × 2000 mm panel for previews. Select Print layout to see the rail, cassette and bleed. Keep the approved NG-SOS master and its clear space. Remove partner marks unless this specific use is cleared. Confirm figures against the [NG-SOS site](https://www.ng-sos.com/) and scan the QR code. Use the 1:1 PDFs to check the sheet. Browser printing alone omits crop marks and PDF trim and bleed boxes. Add them to edited exports. Verify the supplier specification before production.',
+  read('rollup-proofs')
+    .map((file, i) => link(i ? 'Czech PDF proof' : 'English PDF proof', file))
+    .join(' · ') || 'PDF proofs pending font verification. Do not send a fallback preview to print.',
   '## Logo and release rights',
   brand.logo,
   brand.logoSource,
@@ -84,7 +157,7 @@ const guide = [
   [
     press.zip && link('Press ZIP', press.zip),
     link('Usage notes', press.readme),
-    press.manual && link('Original manual v' + press.manualVersion + ' (Czech PDF)', press.manual),
+    press.manual && link('Historical manual v' + press.manualVersion + ' (Czech PDF)', press.manual),
   ]
     .filter(Boolean)
     .join(' · '),
@@ -114,41 +187,100 @@ const guide = [
   '### Proposed semantic aliases',
   list(roles, (role) => '--ng-' + role.id + ' → --' + role.target + ' · ' + role.purpose),
   brand.gradient,
+  '### Design System typography',
   brand.type,
-  brand.license +
-    ' [Check all three styles on this computer](' +
-    url('foundations/typography/#check-fonts') +
-    ') · [Activate with Adobe Fonts](https://fonts.adobe.com/fonts/articulat-cf) · [Buy Articulat CF](https://connary.com/fonts/articulat/) · [Desktop license terms](https://connary.com/licensing/desktop/) · ' +
+  'The CSS variables are `--ng-font-sans`, `--ng-font-signal`, `--ng-font-compact` and `--ng-font-mono`. Load the corresponding fonts separately. For offline work, keep each family’s `fonts.css` beside its WOFF2 files. Allow text resizing, long translations and a single column on mobile.',
+  typeLink('Type scale', 'manual') +
+    ' · ' +
+    typeLink('Try your own text', 'try') +
+    ' · ' +
+    typeLink('Check accents and numerals', 'letters'),
+  typeKit +
+    ' · ' +
+    typeLink('Setup instructions', 'get-fonts') +
+    ' · ' +
+    typeLink('All downloads', 'downloads') +
+    ' · ' +
     link('Space Mono license', 'licenses/space-mono.txt'),
-  'Proposed hierarchy: Articulat CF 600 for display and section titles, 500 for labels, 400 for text. Use Space Mono for short metadata. Use --ng-font-sans and --ng-font-mono. Allow text resizing, long translations and a single column on mobile.',
+  brand.license,
+  '### Shared Word documents',
+  wordGuide,
+  'For automation, create a document from the template. Preserve style IDs, the header image, table styles, page fields and relationships. Write a DOCX document content type in the output package. Changing the extension alone leaves a template. Remove the sample text and check the rendered document.',
+  'Check line breaks in the receiving editor. For read-only delivery, check the fonts embedded in the exported PDF.',
+  '### Type research',
+  brand.typeTrials,
+  typeLink('Archived typography specimens', 'portal'),
+  typeLink('Product lettering', 'logotype') +
+    ' — use the product set for AI, Portal and Admin. Keep both internal gaps at 6.60 units on a base width of 116. For articles use the ' +
+    link('released logo files', 'press/') +
+    ' in published work.',
+  link('Full font archive with OFL notices', fonts + 'ng-sos-type-lab.zip') +
+    ' includes the three site families, Dispatch and Office. Arial and product lettering are excluded.',
+  '### Imagery and layout',
   brand.icons,
   brand.photos,
   brand.layout,
   brand.print,
   brand.contrast,
-  '## Public websites and events · proposed',
-  '“Listen first.” / “See what the caller sees.” ' +
-    brand.campaign +
-    ' Check product claims against [NG-SOS](https://www.ng-sos.com/). Use the manual gradient without decorative overlays. Keep the slogan separate from the logo.',
+  '## Brand voice and public examples',
+  brand.voice,
+  brand.campaign +
+    ' Check product claims against [NG-SOS](https://www.ng-sos.com/). Use the manual gradient without decorative overlays. Keep product slogans separate from the logo.',
+  '## Brand in use · proposed',
+  mediaIntro,
+  link('English media kit (ZIP)', 'downloads/media/v1/ng-sos-en.zip') +
+    ' · ' +
+    link('Czech media kit (ZIP)', 'downloads/media/v1/ng-sos-cs.zip'),
+  'The examples use a fictional call, AI-generated photographs and diagrams. Use a cleared demo for real controls. Keep the embedded NG-SOS fonts and license notices in the HTML. Build team decks in NG-SOS Slides. The kits include slides.md and frames/ for a Slidev deck with speaker notes. The HTML examples are editable visual references.',
+  '| Format | English | Czech |\n|---|---|---|\n' +
+    mediaExamples
+      .map(
+        ([section, format, title, files]) =>
+          '| ' +
+          link(title, 'media/#' + section) +
+          ' | ' +
+          mediaFiles(format, files, 'en') +
+          ' | ' +
+          mediaFiles(format, files, 'cs') +
+          ' |',
+      )
+      .join('\n'),
+  list(
+    [
+      'Use one question per slide. Show where the information reaches the dispatcher. Give the speaker a still image to use if a live demo is unavailable.',
+      'Check the film without sound. Hold each caption long enough to read in the target language. Let viewers see the detail before naming it.',
+      'For a vertical Reel, alternate the caller and dispatcher. Give the cyclist a frame of his own. Check captions and logo clearance with the app controls visible.',
+      'For a carousel, let the first post ask a question and the last answer it. Provide alt text per image. Keep the speaker and language clear in translated chat.',
+    ],
+    (rule) => rule,
+  ),
   '## Web example · proposed',
   [
     '~~~html',
     '<link rel="stylesheet" href="' + url(tokenBase + 'tokens.css') + '">',
+    ...['sans', 'signal', 'compact'].map(
+      (face) => '<link rel="stylesheet" href="' + url(fonts + face + '/fonts.css') + '">',
+    ),
     '<style>',
     '  body { font: 1rem/1.5 var(--ng-font-sans); color: var(--ng-text); background: var(--ng-surface); }',
     '  main { padding: var(--ng-space-6); max-width: 42rem; }',
-    '  h1 { font-weight: var(--ng-weight-demi); }',
+    '  h1 { font: var(--ng-weight-demi) 3rem/3.25rem var(--ng-font-signal); }',
+    '  time { font: var(--ng-weight-demi) 1rem/1.25 var(--ng-font-compact); }',
     '  a { color: var(--ng-accent); }',
     '  :focus-visible { outline: 3px solid var(--ng-focus); outline-offset: 3px; }',
     '</style>',
-    '<main><h1>Listen first.</h1><a href="' + url('templates/') + '">Choose a template</a></main>',
+    '<main>',
+    '  <h1>Live video</h1>',
+    '  <p>Demo at <time datetime="10:00">10:00</time></p>',
+    '  <a href="' + url('templates/') + '">Choose a template</a>',
+    '</main>',
     '~~~',
   ].join('\n'),
-  '## Template selection and export',
-  'Each example is editable HTML with a built-in preview. Download the source and edit the text directly. For local output, preserve inline styles, vector bytes and rights notes. HTML print layouts are screen and review examples. Ask the supplier before treating any value as a production requirement.',
+  '## HTML examples and export',
+  'Use the Word template above for editable documents and NG-SOS Slides for presentations. The browser examples below are HTML with built-in previews. Download the source and edit the text directly. For local output, preserve inline styles, vector bytes and rights notes. HTML print layouts are screen and review examples. Ask the supplier before treating any value as a production requirement.',
   ...templates.map((t) =>
     [
-      '### ' + t.title + ' · ' + t.status + ' · ' + t.format,
+      '### ' + htmlTitle(t) + ' · ' + t.status + ' · ' + t.format,
       link('Editable HTML', t.file) + ' · ' + link('Production guide', 'templates/' + t.id + '/'),
       t.summary,
       t.logo,
@@ -215,21 +347,38 @@ const guide = [
     ([name, id, usage]) => link(name, 'storybook/?path=/story/reference-' + id + '--example') + ' — ' + usage,
   ),
   '## Changes and review',
+  'Use Git history for authorship and changes. The main branch publishes the site after checks pass. NG-SOS reserves rights to its own code. Fonts, icons and other third-party assets retain their licenses.',
   list(steps, ([kind, text]) => kind + ' — ' + text),
 ].join('\n\n')
 const skill = [
   '---',
   'name: ng-sos-design',
-  'description: Apply the NG-SOS visual identity to web pages, app screens, printed materials, slide decks and merchandise using the public versioned reference.',
+  'description: Apply the NG-SOS visual identity to Word documents, web pages, app screens, printed materials, slide decks, videos, Reels, social posts and merchandise using the public versioned reference.',
   '---',
   '',
   '# NG-SOS design',
   '',
   instructions,
   '',
+  kits,
+  '',
+  brand.voice,
+  '',
   'Use ' +
     url('design-system.md') +
     ' as the source of truth. If offline, obtain a copy of that document and the relevant versioned assets. Never invent missing brand rules, product states, print specifications or a replacement logo.',
+  '',
+  'Present the ' + link('Brand story', 'brand/') + ' to your team directly in the browser.',
+  '',
+  mediaIntro,
+  '',
+  'Choose the editable HTML in the intended language. Check the film without sound and the vertical layout on a phone. Keep every speaker identifiable from the text. Provide an accessible text alternative for each visual.',
+  '',
+  wordGuide,
+  '',
+  typeSummary,
+  '',
+  brand.gradient,
   '',
   appGuide.start,
   appGuide.authority,
@@ -241,7 +390,7 @@ const skill = [
     '. Use ' +
     url('application-guide.md') +
     ' to document missing local guidance with its owner. For conference materials use ' +
-    url(roll.file) +
+    url(standKit) +
     '.',
   '',
   brand.rights,

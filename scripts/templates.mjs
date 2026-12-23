@@ -1,15 +1,52 @@
+import { series } from '../src/templates/series.mjs'
+import { writeKits } from './brand-kits.mjs'
+import { verifyRollupFonts } from './rollup-proof.mjs'
+import { PDFDocument } from 'pdf-lib'
+import { existsSync } from 'node:fs'
 import { writeWorkspace } from './workspace-template.mjs'
 import { mkdir, readFile, rm, writeFile } from 'node:fs/promises'
 import { dirname } from 'node:path'
 import { templates } from '../src/templates/index.mjs'
 import { web } from '../src/templates/screens.mjs'
-import { a4, slides, rollUp } from '../src/templates/publications.mjs'
+import { rollUp } from '../src/templates/roll-up.mjs'
+import { a4 } from '../src/templates/publications.mjs'
+import { writeMedia, mediaKits } from './media.mjs'
 import { merchandise } from '../src/templates/merchandise.mjs'
 
 // Only embed approved, unmodified files from the verified public release.
 await rm('public/templates/v1', { recursive: true, force: true })
 const press = JSON.parse(await readFile('src/generated/press.json', 'utf8'))
 const escapeText = (text) => text.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;')
+
+// A saved template must render with no network or installed brand fonts.
+// Keep each family with its notice so the Signal face can travel with SVG proofs too.
+async function familyStyle(family, cuts) {
+  const id = family.toLowerCase()
+  const directory = 'assets/type-lab/' + id
+  const license = await readFile(directory + '/OFL.txt', 'utf8')
+  const rules = await Promise.all(
+    cuts.map(async ([name, weight]) => {
+      const file = await readFile(directory + '/' + name + '.woff2')
+      return `@font-face { font-family: "NG-SOS ${family}"; font-weight: ${weight}; font-display: swap; src: url(data:font/woff2;base64,${file.toString('base64')}) format("woff2") }`
+    }),
+  )
+  return `<style id="${id}-font">
+/* ${license} */
+${rules.join('\n')}
+</style>`
+}
+
+const fonts = (
+  await Promise.all([
+    familyStyle('Sans', [
+      ['regular', 400],
+      ['medium', 500],
+      ['semibold', 600],
+    ]),
+    familyStyle('Signal', [['semibold', 600]]),
+    familyStyle('Compact', [['regular', 400]]),
+  ])
+).join('\n')
 
 async function artwork(masters) {
   for (const id of masters) {
@@ -29,24 +66,40 @@ async function artwork(masters) {
 }
 
 const tokens = await readFile('src/generated/tokens.css', 'utf8')
-const renderers = { web, a4, slides, 'roll-up': rollUp, mug: merchandise, 't-shirt': merchandise }
+const rollupProofs = ['platform-roll-up.pdf', 'platform-roll-up-cs.pdf'].map((file) => 'examples/v1/' + file)
+const files = rollupProofs.filter((file) => existsSync('public/' + file))
+if (files.length === 1) throw new Error('Review both language proofs together or withhold both')
+for (const file of files) {
+  const pdf = await PDFDocument.load(await readFile('public/' + file))
+  verifyRollupFonts(pdf)
+  if (pdf.getTitle()?.includes('DRAFT')) throw new Error('Keep draft proofs outside public/')
+}
+await writeFile('src/generated/rollup-proofs.json', JSON.stringify(files))
+
+const renderers = { web, a4, 'roll-up': rollUp, mug: merchandise, 't-shirt': merchandise }
 
 for (const item of templates) {
   const master = await artwork(item.masters)
   const path = `public/${item.file}`
   await mkdir(dirname(path), { recursive: true })
+  if (item.id === 'slides') {
+    await writeMedia({ tokens, fonts, artwork })
+    continue
+  }
   if (item.id === 'app') {
     await writeWorkspace(path, item, tokens, master)
     continue
   }
-  const { css, html, script } = renderers[item.id](item, master)
-  const document = `<!doctype html>
+  function compose({ css, html, script }) {
+    return `<!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
+  <meta name="color-scheme" content="only light">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex">
   <title>${item.title} · NG-SOS · ${item.status} v1</title>
+${fonts}
   <style>
 ${tokens}
   * { box-sizing: border-box }
@@ -55,7 +108,8 @@ ${tokens}
   h1, h2, h3, strong { font-weight: var(--ng-weight-demi) }
   h1, h2, h3 { line-height: 1.05; letter-spacing: -.025em }
   svg { display: block; width: 100%; height: auto }
-  .mono { font-family: var(--ng-font-mono); text-transform: uppercase; letter-spacing: .06em }
+  h1 { font-family: var(--ng-font-signal) }
+  .mono { font-family: var(--ng-font-compact); font-weight: 400; text-transform: uppercase; letter-spacing: .08em }
   .row { display: flex; align-items: center; justify-content: space-between; gap: 1em }
   /* The padding is generous layout space for these examples. Recheck one N on every side after edits. */
   img.mark { box-sizing: content-box; flex: none; display: block; width: var(--logo-width); height: auto; padding: calc(var(--logo-width) * .18) }
@@ -83,8 +137,8 @@ ${css}
   </style>
 </head>
 <body id="preview">
-<!-- EDIT HERE. Replace fictional copy in <main>. Keep any embedded master intact.
-     ${item.status} example v1. No licensed font files or production approvals included. -->
+<!-- EDIT HERE. Replace sample copy in <main>. Keep any embedded master intact.
+     ${item.status} example v1. Keep the included font licenses with the files. -->
 <main class="frame">
 ${html}
 </main>
@@ -95,22 +149,59 @@ ${html}
     <p>${item.logo} ${item.typography} ${item.spacing}</p>
     ${master.terms ? `<p>Logo terms · ${master.terms} Keep one N width on each side and one N height above and below.</p>` : ''}
     <p>${item.exportGuide}</p>
-    <p>Use locally licensed Articulat CF and Space Mono where available. Check line breaks with the system fallbacks. Get brand approval before release. Screen colors are for review only.</p>
+    <p>This file includes NG-SOS Sans, Signal and Compact under the SIL Open Font License. Retain the notices in the source. Check line breaks and usage rights in the exported artwork. Screen colors are for review only.</p>
   </details>
 </footer>
 ${script ? `<script>\n${script}\n</script>` : ''}
 </body>
 </html>
 `
+  }
+  const document = compose(renderers[item.id](item, master))
   await writeFile(path, document)
   // A fragment in an iframe can scroll the parent page on first load.
   // Build its noninteractive view from the exact same source without a hash.
   const snapshot = path.replace('.html', '.preview.html')
-  await writeFile(
-    snapshot,
+  const snapshotOf = (document) =>
     document
       .replace('<body id="preview">', '<body id="preview" class="snapshot">')
       .replaceAll(':target', '.snapshot')
-      .replace(/<script>[\s\S]*?<\/script>/g, ''),
-  )
+      .replace(/<script>[\s\S]*?<\/script>/g, '')
+  const preview = snapshotOf(document)
+  if (item.id !== 'roll-up') {
+    await writeFile(snapshot, preview)
+  } else {
+    const sources = {}
+    for (const panel of [undefined, ...series]) {
+      const file = 'roll-up-' + (panel?.id ?? 'platform') + '.html'
+      let html = compose(rollUp(item, master, { partners: false, panel }))
+      if (panel?.id === 'tanr') {
+        const license = await readFile('node_modules/lucide-react/LICENSE', 'utf8')
+        html = html.replace('</head>', '<!-- ' + license + ' -->\n</head>')
+      }
+      sources[file] = html
+      await writeFile('public/templates/v1/' + file, html)
+      if (panel)
+        await writeFile('public/templates/v1/' + file.replace('.html', '.preview.html'), snapshotOf(html))
+    }
+    await writeKits(item, sources, tokens)
+    // All guide views are static snapshots of the same offline artwork.
+    for (const lang of ['en', 'cs']) {
+      const localized =
+        lang === 'cs'
+          ? preview
+          : preview
+              .replace('type="radio" checked', 'type="radio"')
+              .replace('id="stand-en"', 'id="stand-en" checked')
+      await writeFile(lang === 'cs' ? path.replace('.html', '.cs.preview.html') : snapshot, localized)
+      await writeFile(
+        path.replace('.html', '.' + lang + '.layout.html'),
+        localized
+          .replace('id="stand-print"', 'id="stand-print" checked')
+          .replace('100dvh * 850 / 2000', '100dvh * 880 / 2195'),
+      )
+    }
+  }
 }
+
+if (!process.argv.includes('--source-only')) await mediaKits()

@@ -1,6 +1,7 @@
 ---
 import Layout from '../../layouts/Layout.astro'
 import Variants from '../../components/Variants.astro'
+import ProtectiveSpace from '../../components/ProtectiveSpace.astro'
 import Manual from '../../components/Manual.astro'
 import { brand } from '../../data/content.mjs'
 import { to } from '../../data/site.mjs'
@@ -11,32 +12,19 @@ const primary = logos.find((logo) => logo.id === 'primary-on-light')
 
 <Layout group="Foundations" title="Logo" lead={brand.logo}>
   <h2>Logo variants</h2>
+  <p class="small">
+    See the <a href={to('foundations/typography/#logotype')}>product marks</a> for AI, Portal and Admin.
+    Choose the primary red logo on white for articles, documents and other brand materials. The black-only
+    version is awaiting a physical print proof.
+  </p>
   <Variants />
   <p class="small">
     {brand.logoSource} See the <a href={to('press/')}>press kit</a> for terms and downloads.
   </p>
-  <section class="block">
+  <section class="block" id="protective-space">
     <h2>Protective space</h2>
     <p>{brand.clear}</p>
-    <figure>
-      <div class="zone">
-        <div class="lockup">
-          {primary ? <img alt="NG-SOS" src={to(primary.svg)} /> : <span>Logo area</span>}
-        </div>
-        <span class="north">N height</span>
-        <span class="south">N height</span>
-        <span class="west">
-          N<span> width</span>
-        </span>
-        <span class="east">
-          N<span> width</span>
-        </span>
-      </div>
-    </figure>
-    <p class="small">
-      The pink area shows the space to keep clear on all four sides (manual p. 6). Measure the master again
-      after resizing it.
-    </p>
+    {primary && <ProtectiveSpace src={to(primary.svg)} />}
   </section>
   <section class="block">
     <h2>Minimum size</h2>
@@ -70,55 +58,3 @@ const primary = logos.find((logo) => logo.id === 'primary-on-light')
   </section>
   <Manual />
 </Layout>
-<style>
-  figure {
-    margin: 24px 0 10px;
-    padding: clamp(12px, 4vw, 48px);
-    border: 1px solid var(--line);
-    border-radius: 16px;
-    container-type: inline-size;
-  }
-  .zone {
-    display: grid;
-    /* N and artwork bounds in the coordinate system of the manual’s primary SVG. */
-    grid-template-columns: 55.433fr 401.891fr 55.433fr;
-    grid-template-rows: 51.968fr 103.938fr 51.968fr;
-    max-width: 630px;
-    margin: auto;
-    text-align: center;
-    align-items: center;
-    background: var(--ng-tint);
-    color: var(--ng-emphasis);
-    font: clamp(10px, 1vw, 13px) var(--ng-font-mono);
-  }
-  .lockup {
-    grid-area: 2/2;
-    outline: 1px dashed var(--ng-accent);
-    background: var(--ng-surface);
-    aspect-ratio: 401.891 / 103.938;
-    display: grid;
-    place-items: center;
-  }
-  .lockup img {
-    width: 100%;
-    height: auto;
-  }
-  .north {
-    grid-area: 1/2;
-  }
-  .south {
-    grid-area: 3/2;
-  }
-  .west {
-    grid-area: 2/1;
-  }
-  .east {
-    grid-area: 2/3;
-  }
-  @container (max-width: 550px) {
-    .west span,
-    .east span {
-      display: none;
-    }
-  }
-</style>

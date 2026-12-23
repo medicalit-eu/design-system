@@ -1,0 +1,10 @@
+# Verified SVGs and OFL notices must also have LF endings on Windows.
+* text=auto eol=lf
+*.ttf binary
+*.woff2 binary
+*.pdf binary
+*.png binary
+*.webp binary
+*.dotx binary
+*.mp4 binary
+*.ico binary

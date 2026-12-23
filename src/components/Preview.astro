@@ -1,7 +1,7 @@
 ---
 import { to } from '../data/site.mjs'
 interface Props {
-  item: { width: number; height: number; title: string; file: string; aspect: string }
+  item: { id: string; width: number; height: number; title: string; file: string; aspect: string }
   large?: boolean
 }
 const { item, large } = Astro.props
@@ -9,7 +9,7 @@ const { item, large } = Astro.props
 
 <div class:list={['stage', { large }]}>
   <iframe
-    src={to(item.file.replace('.html', '.preview.html'))}
+    src={to(item.file.replace('.html', item.id === 'roll-up' ? '.cs.preview.html' : '.preview.html'))}
     title={item.title + ' sample'}
     loading={large ? 'eager' : 'lazy'}
     inert
@@ -24,7 +24,7 @@ const { item, large } = Astro.props
     place-items: center;
     overflow: hidden;
     padding: 22px;
-    background: var(--ng-surface-subtle);
+    background: var(--ui-subtle);
     border: 1px solid var(--line);
     border-radius: 16px;
     height: clamp(235px, 22vw, 330px);

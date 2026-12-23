@@ -3,13 +3,14 @@ import Layout from '../layouts/Layout.astro'
 import { brand, workspaceStates } from '../data/content.mjs'
 import { to, repo } from '../data/site.mjs'
 import { Workspace } from '../product/Workspace'
-import '@fontsource/open-sans/latin-400.css'
-import '@fontsource/open-sans/latin-600.css'
+import '@fontsource/open-sans/400.css'
+import '@fontsource/open-sans/600.css'
 import { ArrowUpRight, Download } from '@lucide/astro'
 ---
 
 <Layout
   title="App patterns"
+  group="App proposals"
   lead="Search a fictional document library, open a result and return to the same place. Try a narrow window to see the list and detail switch to a single pane."
 >
   <div class="actions">
@@ -18,6 +19,9 @@ import { ArrowUpRight, Download } from '@lucide/astro'
     </a>
     <a class="action secondary" download href={to('templates/v1/app.html')}>
       Offline HTML <Download size={17} />
+    </a>
+    <a class="action secondary" href={to('portal/typography/')}>
+      Compare Portal fonts
     </a>
     <span class="tag">Proposed</span>
   </div>

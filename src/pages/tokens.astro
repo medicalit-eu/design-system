@@ -3,6 +3,23 @@ import Layout from '../layouts/Layout.astro'
 import TokenLinks from '../components/TokenLinks.astro'
 import { colors, roles, version, declarations } from '../generated/catalog.json'
 import { to, url } from '../data/site.mjs'
+const stylesheets = [
+  'tokens/v' + version + '/tokens.css',
+  ...['sans', 'signal', 'compact'].map((name) => 'downloads/type-lab/v1/' + name + '/fonts.css'),
+]
+const snippet =
+  stylesheets.map((file) => '<link rel="stylesheet" href="' + url(file) + '">').join('\n') +
+  `
+<style>
+  body {
+    background: var(--ng-surface);
+    color: var(--ng-text);
+    font-family: var(--ng-font-sans);
+  }
+  h1 { font-family: var(--ng-font-signal); }
+  .badge { font-family: var(--ng-font-compact); }
+  a { color: var(--ng-accent); }
+</style>`
 ---
 
 <Layout
@@ -16,18 +33,22 @@ import { to, url } from '../data/site.mjs'
   </p>
   <p class="notice">
     Token release v{version} · <a href="https://www.designtokens.org/tr/2025.10/format/">DTCG 2025.10</a>. The
-    manual defines the color primitives, gradient sequence, font families and Articulat CF weights. Semantic
-    mappings, fallbacks, spacing, radii and exact gradient stops are proposed.
+    color primitives and gradient sequence come from the manual. This release adds the NG-SOS families used on
+    the design site. Semantic mappings, fallbacks, spacing, radii and exact gradient stops are proposed.
   </p>
   <section class="block">
     <h2>Use in a web page</h2>
     <p>
-      Load the CSS before your application styles. Keep the version pinned until you have reviewed changes.
+      Use <a href={to('foundations/typography/#try')}>NG-SOS Sans, Signal and Compact</a> for body text,
+      display headlines and short labels respectively. Load just the family stylesheets you need, alongside
+      the versioned variables. Keep Space Mono for metadata and code.
     </p>
-    <pre
-      class="code"
-      tabindex="0"
-    ><code>{'<link rel="stylesheet" href="'+url('tokens/v'+version+'/tokens.css')+'">\n<style>\n  body {\n    background: var(--ng-surface);\n    color: var(--ng-text);\n    font-family: var(--ng-font-sans);\n  }\n  a { color: var(--ng-accent); }\n</style>'}</code></pre>
+    <pre class="code" tabindex="0"><code>{snippet}</code></pre>
+    <p>
+      For self-hosting, keep each{' '}
+      <a href={to('foundations/typography/#downloads')}>family’s CSS, WOFF2 files and license</a> together.
+      The Portal example keeps Open Sans. Use Arial for shared Word documents.
+    </p>
   </section>
   <section class="block">
     <div class="inline">

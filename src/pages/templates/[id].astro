@@ -1,6 +1,8 @@
 ---
 import Layout from '../../layouts/Layout.astro'
 import Preview from '../../components/Preview.astro'
+import Benesov from '../../components/Benesov.astro'
+import RollupReview from '../../components/RollupReview.astro'
 import { templates } from '../../templates/index.mjs'
 import { to } from '../../data/site.mjs'
 import { Download, ArrowUpRight, ArrowLeft } from '@lucide/astro'
@@ -11,6 +13,21 @@ const { item } = Astro.props
 ---
 
 <Layout title={item.title} group="Templates" lead={item.summary} path={'templates/' + item.id + '/'}>
+  {item.id === 'a4' && (
+    <p class="notice">
+      Editing with colleagues? Start with the{' '}
+      <a href={to('foundations/typography/#documents')}>Word template in Arial</a>. The HTML example below
+      illustrates a print layout.
+    </p>
+  )}
+  {item.id === 'slides' && (
+    <p class="notice">
+      Prepare team decks in NG-SOS Slides.{' '}
+      <a href={to('media/#slides')}>Browse the seven slides with speaker notes</a> or open the{' '}
+      <a href={to('media/cs/#slides')}>Czech version</a>. See the same call as a film, a Reel and a social
+      post.
+    </p>
+  )}
   <div class="inline">
     <span class="tag">{item.status} · v1</span>
     <strong>{item.format}</strong>
@@ -19,15 +36,16 @@ const { item } = Astro.props
     <a class="action" download href={to(item.file)}>
       <Download size={18} /> Download editable HTML
     </a>
-    <a class="action secondary" href={to(item.file)}>
+    <a class="action secondary" href={to(item.file)} data-full-rollup={item.id === 'roll-up' || undefined}>
       Open full preview <ArrowUpRight size={18} />
     </a>
   </div>
-  <Preview item={item} large />
+  {item.id === 'roll-up' ? <RollupReview /> : <Preview item={item} large />}
+  {item.id === 'roll-up' && <Benesov />}
   <section class="block">
     <h2>Adapt this example</h2>
     <p>
-      Open the downloaded file in a text editor, replace the fictional copy and view it in a browser. Keep the
+      Open the downloaded file in a text editor, replace the sample copy and view it in a browser. Keep the
       approved artwork intact. The CSS variables are included in the file.
     </p>
     <dl class="entries">

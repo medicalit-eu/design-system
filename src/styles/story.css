@@ -274,19 +274,24 @@ p + p {
   text-underline-offset: 0.2em;
 }
 #intro {
+  --intro-logo-width: min(calc(var(--inset) * 7.4), 108vh, 720px);
+  --intro-logo-clearance: calc(var(--intro-logo-width) * 0.135);
   background-color: var(--ng-color-maroon);
-  background-image: var(--ng-gradient);
   color: var(--ng-color-white);
 }
-#intro h2 {
-  font: 700 clamp(46px, min(14.5vw, 25vh), 262px)/1.13 var(--ng-font-signal);
-  letter-spacing: -0.065em;
+#intro .eyebrow {
+  margin-bottom: max(1.6em, var(--intro-logo-clearance));
+}
+#intro h2 img {
+  width: var(--intro-logo-width);
+  max-width: 100%;
+  height: auto;
 }
 .intro-text {
   font-size: clamp(20px, min(2.2vw, 4.2vh), 42px);
   line-height: 1.42;
   max-width: 39ch;
-  margin-top: 1em;
+  margin-top: max(1em, var(--intro-logo-clearance));
   text-wrap: balance;
 }
 .split,
@@ -627,9 +632,6 @@ p + p {
   }
   .eyebrow {
     margin-bottom: 18px;
-  }
-  #intro h2 {
-    font-size: 14.25vw;
   }
   .intro-text {
     font-size: clamp(18px, 4.5vw, 24px);

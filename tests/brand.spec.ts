@@ -1,6 +1,45 @@
 import { expect, test } from '@playwright/test'
+import press from '../src/generated/press.json' with { type: 'json' }
 
 const chapters = ['intro', 'call', 'logo', 'color', 'type', 'materials', 'media', 'start']
+
+for (const path of ['brand/', 'brand/cs/']) {
+  test(`the opening of ${path} uses the approved white mark with clear space`, async ({ page }) => {
+    await page.goto(path)
+    const intro = page.locator('#intro')
+    const mark = intro
+      .getByRole('heading', { name: 'NG-SOS', exact: true })
+      .getByRole('img', { name: 'NG-SOS' })
+    const white = press.logos.find((logo) => logo.id === 'white-on-dark')!
+    await expect(mark).toHaveAttribute('src', new RegExp('/' + white.svg.replaceAll('.', '\\.') + '$'))
+    await expect(intro).toHaveCSS('background-image', 'none')
+    for (const [width, height] of [
+      [320, 568],
+      [390, 844],
+      [1024, 600],
+      [1280, 720],
+    ]) {
+      await page.setViewportSize({ width, height })
+      const spaces = await mark.evaluate(async (img: HTMLImageElement) => {
+        await img.decode()
+        await document.fonts.ready
+        const bounds = img.getBoundingClientRect()
+        const slide = img.closest('section')!.getBoundingClientRect()
+        const above = img.closest('section')!.querySelector('.eyebrow')!.getBoundingClientRect()
+        const below = img.closest('section')!.querySelector('.intro-text')!.getBoundingClientRect()
+        return {
+          width: bounds.width,
+          height: bounds.height,
+          horizontal: Math.min(bounds.left - slide.left, slide.right - bounds.right),
+          vertical: Math.min(bounds.top - above.bottom, below.top - bounds.bottom),
+        }
+      })
+      expect(spaces.width / spaces.height).toBeCloseTo(116 / 30, 2)
+      expect(spaces.horizontal + 0.1).toBeGreaterThanOrEqual((spaces.width * 15.35572) / 116)
+      expect(spaces.vertical + 0.1).toBeGreaterThanOrEqual((spaces.height * 15.56) / 30)
+    }
+  })
+}
 
 test('the guide renders all three brand families and links to both stories', async ({ page }) => {
   await page.goto('./')

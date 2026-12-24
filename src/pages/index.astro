@@ -1,23 +1,27 @@
 ---
-import { ArrowRight, ArrowUpRight, CodeXml, Files, Newspaper, Sparkles, Play, MoveRight } from '@lucide/astro'
+import { ArrowRight, ArrowUpRight, CodeXml, FileText, Globe, PanelsTopLeft, Presentation, MoveRight } from '@lucide/astro'
 import Layout from '../layouts/Layout.astro'
-import { paths, brand } from '../data/content.mjs'
+import { recipes } from '../data/content.mjs'
 import { to } from '../data/site.mjs'
 import press from '../generated/press.json'
 import { swatches } from '../data/swatches'
 const reverse = press.logos.find((logo) => logo.id === 'white-on-dark')!
-const symbols = [CodeXml, Files, Newspaper, Sparkles]
+const symbols: Record<string, typeof CodeXml> = {
+  word: FileText, print: PanelsTopLeft, media: Presentation, web: Globe, app: CodeXml,
+}
 ---
 
-<Layout title="Start here" home>
+<Layout title="Start here" lead="The NG-SOS specification for logos, color, gradients, typography, documents, print and digital interfaces." home>
   <div class="cover">
     <div class="cover-body">
-      <div class="edition">NG-SOS</div>
       <h1>Design System</h1>
-      <p>{brand.campaign}</p>
+      <p>Brand rules and editable templates for documents, print, websites and apps.</p>
       <div class="actions">
-        <a class="action" href={to('brand/')}>
-          <Play size={16} fill="currentColor" /> What is NG-SOS?
+        <a class="action" href={to('team/')}>
+          Brand specifications <ArrowRight size={17} />
+        </a>
+        <a class="text-link" href={to('agents/')}>
+          For AI agents <ArrowRight size={17} />
         </a>
       </div>
     </div>
@@ -25,29 +29,11 @@ const symbols = [CodeXml, Files, Newspaper, Sparkles]
       <img src={to(reverse.svg)} width="116" height="30" alt="NG-SOS" />
     </a>
   </div>
-  <div class="essentials">
-    <a href={to('team/')}>
-      Team guide <ArrowRight size={16} />
-    </a>
-    <a href={to('press/')}>
-      Logo files <ArrowRight size={16} />
-    </a>
-    <a href={to('foundations/typography/#downloads')}>
-      NG-SOS fonts <ArrowRight size={16} />
-    </a>
-    <a href={to('foundations/typography/#documents')}>
-      Word template <ArrowRight size={16} />
-    </a>
-    <a href={to('media/')}>
-      Slides, video &amp; social <ArrowRight size={16} />
-    </a>
-  </div>
   <section class="start">
-    <h2>Start here</h2>
+    <h2>What are you making?</h2>
     <div class="routes">
-      {[1, 2, 0, 3].map((index) => {
-        const [title, text, path] = paths[index]
-        const Icon = symbols[index]
+      {recipes.map(({ title, description, path, icon }) => {
+        const Icon = symbols[icon]
         return (
           <a class="route" href={to(path)}>
             <div class="row">
@@ -57,7 +43,7 @@ const symbols = [CodeXml, Files, Newspaper, Sparkles]
               <ArrowUpRight size={21} />
             </div>
             <h3>{title}</h3>
-            <p>{text}</p>
+            <p>{description}</p>
           </a>
         )
       })}
@@ -66,8 +52,8 @@ const symbols = [CodeXml, Files, Newspaper, Sparkles]
   <section class="block">
     <div class="inline">
       <h2>Brand foundations</h2>
-      <a href={to('foundations/logo/')} class="text-link">
-        Logo guidelines <ArrowRight size={18} />
+      <a href={to('press/')} class="text-link">
+        Press kit <ArrowRight size={18} />
       </a>
     </div>
     <div class="two samples">
@@ -78,7 +64,7 @@ const symbols = [CodeXml, Files, Newspaper, Sparkles]
           ))}
         </div>
         <h3>
-          Color <MoveRight size={21} />
+          Color &amp; gradients <MoveRight size={21} />
         </h3>
       </a>
       <a href={to('foundations/typography/')}>
@@ -94,21 +80,11 @@ const symbols = [CodeXml, Files, Newspaper, Sparkles]
     </div>
   </section>
   <section class="block copy">
-    <h2>Using this guide</h2>
-    <p>{brand.source}</p>
+    <h2>Working with Codex or Claude</h2>
     <p>
-      Building an application? Read <a href={to('core-and-apps/')}>Core and apps</a> to see which defaults
-      you can change. Try the <a href={to('portal/')}>app patterns</a> or check the{' '}
-      <a href={to('applications/')}>application registry</a>.
-    </p>
-    <p>
-      Preparing for a conference? Open the <a href={to('templates/roll-up/')}>roll-up template</a> or give
-      your agent the <a href={to('design-system.md')}>standalone implementation guide</a>. A compact index is
-      available at <a href={to('llms.txt')}>llms.txt</a>.
-    </p>
-    <p>
-      For the April 2026 reference, see the{' '}
-      <a href={to('foundations/logo/#original-manual')}>original manual</a>.
+      Give your agent this site’s URL and describe what you need. The{' '}
+      <a href={to('design-system.md')}>implementation guide</a> links each output to its source files and checks.
+      <a href={to('agents/')}>Open the agent handoff</a>.
     </p>
   </section>
 </Layout>
@@ -122,12 +98,6 @@ const symbols = [CodeXml, Files, Newspaper, Sparkles]
   .cover-body {
     padding-block: clamp(14px, 2.4vw, 34px);
     align-self: center;
-  }
-  .edition {
-    font: 600 16px/1.35 var(--ng-font-compact);
-    text-transform: uppercase;
-    letter-spacing: 0.09em;
-    color: var(--ui-emphasis);
   }
   .cover h1 {
     width: fit-content;
@@ -172,24 +142,6 @@ const symbols = [CodeXml, Files, Newspaper, Sparkles]
     width: 100%;
     height: auto;
     display: block;
-  }
-  .essentials {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px clamp(18px, 3vw, 44px);
-    padding: 16px 0;
-    border-block: 1px solid var(--line);
-    margin-top: 32px;
-  }
-  .essentials a {
-    display: flex;
-    gap: 10px;
-    align-items: center;
-    font-weight: 600;
-    min-height: 38px;
-  }
-  .essentials a :global(svg) {
-    color: var(--ui-accent);
   }
   .start {
     margin-top: 42px;
@@ -238,6 +190,9 @@ const symbols = [CodeXml, Files, Newspaper, Sparkles]
     margin-top: 6px;
     max-width: 42ch;
     letter-spacing: -0.012em;
+  }
+  .route:last-child {
+    grid-column: 1 / -1;
   }
   .route:hover {
     border-color: var(--ui-accent);
@@ -312,13 +267,6 @@ const symbols = [CodeXml, Files, Newspaper, Sparkles]
       aspect-ratio: 2/1;
       min-height: auto;
       padding-inline: 16%;
-    }
-    .essentials {
-      margin-top: 22px;
-      gap: 8px 24px;
-    }
-    .essentials a {
-      font-size: 15px;
     }
     .specimen {
       font-size: clamp(44px, 14vw, 76px);

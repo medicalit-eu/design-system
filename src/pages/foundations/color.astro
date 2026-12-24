@@ -5,7 +5,10 @@ import { brand } from '../../data/content.mjs'
 import { contrast } from '../../data/contrast.mjs'
 import { to } from '../../data/site.mjs'
 import { swatches } from '../../data/swatches'
+import { declarations } from '../../generated/catalog.json'
+import { brandGradient } from '../../data/gradient.mjs'
 const white = swatches.find((c) => c.id === 'white')!
+const gradient = brandGradient(declarations)
 ---
 
 <Layout
@@ -44,16 +47,19 @@ const white = swatches.find((c) => c.id === 'white')!
       the conversion and proof with the printer.
     </p>
   </div>
-  <section class="block">
+  <section class="block" id="gradient">
     <h2>Gradient</h2>
     <p>{brand.gradient}</p>
     <div class="gradient"></div>
     <div class="headline-sample reference-surface">
       <h3 class="example">A gradient headline</h3>
     </div>
-    <p class="small">
-      Proposed CSS treatment based on pp. 11 and 13 · <code>background: var(--ng-gradient)</code>
-    </p>
+    <p class="small">Proposed CSS treatment based on pp. 11 and 13</p>
+    <pre class="code" tabindex="0"><code>{'background: ' + gradient + ';'}</code></pre>
+    <button class="plain text-link" type="button" data-copy={gradient}>
+      <Copy size={16} />
+      <span aria-live="polite">Copy gradient CSS value</span>
+    </button>
   </section>
   <section class="block">
     <h2>Contrast on White</h2>

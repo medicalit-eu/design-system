@@ -1,6 +1,8 @@
 import { readFileSync, writeFileSync } from 'node:fs'
 import {
+  agentWorkflow,
   appGuide,
+  recipes,
   brand,
   examples,
   workspaceStates,
@@ -14,9 +16,10 @@ import {
 import { url, version, contact } from '../src/data/site.mjs'
 import { templates } from '../src/templates/index.mjs'
 import { contrast } from '../src/data/contrast.mjs'
+import { brandGradient } from '../src/data/gradient.mjs'
 
 const read = (name) => JSON.parse(readFileSync('src/generated/' + name + '.json', 'utf8'))
-const { colors, roles, permissions, version: tokenVersion } = read('catalog')
+const { colors, roles, permissions, declarations, version: tokenVersion } = read('catalog')
 const press = read('press')
 const white = colors.find((c) => c.id === 'white')
 const tokenBase = 'tokens/v' + tokenVersion + '/'
@@ -58,7 +61,8 @@ const wordGuide =
   brand.sharedFiles
 const keyFiles = [
   ['Implementation guide', 'design-system.md'],
-  ['What is NG-SOS? · three-minute overview', 'brand/'],
+  ['Brand specifications', 'team/'],
+  ['AI Agents', 'agents/'],
   ['Brand in use · slides, video, Reels and social posts', 'media/'],
   ['Conference roll-up · editable HTML', roll.file],
   ['Press kit and variant selection', 'press/'],
@@ -78,7 +82,6 @@ const keyFiles = [
   ['Optional agent skill', 'SKILL.md'],
 ]
 const kits = [
-  link('Team guide', 'team/'),
   link('Product logos · 6 SVGs', productKit),
   link('Product logo generator · SVG outlines', 'foundations/logo/#generator'),
   link('Codex roll-up kit · three partner-free layouts', standKit),
@@ -86,12 +89,17 @@ const kits = [
   link('Benešov examples', 'templates/roll-up/#benesov'),
 ].join(' · ')
 const instructions =
-  'Read the core guide first. For app work, identify the application and read its own guide too. For publications, choose a matching template and retain its approved assets. Confirm event copy before publication. Use only fictional records for product examples. Return editable source, a rendered preview and any unresolved permissions or production settings. No login, JavaScript or skill is needed to read the guide.'
+  'Given the homepage URL, read the implementation guide and find the requested output below. No login, JavaScript or skill is needed to read the specification.'
+const workflow = agentWorkflow.map((instruction, i) => (i + 1) + '. ' + instruction).join('\n')
+const byOutput = recipes.map(({ title, description, check, assets }) =>
+  ['### ' + title, description, assets.map(([label, path]) => link(label, path)).join(' · '), check].join('\n\n'),
+).join('\n\n')
 const index = [
   '# NG-SOS Design System',
   '> ' + instructions,
+  link('Read the implementation guide', 'design-system.md'),
+  '## Start with the requested output\n\n' + list(recipes, ({ title, path, description }) => link(title, path) + ' — ' + description),
   kits,
-  brand.voice,
   '## Start here\n\n' + list(keyFiles, ([title, path]) => link(title, path)),
   '## Foundations\n\n' + list(chapters, ([title, path]) => link(title, path)),
   '## Shared Word documents\n\n' + wordGuide,
@@ -105,11 +113,17 @@ const guide = [
   'Designed by NG-SOS. ' +
     link('Home', '') +
     ' · ' +
-    link('What is NG-SOS? · three-minute overview', 'brand/') +
+    link('Brand specifications', 'team/') +
     ' · ' +
     link('Index', 'llms.txt') +
     ' · ' +
     link('Changelog', 'changelog/'),
+  '## Start from a brief',
+  instructions,
+  workflow,
+  '## Sources and checks by output',
+  byOutput,
+  '## Brand rules and authority',
   brand.source,
   brand.naming,
   kits,
@@ -119,8 +133,7 @@ const guide = [
     '.',
   'For editable Word documents use Arial. For NG-SOS Slides and printed pieces, use NG-SOS Sans, Signal and Compact in the roles below. Keep training interfaces separate from public brand layouts.',
   'The people and locations in the cyclist story are AI-generated illustrations of a fictional call. Identify them as such when showing the example. The Záchranka and Vodafone Foundation logos belong only to the Platform roll-up example. Omit partner artwork from new materials unless permission for that use has been confirmed.',
-  '## A brief to a finished example',
-  instructions,
+  '## Conference roll-up production',
   'For a conference roll-up, start with the ' +
     link('partner-free editable roll-up', 'templates/v1/roll-up-platform.html') +
     '. The downloadable Benešov artwork has Czech and English versions. Use the 850 × 2000 mm panel for previews. Select Print layout to see the rail, cassette and bleed. Keep the approved NG-SOS master and its clear space. Remove partner marks unless this specific use is cleared. Confirm figures against the [NG-SOS site](https://www.ng-sos.com/) and scan the QR code. Use the 1:1 PDFs to check the sheet. Browser printing alone omits crop marks and PDF trim and bleed boxes. Add them to edited exports. Verify the supplier specification before production.',
@@ -131,6 +144,7 @@ const guide = [
   brand.logo,
   brand.logoSource,
   brand.clear,
+  'On the 116 × 30 master this means at least 15.36 units on each side and 15.56 units above and below. ' + link('Clear-space diagram', 'foundations/logo/#protective-space') + '.',
   brand.minimum,
   list(brand.avoid, (t) => t),
   press.variants
@@ -184,7 +198,9 @@ const guide = [
       .join('\n'),
   '### Proposed semantic aliases',
   list(roles, (role) => '--ng-' + role.id + ' → --' + role.target + ' · ' + role.purpose),
+  '### Gradient',
   brand.gradient,
+  'Proposed CSS treatment: `' + brandGradient(declarations) + '`. ' + link('Gradient examples', 'foundations/color/#gradient') + '.',
   '### Design System typography',
   brand.type,
   'The CSS variables are `--ng-font-sans`, `--ng-font-signal`, `--ng-font-compact` and `--ng-font-mono`. Load the corresponding fonts separately. For offline work, keep each family’s `fonts.css` beside its WOFF2 files. Allow text resizing, long translations and a single column on mobile.',
@@ -364,7 +380,11 @@ const skill = [
     url('design-system.md') +
     ' as the source of truth. If offline, obtain a copy of that document and the relevant versioned assets. Never invent missing brand rules, product states, print specifications or a replacement logo.',
   '',
-  'Present the platform with the ' + link('three-minute NG-SOS overview', 'brand/') + '.',
+  '## Sources and checks by output',
+  '',
+  workflow,
+  '',
+  byOutput,
   '',
   mediaIntro,
   '',

@@ -1,6 +1,5 @@
 ---
 import {
-  Presentation,
   Clapperboard,
   Search,
   Menu,
@@ -44,7 +43,6 @@ const icons: Record<string, typeof House> = {
   home: House,
   layers: Layers,
   apps: LayoutGrid,
-  story: Presentation,
   media: Clapperboard,
   web: CodeXml,
   logo: PenTool,
@@ -133,6 +131,7 @@ const description =
     <meta name="description" content={description} />
     <link rel="canonical" href={url(current)} />
     <link rel="alternate" type="text/markdown" href={to('design-system.md')} title="Implementation guide" />
+    <link rel="alternate" type="text/plain" href={to('llms.txt')} title="Agent index" />
     <BrandFonts />
     <slot name="head" />
     <link rel="icon" href={to('favicon.svg')} type="image/svg+xml" />

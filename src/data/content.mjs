@@ -1,36 +1,58 @@
 export const wordTemplate = 'type-examples/NG-SOS.dotx'
 export const brandFonts = 'downloads/type-lab/v1/ng-sos-brand-fonts.zip'
 
-export const paths = [
-  [
-    'Design & Development',
-    'Choose a theme for a public website or an app.',
-    'design/',
-    'web',
-    'CSS UI Storybook themes apps',
-  ],
-  [
-    'Documents & Print',
-    'Start with the Word template, a slide deck or a print layout.',
-    'templates/',
-    'print',
-    'A4 roll-up slides mug shirt merchandise',
-  ],
-  [
-    'Press kit',
-    'Choose the right logo and check usage rights.',
-    'press/',
-    'press',
-    'journalist article PNG SVG media download',
-  ],
-  [
-    'AI Agents',
-    'Get the Markdown guide, token files and skill.',
-    'agents/',
-    'agents',
-    'llms.txt SKILL.md JSON AI agent',
-  ],
+export const productKit = 'downloads/brand/v1/ng-sos-products.zip'
+export const standKit = 'downloads/brand/v1/ng-sos-roll-ups.zip'
+export const agentWorkflow = [
+  'Read the implementation guide first. Identify the output and download the editable source listed for it.',
+  'Use the current logo, color and typography rules. Check the source’s usage rights and approval status before reusing examples.',
+  'Use the supplied copy and facts. Flag missing specifications or permissions with the owner and mark any provisional choices for review.',
+  'Return the editable source, a rendered preview and any checks or decisions still needed.',
 ]
+
+export const recipes = [
+  {
+    title: 'Word document',
+    icon: 'word',
+    path: 'foundations/typography/#documents',
+    description: 'Create a new DOCX from the A4 template and use its built-in Arial styles.',
+    check: 'Keep the approved header, footer, page fields and table styles. Check the effective date of the company details and render the document to review line and page breaks.',
+    assets: [['Word template · DOTX', wordTemplate], ['Word specification', 'foundations/typography/#documents']],
+  },
+  {
+    title: 'Conference roll-up',
+    icon: 'print',
+    path: 'templates/roll-up/',
+    description: 'Choose the Platform, Location & data or AI support for CPR calls layout.',
+    check: 'Use the 850 × 2000 mm visible panel for the supplied example. Confirm the actual stand, trim, safe area, bleed and color profile with the printer. Check the copy and QR code.',
+    assets: [['Editable roll-up kit · ZIP', standKit], ['Print instructions', 'templates/v1/roll-up.md'], ['Preview and 1:1 proofs', 'templates/roll-up/']],
+  },
+  {
+    title: 'Slides, video & social',
+    icon: 'media',
+    path: 'media/',
+    description: 'Use the NG-SOS Slides theme and the media examples for framing, captions and export formats.',
+    check: 'Use an approved demo or keep the simulation and image credit on the exported asset. Check legibility in the room, on a phone and without sound.',
+    assets: [['Media examples', 'media/'], ['Editable media kit · ZIP', 'downloads/media/v1/ng-sos-en.zip']],
+  },
+  {
+    title: 'Public website',
+    icon: 'web',
+    path: 'design/',
+    description: 'Use the brand theme, released artwork and the responsive web example.',
+    check: 'Measure logo clear space. Check contrast, keyboard focus, text enlargement and narrow layouts.',
+    assets: [['Web starter · HTML', 'templates/v1/web.html'], ['Design and development', 'design/'], ['Brand specification', 'team/']],
+  },
+  {
+    title: 'Application interface',
+    icon: 'app',
+    path: 'core-and-apps/',
+    description: 'Find the app and read its own guide alongside the shared core.',
+    check: 'Check the pinned core version and override permissions. Use the owning application’s Storybook to verify states and responsiveness.',
+    assets: [['Core and apps', 'core-and-apps/'], ['Application registry', 'applications/'], ['Application guide template', 'application-guide.md']],
+  },
+]
+
 export const chapters = [
   ['Logo', 'foundations/logo/', 'logo', 'clear space backgrounds variants minimum size monochrome'],
   ['Color', 'foundations/color/', 'color', 'palette swatches gradients contrast HEX RGB CMYK'],
@@ -52,16 +74,16 @@ export const menu = [
     group: '',
     items: [
       ['Start here', '', 'home', 'home getting started'],
-      ['What is NG-SOS?', 'brand/', 'story', 'presentation platform caller emergency data dispatcher CAD overview představení'],
-      ['Team guide', 'team/', 'guide', 'brand guide templates product marks Word team'],
-      ['Templates', 'templates/', 'templates', paths[1][4]],
+      ['Brand specifications', 'team/', 'guide', 'brand rules logo gradient measurements Word roll-up team šablona'],
+      ['Templates', 'templates/', 'templates', 'A4 roll-up slides mug shirt merchandise'],
       [
         'Brand in use',
         'media/',
         'media',
         'presentation slides deck film video Reel Reels social media posts carousel chat translation cyclist phone location cyklista poloha přepis MP4 PNG Czech prezentace příspěvky',
       ],
-      ['Press kit', 'press/', 'press', paths[2][4]],
+      ['Press kit', 'press/', 'press', 'journalist article PNG SVG media download'],
+      ['AI Agents', 'agents/', 'agents', 'llms.txt SKILL.md JSON AI agent Codex Claude'],
     ],
   },
   { group: 'Foundations', items: chapters },
@@ -82,7 +104,6 @@ export const menu = [
   {
     group: 'Technical',
     items: [
-      ['AI Agents', 'agents/', 'agents', paths[3][4]],
       ['Design tokens', 'tokens/', 'tokens', 'JSON DTCG CSS variables primitives roles'],
       ['Design & Development', 'design/', 'web', 'build website app'],
     ],
@@ -115,7 +136,7 @@ export const brand = {
     'Avoid busy images and backgrounds outside the defined palette.',
   ],
   gradient:
-    'Choose one background for each panel. Fill the entire panel with a solid color or the brand gradient. Do not add a gradient strip to a solid background. The gradient runs from Maroon through Dark Red to Primary Red. The manual also shows it in a short headline. The CSS example uses 90° and evenly spaced stops. Keep body copy solid.',
+    'Choose one background for each panel. Fill the entire panel with a solid color or the brand gradient. Do not add a gradient strip to a solid background. The gradient runs from Maroon through Dark Red to Primary Red. The manual also shows it in a short headline. The manual specifies the color order. The CSS angle and stop positions are proposed. Keep body copy solid.',
   type: 'Use NG-SOS Sans for titles and body text. Choose NG-SOS Signal for short headlines at large sizes and NG-SOS Compact for short labels and numerals. Use Space Mono for metadata and code.',
   sharedFiles:
     'Use Arial throughout shared editable Word documents in Microsoft 365. Create team presentations in NG-SOS Slides with NG-SOS Sans, Signal and Compact.',
@@ -204,5 +225,3 @@ export const appGuide = {
   review:
     'Validate the application file and each tenant overlay against the pinned core. Compare the same states at desktop and phone widths, including loading, empty and error states. Check contrast, keyboard focus and text scaling. Keep product data and screenshots in the owning repository.',
 }
-export const productKit = 'downloads/brand/v1/ng-sos-products.zip'
-export const standKit = 'downloads/brand/v1/ng-sos-roll-ups.zip'

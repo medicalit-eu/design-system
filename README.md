@@ -4,17 +4,18 @@ English team guidance, a versioned press kit, design tokens, editable examples a
 
 [Open the guide](https://design.ng-sos.dev/) · [Use it with an agent](https://design.ng-sos.dev/design-system.md) · [Try app patterns](https://design.ng-sos.dev/portal/) · [Browse Storybook](https://design.ng-sos.dev/storybook/) · [Download press resources](https://design.ng-sos.dev/press/)
 
-- [Team guide](https://design.ng-sos.dev/team/) · [Benešov series](https://design.ng-sos.dev/templates/roll-up/#benesov)
+- [Brand specifications](https://design.ng-sos.dev/team/) · [Benešov series](https://design.ng-sos.dev/templates/roll-up/#benesov)
 - [Source inventory, rights and migration order](docs/asset-audit.md)
 - [App patterns and review](docs/product-audit.md)
 - [NG-SOS.dotx for shared Word documents](https://design.ng-sos.dev/type-examples/NG-SOS.dotx) · Czech A4 template with Word styles in Arial and a new footer for use from 1 January 2027
-- [What is NG-SOS?](https://design.ng-sos.dev/brand/) · Three-minute overview for control rooms and integration teams
 - [Brand in use](https://design.ng-sos.dev/media/) · Slides, silent film, Reel and social posts with editable sources
 - [Product logo generator](https://design.ng-sos.dev/foundations/logo/#generator)
 - [Typography](https://design.ng-sos.dev/foundations/typography/) · [NG-SOS brand fonts (ZIP)](https://design.ng-sos.dev/downloads/type-lab/v1/ng-sos-brand-fonts.zip)
 - [Portal font comparison](https://design.ng-sos.dev/portal/typography/)
 - [Templates and supplier evidence](docs/templates-audit.md)
 - [Release and verification](docs/release.md)
+
+Give Codex or Claude the homepage URL and the task. The [agent handoff](https://design.ng-sos.dev/agents/) connects each output to its editable source and verification checks.
 
 ## Local development
 

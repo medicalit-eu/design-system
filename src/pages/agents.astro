@@ -1,114 +1,89 @@
 ---
 import Layout from '../layouts/Layout.astro'
 import { to, url } from '../data/site.mjs'
-import { Copy, Download, ArrowRight } from '@lucide/astro'
-import { appGuide, brand, brandFonts, wordTemplate, standKit } from '../data/content.mjs'
-const prompt =
-  'Prepare a conference roll-up using ' +
-  url() +
-  ' as the design reference. Read the implementation guide and use the partner-free roll-up kit. Return the source, a preview and any print details still needed.'
+import { ArrowRight, Copy, Download } from '@lucide/astro'
+import { agentWorkflow, recipes } from '../data/content.mjs'
+
+const designUrl = url()
 ---
 
 <Layout
   title="AI Agents"
-  lead="Give your agent the homepage URL. The implementation guide contains the rules, asset links, tokens and editable examples in one plain-text file. No login, installation or JavaScript is required."
+  lead="Give Codex or Claude the design URL and describe what you’re making. The implementation guide gives the agent the rules, editable sources and checks for that output."
 >
+  <div class="panel share">
+    <h2>Link to give your agent</h2>
+    <a href={designUrl}>{designUrl}</a>
+    <button class="text-link" type="button" data-copy={designUrl}>
+      <Copy size={17} />
+      <span aria-live="polite">Copy design link</span>
+    </button>
+  </div>
   <div class="actions">
     <a class="action" href={to('design-system.md')}>
-      Read design-system.md <ArrowRight size={17} />
+      Read the implementation guide <ArrowRight size={17} />
     </a>
-    <a class="action secondary" href={to('llms.txt')}>
-      llms.txt
-    </a>
-    <a class="action secondary" href={to('SKILL.md')} download>
-      <Download size={17} /> SKILL.md
+    <a class="text-link" href={to('llms.txt')}>llms.txt</a>
+    <a class="text-link" href={to('SKILL.md')} download>
+      <Download size={17} /> Optional SKILL.md
     </a>
   </div>
   <section class="block copy">
-    <h2>Work on an application</h2>
-    <p>{appGuide.start}</p>
-    <p>{appGuide.authority}</p>
-    <p>
-      Check <a href={to('applications/')}>Applications</a> for public adoption records. Use the{' '}
-      <a href={to('application-guide.md')} download>
-        application guide template
-      </a>
-      to record local choices in the application repository.
-    </p>
-  </section>
-  <p>
-    Introducing the platform? Use the <a href={to('brand/')}>three-minute NG-SOS overview</a>.
-  </p>
-  <section class="block">
-    <h2>Try a conference roll-up</h2>
-    <p>
-      <a download href={to(standKit)}>
-        Download three editable layouts for Codex · ZIP
-      </a>{' '}
-      · <a href={to('templates/v1/roll-up.md')}>Print workflow</a>
-    </p>
-    <div class="panel">
-      <p>{prompt}</p>
-      <button class="text-link" data-copy={prompt}>
-        <Copy size={17} />
-        <span aria-live="polite">Copy prompt</span>
-      </button>
-    </div>
-    <p class="notice">
-      Start with the <a href={to('templates/roll-up/')}>roll-up example</a>. Confirm the copy and figures and
-      remove partner marks unless their use is cleared. Keep the result as a review proof until the supplier
-      confirms the stand, safe zone, bleed and color profile.
-    </p>
-  </section>
-  <section class="block copy">
-    <h2>From brief to handoff</h2>
+    <h2>What the agent should do</h2>
     <ol>
-      <li>
-        Read <a href={to('llms.txt')}>the index</a> and follow its link to the complete guide.
-      </li>
-      <li>
-        Choose the format and fetch its source. Use the released <a href={to('press/')}>logo files</a> and{' '}
-        <a href={to('tokens/')}>design tokens</a>. For apps, check the{' '}
-        <a href={to('core-and-apps/')}>override permissions</a> before changing any role.
-      </li>
-      <li>
-        {brand.type} The{' '}
-        <a href={to(brandFonts)} download>
-          brand font kit
-        </a>{' '}
-        includes all 30 styles and their licenses. Keep Open Sans in the Portal.
-      </li>
-      <li>
-        For shared documents,{' '}
-        <a href={to(wordTemplate)} download>
-          download NG-SOS.dotx
-        </a>{' '}
-        and follow the
-        <a href={to('foundations/typography/#documents')}>Word instructions</a>. {brand.wordWorkflow}
-        {brand.sharedFiles}
-      </li>
-      <li>
-        Check clear space, contrast, keyboard behavior and export settings. Identify missing copy or
-        permissions before release.
-      </li>
-      <li>Return editable files and a rendered preview. Distinguish approved rules from proposed choices.</li>
+      {agentWorkflow.map((instruction) => <li>{instruction}</li>)}
     </ol>
-    <p>{brand.rights}</p>
+  </section>
+  <section class="block">
+    <h2>Sources and checks by output</h2>
+    <div class="outputs">
+      {recipes.map(({ title, description, check, assets }) => (
+        <article class="panel">
+          <h3>{title}</h3>
+          <p>{description}</p>
+          <ul>
+            {assets.map(([label, path]) => <li><a href={to(path)}>{label}</a></li>)}
+          </ul>
+          <p>{check}</p>
+        </article>
+      ))}
+    </div>
   </section>
 </Layout>
 <style>
-  .panel p {
-    font-size: 19px;
-    overflow-wrap: anywhere;
+  .share h2 {
+    margin-bottom: 12px;
   }
-  button {
-    background: none;
+  .share > a {
+    display: inline-block;
+    overflow-wrap: anywhere;
+    margin-right: 20px;
+    font-weight: 650;
+  }
+  .share button {
+    background: transparent;
     border: 0;
     padding: 0;
+    min-height: 44px;
+  }
+  ol,
+  ul {
+    padding-left: 22px;
+  }
+  ol li + li,
+  ul li + li {
+    margin-top: 6px;
+  }
+  .outputs {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+    gap: 16px;
     margin-top: 22px;
   }
-  ol {
-    padding-left: 22px;
-    margin-bottom: 22px;
+  article h3 {
+    margin-bottom: 8px;
+  }
+  article ul {
+    margin-block: 14px;
   }
 </style>

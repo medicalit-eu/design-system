@@ -2,10 +2,10 @@
 import Layout from '../layouts/Layout.astro'
 import Benesov from '../components/Benesov.astro'
 import { to } from '../data/site.mjs'
-import { brandFonts, productKit, wordTemplate } from '../data/content.mjs'
+import { brand, brandFonts, productKit, wordTemplate } from '../data/content.mjs'
 import { textVersion, compactVersion } from '../data/type-versions.mjs'
 import press from '../generated/press.json'
-import { Download, ArrowRight } from '@lucide/astro'
+import { Download } from '@lucide/astro'
 
 const red = press.logos.find((mark) => mark.id === 'primary-on-light')!
 const white = press.logos.find((mark) => mark.id === 'white-on-dark')!
@@ -30,11 +30,11 @@ const families = [
   ],
 ]
 const media = 'media/'
-const story = 'brand/'
 const chapters = [
   ['logo', 'Logo'],
   ['colors', 'Color'],
   ['type', 'Type'],
+  ['layout', 'Layout and imagery'],
   ['story', 'Slides & video'],
   ['benesov', 'Roll-ups'],
   ['word', 'Word'],
@@ -43,16 +43,17 @@ const chapters = [
 ---
 
 <Layout
-  title={'Team guide'}
+  title="Brand specifications"
   group="Brand"
-  lead={'NG-SOS adds live video, phone location, transcription and translation to emergency calls. Show how each helps the caller and the dispatcher understand each other.'}
+  lead="Use this specification to choose the right mark, colors, gradient, typography, spacing and source files for each medium."
 >
   <nav class="contents" aria-label={'Guide sections'}>
     {chapters.map(([id, label]) => (
       <a href={'#' + id}>{label}</a>
     ))}
   </nav>
-  <section id="logo">
+  <p>{brand.source}</p>
+  <section class="block" id="logo">
     <h2>The primary logo</h2>
     <div class="examples">
       <a class="master" href={to(red.svg)} download>
@@ -112,9 +113,12 @@ const chapters = [
       <span>#FC062E</span>
     </div>
     <p>
-      Choose a solid color or a continuous gradient across the whole panel. For a short headline, use the gradient on white. Keep longer text solid and check contrast at the lightest point.
+      {brand.gradient} Check contrast behind the actual text.
     </p>
-    <a href={to('foundations/color/')}>Color values and contrast</a>
+    <div class="actions">
+      <a href={to('foundations/color/')}>HEX, RGB and CMYK values</a>
+      <a href={to('foundations/color/#gradient')}>Gradient angle and stops</a>
+    </div>
   </section>
   <section class="block" id="type">
     <h2>Type by task</h2>
@@ -142,6 +146,15 @@ const chapters = [
       <a href={to('portal/typography/')}>
         Portal study
       </a>
+    </div>
+  </section>
+  <section class="block copy" id="layout">
+    <h2>Layout and imagery</h2>
+    <p>{brand.layout}</p>
+    <p>{brand.photos}</p>
+    <div class="actions">
+      <a href={to('foundations/layout/')}>Spacing scale and print constraints</a>
+      <a href={to('foundations/imagery/')}>Icons and images</a>
     </div>
   </section>
   <section class="block" id="story">
@@ -179,9 +192,6 @@ const chapters = [
     </p>
     <div class="actions">
       <a href={to(media)}>Slides, video, Reels & social</a>
-      <a href={to(story)}>
-        What is NG-SOS? <ArrowRight size={16} />
-      </a>
     </div>
   </section>
   <Benesov />

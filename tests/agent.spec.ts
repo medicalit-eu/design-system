@@ -2,7 +2,7 @@ import { expect, test } from '@playwright/test'
 import { strFromU8, unzipSync } from 'fflate'
 
 // Use only the HTML at the supplied URL. No site imports or page scripts.
-test('an anonymous reader can discover the guide and adapt a page and a conference roll-up', async ({
+test('the homepage alone leads to the brand rules and editable sources for Word, web and roll-ups', async ({
   request,
   baseURL,
   browser,
@@ -21,13 +21,23 @@ test('an anonymous reader can discover the guide and adapt a page and a conferen
   const paths = Array.from(guide.matchAll(/\]\((https?:\/\/[^)]+)\)/g), (m) => m[1]).filter((url) =>
     url.startsWith(canonical!),
   )
-  const fetchLink = async (suffix: string) => {
+  const fetchAsset = async (suffix: string) => {
     const target = paths.find((url) => url.endsWith(suffix))
     expect(target, suffix).toBeTruthy()
     const result = await request.get(target!.replace(canonical!, base.href))
     expect(result.ok(), target).toBeTruthy()
-    return result.text()
+    return result
   }
+  const fetchLink = async (suffix: string) => (await fetchAsset(suffix)).text()
+  for (const output of ['Word document', 'Conference roll-up', 'Public website', 'Application interface'])
+    expect(guide).toContain('### ' + output)
+  expect(guide).toContain('linear-gradient(90deg, #50000D 0%, #E50025 50%, #FC062E 100%)')
+  const word = unzipSync(await (await fetchAsset('/NG-SOS.dotx')).body())
+  expect(strFromU8(word['[Content_Types].xml'])).toContain('wordprocessingml.template.main+xml')
+  expect(strFromU8(word['word/styles.xml'])).toContain('Arial')
+  const rollups = unzipSync(await (await fetchAsset('/ng-sos-roll-ups.zip')).body())
+  const rollup = strFromU8(rollups['roll-up-platform.html'])
+  expect(rollup).not.toMatch(/<img class="(zachranka|vodafone-foundation)"/)
   expect(guide).toContain('N width')
   expect(guide).toContain('supplier')
   expect(guide).toContain('Proposed')
@@ -38,7 +48,7 @@ test('an anonymous reader can discover the guide and adapt a page and a conferen
   for (const path of vectors) expect(await fetchLink(path)).toContain('<svg')
   const page = await browser.newPage({ javaScriptEnabled: false })
   for (const name of ['web', 'roll-up']) {
-    let source = await fetchLink('/' + name + '.html')
+    let source = name === 'roll-up' ? rollup : await fetchLink('/web.html')
     source = source
       .replace(/<h1[^>]*>.*?<\/h1>/s, '<h1>Open<br>forum</h1>')
       .replace('Světově unikátní řešení<br>pro operační střediska.', 'Hall 2 · 14:30')
@@ -101,7 +111,7 @@ test('the public core leads an agent to a separate application guide', async ({ 
   }
 })
 
-test('agents find the brand fonts, team presentation and one Arial Word template', async ({ request }) => {
+test('agents find the brand fonts and one authoritative Arial Word template', async ({ request }) => {
   const read = async (path: string) => {
     const response = await request.get(path)
     expect(response.ok(), path).toBe(true)
@@ -118,12 +128,12 @@ test('agents find the brand fonts, team presentation and one Arial Word template
   const template = 'type-examples/NG-SOS.dotx'
   const templateURL = new URL(template, root).href
   for (const text of [index, guide, skill]) {
-    expect(text.match(/https?:\/\/[^)\s]+\.do[ct]x/gi)).toEqual([templateURL])
+    expect([...new Set(text.match(/https?:\/\/[^)\s]+\.do[ct]x/gi))]).toEqual([templateURL])
     expect(text).toContain('Czech A4 template')
     expect(text).toContain('Word styles')
     expect(text).toContain(canonical + '#documents')
     expect(text).toMatch(/Arial.*shared editable.*Microsoft 365/)
-    expect(text).toContain(new URL('brand/', root).href)
+    expect(text).not.toContain('three-minute overview')
     expect(text).toContain(new URL(kit, root).href)
     for (const name of ['NG-SOS Sans', 'NG-SOS Signal', 'NG-SOS Compact', 'Space Mono']) {
       expect(text).toContain(name)

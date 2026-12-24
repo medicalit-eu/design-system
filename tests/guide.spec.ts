@@ -242,11 +242,11 @@ test('sharing, sitemap and fallback page use the configured public origin', asyn
 
 test('links preserve word boundaries and search matches Czech without accents', async ({ page }) => {
   await page.goto('agents/')
-  await expect(page.locator('main')).toContainText('Introducing the platform? Use the three-minute NG-SOS overview.')
+  await expect(page.locator('main')).toContainText('Give Codex or Claude the design URL')
   await page.keyboard.press('Control+k')
   const dialog = page.getByRole('dialog')
   for (const [term, target] of [
-    ['predstaveni', 'What is NG-SOS?'],
+    ['word sablona', 'Word template'],
     ['email', 'Media enquiries'],
     ['error', 'Errors and feedback'],
   ]) {

@@ -87,22 +87,12 @@ test('the presentation remains readable without JavaScript', async ({ browser, b
   await page.close()
 })
 
-test('old language URLs preserve bookmarks and point to the sole canonical page', async ({ page, request, baseURL }) => {
-  const links = [
-    ['cs/#logo', 'team/#logo'],
-    ['cs/#generator', 'foundations/logo/#generator'],
-    ['brand/cs/#intro', 'brand/#intro'],
-    ['brand/cs/#logo', 'foundations/logo/'],
-    ['media/cs/#reel', 'media/#reel'],
-    ['portal/typography/cs/?font=open', 'portal/typography/?font=open'],
-  ]
-  for (const [old, target] of links) {
-    await page.goto(old)
-    await expect(page).toHaveURL(new URL(target, baseURL).href)
-    await expect(page.locator('html')).toHaveAttribute('lang', 'en')
-    const alias = await (await request.get(old.split('#')[0])).text()
-    expect(alias).toContain('name="robots" content="noindex"')
+test('the draft serves only the canonical English pages and presentation chapters', async ({ page, request }) => {
+  for (const route of ['cs/', 'brand/cs/', 'media/cs/', 'portal/typography/cs/']) {
+    const response = await request.get(route, { maxRedirects: 0 })
+    expect(response.status(), route).toBe(404)
   }
-  await page.goto('brand/#color')
-  await expect(page).toHaveURL(/\/foundations\/color\/$/)
+  await page.goto('brand/#logo')
+  await expect(page).toHaveURL(/\/brand\/#logo$/)
+  await expect(page.locator('#intro')).toBeVisible()
 })

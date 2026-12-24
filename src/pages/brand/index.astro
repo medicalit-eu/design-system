@@ -27,15 +27,6 @@ const parts = [
 const master = to(press.logos.find((mark) => mark.id === 'primary-on-light')!.svg)
 const reverse = to(press.logos.find((mark) => mark.id === 'white-on-dark')!.svg)
 const number = (n: number) => String(n).padStart(2, '0')
-const legacy = {
-  call: to('media/#slides'),
-  logo: to('foundations/logo/'),
-  color: to('foundations/color/'),
-  type: to('foundations/typography/'),
-  materials: to('templates/'),
-  media: to('media/'),
-  start: to('team/'),
-}
 const questions = [
   { icon: MapPin, title: 'Where?', text: 'Location from the caller’s phone.' },
   { icon: UserRound, title: 'Who?', text: 'Medical and contact details, when available.' },
@@ -97,7 +88,7 @@ const sources = [
         </button>
       </div>
     </header>
-    <main tabindex="0" aria-label={title} data-legacy={JSON.stringify(legacy)}>
+    <main tabindex="0" aria-label={title}>
       <h1 class="title">{title}</h1>
       <section id="intro">
         <div class="inner opening">
@@ -240,13 +231,7 @@ const sources = [
       const fullLabel = full.title
       let current = 0
       const count = items.length
-      const legacy = JSON.parse(main.dataset.legacy!) as Record<string, string>
       function show() {
-        const hash = location.hash.slice(1)
-        if (Object.hasOwn(legacy, hash)) {
-          location.replace(legacy[hash])
-          return
-        }
         current = Math.max(
           0,
           items.findIndex((el) => el.id === location.hash.slice(1)),

@@ -4,24 +4,22 @@ import { stories, describe } from '../media/story.mjs'
 import { to } from '../data/site.mjs'
 
 interface Props {
-  lang: string
   format: 'slides' | 'posts'
 }
-const { lang, format } = Astro.props
-const cs = lang === 'cs'
-const t = (en: string, cz: string) => (cs ? cz : en)
+const { format } = Astro.props
+const lang = 'en'
 const slides = format === 'slides'
 const list = stories(lang)[format]
 const src = (i: number) =>
   to('media/v1/' + lang + '/' + (slides ? 'slide-' + (i + 1) + '.webp' : 'post-' + (i + 1) + '.png'))
-const noun = slides ? t('Slide', 'Snímek') : t('Post', 'Příspěvek')
+const noun = slides ? 'Slide' : 'Post'
 ---
 
 <div
   class:list={['sequence', { posts: !slides }]}
   role="group"
   aria-label={
-    slides ? t('Presentation preview', 'Náhled prezentace') : t('Social carousel', 'Série příspěvků')
+    slides ? 'Presentation preview' : 'Social carousel'
   }
 >
   <div class="frames" aria-live="polite">
@@ -36,24 +34,24 @@ const noun = slides ? t('Slide', 'Snímek') : t('Post', 'Příspěvek')
         />
         {slides && 'note' in scene && (
           <figcaption>
-            <strong>{t('Speaker note', 'Pro řečníka')}</strong> {scene.note}
+            <strong>{'Speaker note'}</strong> {scene.note}
           </figcaption>
         )}
       </figure>
     ))}
   </div>
   <div class="transport" hidden>
-    <button class="prev" type="button" aria-label={t('Previous', 'Předchozí')}>
+    <button class="prev" type="button" aria-label={'Previous'}>
       <ArrowLeft size={20} />
     </button>
     <output>1 / {list.length}</output>
-    <button class="next" type="button" aria-label={t('Next', 'Další')}>
+    <button class="next" type="button" aria-label={'Next'}>
       <ArrowRight size={20} />
     </button>
     {slides && (
       <a href={to('templates/v1/slides.' + lang + '.html#preview')}>
         <Maximize2 size={16} />
-        {t('Present', 'Promítat')}
+        {'Present'}
       </a>
     )}
   </div>

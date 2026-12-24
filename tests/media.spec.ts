@@ -149,15 +149,15 @@ for (const language of ['cs', 'en'] as const) {
   })
 }
 
-test('presenting, playing on a loop and changing language preserve the chosen format', async ({ page }) => {
-  await page.goto('media/cs/#slides')
+test('presenting and playing on a loop preserve the chosen format', async ({ page }) => {
+  await page.goto('media/#slides')
   const slides = page.locator('#slides')
-  await slides.getByRole('button', { name: 'Další' }).click()
+  await slides.getByRole('button', { name: 'Next' }).click()
   await expect(slides.locator('output')).toHaveText('2 / 7')
-  await slides.getByRole('button', { name: 'Snímek 5' }).click()
+  await slides.getByRole('button', { name: 'Slide 5' }).click()
   await page.keyboard.press('ArrowRight')
-  await expect(slides.getByRole('button', { name: 'Snímek 6' })).toBeFocused()
-  await expect(slides.locator('figure:visible figcaption')).toContainText('integraci')
+  await expect(slides.getByRole('button', { name: 'Slide 6' })).toBeFocused()
+  await expect(slides.locator('figure:visible figcaption')).toContainText('integration')
   await page.locator('#social .next').click()
   await expect(page.locator('#social output')).toHaveText('2 / 3')
   await expect(slides.locator('output')).toHaveText('6 / 7')
@@ -168,7 +168,6 @@ test('presenting, playing on a loop and changing language preserve the chosen fo
   await page.locator('#reel summary').click()
   await expect(page.locator('#reel ol li:visible')).toHaveCount(5)
   await page.locator('.jump [href="#reel"]').click()
-  await page.locator('#media-language').click()
   await expect(page).toHaveURL(/media\/#reel$/)
   await expect(page.locator('html')).toHaveAttribute('lang', 'en')
   await slides.getByRole('link', { name: 'Present', exact: true }).click()
@@ -186,7 +185,7 @@ test('presenting, playing on a loop and changing language preserve the chosen fo
 
 test('media remains readable without JavaScript', async ({ browser, baseURL }) => {
   const page = await browser.newPage({ javaScriptEnabled: false, baseURL })
-  await page.goto('media/cs/')
+  await page.goto('media/')
   await expect(page.locator('#slides figure:visible')).toHaveCount(7)
   await expect(page.locator('#social figure:visible')).toHaveCount(3)
   await expect(page.locator('.media-guide button:visible')).toHaveCount(0)

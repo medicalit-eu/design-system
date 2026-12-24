@@ -50,7 +50,7 @@ test('both roll-up headers match the website gradient across the full width', as
 })
 
 test('the gallery switches language and guides independently in the artwork', async ({ page }) => {
-  await page.goto(guide)
+  await page.goto(guide + '?lang=cs')
   const paper = page.frameLocator('iframe[title="Platform roll-up preview"]').locator('.paper')
   const layout = page.getByRole('checkbox', { name: /Show trim/ })
   await checkArtwork(paper, 'cs', 'panel')
@@ -63,7 +63,7 @@ test('the gallery switches language and guides independently in the artwork', as
   await expect(page).toHaveURL(/\?lang=en$/)
   await page.reload()
   await checkArtwork(paper, 'en', 'panel')
-  await page.getByRole('radio', { name: 'Čeština' }).check()
+  await page.getByRole('radio', { name: 'Czech' }).check()
   await checkArtwork(paper, 'cs', 'panel')
   await expect(page).toHaveURL(/\?lang=cs$/)
   await expect(page.getByRole('link', { name: 'Open full preview' })).toHaveAttribute(
@@ -199,7 +199,7 @@ test('both 1:1 proofs retain their print boxes and downloads require verified fo
   const sourceId = rollupSourceId(await source.text())
   for (const [label, file, language] of [
     ['English PDF', 'platform-roll-up.pdf', 'English'],
-    ['České PDF', 'platform-roll-up-cs.pdf', 'Czech'],
+    ['Czech PDF', 'platform-roll-up-cs.pdf', 'Czech'],
   ] as const) {
     const link = page.getByRole('link', { name: label })
     await expect(link).toHaveAttribute('href', new RegExp('/examples/v1/' + file + '$'))

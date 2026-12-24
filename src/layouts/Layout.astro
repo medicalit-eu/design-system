@@ -70,8 +70,6 @@ interface Props {
 const { title, lead, group, home, path } = Astro.props
 const nav = menu.flatMap((section) => section.items)
 const current = path ?? Astro.url.pathname.replace(to(), '').replace(/^\//, '')
-const czechMedia = current === 'media/cs/'
-const cs = czechMedia || current === 'cs/'
 const search = [
   [
     'Media enquiries',
@@ -85,24 +83,11 @@ const search = [
     'components',
     'error warning status states loading empty invalid chyba hlášení stav formulář pole načítání',
   ],
-  ['Příběh značky', 'brand/cs/', 'story', 'prezentace značka příběh česky logo barvy písmo'],
-  [
-    'Značka v praxi',
-    'media/cs/',
-    'media',
-    'ukázky prezentace video cyklista živé video sociální sítě příspěvky',
-  ],
   [
     'Product logo generator',
     'foundations/logo/#generator',
     'logo',
     'Nexus AI Portal Admin SVG outlines custom product name',
-  ],
-  [
-    'Generátor produktových log',
-    'cs/#generator',
-    'logo',
-    'generátor loga název produktu křivky SVG Nexus česky',
   ],
   [
     'Product lettering',
@@ -123,12 +108,6 @@ const search = [
     'type',
     'Readability Open Sans NG-SOS Sans Compact notes addresses chat size contrast',
   ],
-  [
-    'Písmo v Portálu',
-    'portal/typography/cs/',
-    'type',
-    'čitelnost písmo porovnání kontrast typografie poznámka adresa',
-  ],
   ...nav,
   ...templates.map((t) => [t.title, 'templates/' + t.id + '/', 'templates', t.summary]),
   ['Storybook', 'storybook/', 'components', 'UI stories controls'],
@@ -138,11 +117,11 @@ const search = [
 const pageTitle = home ? 'NG-SOS Design System' : title + ' · NG-SOS Design System'
 const description =
   lead ??
-  'Explore the NG-SOS brand story, logo, typefaces and colors. Download the Word template and find examples for print and digital products.'
+  'Explore the NG-SOS logo, typefaces and colors. Download the Word template and find examples for print and digital products.'
 ---
 
 <!doctype html>
-<html lang={cs ? 'cs' : 'en'}>
+<html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="color-scheme" content="light dark" />
@@ -150,7 +129,7 @@ const description =
     <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#16191D" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{pageTitle}</title>
-    <Sharing title={pageTitle} description={description} path={current} cs={cs} />
+    <Sharing title={pageTitle} description={description} path={current} />
     <meta name="description" content={description} />
     <link rel="canonical" href={url(current)} />
     <link rel="alternate" type="text/markdown" href={to('design-system.md')} title="Implementation guide" />
@@ -212,9 +191,8 @@ const description =
               {group && <div class="nav-group mono">{group}</div>}
               {items.map(([label, href, key]) => {
                 const Icon = icons[key]
-                const target = key === 'media' && czechMedia ? current : href
                 return (
-                  <a href={to(target)} aria-current={current === target ? 'page' : undefined}>
+                  <a href={to(href)} aria-current={current === href ? 'page' : undefined}>
                     <Icon size={18} stroke-width={1.75} />
                     {label}
                   </a>

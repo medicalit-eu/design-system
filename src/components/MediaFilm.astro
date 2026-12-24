@@ -3,12 +3,10 @@ import { Download, ArrowUpRight } from '@lucide/astro'
 import { stories, describe } from '../media/story.mjs'
 import { to } from '../data/site.mjs'
 interface Props {
-  lang: string
   format: 'video' | 'reel'
 }
-const { lang, format } = Astro.props
-const cs = lang === 'cs'
-const t = (en: string, cz: string) => (cs ? cz : en)
+const { format } = Astro.props
+const lang = 'en'
 const reel = format === 'reel'
 const base = to('media/v1/' + lang + '/' + format)
 const segments = stories(lang)[format]
@@ -18,7 +16,7 @@ const timeline = segments.map((scene) => {
   duration += scene.seconds
   return { time, desc: describe(scene, lang) }
 })
-const title = reel ? 'Reel' : t('Product video', 'Produktové video')
+const title = reel ? 'Reel' : 'Product video'
 ---
 
 <section id={format} class:list={['format', { vertical: reel }]}>
@@ -43,7 +41,7 @@ const title = reel ? 'Reel' : t('Product video', 'Produktové video')
         src={base + '.mp4'}
         width={reel ? 1080 : 1920}
         height={reel ? 1920 : 1080}
-        aria-label={title + ' · ' + t('Silent film with on-screen text', 'Video bez zvuku s textem v obraze')}
+        aria-label={title + ' · ' + 'Silent film with on-screen text'}
         aria-describedby={format + '-description'}
       ></video>
       {reel && <div class="inset" hidden aria-hidden="true"></div>}
@@ -51,36 +49,27 @@ const title = reel ? 'Reel' : t('Product video', 'Produktové video')
     <div class="direction">
       <h3>
         {reel
-          ? t('One person at a time', 'Vždy jeden člověk v záběru')
-          : t('Let the audience follow the handoff', 'Ukažte, jak se obraz dostane k dispečerovi')}
+          ? 'One person at a time'
+          : 'Let the audience follow the handoff'}
       </h3>
       <p id={format + '-description'}>
         {reel
-          ? t(
-              'Start with the caller. Cut to the dispatcher and show the cyclist only after the caller agrees to share video. Leave the right and bottom edges clear for app controls.',
-              'Začněte u volající, střihněte na dispečera a po souhlasu volající ukažte cyklistu. Vpravo a dole nechte prostor pro ovládání aplikace.',
-            )
-          : t(
-              'After the caller agrees, the dispatcher sees a man sitting by his bike. Pause on this frame. The next question is about people outside the picture. Keep the story clear without sound.',
-              'Po souhlasu volající vidí dispečer muže sedícího vedle kola. Nechte záběr chvíli běžet. Další otázka míří na to, co se do obrazu nevešlo. Celému příběhu má být rozumět i bez zvuku.',
-            )}
+          ? 'Start with the caller. Cut to the dispatcher and show the cyclist only after the caller agrees to share video. Leave the right and bottom edges clear for app controls.'
+          : 'After the caller agrees, the dispatcher sees a man sitting by his bike. Pause on this frame. The next question is about people outside the picture. Keep the story clear without sound.'}
       </p>
       <label hidden>
         <input type="checkbox" />
         {reel
-          ? t('Show suggested safe area', 'Ukázat doporučené okraje')
-          : t('Loop at a conference stand', 'Přehrávat ve smyčce na stánku')}
+          ? 'Show suggested safe area'
+          : 'Loop at a conference stand'}
       </label>
       {reel && (
         <p class="small">
-          {t(
-            'These are working margins. Check the preview in the app before posting.',
-            'Okraje jsou orientační. Před publikací zkontrolujte náhled v aplikaci.',
-          )}
+          {'These are working margins. Check the preview in the app before posting.'}
         </p>
       )}
       <details>
-        <summary>{t('Scene by scene', 'Záběr po záběru')}</summary>
+        <summary>{'Scene by scene'}</summary>
         <ol>
           {timeline.map(({ desc, time }) => (
             <li>
@@ -91,7 +80,7 @@ const title = reel ? 'Reel' : t('Product video', 'Produktové video')
         </ol>
       </details>
       <a href={to('templates/v1/' + format + '.' + lang + '.html')} class="text-link">
-        {t('Open storyboard', 'Otevřít scénář')} <ArrowUpRight size={16} />
+        {'Open storyboard'} <ArrowUpRight size={16} />
       </a>
       <slot />
     </div>

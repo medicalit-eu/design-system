@@ -52,9 +52,8 @@ export const menu = [
     group: '',
     items: [
       ['Start here', '', 'home', 'home getting started'],
-      ['Brand story', 'brand/', 'story', 'presentation team identity brand NG-SOS overview Příběh značky'],
+      ['What is NG-SOS?', 'brand/', 'story', 'presentation platform caller emergency data dispatcher CAD overview představení'],
       ['Team guide', 'team/', 'guide', 'brand guide templates product marks Word team'],
-      ['Pravidla česky', 'cs/', 'guide', 'příručka pro tým značka logo barvy pravidla šablony čeština'],
       ['Templates', 'templates/', 'templates', paths[1][4]],
       [
         'Brand in use',

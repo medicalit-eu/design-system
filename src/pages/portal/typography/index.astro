@@ -1,0 +1,231 @@
+---
+import { ArrowLeft, ArrowUpRight, Columns3, Maximize, Monitor, ScanSearch, RotateCcw } from '@lucide/astro'
+import Sharing from '../../../components/Sharing.astro'
+import BrandFonts from '../../../components/BrandFonts.astro'
+import PortalFocus from '../../../components/typography/PortalFocus.astro'
+import PortalScene from '../../../components/typography/PortalScene.astro'
+import { to, url } from '../../../data/site.mjs'
+import { compactVersion, textVersion } from '../../../data/type-versions.mjs'
+import press from '../../../generated/press.json'
+import '../../../generated/tokens.css'
+import '../../../styles/theme.css'
+import '../../../styles/portal-type.css'
+import '@fontsource/open-sans/400.css'
+import '@fontsource/open-sans/600.css'
+
+const route = 'portal/typography/'
+const title = 'Portal typography'
+const scenes = [
+  ['detailactive', 'Open incident'],
+  ['list', 'Incident queue'],
+  ['calls', 'Incoming calls'],
+  ['detailactive-missing', 'Waiting for location'],
+  ['archive', 'Incident archive'],
+  ['detail', 'Closed incident'],
+]
+const families = [
+  ['open', 'Open Sans', 'Baseline'],
+  ['sans', 'NG-SOS Sans', textVersion],
+  ['compact', 'NG-SOS Compact', compactVersion],
+]
+const logo = (id: string) => to(press.logos.find((mark) => mark.id === id)!.svg)
+const lead = 'Compare the same Czech training incident in three fonts. Adjust contrast and small text independently.'
+const changes = [
+  [
+    'Chat times',
+    '10 → 12 px on the same 15 px line. Messages stay at 16/24 px.',
+  ],
+  [
+    'Call sources',
+    '9.75 → 12 px. Vertical padding changes from 5 to 4.75 px to keep the row height.',
+  ],
+  [
+    'Connection status',
+    'Darker green on white. Contrast increases from 2.70∶1 to 5.93∶1.',
+  ],
+  [
+    'Location help',
+    'Darker instructions on the light grey panel. Contrast increases from 3.94∶1 to 6.59∶1.',
+  ],
+  [
+    'Close incident',
+    'Darker red text and outline on white. Contrast increases from 4.53∶1 to 6.44∶1.',
+  ],
+]
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title} · NG-SOS Design System</title>
+    <meta name="description" content={lead} />
+    <Sharing title={title + ' · NG-SOS Design System'} description={lead} path={route} />
+    <link rel="canonical" href={url(route)} />
+    <link rel="icon" href={to('favicon.svg')} />
+    <BrandFonts />
+  </head>
+  <body>
+    <header class="mast">
+      <a href={to()} aria-label="NG-SOS Design System">
+        <picture>
+          <source media="screen and (prefers-color-scheme: dark)" srcset={logo('white-on-dark')} />
+          <img width="103" height="27" src={logo('primary-on-light')} alt="NG-SOS" />
+        </picture>
+        <span>Design System</span>
+      </a>
+      <a href={to('foundations/typography/#portal')}>
+        <ArrowLeft size={16} /> Typography
+      </a>
+    </header>
+    <main id="lab" data-scene="detailactive" data-layout="focus" data-family-choice="all">
+      <div class="intro">
+        <h1>{title}</h1>
+        <p>{lead}</p>
+        <p>
+          These fictional scenes illustrate letterforms and contrast. In the application, use the Portal team’s own guide and Storybook.
+        </p>
+      </div>
+      <noscript>
+        Enable JavaScript to change the comparison.
+      </noscript>
+      <div class="controls">
+        <select id="scene" aria-label={'Scenario'}>
+          {scenes.map(([id, label]) => (
+            <option value={id}>{label}</option>
+          ))}
+        </select>
+        <div class="segments" role="group" aria-label={'View'}>
+          <button data-view="focus" aria-pressed="true">
+            <ScanSearch size={17} />
+            Text detail
+          </button>
+          <button data-view="full" aria-pressed="false">
+            <Monitor size={17} />
+            Full Portal
+          </button>
+        </div>
+        <label class="readable">
+          <input id="readable" type="checkbox" />
+          Readability adjustments
+        </label>
+        <button
+          id="reset"
+          title={'Reset settings'}
+          aria-label={'Reset settings'}
+        >
+          <RotateCcw size={17} />
+        </button>
+      </div>
+      <div class="controls second">
+        <div class="segments fonts" role="group" aria-label={'Fonts'}>
+          <button data-font="all" aria-pressed="true">
+            <Columns3 size={17} />
+            Side by side
+          </button>
+          {families.map(([key, name]) => (
+            <button data-font={key} aria-pressed="false">
+              {name}
+            </button>
+          ))}
+        </div>
+        <div class="panel-size">
+          <label for="width">Panel width</label>
+          <input type="range" id="width" min="240" max="420" value="358" step="1" />
+          <output for="width" id="width-value">
+            358 px
+          </output>
+        </div>
+        <button id="zoom" aria-pressed="false">
+          <Maximize size={16} />
+          Actual size
+        </button>
+      </div>
+      <div id="canvas">
+        {families.map(([key, name, version]) => (
+          <article data-family={key}>
+            <div class="caption">
+              <h2>{name}</h2>
+              <span>{version}</span>
+            </div>
+            <div class="paper">
+              <PortalFocus />
+            </div>
+            <div
+              class="viewport"
+              role="region"
+              aria-label={name + ' · ' + 'Portal preview'}
+            >
+              <div class="frame">
+                <PortalScene />
+              </div>
+            </div>
+            <div class="metrics"></div>
+          </article>
+        ))}
+      </div>
+      <p class="measure-help">
+        Pixel widths show the text on one line. The line count reflects the current panel width. Lists use the first address.
+      </p>
+      <p class="full-note">
+        Czech training mock-up at 1440 × 900. Use Actual size to judge the type. The controls inside the preview are illustrative.
+      </p>
+      <p id="status" role="status"></p>
+      <div class="resources">
+        <details id="custom">
+          <summary>Try your own note and address</summary>
+          <p>
+            Use fictional text. Changes stay on this page and reset on reload.
+          </p>
+          <label>
+            Note
+            <input
+              type="text"
+              id="note"
+              autocomplete="off"
+              maxlength="96"
+              value="Volající potvrdil východní vchod u haly B."
+            />
+          </label>
+          <label id="address-field">
+            Approximate address
+            <input
+              type="text"
+              id="address"
+              autocomplete="off"
+              maxlength="78"
+              value="Hala B, východní vchod, areál"
+            />
+          </label>
+        </details>
+        <details id="changes">
+          <summary>What changes with readability on?</summary>
+          <dl>
+            {changes.map(([term, text]) => (
+              <>
+                <dt>{term}</dt>
+                <dd>{text}</dd>
+              </>
+            ))}
+          </dl>
+          <p>
+            Try Open incident, Incoming calls and Waiting for location. The queue and archive have no affected fields.
+          </p>
+        </details>
+      </div>
+      <div class="review">
+        <p>
+          Try finding the entrance, then the time of the last message. Repeat after a break. Fewer lines alone cannot predict reading comfort over a shift.
+        </p>
+        <a href={to('portal/')}>
+          Portal workspace <ArrowUpRight size={16} />
+        </a>
+      </div>
+    </main>
+    <script>
+      import '../../../components/typography/portal-type'
+    </script>
+  </body>
+</html>

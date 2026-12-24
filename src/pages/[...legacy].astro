@@ -1,0 +1,48 @@
+---
+import { to, url } from '../data/site.mjs'
+
+export function getStaticPaths() {
+  const aliases = [
+    ['cs', 'team/', { '#generator': 'foundations/logo/#generator' }],
+    ['brand/cs', 'brand/'],
+    ['media/cs', 'media/'],
+    ['portal/typography/cs', 'portal/typography/'],
+  ] as const
+  return aliases.map(([legacy, route, fragments]) => ({
+    params: { legacy },
+    props: { route, fragments: fragments ?? {} },
+  }))
+}
+
+interface Props {
+  route: string
+  fragments: Record<string, string>
+}
+const { route, fragments } = Astro.props
+const target = to(route)
+const overrides = Object.fromEntries(
+  Object.entries(fragments).map(([hash, route]) => [hash, to(route)]),
+)
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <link rel="canonical" href={url(route)} />
+    <title>Page moved · NG-SOS Design System</title>
+    <script is:inline define:vars={{ target, overrides }}>
+      const mapped = Object.hasOwn(overrides, location.hash)
+      const destination = new URL(mapped ? overrides[location.hash] : target, location.href)
+      destination.search = location.search
+      if (!mapped) destination.hash = location.hash
+      location.replace(destination)
+    </script>
+    <noscript><meta http-equiv="refresh" content={'0; url=' + target} /></noscript>
+  </head>
+  <body>
+    <p>This page has moved. <a href={target}>Continue to the guide</a>.</p>
+  </body>
+</html>

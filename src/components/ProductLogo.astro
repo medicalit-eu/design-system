@@ -3,43 +3,32 @@ import { Download } from '@lucide/astro'
 import { to } from '../data/site.mjs'
 import { productKit } from '../data/content.mjs'
 
-interface Props {
-  cs?: boolean
-}
-const { cs = false } = Astro.props
-const t = (en: string, cz: string) => (cs ? cz : en)
 ---
 
 <section class="block" id="generator" aria-labelledby="generator-title">
-  <h2 id="generator-title">{t('Product logo generator', 'Generátor produktových log')}</h2>
+  <h2 id="generator-title">Product logo generator</h2>
   <p>
-    {t(
-      'Choose a product or type a new name. The SVG includes the clear space and works without fonts.',
-      'Vyberte produkt nebo napište vlastní název. SVG obsahuje ochranný prostor a funguje bez instalace písma.',
-    )}
+    Choose a product or type a new name. The SVG includes the clear space and works without fonts.
   </p>
   <noscript>
     <p>
-      {t('Enable JavaScript to create a logo or', 'Pro vytvoření loga zapněte JavaScript nebo')}{' '}
+      Enable JavaScript to create a logo or{' '}
       <a href={to(productKit)} download>
-        {t('download the product set', 'stáhněte sadu produktových log')}
+        download the product set
       </a>
       .
     </p>
   </noscript>
   <div
     class="editor"
-    data-error={t('Unsupported characters', 'Nepodporované znaky')}
-    data-failure={t(
-      'Could not load the letter shapes. Reload the page to try again.',
-      'Kresbu písmen se nepodařilo načíst. Zkuste obnovit stránku.',
-    )}
+    data-error={'Unsupported characters'}
+    data-failure={'Could not load the letter shapes. Reload the page to try again.'}
   >
     <fieldset disabled>
-      <legend>{t('Product logo', 'Produktové logo')}</legend>
+      <legend>Product logo</legend>
       <div class="controls">
         <label for="product-name">
-          {t('Product name', 'Název produktu')}
+          Product name
           <span class="entry-field">
             <span aria-hidden="true">NG-SOS</span>
             <input
@@ -54,7 +43,7 @@ const t = (en: string, cz: string) => (cs ? cz : en)
           </span>
         </label>
         <div class="samples" role="group" aria-labelledby="presets">
-          <span id="presets">{t('Examples', 'Vyzkoušet název')}</span>
+          <span id="presets">Examples</span>
           <div class="choices">
             {['Nexus', 'Portal', 'Admin', 'AI'].map((name) => (
               <button type="button" aria-pressed={name === 'Nexus'}>
@@ -69,21 +58,21 @@ const t = (en: string, cz: string) => (cs ? cz : en)
         <div class="output"></div>
       </div>
       <div class="tools">
-        <div class="choices inks" role="group" aria-label={t('Logo color', 'Barva loga')}>
+        <div class="choices inks" role="group" aria-label={'Logo color'}>
           <button type="button" aria-pressed="true" data-color="red">
-            {t('Red', 'Červené')}
+            Red
           </button>
           <button type="button" aria-pressed="false" data-color="white">
-            {t('White', 'Bílé')}
+            White
           </button>
         </div>
         <label class="show-space">
           <input type="checkbox" />
-          {t('Show clear space', 'Ochranný prostor')}
+          Show clear space
         </label>
         <button type="button" class="action">
           <Download size={18} />
-          {t('Download SVG outlines', 'Stáhnout SVG v křivkách')}
+          Download SVG outlines
         </button>
       </div>
     </fieldset>

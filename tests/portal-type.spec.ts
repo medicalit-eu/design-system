@@ -25,8 +25,8 @@ async function checkText(card: Locator, family: string) {
 test('all three fonts reach Czech notes and addresses in both views without moving the map', async ({
   page,
 }) => {
-  await page.goto(path + 'cs/')
-  await expect(page.locator('html')).toHaveAttribute('lang', 'cs')
+  await page.goto(path)
+  await expect(page.locator('html')).toHaveAttribute('lang', 'en')
   const cards = page.locator(visibleCards)
   await expect(cards).toHaveCount(3)
   for (const [key, font] of Object.entries(families)) {
@@ -51,7 +51,7 @@ test('all three fonts reach Czech notes and addresses in both views without movi
 test('the issue link opens Open Sans with independent readability changes across scenarios', async ({
   page,
 }) => {
-  await page.goto(path + 'cs/?font=open&readable=1&view=full&scene=detailactive')
+  await page.goto(path + '?font=open&readable=1&view=full&scene=detailactive')
   const card = page.locator(visibleCards)
   const readable = page.locator('#readable')
   const scene = page.locator('#scene')
@@ -90,7 +90,7 @@ test('English comparison fits a narrow screen in both themes', async ({ page }) 
 
 test('width, local edits and shareable options stay independent of the family', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 1000 })
-  await page.goto(path + 'cs/')
+  await page.goto(path)
   await page.evaluate(() => document.fonts.ready)
   const metrics = page.locator('.metrics')
   await expect(metrics.first()).toContainText('px')

@@ -2,19 +2,18 @@
 import { Copy } from '@lucide/astro'
 import { captions } from '../media/story.mjs'
 interface Props {
-  lang: string
   format: 'reel' | 'posts' | 'chat'
 }
-const { lang, format } = Astro.props
-const cs = lang === 'cs'
+const { format } = Astro.props
+const lang = 'en'
 ---
 
 <div class="caption">
-  <h4>{cs ? 'Text k příspěvku' : 'Suggested caption'}</h4>
+  <h4>Suggested caption</h4>
   <p>{captions(lang)[format]}</p>
   <button type="button" class="text-link" hidden>
     <Copy size={16} />
-    <span aria-live="polite">{cs ? 'Kopírovat text' : 'Copy caption'}</span>
+    <span aria-live="polite">Copy caption</span>
   </button>
 </div>
 <script>
@@ -22,17 +21,16 @@ const cs = lang === 'cs'
     const button = area.querySelector('button')!
     const label = button.querySelector('span')!
     const start = label.textContent
-    const cs = document.documentElement.lang === 'cs'
     button.hidden = false
     button.onclick = async () => {
       const text = area.querySelector('p')!
       try {
         await navigator.clipboard.writeText(text.textContent.trim())
-        label.textContent = cs ? 'Zkopírováno' : 'Copied'
+        label.textContent = 'Copied'
       } catch {
         const selection = getSelection()
         selection?.selectAllChildren(text)
-        label.textContent = cs ? 'Text je vybraný. Použijte Kopírovat.' : 'Text selected. Use Copy.'
+        label.textContent = 'Text selected. Use Copy.'
       }
       window.setTimeout(() => (label.textContent = start), 3000)
     }

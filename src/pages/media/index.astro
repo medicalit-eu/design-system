@@ -1,0 +1,261 @@
+---
+import Layout from '../../layouts/Layout.astro'
+import MediaSequence from '../../components/MediaSequence.astro'
+import MediaFilm from '../../components/MediaFilm.astro'
+import MediaCaption from '../../components/MediaCaption.astro'
+import { Download } from '@lucide/astro'
+import { to } from '../../data/site.mjs'
+import { describe, stories } from '../../media/story.mjs'
+const lang = 'en'
+const assets = to('media/v1/' + lang + '/')
+const source = (format: string) => to('templates/v1/' + format + '.' + lang + '.html')
+const targets = [
+  ['slides', 'Presentation'],
+  ['video', 'Video'],
+  ['reel', 'Reel'],
+  ['social', 'Social posts'],
+  ['rules', 'Design rules'],
+]
+const rules = [
+  [
+    'Start with what someone says',
+    '“A cyclist fell. I’m with him.” Establish that the caller is at the scene before using her phone location.',
+  ],
+  [
+    'Keep one detail in focus',
+    'Let the viewer see the cyclist sitting beside the bike. Keep type off faces and use the tilt of the logo to separate the image from the text.',
+  ],
+  [
+    'Give each voice a place',
+    'In the exchange, a white logo on the gradient introduces the caller. A red logo on white introduces the dispatcher. Keep the speaker’s name or role in the frame so color never has to identify them alone.',
+  ],
+  [
+    'Make room for the product',
+    'Show one change per shot. In a training video, use a cleared demo and enlarge the control, then its result. For integration talks show where the information lands. Keep familiar screen layouts and protect personal data.',
+  ],
+  [
+    'Let the audience see the result',
+    'The camera only shows part of the scene. The caller confirms in translated chat that nobody else is hurt. Pause before revealing her answer.',
+  ],
+  [
+    'Make time to read',
+    'Use NG-SOS Signal for a short sentence, Sans for explanation and Compact for roles and time. Give a longer translation another second or another frame. Check the smallest phone and the back row of the room.',
+  ],
+]
+---
+
+<Layout
+  title={'Brand in use'}
+  group="Resources"
+  lead={'A cyclist has fallen. See how the dispatcher checks the location with the caller, requests live video and asks about people outside the frame.'}
+>
+  <div class="media-guide">
+    <div class="jump">
+      {targets.map(([id, text]) => (
+        <a href={'#' + id}>{text}</a>
+      ))}
+      <a download href={to('downloads/media/v1/ng-sos-' + lang + '.zip')}>
+        <Download size={16} />
+        All examples · ZIP
+      </a>
+    </div>
+    <section class="format" id="slides">
+      <header>
+        <div>
+          <p class="kicker">01 / 16:9 · 7 slides</p>
+          <h2>Presentation</h2>
+        </div>
+        <a class="action secondary" download href={source('slides')}>
+          <Download size={17} />
+          Editable HTML
+        </a>
+      </header>
+      <MediaSequence format="slides" />
+      <p class="guidance">
+        For a short introduction, tell the story through the first five slides. For a technical audience, pause on slide six and show how the map and video fit into their dispatch system. Close by offering a demo.
+      </p>
+    </section>
+    <MediaFilm format="video" />
+    <MediaFilm format="reel">
+      <MediaCaption format="reel" />
+    </MediaFilm>
+    <section class="format" id="social">
+      <header>
+        <div>
+          <p class="kicker">04 / 4:5 · 1:1</p>
+          <h2>Social posts</h2>
+        </div>
+      </header>
+      <div class="social-grid">
+        <article>
+          <h3>Three images from one call</h3>
+          <p>
+            Start with the call, show the cyclist after consent and let the caller answer the last question.
+          </p>
+          <MediaSequence format="posts" />
+          <a class="text-link" href={source('posts')} download>
+            <Download size={16} /> Carousel source · HTML
+          </a>
+          <MediaCaption format="posts" />
+        </article>
+        <article>
+          <h3>Two languages in one post</h3>
+          <p>
+            Show the original and translation together so that either reader can follow the conversation.
+          </p>
+          <img
+            class="chat"
+            src={assets + 'chat.png'}
+            alt={describe(stories(lang).chat[0], lang)}
+            loading="lazy"
+            width="1080"
+            height="1080"
+          />
+          <div class="links">
+            <a class="text-link" href={assets + 'chat.png'} download>
+              <Download size={16} /> PNG · 1080 × 1080
+            </a>
+            <a class="text-link" href={source('chat')} download>
+              <Download size={16} /> Source · HTML
+            </a>
+          </div>
+          <MediaCaption format="chat" />
+        </article>
+      </div>
+    </section>
+    <section class="format" id="rules">
+      <header>
+        <h2>Making the next story</h2>
+      </header>
+      <dl>
+        {rules.map(([term, text]) => (
+          <div>
+            <dt>{term}</dt>
+            <dd>{text}</dd>
+          </div>
+        ))}
+      </dl>
+      <div class="kit">
+        <h3>Start with the examples</h3>
+        <p>
+          Create team decks in NG-SOS Slides. The kit includes slides.md with seven stills and speaker notes, an offline HTML preview, storyboards, both silent videos, images and suggested copy for social posts.
+        </p>
+        <div class="actions">
+          <a class="action" download href={to('downloads/media/v1/ng-sos-' + lang + '.zip')}>
+            <Download size={17} />
+            English kit · ZIP
+          </a>
+        </div>
+      </div>
+      <p class="small">
+        Design proposal. The people and location are AI-generated. The conversation, map and data flow illustrate one supported scenario. Available features depend on the phone and control room. No real call data or customer screens are shown.
+      </p>
+    </section>
+  </div>
+</Layout>
+<style>
+  .jump,
+  .jump a,
+  .links {
+    display: flex;
+    align-items: center;
+    gap: 8px 22px;
+    flex-wrap: wrap;
+  }
+  .jump {
+    border-block: 1px solid var(--line);
+    padding: 10px 0;
+    margin: -8px 0 32px;
+  }
+  .jump a {
+    gap: 7px;
+    min-height: 36px;
+    font-weight: 600;
+    font-size: 15px;
+  }
+  .media-guide :global(.format > header) {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 22px;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .media-guide :global(.kicker) {
+    font: 500 15px var(--ng-font-compact);
+    letter-spacing: 0.07em;
+    color: var(--ui-emphasis);
+    margin-bottom: 8px;
+    text-transform: uppercase;
+  }
+  .media-guide :global(.format ~ .format) {
+    border-top: 1px solid var(--line);
+    padding-top: 46px;
+    margin-top: 54px;
+  }
+  .guidance,
+  .kit p {
+    max-width: 70ch;
+    line-height: 1.55;
+    margin-top: 24px;
+    color: var(--muted);
+  }
+  .social-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(24px, 4vw, 55px);
+  }
+  article > p {
+    margin: 10px 0 24px;
+    color: var(--muted);
+    max-width: 46ch;
+  }
+  .social-grid .text-link {
+    min-height: 40px;
+  }
+  .chat {
+    width: 100%;
+    height: auto;
+    display: block;
+    outline: 1px solid var(--line);
+    outline-offset: -1px;
+    margin-bottom: 12px;
+  }
+  dl > div {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    gap: 22px;
+    padding: 20px 0;
+    border-top: 1px solid var(--line);
+  }
+  dt {
+    font-size: 19px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
+  .kit {
+    margin: 28px 0 20px;
+    background: var(--ui-subtle);
+    padding: clamp(20px, 3vw, 40px);
+    border-radius: 16px;
+  }
+  .kit p {
+    margin-top: 12px;
+  }
+  @media (max-width: 750px) {
+    .jump {
+      gap: 3px 19px;
+    }
+    .social-grid,
+    dl > div {
+      grid-template-columns: 1fr;
+    }
+    dl > div {
+      gap: 8px;
+    }
+    .media-guide :global(.format ~ .format) {
+      margin-top: 32px;
+      padding-top: 32px;
+    }
+  }
+</style>

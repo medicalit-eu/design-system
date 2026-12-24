@@ -2,20 +2,15 @@ import { test, expect } from '@playwright/test'
 import { strFromU8, unzipSync } from 'fflate'
 import { productKit, standKit, wordTemplate } from '../src/data/content.mjs'
 
-test('both team guides expose the right downloads, languages and examples', async ({ page, request }) => {
-  for (const [prefix, lang] of [
-    ['team/', 'en'],
-    ['cs/', 'cs'],
-  ]) {
-    await page.goto(prefix)
-    await expect(page.locator('html')).toHaveAttribute('lang', lang)
-    for (const kit of [standKit, productKit, wordTemplate])
-      await expect(page.locator('main a[download][href$="' + kit + '"]')).toHaveCount(1)
-    await expect(page.locator('#benesov iframe')).toHaveCount(3)
-    await expect(page.locator('#story')).toContainText('NG-SOS Call Taking')
-    await expect(page.locator('#story')).toContainText('NG-SOS AI')
-    await expect(page.locator('#logo .master img')).toHaveAttribute('src', /primary-on-light.svg$/)
-  }
+test('the team guide exposes the downloads and examples', async ({ page, request }) => {
+  await page.goto('team/')
+  await expect(page.locator('html')).toHaveAttribute('lang', 'en')
+  for (const kit of [standKit, productKit, wordTemplate])
+    await expect(page.locator('main a[download][href$="' + kit + '"]')).toHaveCount(1)
+  await expect(page.locator('#benesov iframe')).toHaveCount(3)
+  await expect(page.locator('#story')).toContainText('NG-SOS Call Taking')
+  await expect(page.locator('#story')).toContainText('NG-SOS AI')
+  await expect(page.locator('#logo .master img')).toHaveAttribute('src', /primary-on-light.svg$/)
   const products = unzipSync(await (await request.get(productKit)).body())
   expect(Object.keys(products).filter((name) => name.endsWith('.svg'))).toHaveLength(6)
   for (const name of ['AI', 'Portal', 'Admin'])
@@ -84,7 +79,7 @@ test('all three Codex layouts work offline with the same safe area and no partne
 })
 
 test('shipped typefaces preserve the approved spacing and Compact digit widths', async ({ page }) => {
-  await page.goto('cs/')
+  await page.goto('team/')
   const results = await page.evaluate(async () => {
     const ctx = document.createElement('canvas').getContext('2d')!
     ctx.fontKerning = 'normal'

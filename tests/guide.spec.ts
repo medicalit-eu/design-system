@@ -11,8 +11,6 @@ import manifest from '../assets/press/manifest.json' with { type: 'json' }
 import press from '../src/generated/press.json' with { type: 'json' }
 
 const routes = [
-  'brand/cs/',
-  'media/cs/',
   ...menu.flatMap((section) => section.items.map(([, path]) => path)),
   ...templates.map(({ id }) => 'templates/' + id + '/'),
 ]
@@ -123,12 +121,14 @@ test('logo guidance uses the released artwork and the N in the current master', 
     await page.setViewportSize({ width, height: 900 })
     await expect(page.getByText('N width', { exact: true })).toBeVisible()
     await expect(page.getByText('N height', { exact: true })).toBeVisible()
-    const zone = (await page.locator('.zone').boundingBox())!
-    const mark = (await page.locator('.lockup img').boundingBox())!
+    const { zone, mark, units } = await page.locator('.zone').evaluate((element) => ({
+      zone: element.getBoundingClientRect().toJSON(),
+      mark: element.querySelector('.lockup img')!.getBoundingClientRect().toJSON(),
+      units: [...element.querySelectorAll('.unit svg')].map((unit) => unit.getBoundingClientRect().toJSON()),
+    }))
     const scale = mark.width / 116
     expect(Math.abs(mark.height - scale * 30)).toBeLessThan(1)
-    for (const copy of await copies.all()) {
-      const n = (await copy.boundingBox())!
+    for (const n of units) {
       expect(Math.abs(n.width - scale * 15.35572)).toBeLessThan(0.1)
       expect(Math.abs(n.height - scale * 15.56)).toBeLessThan(0.1)
     }
@@ -228,10 +228,11 @@ test('sharing, sitemap and fallback page use the configured public origin', asyn
   expect(icon.readUInt32LE(18)).toBe(22)
   expect(await (await request.get('robots.txt')).text()).toContain('Sitemap: ' + base + 'sitemap.xml')
   const sitemap = await (await request.get('sitemap.xml')).text()
-  for (const path of [...routes, 'portal/typography/', 'portal/typography/cs/']) {
+  for (const path of [...routes, 'portal/typography/']) {
     expect(sitemap).toContain('<loc>' + new URL(path, base).href + '</loc>')
   }
   expect(sitemap).not.toContain('404.html')
+  expect(sitemap).not.toMatch(/\/cs\//)
   await page.goto('404.html')
   await expect(page.locator('main h1')).toHaveText('Page not found')
   await expect(page.locator('meta[name=robots]')).toHaveAttribute('content', 'noindex')
@@ -241,11 +242,11 @@ test('sharing, sitemap and fallback page use the configured public origin', asyn
 
 test('links preserve word boundaries and search matches Czech without accents', async ({ page }) => {
   await page.goto('agents/')
-  await expect(page.locator('main')).toContainText('Present the Brand story in your browser.')
+  await expect(page.locator('main')).toContainText('Introducing the platform? Use the three-minute NG-SOS overview.')
   await page.keyboard.press('Control+k')
   const dialog = page.getByRole('dialog')
   for (const [term, target] of [
-    ['pribeh znacky', 'Příběh značky'],
+    ['predstaveni', 'What is NG-SOS?'],
     ['email', 'Media enquiries'],
     ['error', 'Errors and feedback'],
   ]) {

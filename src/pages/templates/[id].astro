@@ -23,9 +23,7 @@ const { item } = Astro.props
   {item.id === 'slides' && (
     <p class="notice">
       Prepare team decks in NG-SOS Slides.{' '}
-      <a href={to('media/#slides')}>Browse the seven slides with speaker notes</a> or open the{' '}
-      <a href={to('media/cs/#slides')}>Czech version</a>. See the same call as a film, a Reel and a social
-      post.
+      <a href={to('media/#slides')}>Browse the seven slides with speaker notes</a>. See the same call as a film, a Reel and a social post.
     </p>
   )}
   <div class="inline">
@@ -36,7 +34,7 @@ const { item } = Astro.props
     <a class="action" download href={to(item.file)}>
       <Download size={18} /> Download editable HTML
     </a>
-    <a class="action secondary" href={to(item.file)} data-full-rollup={item.id === 'roll-up' || undefined}>
+    <a class="action secondary" href={to(item.file + (item.id === 'roll-up' ? '?lang=en' : ''))} data-full-rollup={item.id === 'roll-up' || undefined}>
       Open full preview <ArrowUpRight size={18} />
     </a>
   </div>

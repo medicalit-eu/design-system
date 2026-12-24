@@ -105,7 +105,6 @@ test('dark guide supports mobile navigation, search and readable text across the
   await audit('search')
   await page.keyboard.press('Escape')
   const routes = [
-    'media/cs/',
     ...menu.flatMap((section) => section.items.map(([, path]) => path)),
     ...templates.map(({ id }) => 'templates/' + id + '/'),
   ]

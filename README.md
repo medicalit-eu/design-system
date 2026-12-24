@@ -1,23 +1,24 @@
 # NG-SOS Design System
 
-English and Czech team guidance, a versioned press kit, design tokens, editable examples and a static React Storybook. Designed by NG-SOS.
+English team guidance, a versioned press kit, design tokens, editable examples and a static React Storybook. Designed by NG-SOS.
 
 [Open the guide](https://design.ng-sos.dev/) · [Use it with an agent](https://design.ng-sos.dev/design-system.md) · [Try app patterns](https://design.ng-sos.dev/portal/) · [Browse Storybook](https://design.ng-sos.dev/storybook/) · [Download press resources](https://design.ng-sos.dev/press/)
 
-- [Pravidla česky](https://design.ng-sos.dev/cs/) · [Team guide](https://design.ng-sos.dev/team/) · [Benešov series](https://design.ng-sos.dev/templates/roll-up/#benesov)
+- [Team guide](https://design.ng-sos.dev/team/) · [Benešov series](https://design.ng-sos.dev/templates/roll-up/#benesov)
 - [Source inventory, rights and migration order](docs/asset-audit.md)
 - [App patterns and review](docs/product-audit.md)
 - [NG-SOS.dotx for shared Word documents](https://design.ng-sos.dev/type-examples/NG-SOS.dotx) · Czech A4 template with Word styles in Arial and a new footer for use from 1 January 2027
-- [Brand story for team presentations](https://design.ng-sos.dev/brand/) · Present directly in the browser
-- [Brand in use](https://design.ng-sos.dev/media/) · [Značka v praxi](https://design.ng-sos.dev/media/cs/) · Slides, silent film, Reel and social posts with editable sources
-- [Product logo generator](https://design.ng-sos.dev/foundations/logo/#generator) · [Generátor produktových log](https://design.ng-sos.dev/cs/#generator)
+- [What is NG-SOS?](https://design.ng-sos.dev/brand/) · Three-minute overview for control rooms and integration teams
+- [Brand in use](https://design.ng-sos.dev/media/) · Slides, silent film, Reel and social posts with editable sources
+- [Product logo generator](https://design.ng-sos.dev/foundations/logo/#generator)
 - [Typography](https://design.ng-sos.dev/foundations/typography/) · [NG-SOS brand fonts (ZIP)](https://design.ng-sos.dev/downloads/type-lab/v1/ng-sos-brand-fonts.zip)
-- [Portal font comparison](https://design.ng-sos.dev/portal/typography/) · [Písmo v Portálu](https://design.ng-sos.dev/portal/typography/cs/)
-- [App patterns and review](docs/product-audit.md)
+- [Portal font comparison](https://design.ng-sos.dev/portal/typography/)
 - [Templates and supplier evidence](docs/templates-audit.md)
 - [Release and verification](docs/release.md)
 
 ## Local development
+
+The public guide uses one English page for each topic. Add any future translation as part of site-wide localization.
 
 Use Node 24.24.0 and npm. The default preview uses the same project path as GitHub Pages.
 

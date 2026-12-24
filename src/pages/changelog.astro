@@ -13,7 +13,15 @@ import catalog from '../generated/catalog.json'
   lead="Track the guide, the identity manual and downloadable files separately. Each release states what is ready to use and what still needs review."
 >
   <section class="block copy">
-    <h2>Guide v{version} · 23 December 2026</h2>
+    <h2>Guide v{version}</h2>
+    <p>
+      <a href={to('brand/')}>What is NG-SOS?</a> shows how caller data reaches the control room and how
+      NG-SOS fits into existing dispatch systems. The guide uses one English page for each topic.
+      Former Czech page addresses redirect to the matching guide.
+    </p>
+  </section>
+  <section class="block copy">
+    <h2>Guide v0.15.0 · 23 December 2026</h2>
     <p>
       Tokens v{catalog.version} separate brand roles from shared application defaults. Each token declares
       who may change it. The standalone package provides typed exports, a Bootstrap 5.3 Sass bridge and offline
@@ -28,24 +36,19 @@ import catalog from '../generated/catalog.json'
       The agent skill identifies the application and loads the core and application guides. A reusable
       application guide template records overrides, exceptions and local patterns.
     </p>
-    <p>The <a href={to('brand/')}>Brand story</a> cover uses the published white platform logo.</p>
+    <p>The presentation cover adopted the published white platform logo.</p>
   </section>
   <section class="block copy">
     <h2>Guide v0.11.0 · 23 December 2026</h2>
     <p>
-      Create red or white product logos in <a href={to('foundations/logo/#generator')}>English</a> or{' '}
-      <a href={to('cs/#generator')} lang="cs">česky</a>. The generator exports transparent SVGs with the
+      Create red or white product logos with the <a href={to('foundations/logo/#generator')}>generator</a>. It exports transparent SVGs with the
       lettering converted to paths and the clear space included.
     </p>
   </section>
   <section class="block copy">
     <h2>Guide v0.10.0 · 22 December 2026</h2>
     <p>
-      Read the <a href={to('team/')}>team guide</a> in English or{' '}
-      <a lang="cs" href={to('cs/')}>
-        česky
-      </a>
-      . This release includes NG-SOS Sans and Signal 0.911, Compact 0.921, a separate product logo set and a
+      The <a href={to('team/')}>team guide</a> covers brand and templates. This release includes NG-SOS Sans and Signal 0.911, Compact 0.921, a separate product logo set and a
       Word footer for use from 1 January 2027.
     </p>
     <p>
@@ -73,8 +76,7 @@ import catalog from '../generated/catalog.json'
   <section class="block copy">
     <h2>Guide v0.9.0 · 20 December 2026</h2>
     <p>
-      Compare Open Sans, NG-SOS Sans and NG-SOS Compact across six Portal scenarios in
-      <a href={to('portal/typography/')}>English</a> or <a href={to('portal/typography/cs/')}>Czech</a>. Try a
+      Compare Open Sans, NG-SOS Sans and NG-SOS Compact across <a href={to('portal/typography/')}>six Portal scenarios</a>. Try a
       longer address, adjust the panel width and check the map at actual size. Larger timestamps and call
       sources, clearer prompts and stronger status colors have a separate switch. The production font remains
       Open Sans.
@@ -100,8 +102,7 @@ import catalog from '../generated/catalog.json'
       film, a vertical Reel and a carousel. A separate square post illustrates chat translation.
     </p>
     <p>
-      The proposed examples are available in <a href={to('media/')}>English</a> and{' '}
-      <a href={to('media/cs/')}>Czech</a>. Download the editable HTML with embedded brand fonts. Keep Arial
+      Download the <a href={to('media/')}>editable examples</a> with embedded brand fonts. Keep Arial
       for shared Microsoft 365 files.
     </p>
   </section>
@@ -119,7 +120,7 @@ import catalog from '../generated/catalog.json'
   <section class="block copy">
     <h2>Guide v0.6.0 · 20 December 2026</h2>
     <p>
-      Present the <a href={to('brand/')}>Brand story</a> to your team directly in the browser. The{' '}
+      This release introduced a browser presentation. The{' '}
       <a href={to('foundations/typography/#manual')}>Design System type scale</a> now uses NG-SOS Sans for
       titles and body text, Signal for short headlines and Compact for labels and numerals.
       <a href={to('tokens/v1.3.0/ng-sos.tokens.json')}>Tokens v1.3.0</a> give each family its own CSS variable. The{' '}

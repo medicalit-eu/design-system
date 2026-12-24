@@ -7,7 +7,7 @@ const source = to('templates/v1/roll-up')
 <section class="rollup-review">
   <div class="stage">
     <iframe
-      src={source + '.cs.preview.html'}
+      src={source + '.preview.html'}
       data-source={source}
       title="Platform roll-up preview"
       aria-hidden="true"
@@ -19,11 +19,11 @@ const source = to('templates/v1/roll-up')
     <h2>Benešov · Platform</h2>
     <fieldset hidden>
       <legend>Artwork language</legend>
-      <label lang="cs">
-        <input type="radio" name="language" value="cs" checked /> Čeština
+      <label>
+        <input type="radio" name="language" value="en" checked /> English
       </label>
       <label>
-        <input type="radio" name="language" value="en" /> English
+        <input type="radio" name="language" value="cs" /> Czech
       </label>
     </fieldset>
     <label class="show-layout" hidden>
@@ -67,8 +67,8 @@ const source = to('templates/v1/roll-up')
         <h3>Download the 1:1 proofs</h3>
         <p>The RGB PDFs include crop marks. Only the preview shows the guides.</p>
         <div class="proof-links">
-          <a lang="cs" href={to(proofs[1])} download>
-            České PDF
+          <a href={to(proofs[1])} download>
+            Czech PDF
           </a>
           <a href={to(proofs[0])} download>
             English PDF
@@ -97,7 +97,7 @@ const source = to('templates/v1/roll-up')
     const label = area.querySelector('.proof > .small')!
     area.querySelectorAll<HTMLElement>('[hidden]').forEach((node) => (node.hidden = false))
     const url = new URL(location.href)
-    const language = url.searchParams.get('lang') === 'en' ? 'en' : 'cs'
+    const language = url.searchParams.get('lang') === 'cs' ? 'cs' : 'en'
     area.querySelector<HTMLInputElement>(`[value="${language}"]`)!.checked = true
     const full = document.querySelector<HTMLAnchorElement>('[data-full-rollup]')!
     const update = () => {
@@ -115,7 +115,7 @@ const source = to('templates/v1/roll-up')
       full.href = frame.dataset.source + '.html?lang=' + (cs ? 'cs' : 'en')
       frame.classList.toggle('print-layout', layout)
       label.textContent =
-        (cs ? 'Čeština · ' : 'English · ') +
+        (cs ? 'Czech · ' : 'English · ') +
         (layout
           ? 'Solid trim line, dashed display edges and dotted safe area.'
           : 'Visible panel · 850 × 2000 mm')

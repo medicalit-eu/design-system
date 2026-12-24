@@ -5,15 +5,14 @@ interface Props {
   title: string
   description: string
   path: string
-  cs?: boolean
 }
-const { title, description, path, cs = false } = Astro.props
+const { title, description, path } = Astro.props
 const image = url('share.png')
 ---
 
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="NG-SOS Design System" />
-<meta property="og:locale" content={cs ? 'cs_CZ' : 'en_US'} />
+<meta property="og:locale" content="en_US" />
 <meta property="og:title" content={title} />
 <meta property="og:description" content={description} />
 <meta property="og:url" content={url(path)} />

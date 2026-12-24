@@ -35,8 +35,6 @@ const typeSummary = [brand.type, typeKit + ' · ' + typeLink('Try the fonts', 't
 const mediaIntro =
   'For slides, video, Reels and social posts, open ' +
   link('Brand in use', 'media/') +
-  ' or the ' +
-  link('Czech edition', 'media/cs/') +
   '. Start with the caller’s words. Show the dispatcher asking for video and the caller choosing to share. Show how the caller can answer a question about someone outside the frame.'
 const mediaExamples = [
   ['slides', 'slides', 'Seven slides · 16:9', ['slide-1.webp']],
@@ -45,10 +43,10 @@ const mediaExamples = [
   ['social', 'posts', 'Carousel · 4:5', ['post-1.png', 'post-2.png', 'post-3.png']],
   ['social', 'chat', 'Chat translation · 1:1', ['chat.png']],
 ]
-const mediaFiles = (format, files, lang) =>
+const mediaFiles = (format, files) =>
   [
-    link('HTML', 'templates/v1/' + format + '.' + lang + '.html'),
-    ...files.map((file) => link(file, 'media/v1/' + lang + '/' + file)),
+    link('HTML', 'templates/v1/' + format + '.en.html'),
+    ...files.map((file) => link(file, 'media/v1/en/' + file)),
   ].join(' · ')
 const wordGuide =
   link('NG-SOS.dotx', wordTemplate) +
@@ -60,7 +58,7 @@ const wordGuide =
   brand.sharedFiles
 const keyFiles = [
   ['Implementation guide', 'design-system.md'],
-  ['Brand story · team presentation', 'brand/'],
+  ['What is NG-SOS? · three-minute overview', 'brand/'],
   ['Brand in use · slides, video, Reels and social posts', 'media/'],
   ['Conference roll-up · editable HTML', roll.file],
   ['Press kit and variant selection', 'press/'],
@@ -81,7 +79,6 @@ const keyFiles = [
 ]
 const kits = [
   link('Team guide', 'team/'),
-  link('Pravidla česky', 'cs/'),
   link('Product logos · 6 SVGs', productKit),
   link('Product logo generator · SVG outlines', 'foundations/logo/#generator'),
   link('Codex roll-up kit · three partner-free layouts', standKit),
@@ -108,7 +105,7 @@ const guide = [
   'Designed by NG-SOS. ' +
     link('Home', '') +
     ' · ' +
-    link('Brand story · team presentation', 'brand/') +
+    link('What is NG-SOS? · three-minute overview', 'brand/') +
     ' · ' +
     link('Index', 'llms.txt') +
     ' · ' +
@@ -126,7 +123,7 @@ const guide = [
   instructions,
   'For a conference roll-up, start with the ' +
     link('partner-free editable roll-up', 'templates/v1/roll-up-platform.html') +
-    '. The Benešov example opens in Czech and includes an English translation. Use the 850 × 2000 mm panel for previews. Select Print layout to see the rail, cassette and bleed. Keep the approved NG-SOS master and its clear space. Remove partner marks unless this specific use is cleared. Confirm figures against the [NG-SOS site](https://www.ng-sos.com/) and scan the QR code. Use the 1:1 PDFs to check the sheet. Browser printing alone omits crop marks and PDF trim and bleed boxes. Add them to edited exports. Verify the supplier specification before production.',
+    '. The downloadable Benešov artwork has Czech and English versions. Use the 850 × 2000 mm panel for previews. Select Print layout to see the rail, cassette and bleed. Keep the approved NG-SOS master and its clear space. Remove partner marks unless this specific use is cleared. Confirm figures against the [NG-SOS site](https://www.ng-sos.com/) and scan the QR code. Use the 1:1 PDFs to check the sheet. Browser printing alone omits crop marks and PDF trim and bleed boxes. Add them to edited exports. Verify the supplier specification before production.',
   read('rollup-proofs')
     .map((file, i) => link(i ? 'Czech PDF proof' : 'English PDF proof', file))
     .join(' · ') || 'PDF proofs pending font verification. Do not send a fallback preview to print.',
@@ -231,20 +228,16 @@ const guide = [
     ' Check product claims against [NG-SOS](https://www.ng-sos.com/). Use the manual gradient without decorative overlays. Keep product slogans separate from the logo.',
   '## Brand in use · proposed',
   mediaIntro,
-  link('English media kit (ZIP)', 'downloads/media/v1/ng-sos-en.zip') +
-    ' · ' +
-    link('Czech media kit (ZIP)', 'downloads/media/v1/ng-sos-cs.zip'),
+  link('Media kit (ZIP)', 'downloads/media/v1/ng-sos-en.zip'),
   'The examples use a fictional call, AI-generated photographs and diagrams. Use a cleared demo for real controls. Keep the embedded NG-SOS fonts and license notices in the HTML. Build team decks in NG-SOS Slides. The kits include slides.md and frames/ for a Slidev deck with speaker notes. The HTML examples are editable visual references.',
-  '| Format | English | Czech |\n|---|---|---|\n' +
+  '| Format | Files |\n|---|---|\n' +
     mediaExamples
       .map(
         ([section, format, title, files]) =>
           '| ' +
           link(title, 'media/#' + section) +
           ' | ' +
-          mediaFiles(format, files, 'en') +
-          ' | ' +
-          mediaFiles(format, files, 'cs') +
+          mediaFiles(format, files) +
           ' |',
       )
       .join('\n'),
@@ -371,7 +364,7 @@ const skill = [
     url('design-system.md') +
     ' as the source of truth. If offline, obtain a copy of that document and the relevant versioned assets. Never invent missing brand rules, product states, print specifications or a replacement logo.',
   '',
-  'Present the ' + link('Brand story', 'brand/') + ' to your team directly in the browser.',
+  'Present the platform with the ' + link('three-minute NG-SOS overview', 'brand/') + '.',
   '',
   mediaIntro,
   '',

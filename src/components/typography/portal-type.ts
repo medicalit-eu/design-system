@@ -6,13 +6,10 @@ const readable = document.querySelector<HTMLInputElement>('#readable')!
 const zoom = document.querySelector<HTMLButtonElement>('#zoom')!
 const note = document.querySelector<HTMLInputElement>('#note')!
 const address = document.querySelector<HTMLInputElement>('#address')!
-const language = document.querySelector<HTMLAnchorElement>('#language')!
 const cards = [...lab.querySelectorAll<HTMLElement>('article[data-family]')]
 const viewports = [...lab.querySelectorAll<HTMLElement>('.viewport')]
 const fonts = [...lab.querySelectorAll<HTMLButtonElement>('button[data-font]')]
 const views = [...lab.querySelectorAll<HTMLButtonElement>('button[data-view]')]
-const cs = document.documentElement.lang === 'cs'
-const t = (en: string, cz: string) => (cs ? cz : en)
 const params = new URLSearchParams(location.search)
 let font = fonts.find((b) => b.dataset.font === params.get('font'))?.dataset.font ?? 'all'
 let full = params.get('view') === 'full'
@@ -68,15 +65,15 @@ function measure() {
     const metrics = card.querySelector<HTMLElement>('.metrics')!
     const values: HTMLElement[] = []
     for (const [key, label] of [
-      ['note', t('Note', 'Poznámka')],
-      ['address', t('Address', 'Adresa')],
+      ['note', 'Note'],
+      ['address', 'Address'],
     ]) {
       const el = [...panel.querySelectorAll<HTMLElement>('[data-sample="' + key + '"]')].find(
         (e) => e.offsetWidth,
       )
       if (!el) continue
       const n = lines(el)
-      const unit = t(n === 1 ? 'line' : 'lines', n === 1 ? 'řádek' : n >= 2 && n <= 4 ? 'řádky' : 'řádků')
+      const unit = n === 1 ? 'line' : 'lines'
       const row = document.createElement('span')
       const count = document.createElement('span')
       count.textContent = inkWidth(el) + ' px · ' + n + ' ' + unit
@@ -122,10 +119,7 @@ function update() {
   const unchanged = ['list', 'archive'].includes(scene.value)
   document.getElementById('status')!.textContent =
     readable.checked && unchanged
-      ? t(
-          'No readability changes in this scene. Try Incoming calls or Open incident.',
-          'Tento scénář neobsahuje upravené prvky. Zkuste příchozí hovory nebo otevřený incident.',
-        )
+      ? 'No readability changes in this scene. Try Incoming calls or Open incident.'
       : ''
   // Only test settings belong in shareable links. User-entered text stays in memory.
   const link = new URL(location.href)
@@ -137,7 +131,6 @@ function update() {
   if (actual && full) link.searchParams.set('zoom', '1')
   if (preferredWidth !== slider.defaultValue) link.searchParams.set('width', preferredWidth)
   history.replaceState(null, '', link)
-  language.search = link.search
   measure()
 }
 

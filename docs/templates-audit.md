@@ -10,7 +10,7 @@ The web page and merchandise use the primary master. The app shell uses the publ
 
 ## Brand in use
 
-The [English](https://design.ng-sos.dev/media/) and [Czech](https://design.ng-sos.dev/media/cs/) proposals follow a fictional call at a sports hall. The caller confirms that she is with the cyclist. She accepts the video request and the dispatcher asks about other people outside the frame. The kit includes a Slidev storyboard for NG-SOS Slides. Each photograph carries the AI and simulation disclosure in the export. All photographs are AI-generated. The diagrams illustrate the conversation and the handoff to the dispatch system. They do not represent operating instructions or an actual incident.
+The [media examples](https://design.ng-sos.dev/media/) follow a fictional call at a sports hall. The caller confirms that she is with the cyclist. She accepts the video request and the dispatcher asks about other people outside the frame. The kit includes a Slidev storyboard for NG-SOS Slides. Each photograph carries the AI and simulation disclosure in the export. All photographs are AI-generated. The diagrams illustrate the conversation and the handoff to the dispatch system. They do not represent operating instructions or an actual incident.
 
 The review of presentation and video workflows identified four needs.
 

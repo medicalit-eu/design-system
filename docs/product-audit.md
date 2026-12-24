@@ -20,7 +20,7 @@ Before adopting a reference in production, record the owner, version and public 
 
 ## Typography specimens
 
-The [English](https://design.ng-sos.dev/portal/typography/) and [Czech](https://design.ng-sos.dev/portal/typography/cs/) comparison pages retain inert, fictional scenes for type and contrast research. Their map is an illustration. The application owns the workflow, screen dimensions and operational examples.
+The [comparison page](https://design.ng-sos.dev/portal/typography/) retains inert, fictional scenes for type and contrast research. Their map is an illustration. The application owns the workflow, screen dimensions and operational examples.
 
 ## Product and accessibility review
 

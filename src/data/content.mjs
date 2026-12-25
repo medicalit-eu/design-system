@@ -47,8 +47,8 @@ export const recipes = [
     title: 'Application interface',
     icon: 'app',
     path: 'core-and-apps/',
-    description: 'Find the app and read its own guide alongside the shared core.',
-    check: 'Check the pinned core version and override permissions. Use the owning application’s Storybook to verify states and responsiveness.',
+    description: 'Start with the app theme and the application’s own guide. Use a neutral primary action. Reserve red buttons for destructive actions.',
+    check: 'Compare the rendered controls with the app appearance sample in light and dark. Verify the pinned version, overrides, interaction states and responsiveness in the owning application’s Storybook.',
     assets: [['Core and apps', 'core-and-apps/'], ['Application registry', 'applications/'], ['Application guide template', 'application-guide.md']],
   },
 ]
@@ -92,7 +92,7 @@ export const menu = [
     items: [
       ['Core and apps', 'core-and-apps/', 'layers', 'layers tokens overrides permission app tenant exceptions'],
       ['Applications', 'applications/', 'apps', 'registry technology version Storybook exceptions'],
-      ['App patterns', 'portal/', 'layout', 'shell workspace list detail loading empty error tenant Open Sans'],
+      ['App patterns', 'portal/', 'layout', 'shell workspace list detail loading empty error tenant NG-SOS Sans'],
       [
         'Components',
         'components/',
@@ -182,7 +182,7 @@ export const examples = [
   [
     'Alerts & badges',
     'feedback',
-    'State the outcome in words. Reserve interruptive announcements for errors that need attention.',
+    'State the outcome in words. Pair neutral badge text with a distinct icon and a subtle status tint. Reserve interruptive announcements for errors that need attention.',
   ],
   ['Cards', 'cards', 'Group one topic. Use the disclosure button to expand details with Enter or Space.'],
   [
@@ -213,6 +213,21 @@ export const steps = [
     'Template',
     'Update the editable source and its catalogue entry together. Rebuild the preview and agent guidance. For print, check a physical proof against the supplier’s specifications.',
   ],
+]
+
+export const appAppearance = [
+  ['Identity and navigation', 'Use app.header behind the white product mark or app title. When the mark sits in a sidebar, limit the red to its identity area. Use app.navigation for the rest. Pair app.selected with a stronger label or a check. Give hover its own quieter app.hover fill.'],
+  ['Actions', 'Use app.action with app.on-action for one main decision per task. Use a short verb and object such as Save handover. Keep the Portal slate fill and white label in both modes. Apply app.action-border for the edge and app.action-text to standalone links and active icons. Keep secondary buttons neutral through hover and press. Reserve filled red app.danger buttons for destructive confirmations. Name the consequence and focus Cancel. Keep brand accents out of app controls.'],
+  ['Type and icons', 'Use NG-SOS Sans with Czech glyphs and scalable rem sizes. Use regular 400 at 15 px for values and body copy with 1.5 line spacing. Use semibold 600 at 14 px for labels, badges and buttons, 16 px for group titles and 20 px for detail headings. Reserve 13 px for secondary metadata. Use tabular figures for times, IDs and counts. Keep operational readouts at 14 px or larger. Use sentence case and 16–18 px outline icons. Preserve the existing Portal typography until its separate review.'],
+  ['Contrast', 'Check the rendered foreground against its actual background in each state. Require 4.5:1 for normal text and 3:1 for essential boundaries, indicators and keyboard focus. The NG-SOS target for badge and alert text on their backgrounds is 7:1. Keep fine decorative rules separate from field boundaries. Do not reduce contrast through opacity.'],
+  ['Long shifts', 'Offer independent appearance and density controls. Respect the operator’s choice across tasks and preserve focus and edits. For 12-hour shifts, review populated, busy and error states with dispatchers in daylight and at night. Check glare, fatigue and scan errors on the actual displays. Avoid blinking, repeated color changes and bright full-page transitions.'],
+  ['Density', 'Start in compact mode with 34 px minimum heights for pointer controls. Respect any saved choice. Set data-ng-density="regular" on the app root for wider gaps, 38 px fields and 42 px buttons. Keep text, icons and focus rings unchanged. Allow wrapping and growth at 200% zoom. Use at least 44 px for touch targets in both densities.'],
+  ['Depth and shape', 'Use app.canvas around work, app.surface-subtle for groups and app.surface for content. Use one fine app.border between rows and app.control for required field edges. Give badges 4 px corners, active segments 5 px, fields and buttons 7 px, cards 10 px, panels 12 px and dialogs 14 px. Keep rows flat. Use a small shadow on a raised segment or card.'],
+  ['Forms', 'Group related controls under a legend. Give every field a persistent label and state what is required before entry. On submit, keep the data, focus the first invalid field and describe the correction next to it. Use app.danger-text with app.danger-subtle for errors. Announce success in place. Never use color as the only status cue.'],
+  ['Lists and timelines', 'Use a single divider between items. Keep grid lines quiet and numbers aligned. For a time range use a short rounded bar in a subtle status tint with a readable label. Use a neutral marker for today. Keep ordinary categories and project identities separate from warnings.'],
+  ['Status badges', 'Keep app.badge-text neutral and pair each state with a distinct icon and a low-saturation fill. Use an eye on app.badge-info for In review, a clock on app.badge-warning for Due today, a check on app.badge-success for Approved and a warning triangle on app.badge-danger for Overdue. Give a missed deadline a stronger edge. Use app.surface-subtle for Draft and ordinary dates.'],
+  ['Feedback and focus', 'Use a passive badge for a missed deadline. Keep interruptive alerts for problems that require immediate attention. Keep identity colors stable per person. Use app.focus at full opacity on work surfaces and app.on-header within the header. Check hover, press, focus, busy, disabled and invalid states.'],
+  ['Frameworks', 'Map roles at the theme boundary. In Tailwind v4 use the shadcn adapter after app.css. Use bg-header only for the identity area and bg-sidebar for navigation. Use rounded-lg for buttons, rounded-field for inputs, rounded-xl for cards and rounded-3xl for dialogs. Keep vendor files intact and check computed styles for overrides.'],
 ]
 
 export const appGuide = {

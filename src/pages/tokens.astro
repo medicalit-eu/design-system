@@ -34,8 +34,17 @@ const snippet =
   <p class="notice">
     Token release v{version} · <a href="https://www.designtokens.org/tr/2025.10/format/">DTCG 2025.10</a>. The
     color primitives and gradient sequence come from the manual. This release adds the NG-SOS families used on
-    the design site. Semantic mappings, fallbacks, spacing, radii and exact gradient stops are proposed.
+    the design site and app roles for both light and dark surfaces. Semantic mappings, fallbacks, spacing, radii and exact gradient stops are proposed.
   </p>
+  <section class="block">
+    <h2>Use in an application</h2>
+    <p>
+      Follow the <a href={to('core-and-apps/#appearance')}>app appearance reference</a>.
+      Load <a href={to('tokens/v' + version + '/app.css')}>app.css</a> and NG-SOS Sans. Use
+      <code>--ng-app-action</code> for ordinary primary actions and <code>--ng-app-danger</code> for
+      destructive actions. Keep the red identity area independent of navigation.
+    </p>
+  </section>
   <section class="block">
     <h2>Use in a web page</h2>
     <p>
@@ -52,7 +61,7 @@ const snippet =
   </section>
   <section class="block">
     <div class="inline">
-      <h2>Semantic roles</h2>
+      <h2>Brand roles</h2>
       <span class="tag">Proposed</span>
     </div>
     <div class="table-scroll" tabindex="0" role="region" aria-label="Semantic roles">

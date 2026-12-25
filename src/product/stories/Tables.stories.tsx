@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
+import { CircleAlert } from 'lucide-react'
 import { Badge, Table } from '../controls'
 import { Example as Frame } from './Example'
 
@@ -12,7 +13,17 @@ const meta = {
     columns: headings,
     rows: [
       { id: 'a', cells: ['Field guide', 'A4', <Badge>Draft</Badge>] },
-      { id: 'b', cells: ['Team briefing', 'Slides', <Badge tone="error">Export failed</Badge>] },
+      {
+        id: 'b',
+        cells: [
+          'Team briefing',
+          'Slides',
+          <Badge tone="error">
+            <CircleAlert aria-hidden="true" />
+            Export failed
+          </Badge>,
+        ],
+      },
     ],
   },
 } satisfies Meta<typeof Table>

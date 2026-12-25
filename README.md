@@ -72,3 +72,7 @@ The public repository grants no open-source license to NG-SOS code. See [usage a
 ## Application guides
 
 Read the [core guide](https://design.ng-sos.dev/design-system.md) and the target application’s own guide. Keep the completed [guide template](https://design.ng-sos.dev/application-guide.md) with the application. Update public metadata only after the owner clears it. Edit `src/data/content.mjs` and `scripts/guides.mjs`, then run `npm run generate`.
+
+For the proposed 2.1 app appearance, start with [the migration notes](tokens/README.md#from-the-20-pilot-to-21)
+and [the package guide](packages/design-tokens/README.md). Preview the same controls in **Core and apps → Application appearance**
+and **Storybook → Patterns → Appearance**. Use `npm test -- tests/appearance.spec.ts` after building.

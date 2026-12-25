@@ -4,19 +4,22 @@ import press from '../src/generated/press.json' with { type: 'json' }
 
 const story = (name: string) => 'storybook/iframe.html?viewMode=story&id=reference-' + name
 
-test('a direct manager link loads a story with the guide’s accent token', async ({ page }) => {
+test('a direct manager link loads the app action independently of the brand accent', async ({ page }) => {
   await page.goto('./')
-  const accent = await page.evaluate(() => {
+  const [action, accent] = await page.evaluate(() => {
     const probe = document.createElement('span')
-    probe.style.color = getComputedStyle(document.documentElement).getPropertyValue('--ng-accent')
-    return probe.style.color
+    return ['--ng-app-action', '--ng-accent'].map((role) => {
+      probe.style.color = getComputedStyle(document.documentElement).getPropertyValue(role)
+      return probe.style.color
+    })
   })
-  expect(accent).toBeTruthy()
+  expect(action).toBeTruthy()
+  expect(action).not.toBe(accent)
   await page.goto('storybook/?path=/story/reference-buttons--example')
   const frame = page.frameLocator('#storybook-preview-iframe')
   const button = frame.getByRole('button', { name: 'Save draft' })
   await expect(button).toBeVisible()
-  await expect(button).toHaveCSS('background-color', accent)
+  await expect(button).toHaveCSS('background-color', action)
   await button.focus()
   await button.press('Space')
   await expect(frame.getByRole('button', { name: 'Saving…' })).toHaveAttribute('aria-busy', 'true')
@@ -40,7 +43,8 @@ test('Storybook uses the released logo and renders all three NG-SOS families', a
   const frame = page.frameLocator('#storybook-preview-iframe')
   await expect(frame.locator('main h1')).toHaveCSS('font-family', /^"NG-SOS Signal"/)
   await expect(frame.locator('.ng-button')).toHaveCSS('font-family', /^"NG-SOS Sans"/)
-  await expect(frame.locator('.ng-badge')).toHaveCSS('font-family', /^"NG-SOS Compact"/)
+  await expect(frame.locator('.ng-badge')).toHaveCSS('font-family', /^"NG-SOS Sans"/)
+  await expect(frame.locator('.story-kicker')).toHaveCSS('font-family', /^"NG-SOS Compact"/)
   const loadedFamilies = async () => {
     await document.fonts.ready
     return Array.from(document.fonts)
@@ -222,4 +226,19 @@ test('filter, validate a rename and return to the changed row', async ({ page })
   await field.fill('Annual report')
   await field.press('Enter')
   await expect(page.getByRole('button', { name: 'Rename Annual report' })).toBeFocused()
+})
+
+test('permanent deletion has an explicit red confirmation and a safe default', async ({ page }) => {
+  await page.goto(story('dialogs--delete'))
+  const opener = page.getByRole('button', { name: 'Delete draft' })
+  await expect(opener).toHaveCSS('background-color', 'rgb(255, 255, 255)')
+  await opener.press('Enter')
+  const dialog = page.getByRole('dialog', { name: 'Permanently delete this draft?' })
+  await expect(dialog.getByRole('button', { name: 'Cancel' })).toBeFocused()
+  await expect(dialog.getByRole('button', { name: 'Delete permanently' })).toHaveCSS(
+    'background-color',
+    'rgb(198, 27, 53)',
+  )
+  await page.keyboard.press('Escape')
+  await expect(opener).toBeFocused()
 })

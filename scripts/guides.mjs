@@ -1,6 +1,7 @@
 import { readFileSync, writeFileSync } from 'node:fs'
 import {
   agentWorkflow,
+  appAppearance,
   appGuide,
   recipes,
   brand,
@@ -73,6 +74,9 @@ const keyFiles = [
   ['Applications', 'applications/'],
   ['Application guide template', 'application-guide.md'],
   ['Application theme CSS', tokenBase + 'app.css'],
+  ['App appearance', 'core-and-apps/#appearance'],
+  ['Dark app overlay', tokenBase + 'app-dark.tokens.json'],
+  ['Tailwind v4 and shadcn adapter', tokenBase + 'shadcn.css'],
   ['Application roles · JSON', tokenBase + 'app.json'],
   ['App patterns', 'portal/'],
   ['App patterns · offline example', app.file],
@@ -107,6 +111,15 @@ const index = [
   '## Product stories · proposed\n\n' + mediaIntro,
   '## Editable HTML examples (proposed)\n\n' +
     list(templates, (t) => link(htmlTitle(t), t.file) + ' — ' + t.format),
+].join('\n\n')
+const appearance = [
+  '## Application appearance · proposed v' + tokenVersion,
+  link('Visual reference', 'core-and-apps/#appearance') + ' · ' +
+    link('App CSS', tokenBase + 'app.css') + ' · ' +
+    link('NG-SOS Sans', fonts + 'sans.zip') + ' · ' +
+    link('Tailwind v4 and shadcn adapter', tokenBase + 'shadcn.css'),
+  'Use --ng-app-* variables. Set data-ng-theme="light", "dark" or "auto" on the application root. Both palettes ship in app.css. Preserve the product’s screen layout. Verify the same populated and empty views in both modes.',
+  list(appAppearance, ([name, rule]) => '**' + name + '** — ' + rule),
 ].join('\n\n')
 const guide = [
   '# NG-SOS Design System · v' + version,
@@ -333,6 +346,10 @@ const guide = [
     ' or ' +
     link('TypeScript values', tokenBase + 'app.ts') +
     '.',
+  appearance,
+  link('Dark app overlay', tokenBase + 'app-dark.tokens.json') + ' · ' +
+    link('Cards, rows and shift handover', 'storybook/?path=/story/patterns-appearance--app') + ' · ' +
+    link('Delete confirmation', 'storybook/?path=/story/reference-dialogs--delete'),
   appGuide.review,
   'For an exception, record the reason, affected rule, evidence, owner and review date in your ' +
     link('application guide', 'application-guide.md') +
@@ -344,7 +361,7 @@ const guide = [
     ' · ' +
     link('Document library · offline HTML', app.file) +
     ' · ' +
-    link('Open Sans license', 'licenses/open-sans.txt'),
+    link('NG-SOS Sans license', fonts + 'sans/OFL.txt'),
   link('Core and apps', 'core-and-apps/') + ' · ' + link('Applications', 'applications/'),
   'Use fictional data. Apply the tenant theme to the header. Check that the action color stays the same, then open a record and return to the same search and keyboard focus.',
   list(
@@ -398,6 +415,7 @@ const skill = [
   '',
   appGuide.start,
   appGuide.authority,
+  appearance,
   appGuide.review,
   'Check ' +
     url('core-and-apps/') +
@@ -427,6 +445,8 @@ const application = [
   '| Rule | Reason and scope | Evidence | Owner | Approval and review date |\n|---|---|---|---|---|\n| [rule] | [reason] | [test] | [team] | [decision] |',
   'Record missing decisions as open questions and identify the owner. Describe how to retire each exception.',
   '## Verification',
+  'Compare the installed theme with the ' + link('app appearance reference', 'core-and-apps/#appearance') +
+    '. Record the rendered font, header and navigation colors, primary and destructive states, field boundary, selected state and corner radii in both appearances. Check both densities at 200% zoom. Measure each badge label and icon on the matching fill and review real display conditions with operators.',
   appGuide.review,
 ].join('\n\n')
 for (const [file, text] of [

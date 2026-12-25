@@ -2,7 +2,7 @@
 
 All seven v1 templates are **Proposed**. The public web page, A4 brief and slides introduce a simulated call. Reserve “Listen first.” for NG-SOS AI and NG-SOS Call Taking. Explain the platform through location, live video, transcription and translation. The brand gradient carries across these layouts. Replace the fictional event details (14 May 2027, 10:00, Studio B) before use. The A4 footer uses the owner-confirmed contact info@ng-sos.com.
 
-The app example uses the same component as the guide and Storybook. A fictional document library shows the app shell, tenant header and responsive list and detail. The standalone HTML includes Open Sans Latin and Latin Extended at 400 and 600, Lucide icons, React and license notices.
+The app example uses the same component as the guide and Storybook. A fictional document library shows the app shell, tenant header and responsive list and detail. The standalone HTML includes NG-SOS Sans at 400 and 600, Lucide icons, React and license notices.
 
 The mug and T-shirt show the full red master on white. A red interior on the mug and red neck tape on the shirt carry the brand color beyond the print. The reverse sets “ng-sos.com” in the brand gradient. The reverse SVG includes NG-SOS Signal 600. Check that the selected print software renders the lettering and gradient correctly.
 

@@ -184,3 +184,18 @@ test('agents find the brand fonts and one authoritative Arial Word template', as
   }
   expect(guide).toContain(new URL(fonts + 'ng-sos-type-lab.zip', root).href)
 })
+
+test('agent sources provide the same app defaults and a versioned shadcn adapter', async ({ request }) => {
+  for (const name of ['llms.txt', 'SKILL.md', 'design-system.md']) {
+    const text = await (await request.get(name)).text()
+    expect(text).toContain('Reserve red buttons for destructive actions')
+    expect(text).toContain('/core-and-apps/#appearance')
+    expect(text).toContain('/tokens/v2.1.0/shadcn.css')
+    expect(text).toContain('/tokens/v2.1.0/app.css')
+  }
+  const adapter = await (await request.get('tokens/v2.1.0/shadcn.css')).text()
+  expect(adapter).toContain('--primary: var(--ng-app-action)')
+  expect(adapter).toContain('--sidebar: var(--ng-app-navigation)')
+  expect(adapter).toContain('--radius-xl: var(--ng-app-card-radius)')
+  expect(adapter).not.toMatch(/#[0-9a-f]{6}/i)
+})

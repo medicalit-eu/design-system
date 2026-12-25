@@ -1,0 +1,68 @@
+{
+  "text": "#212529",
+  "surface": "#FFFFFF",
+  "surface-subtle": "#F8F9FA",
+  "muted": "#495057",
+  "border": "#DEE2E6",
+  "control": "#495057",
+  "focus": "#384951",
+  "action": "#384951",
+  "action-hover": "#343A40",
+  "on-action": "#FFFFFF",
+  "header": "#343A40",
+  "on-header": "#FFFFFF",
+  "success": "#6EAE3A",
+  "on-success": "#000000",
+  "success-subtle": "#E5FFD0",
+  "success-text": "#0F5132",
+  "warning": "#E2A100",
+  "on-warning": "#000000",
+  "warning-subtle": "#FFF0CB",
+  "warning-text": "#664D03",
+  "info": "#1192C0",
+  "on-info": "#000000",
+  "info-subtle": "#D1F0FB",
+  "info-text": "#055160",
+  "danger": "#DC3545",
+  "on-danger": "#FFFFFF",
+  "danger-subtle": "#F8D7DA",
+  "danger-text": "#842029",
+  "font": [
+    "Open Sans",
+    "sans-serif"
+  ],
+  "weight-regular": 400,
+  "weight-semibold": 600,
+  "control-height": {
+    "value": 38,
+    "unit": "px"
+  },
+  "button-height": {
+    "value": 42,
+    "unit": "px"
+  },
+  "button-line-height": {
+    "value": 20,
+    "unit": "px"
+  },
+  "button-radius": {
+    "value": 3,
+    "unit": "px"
+  },
+  "field-radius": {
+    "value": 0,
+    "unit": "px"
+  },
+  "modal-radius": {
+    "value": 0,
+    "unit": "px"
+  },
+  "gap": {
+    "value": 8,
+    "unit": "px"
+  },
+  "spacer": {
+    "value": 16,
+    "unit": "px"
+  }
+}

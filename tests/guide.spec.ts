@@ -255,15 +255,15 @@ test('links preserve word boundaries and search matches Czech without accents', 
   }
 })
 
-test('app patterns and their standalone HTML contain Open Sans for Czech text', async ({ page }) => {
+test('app patterns and their standalone HTML contain NG-SOS Sans for Czech text', async ({ page }) => {
   for (const route of ['portal/', 'templates/v1/app.html']) {
     await page.goto(route)
     for (const weight of [400, 600]) {
       const loaded = await page.evaluate(
-        async (w) => (await document.fonts.load(w + ' 16px "Open Sans"', 'Příliš žluťoučký kůň')).length,
+        async (w) => (await document.fonts.load(w + ' 16px "NG-SOS Sans"', 'Příliš žluťoučký kůň')).length,
         weight,
       )
-      expect(loaded).toBeGreaterThanOrEqual(2)
+      expect(loaded).toBeGreaterThanOrEqual(1)
     }
   }
 })

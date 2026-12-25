@@ -123,8 +123,9 @@ test('standalone artwork declares its own fixed canvas, including previews', asy
   for (const path of samples) {
     const response = await request.get(path)
     expect(response.ok(), path).toBe(true)
+    const scheme = path.startsWith('templates/v1/app.') ? 'light dark' : 'only light'
     expect((await response.text()).slice(0, 500), path).toContain(
-      '<meta name="color-scheme" content="only light">',
+      '<meta name="color-scheme" content="' + scheme + '">',
     )
   }
 })
@@ -137,8 +138,8 @@ test('Storybook switches its chrome independently of the product preview', async
   const frame = page.frameLocator('#storybook-preview-iframe')
   await expect(frame.locator('meta[name="color-scheme"]')).toHaveAttribute('content', 'only light')
   const save = frame.getByRole('button', { name: 'Save draft' })
-  await expect(save).toHaveCSS('background-color', 'rgb(229, 0, 37)')
+  await expect(save).toHaveCSS('background-color', 'rgb(56, 73, 81)')
   await page.emulateMedia({ colorScheme: 'light' })
   await expect(logo).toHaveAttribute('src', /primary-on-light\.svg$/)
-  await expect(save).toHaveCSS('background-color', 'rgb(229, 0, 37)')
+  await expect(save).toHaveCSS('background-color', 'rgb(56, 73, 81)')
 })

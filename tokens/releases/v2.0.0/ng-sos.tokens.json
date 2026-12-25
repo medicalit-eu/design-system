@@ -1,0 +1,1543 @@
+{
+  "$description": "NG-SOS v2.0 foundations and proposed implementation choices",
+  "$extensions": {
+    "dev.ng-sos": {
+      "version": "2.0.0",
+      "reference": "NG-SOS manual 2.0, April 2026"
+    }
+  },
+  "color": {
+    "$type": "color",
+    "maroon": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.3137254901960784,
+          0,
+          0.050980392156862744
+        ],
+        "hex": "#50000D"
+      },
+      "$description": "Maroon",
+      "$extensions": {
+        "dev.ng-sos": {
+          "status": "Approved",
+          "override": "none",
+          "page": 9,
+          "cmyk": [
+            42,
+            90,
+            76,
+            65
+          ]
+        }
+      }
+    },
+    "dark-red": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.8980392156862745,
+          0,
+          0.1450980392156863
+        ],
+        "hex": "#E50025"
+      },
+      "$description": "Dark Red",
+      "$extensions": {
+        "dev.ng-sos": {
+          "status": "Approved",
+          "override": "none",
+          "page": 9,
+          "cmyk": [
+            4,
+            100,
+            97,
+            1
+          ]
+        }
+      }
+    },
+    "primary-red": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.9882352941176471,
+          0.023529411764705882,
+          0.1803921568627451
+        ],
+        "hex": "#FC062E"
+      },
+      "$description": "Primary Red",
+      "$extensions": {
+        "dev.ng-sos": {
+          "status": "Approved",
+          "override": "none",
+          "page": 9,
+          "cmyk": [
+            0,
+            99,
+            85,
+            0
+          ]
+        }
+      }
+    },
+    "pink": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          1,
+          0.8666666666666667,
+          0.8862745098039215
+        ],
+        "hex": "#FFDDE2"
+      },
+      "$description": "Pink",
+      "$extensions": {
+        "dev.ng-sos": {
+          "status": "Approved",
+          "override": "none",
+          "page": 9,
+          "cmyk": [
+            0,
+            16,
+            3,
+            0
+          ]
+        }
+      }
+    },
+    "pink-light": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          1,
+          0.9411764705882353,
+          0.9490196078431372
+        ],
+        "hex": "#FFF0F2"
+      },
+      "$description": "Pink Light",
+      "$extensions": {
+        "dev.ng-sos": {
+          "status": "Approved",
+          "override": "none",
+          "page": 9,
+          "cmyk": [
+            0,
+            6,
+            1,
+            0
+          ]
+        }
+      }
+    },
+    "text-primary": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.12941176470588237,
+          0.1450980392156863,
+          0.1607843137254902
+        ],
+        "hex": "#212529"
+      },
+      "$description": "Text Primary",
+      "$extensions": {
+        "dev.ng-sos": {
+          "status": "Approved",
+          "override": "none",
+          "page": 10,
+          "cmyk": [
+            76,
+            67,
+            60,
+            68
+          ]
+        }
+      }
+    },
+    "text-muted": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.596078431372549,
+          0.6470588235294118,
+          0.7019607843137254
+        ],
+        "hex": "#98A5B3"
+      },
+      "$description": "Text Muted",
+      "$extensions": {
+        "dev.ng-sos": {
+          "status": "Approved",
+          "override": "none",
+          "page": 10,
+          "cmyk": [
+            43,
+            29,
+            22,
+            0
+          ]
+        }
+      }
+    },
+    "text-light": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.8156862745098039,
+          0.8392156862745098,
+          0.8627450980392157
+        ],
+        "hex": "#D0D6DC"
+      },
+      "$description": "Text Light",
+      "$extensions": {
+        "dev.ng-sos": {
+          "status": "Approved",
+          "override": "none",
+          "page": 10,
+          "cmyk": [
+            17,
+            11,
+            8,
+            0
+          ]
+        }
+      }
+    },
+    "background": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.9725490196078431,
+          0.9803921568627451,
+          0.9921568627450981
+        ],
+        "hex": "#F8FAFD"
+      },
+      "$description": "Background",
+      "$extensions": {
+        "dev.ng-sos": {
+          "status": "Approved",
+          "override": "none",
+          "page": 10,
+          "cmyk": [
+            2,
+            1,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "white": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.996078431372549,
+          0.996078431372549,
+          0.996078431372549
+        ],
+        "hex": "#FEFEFE"
+      },
+      "$description": "White",
+      "$extensions": {
+        "dev.ng-sos": {
+          "status": "Approved",
+          "override": "none",
+          "page": 10,
+          "cmyk": [
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      }
+    }
+  },
+  "type": {
+    "sans": {
+      "$type": "fontFamily",
+      "$value": "NG-SOS Sans",
+      "$description": "Body text, headings and interface elements on the design site.",
+      "$extensions": {
+        "dev.ng-sos": {
+          "status": "Approved",
+          "override": "none"
+        }
+      }
+    },
+    "signal": {
+      "$type": "fontFamily",
+      "$value": "NG-SOS Signal",
+      "$description": "Short headlines and large display text.",
+      "$extensions": {
+        "dev.ng-sos": {
+          "status": "Approved",
+          "override": "none"
+        }
+      }
+    },
+    "compact": {
+      "$type": "fontFamily",
+      "$value": "NG-SOS Compact",
+      "$description": "Short labels, times and codes.",
+      "$extensions": {
+        "dev.ng-sos": {
+          "status": "Approved",
+          "override": "none"
+        }
+      }
+    },
+    "mono": {
+      "$type": "fontFamily",
+      "$value": "Space Mono",
+      "$description": "Short metadata and code.",
+      "$extensions": {
+        "dev.ng-sos": {
+          "status": "Approved",
+          "override": "none"
+        }
+      }
+    },
+    "weight": {
+      "$type": "fontWeight",
+      "regular": {
+        "$value": 400,
+        "$extensions": {
+          "dev.ng-sos": {
+            "status": "Approved",
+            "override": "none"
+          }
+        }
+      },
+      "medium": {
+        "$value": 500,
+        "$extensions": {
+          "dev.ng-sos": {
+            "status": "Approved",
+            "override": "none"
+          }
+        }
+      },
+      "demi": {
+        "$value": 600,
+        "$extensions": {
+          "dev.ng-sos": {
+            "status": "Approved",
+            "override": "none"
+          }
+        }
+      },
+      "bold": {
+        "$value": 700,
+        "$extensions": {
+          "dev.ng-sos": {
+            "status": "Approved",
+            "override": "none"
+          }
+        }
+      },
+      "extrabold": {
+        "$value": 800,
+        "$extensions": {
+          "dev.ng-sos": {
+            "status": "Approved",
+            "override": "none"
+          }
+        }
+      }
+    },
+    "$extensions": {
+      "dev.ng-sos": {
+        "scope": "NG-SOS Design System",
+        "reference": "NG-SOS type family 0.910"
+      }
+    }
+  },
+  "role": {
+    "$type": "color",
+    "$extensions": {
+      "dev.ng-sos": {
+        "status": "Proposed",
+        "theme": "brand"
+      }
+    },
+    "text": {
+      "$value": "{color.text-primary}",
+      "$description": "Body copy and labels",
+      "$extensions": {
+        "dev.ng-sos": {
+          "status": "Proposed",
+          "override": "none"
+        }
+      }
+    },
+    "surface": {
+      "$value": "{color.white}",
+      "$description": "Page and card surface",
+      "$extensions": {
+        "dev.ng-sos": {
+          "status": "Proposed",
+          "override": "none"
+        }
+      }
+    },
+    "surface-subtle": {
+      "$value": "{color.background}",
+      "$description": "Secondary panel",
+      "$extensions": {
+        "dev.ng-sos": {
+          "status": "Proposed",
+          "override": "none"
+        }
+      }
+    },
+    "accent": {
+      "$value": "{color.dark-red}",
+      "$description": "Links and primary actions on White",
+      "$extensions": {
+        "dev.ng-sos": {
+          "status": "Proposed",
+          "override": "none"
+        }
+      }
+    },
+    "accent-hover": {
+      "$value": "{color.maroon}",
+      "$description": "Hover on a light surface",
+      "$extensions": {
+        "dev.ng-sos": {
+          "status": "Proposed",
+          "override": "none"
+        }
+      }
+    },
+    "on-accent": {
+      "$value": "{color.white}",
+      "$description": "Text on accent",
+      "$extensions": {
+        "dev.ng-sos": {
+          "status": "Proposed",
+          "override": "none"
+        }
+      }
+    },
+    "focus": {
+      "$value": "{color.dark-red}",
+      "$description": "Focus ring on a light surface",
+      "$extensions": {
+        "dev.ng-sos": {
+          "status": "Proposed",
+          "override": "none"
+        }
+      }
+    },
+    "border": {
+      "$value": "{color.text-light}",
+      "$description": "Decorative dividers only",
+      "$extensions": {
+        "dev.ng-sos": {
+          "status": "Proposed",
+          "override": "none"
+        }
+      }
+    },
+    "status-error": {
+      "$value": "{color.maroon}",
+      "$description": "Error description with icon and text",
+      "$extensions": {
+        "dev.ng-sos": {
+          "status": "Proposed",
+          "override": "none"
+        }
+      }
+    },
+    "status-info": {
+      "$value": "{color.text-primary}",
+      "$description": "Informational label with text",
+      "$extensions": {
+        "dev.ng-sos": {
+          "status": "Proposed",
+          "override": "none"
+        }
+      }
+    },
+    "tint": {
+      "$value": "{color.pink-light}",
+      "$description": "Light illustration background",
+      "$extensions": {
+        "dev.ng-sos": {
+          "status": "Proposed",
+          "override": "none"
+        }
+      }
+    },
+    "tint-strong": {
+      "$value": "{color.pink}",
+      "$description": "Stronger decorative fill",
+      "$extensions": {
+        "dev.ng-sos": {
+          "status": "Proposed",
+          "override": "none"
+        }
+      }
+    },
+    "brand": {
+      "$value": "{color.primary-red}",
+      "$description": "Brand artwork and decoration",
+      "$extensions": {
+        "dev.ng-sos": {
+          "status": "Proposed",
+          "override": "none"
+        }
+      }
+    },
+    "muted": {
+      "$value": "{color.text-muted}",
+      "$description": "Secondary display copy where contrast permits",
+      "$extensions": {
+        "dev.ng-sos": {
+          "status": "Proposed",
+          "override": "none"
+        }
+      }
+    },
+    "emphasis": {
+      "$value": "{color.maroon}",
+      "$description": "Strong emphasis on light surfaces",
+      "$extensions": {
+        "dev.ng-sos": {
+          "status": "Proposed",
+          "override": "none"
+        }
+      }
+    }
+  },
+  "space": {
+    "1": {
+      "$value": {
+        "value": 4,
+        "unit": "px"
+      },
+      "$extensions": {
+        "dev.ng-sos": {
+          "status": "Proposed",
+          "override": "none"
+        }
+      }
+    },
+    "2": {
+      "$value": {
+        "value": 8,
+        "unit": "px"
+      },
+      "$extensions": {
+        "dev.ng-sos": {
+          "status": "Proposed",
+          "override": "none"
+        }
+      }
+    },
+    "3": {
+      "$value": {
+        "value": 12,
+        "unit": "px"
+      },
+      "$extensions": {
+        "dev.ng-sos": {
+          "status": "Proposed",
+          "override": "none"
+        }
+      }
+    },
+    "4": {
+      "$value": {
+        "value": 16,
+        "unit": "px"
+      },
+      "$extensions": {
+        "dev.ng-sos": {
+          "status": "Proposed",
+          "override": "none"
+        }
+      }
+    },
+    "5": {
+      "$value": {
+        "value": 20,
+        "unit": "px"
+      },
+      "$extensions": {
+        "dev.ng-sos": {
+          "status": "Proposed",
+          "override": "none"
+        }
+      }
+    },
+    "6": {
+      "$value": {
+        "value": 24,
+        "unit": "px"
+      },
+      "$extensions": {
+        "dev.ng-sos": {
+          "status": "Proposed",
+          "override": "none"
+        }
+      }
+    },
+    "8": {
+      "$value": {
+        "value": 32,
+        "unit": "px"
+      },
+      "$extensions": {
+        "dev.ng-sos": {
+          "status": "Proposed",
+          "override": "none"
+        }
+      }
+    },
+    "10": {
+      "$value": {
+        "value": 40,
+        "unit": "px"
+      },
+      "$extensions": {
+        "dev.ng-sos": {
+          "status": "Proposed",
+          "override": "none"
+        }
+      }
+    },
+    "12": {
+      "$value": {
+        "value": 48,
+        "unit": "px"
+      },
+      "$extensions": {
+        "dev.ng-sos": {
+          "status": "Proposed",
+          "override": "none"
+        }
+      }
+    },
+    "16": {
+      "$value": {
+        "value": 64,
+        "unit": "px"
+      },
+      "$extensions": {
+        "dev.ng-sos": {
+          "status": "Proposed",
+          "override": "none"
+        }
+      }
+    },
+    "$type": "dimension",
+    "$extensions": {
+      "dev.ng-sos": {
+        "status": "Proposed"
+      }
+    }
+  },
+  "radius": {
+    "$type": "dimension",
+    "$extensions": {
+      "dev.ng-sos": {
+        "status": "Proposed"
+      }
+    },
+    "sm": {
+      "$value": {
+        "value": 6,
+        "unit": "px"
+      },
+      "$extensions": {
+        "dev.ng-sos": {
+          "status": "Proposed",
+          "override": "none"
+        }
+      }
+    },
+    "md": {
+      "$value": {
+        "value": 12,
+        "unit": "px"
+      },
+      "$extensions": {
+        "dev.ng-sos": {
+          "status": "Proposed",
+          "override": "none"
+        }
+      }
+    },
+    "lg": {
+      "$value": {
+        "value": 20,
+        "unit": "px"
+      },
+      "$extensions": {
+        "dev.ng-sos": {
+          "status": "Proposed",
+          "override": "none"
+        }
+      }
+    }
+  },
+  "gradient": {
+    "$type": "gradient",
+    "$value": [
+      {
+        "color": "{color.maroon}",
+        "position": 0
+      },
+      {
+        "color": "{color.dark-red}",
+        "position": 0.5
+      },
+      {
+        "color": "{color.primary-red}",
+        "position": 1
+      }
+    ],
+    "$description": "Manual p. 11 specifies the sequence only. Stop positions and angle are proposed.",
+    "$extensions": {
+      "dev.ng-sos": {
+        "status": "Proposed",
+        "override": "none",
+        "page": 11,
+        "angle": 90
+      }
+    }
+  },
+  "palette": {
+    "$description": "Proposed additions for light application interfaces. These are separate from the manual palette.",
+    "$type": "color",
+    "white": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          1,
+          1,
+          1
+        ],
+        "hex": "#FFFFFF"
+      },
+      "$description": "Light UI backgrounds and reversed labels.",
+      "$extensions": {
+        "dev.ng-sos": {
+          "status": "Proposed",
+          "override": "none"
+        }
+      }
+    },
+    "gray-100": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.9725490196078431,
+          0.9764705882352941,
+          0.9803921568627451
+        ],
+        "hex": "#F8F9FA"
+      },
+      "$description": "Subtle panels in Bootstrap interfaces.",
+      "$extensions": {
+        "dev.ng-sos": {
+          "status": "Proposed",
+          "override": "none"
+        }
+      }
+    },
+    "gray-300": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.8705882352941177,
+          0.8862745098039215,
+          0.9019607843137255
+        ],
+        "hex": "#DEE2E6"
+      },
+      "$description": "Decorative Bootstrap separators.",
+      "$extensions": {
+        "dev.ng-sos": {
+          "status": "Proposed",
+          "override": "none"
+        }
+      }
+    },
+    "gray-700": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.28627450980392155,
+          0.3137254901960784,
+          0.3411764705882353
+        ],
+        "hex": "#495057"
+      },
+      "$description": "Dark neutral for field text and control outlines.",
+      "$extensions": {
+        "dev.ng-sos": {
+          "status": "Proposed",
+          "override": "none"
+        }
+      }
+    },
+    "gray-800": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.20392156862745098,
+          0.22745098039215686,
+          0.25098039215686274
+        ],
+        "hex": "#343A40"
+      },
+      "$description": "Default application header and dark neutral.",
+      "$extensions": {
+        "dev.ng-sos": {
+          "status": "Proposed",
+          "override": "none"
+        }
+      }
+    },
+    "black": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0,
+          0,
+          0
+        ],
+        "hex": "#000000"
+      },
+      "$description": "Text on bright Bootstrap state fills.",
+      "$extensions": {
+        "dev.ng-sos": {
+          "status": "Proposed",
+          "override": "none"
+        }
+      }
+    },
+    "slate": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.2196078431372549,
+          0.28627450980392155,
+          0.3176470588235294
+        ],
+        "hex": "#384951"
+      },
+      "$description": "Existing web application actions.",
+      "$extensions": {
+        "dev.ng-sos": {
+          "status": "Proposed",
+          "override": "none"
+        }
+      }
+    },
+    "success": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.43137254901960786,
+          0.6823529411764706,
+          0.22745098039215686
+        ],
+        "hex": "#6EAE3A"
+      },
+      "$description": "Solid success fill used in web applications.",
+      "$extensions": {
+        "dev.ng-sos": {
+          "status": "Proposed",
+          "override": "none"
+        }
+      }
+    },
+    "success-subtle": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.8980392156862745,
+          1,
+          0.8156862745098039
+        ],
+        "hex": "#E5FFD0"
+      },
+      "$description": "Light success surface in application alerts.",
+      "$extensions": {
+        "dev.ng-sos": {
+          "status": "Proposed",
+          "override": "none"
+        }
+      }
+    },
+    "success-text": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.058823529411764705,
+          0.3176470588235294,
+          0.19607843137254902
+        ],
+        "hex": "#0F5132"
+      },
+      "$description": "Readable success text used in shared application UI.",
+      "$extensions": {
+        "dev.ng-sos": {
+          "status": "Proposed",
+          "override": "none"
+        }
+      }
+    },
+    "warning": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.8862745098039215,
+          0.6313725490196078,
+          0
+        ],
+        "hex": "#E2A100"
+      },
+      "$description": "Solid warning fill used in web applications.",
+      "$extensions": {
+        "dev.ng-sos": {
+          "status": "Proposed",
+          "override": "none"
+        }
+      }
+    },
+    "warning-subtle": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          1,
+          0.9411764705882353,
+          0.796078431372549
+        ],
+        "hex": "#FFF0CB"
+      },
+      "$description": "Light warning surface in application alerts.",
+      "$extensions": {
+        "dev.ng-sos": {
+          "status": "Proposed",
+          "override": "none"
+        }
+      }
+    },
+    "warning-text": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.4,
+          0.30196078431372547,
+          0.011764705882352941
+        ],
+        "hex": "#664D03"
+      },
+      "$description": "Readable warning text used in shared application UI.",
+      "$extensions": {
+        "dev.ng-sos": {
+          "status": "Proposed",
+          "override": "none"
+        }
+      }
+    },
+    "info": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.06666666666666667,
+          0.5725490196078431,
+          0.7529411764705882
+        ],
+        "hex": "#1192C0"
+      },
+      "$description": "Solid info fill used in web applications.",
+      "$extensions": {
+        "dev.ng-sos": {
+          "status": "Proposed",
+          "override": "none"
+        }
+      }
+    },
+    "info-subtle": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.8196078431372549,
+          0.9411764705882353,
+          0.984313725490196
+        ],
+        "hex": "#D1F0FB"
+      },
+      "$description": "Light info surface in application alerts.",
+      "$extensions": {
+        "dev.ng-sos": {
+          "status": "Proposed",
+          "override": "none"
+        }
+      }
+    },
+    "info-text": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.0196078431372549,
+          0.3176470588235294,
+          0.3764705882352941
+        ],
+        "hex": "#055160"
+      },
+      "$description": "Readable info text used in shared application UI.",
+      "$extensions": {
+        "dev.ng-sos": {
+          "status": "Proposed",
+          "override": "none"
+        }
+      }
+    },
+    "danger": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.8627450980392157,
+          0.20784313725490197,
+          0.27058823529411763
+        ],
+        "hex": "#DC3545"
+      },
+      "$description": "Solid danger fill used in web applications.",
+      "$extensions": {
+        "dev.ng-sos": {
+          "status": "Proposed",
+          "override": "none"
+        }
+      }
+    },
+    "danger-subtle": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.9725490196078431,
+          0.8431372549019608,
+          0.8549019607843137
+        ],
+        "hex": "#F8D7DA"
+      },
+      "$description": "Light danger surface in application alerts.",
+      "$extensions": {
+        "dev.ng-sos": {
+          "status": "Proposed",
+          "override": "none"
+        }
+      }
+    },
+    "danger-text": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.5176470588235295,
+          0.12549019607843137,
+          0.1607843137254902
+        ],
+        "hex": "#842029"
+      },
+      "$description": "Readable danger text used in shared application UI.",
+      "$extensions": {
+        "dev.ng-sos": {
+          "status": "Proposed",
+          "override": "none"
+        }
+      }
+    }
+  },
+  "app": {
+    "$description": "Shared defaults for application interfaces.",
+    "$extensions": {
+      "dev.ng-sos": {
+        "theme": "app",
+        "status": "Proposed"
+      }
+    },
+    "text": {
+      "$type": "color",
+      "$value": "{color.text-primary}",
+      "$description": "Body copy and labels",
+      "$extensions": {
+        "dev.ng-sos": {
+          "status": "Proposed",
+          "override": "app"
+        }
+      }
+    },
+    "surface": {
+      "$type": "color",
+      "$value": "{palette.white}",
+      "$description": "Base surface",
+      "$extensions": {
+        "dev.ng-sos": {
+          "status": "Proposed",
+          "override": "app"
+        }
+      }
+    },
+    "surface-subtle": {
+      "$type": "color",
+      "$value": "{palette.gray-100}",
+      "$description": "Secondary panels",
+      "$extensions": {
+        "dev.ng-sos": {
+          "status": "Proposed",
+          "override": "app"
+        }
+      }
+    },
+    "muted": {
+      "$type": "color",
+      "$value": "{palette.gray-700}",
+      "$description": "Secondary text on light surfaces",
+      "$extensions": {
+        "dev.ng-sos": {
+          "status": "Proposed",
+          "override": "app"
+        }
+      }
+    },
+    "border": {
+      "$type": "color",
+      "$value": "{palette.gray-300}",
+      "$description": "Decorative separators only",
+      "$extensions": {
+        "dev.ng-sos": {
+          "status": "Proposed",
+          "override": "app"
+        }
+      }
+    },
+    "control": {
+      "$type": "color",
+      "$value": "{palette.gray-700}",
+      "$description": "Required control boundary",
+      "$extensions": {
+        "dev.ng-sos": {
+          "status": "Proposed",
+          "override": "app"
+        }
+      }
+    },
+    "focus": {
+      "$type": "color",
+      "$value": "{palette.slate}",
+      "$description": "Focus ring on light surfaces",
+      "$extensions": {
+        "dev.ng-sos": {
+          "status": "Proposed",
+          "override": "none"
+        }
+      }
+    },
+    "action": {
+      "$type": "color",
+      "$value": "{palette.slate}",
+      "$description": "Primary action and links",
+      "$extensions": {
+        "dev.ng-sos": {
+          "status": "Proposed",
+          "override": "app"
+        }
+      }
+    },
+    "action-hover": {
+      "$type": "color",
+      "$value": "{palette.gray-800}",
+      "$description": "Hovered primary action",
+      "$extensions": {
+        "dev.ng-sos": {
+          "status": "Proposed",
+          "override": "app"
+        }
+      }
+    },
+    "on-action": {
+      "$type": "color",
+      "$value": "{palette.white}",
+      "$description": "Label on primary and hovered actions",
+      "$extensions": {
+        "dev.ng-sos": {
+          "status": "Proposed",
+          "override": "app"
+        }
+      }
+    },
+    "header": {
+      "$type": "color",
+      "$value": "{palette.gray-800}",
+      "$description": "Application header background",
+      "$extensions": {
+        "dev.ng-sos": {
+          "status": "Proposed",
+          "override": "tenant"
+        }
+      }
+    },
+    "on-header": {
+      "$type": "color",
+      "$value": "{palette.white}",
+      "$description": "Application header text and icons",
+      "$extensions": {
+        "dev.ng-sos": {
+          "status": "Proposed",
+          "override": "tenant"
+        }
+      }
+    },
+    "success": {
+      "$type": "color",
+      "$value": "{palette.success}",
+      "$description": "Solid success indicator with an additional text or icon cue",
+      "$extensions": {
+        "dev.ng-sos": {
+          "status": "Proposed",
+          "override": "app"
+        }
+      }
+    },
+    "on-success": {
+      "$type": "color",
+      "$value": "{palette.black}",
+      "$description": "Label on solid success",
+      "$extensions": {
+        "dev.ng-sos": {
+          "status": "Proposed",
+          "override": "app"
+        }
+      }
+    },
+    "success-subtle": {
+      "$type": "color",
+      "$value": "{palette.success-subtle}",
+      "$description": "Light success surface",
+      "$extensions": {
+        "dev.ng-sos": {
+          "status": "Proposed",
+          "override": "app"
+        }
+      }
+    },
+    "success-text": {
+      "$type": "color",
+      "$value": "{palette.success-text}",
+      "$description": "Readable success text on light surfaces",
+      "$extensions": {
+        "dev.ng-sos": {
+          "status": "Proposed",
+          "override": "app"
+        }
+      }
+    },
+    "warning": {
+      "$type": "color",
+      "$value": "{palette.warning}",
+      "$description": "Solid warning indicator with an additional text or icon cue",
+      "$extensions": {
+        "dev.ng-sos": {
+          "status": "Proposed",
+          "override": "app"
+        }
+      }
+    },
+    "on-warning": {
+      "$type": "color",
+      "$value": "{palette.black}",
+      "$description": "Label on solid warning",
+      "$extensions": {
+        "dev.ng-sos": {
+          "status": "Proposed",
+          "override": "app"
+        }
+      }
+    },
+    "warning-subtle": {
+      "$type": "color",
+      "$value": "{palette.warning-subtle}",
+      "$description": "Light warning surface",
+      "$extensions": {
+        "dev.ng-sos": {
+          "status": "Proposed",
+          "override": "app"
+        }
+      }
+    },
+    "warning-text": {
+      "$type": "color",
+      "$value": "{palette.warning-text}",
+      "$description": "Readable warning text on light surfaces",
+      "$extensions": {
+        "dev.ng-sos": {
+          "status": "Proposed",
+          "override": "app"
+        }
+      }
+    },
+    "info": {
+      "$type": "color",
+      "$value": "{palette.info}",
+      "$description": "Solid info indicator with an additional text or icon cue",
+      "$extensions": {
+        "dev.ng-sos": {
+          "status": "Proposed",
+          "override": "app"
+        }
+      }
+    },
+    "on-info": {
+      "$type": "color",
+      "$value": "{palette.black}",
+      "$description": "Label on solid info",
+      "$extensions": {
+        "dev.ng-sos": {
+          "status": "Proposed",
+          "override": "app"
+        }
+      }
+    },
+    "info-subtle": {
+      "$type": "color",
+      "$value": "{palette.info-subtle}",
+      "$description": "Light info surface",
+      "$extensions": {
+        "dev.ng-sos": {
+          "status": "Proposed",
+          "override": "app"
+        }
+      }
+    },
+    "info-text": {
+      "$type": "color",
+      "$value": "{palette.info-text}",
+      "$description": "Readable info text on light surfaces",
+      "$extensions": {
+        "dev.ng-sos": {
+          "status": "Proposed",
+          "override": "app"
+        }
+      }
+    },
+    "danger": {
+      "$type": "color",
+      "$value": "{palette.danger}",
+      "$description": "Solid danger indicator with an additional text or icon cue",
+      "$extensions": {
+        "dev.ng-sos": {
+          "status": "Proposed",
+          "override": "app"
+        }
+      }
+    },
+    "on-danger": {
+      "$type": "color",
+      "$value": "{palette.white}",
+      "$description": "Label on solid danger",
+      "$extensions": {
+        "dev.ng-sos": {
+          "status": "Proposed",
+          "override": "app"
+        }
+      }
+    },
+    "danger-subtle": {
+      "$type": "color",
+      "$value": "{palette.danger-subtle}",
+      "$description": "Light danger surface",
+      "$extensions": {
+        "dev.ng-sos": {
+          "status": "Proposed",
+          "override": "app"
+        }
+      }
+    },
+    "danger-text": {
+      "$type": "color",
+      "$value": "{palette.danger-text}",
+      "$description": "Readable danger text on light surfaces",
+      "$extensions": {
+        "dev.ng-sos": {
+          "status": "Proposed",
+          "override": "app"
+        }
+      }
+    },
+    "font": {
+      "$type": "fontFamily",
+      "$value": [
+        "Open Sans",
+        "sans-serif"
+      ],
+      "$description": "Application UI font stack",
+      "$extensions": {
+        "dev.ng-sos": {
+          "status": "Proposed",
+          "override": "app"
+        }
+      }
+    },
+    "weight-regular": {
+      "$type": "fontWeight",
+      "$value": "{type.weight.regular}",
+      "$description": "Body weight",
+      "$extensions": {
+        "dev.ng-sos": {
+          "status": "Proposed",
+          "override": "app"
+        }
+      }
+    },
+    "weight-semibold": {
+      "$type": "fontWeight",
+      "$value": "{type.weight.demi}",
+      "$description": "Emphasized labels",
+      "$extensions": {
+        "dev.ng-sos": {
+          "status": "Proposed",
+          "override": "app"
+        }
+      }
+    },
+    "control-height": {
+      "$type": "dimension",
+      "$value": {
+        "value": 38,
+        "unit": "px"
+      },
+      "$description": "Regular single-line field height",
+      "$extensions": {
+        "dev.ng-sos": {
+          "status": "Proposed",
+          "override": "app"
+        }
+      }
+    },
+    "button-height": {
+      "$type": "dimension",
+      "$value": {
+        "value": 42,
+        "unit": "px"
+      },
+      "$description": "Regular single-line button height",
+      "$extensions": {
+        "dev.ng-sos": {
+          "status": "Proposed",
+          "override": "app"
+        }
+      }
+    },
+    "button-line-height": {
+      "$type": "dimension",
+      "$value": {
+        "value": 20,
+        "unit": "px"
+      },
+      "$description": "Line height within a standard action",
+      "$extensions": {
+        "dev.ng-sos": {
+          "status": "Proposed",
+          "override": "app"
+        }
+      }
+    },
+    "button-radius": {
+      "$type": "dimension",
+      "$value": {
+        "value": 3,
+        "unit": "px"
+      },
+      "$description": "Button corner radius",
+      "$extensions": {
+        "dev.ng-sos": {
+          "status": "Proposed",
+          "override": "app"
+        }
+      }
+    },
+    "field-radius": {
+      "$type": "dimension",
+      "$value": {
+        "value": 0,
+        "unit": "px"
+      },
+      "$description": "Field corner radius",
+      "$extensions": {
+        "dev.ng-sos": {
+          "status": "Proposed",
+          "override": "app"
+        }
+      }
+    },
+    "modal-radius": {
+      "$type": "dimension",
+      "$value": {
+        "value": 0,
+        "unit": "px"
+      },
+      "$description": "Dialog corner radius",
+      "$extensions": {
+        "dev.ng-sos": {
+          "status": "Proposed",
+          "override": "app"
+        }
+      }
+    },
+    "gap": {
+      "$type": "dimension",
+      "$value": "{space.2}",
+      "$description": "Compact spacing between related elements",
+      "$extensions": {
+        "dev.ng-sos": {
+          "status": "Proposed",
+          "override": "app"
+        }
+      }
+    },
+    "spacer": {
+      "$type": "dimension",
+      "$value": "{space.4}",
+      "$description": "Default layout spacing unit",
+      "$extensions": {
+        "dev.ng-sos": {
+          "status": "Proposed",
+          "override": "app"
+        }
+      }
+    }
+  }
+}

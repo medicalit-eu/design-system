@@ -24,6 +24,8 @@
     "./validate": "./scripts/token-model.mjs",
     "./tokens.css": "./tokens.css",
     "./app.css": "./app.css",
+    "./app-dark.tokens.json": "./tokens/app-dark.tokens.json",
+    "./shadcn.css": "./shadcn.css",
     "./bootstrap": { "sass": "./_bootstrap.scss" },
     "./tokens.scss": "./_tokens.scss",
     "./app.scss": "./_app.scss",

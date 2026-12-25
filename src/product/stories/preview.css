@@ -27,7 +27,7 @@ body.sb-show-main {
 
 .story-kicker {
   color: var(--ng-accent);
-  font: var(--ng-weight-regular) 0.8rem/1.4 var(--ng-font-mono);
+  font: var(--ng-weight-regular) 0.875rem/1.4 var(--ng-font-compact);
   text-transform: uppercase;
   letter-spacing: 0.05em;
 }
@@ -52,3 +52,6 @@ body.sb-show-main {
 .story-layout footer a { color: inherit; }
 
 .story-layout:has(.ng-workspace) { max-width: 62rem; }
+
+.story-layout:has(.ng-appearance) { max-width: 60rem; }
+.story-preview:has(> .ng-appearance) { background: transparent; padding: 0; border: 0; }

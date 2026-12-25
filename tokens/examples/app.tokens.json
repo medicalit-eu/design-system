@@ -1,5 +1,5 @@
 {
-  "$extensions": { "dev.ng-sos": { "namespace": "example", "coreVersion": "2.0.0" } },
+  "$extensions": { "dev.ng-sos": { "namespace": "example", "coreVersion": "2.1.0" } },
   "app": {
     "gap": {
       "$value": "{space.3}",

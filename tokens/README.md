@@ -42,3 +42,37 @@ Move row sizing to the owning application. The new muted role uses a resolved
 neutral so consumers can reproduce it without CSS color mixing. Audit those
 values and compare the affected screens before adoption. Keep older versioned
 downloads unchanged in `releases/`.
+
+## From the 2.0 pilot to 2.1
+
+The proposed 2.1 application theme changes visual defaults. Pin the version and
+compare identical content before migrating. Existing 2.0 downloads and the
+Portal typography baseline remain on 2.0.0. The public website uses separate
+brand roles.
+
+- Use `app.header` and `app.on-header` on the product identity area. Keep
+  `app.navigation` separate, even when both share one container.
+- Use `app.action` with `app.action-border` for primary buttons, `app.danger` for destructive buttons
+  and `app.danger-text` on `app.danger-subtle` for errors. Pair each solid
+  fill with its own on-color. Use `app.action-text` on plain surfaces. Keep each
+  variant through hover and press.
+- Load NG-SOS Sans 400 and 600 with its OFL. Test Czech diacritics and
+  tabular figures at the actual text size.
+- Map each radius role separately. Compare the rendered result with
+  [the reference](../src/product/Appearance.tsx) and [styles](../src/product/appearance.css).
+  See [the adapter guide](../packages/design-tokens/README.md) for Tailwind v4.
+- Compact spacing is the default in all formats. Set `data-ng-density="regular"`
+  for more room, independently of the palette. Keep font size and touch targets unchanged.
+  Check `app.badge-text` at 7:1 against `app.surface-subtle` for neutral badges
+  and `app.badge-info`, `app.badge-warning`, `app.badge-success` and `app.badge-danger`
+  for state badges. Use a distinct icon at 3:1 or higher on each fill. The validator returns actual ratios
+  and thresholds in `checks` for the final resolved theme.
+- The CSS includes both palettes. Set `data-ng-theme="light"`, `"dark"` or
+  `"auto"` on the application root. The static JSON, TypeScript and Sass
+  defaults are light. Resolve `app-dark.tokens.json` against the pinned core
+  to obtain the dark values. Merge any approved application changes into
+  that overlay before validating it as the application layer.
+
+```sh
+node scripts/validate.mjs tokens/app-dark.tokens.json tokens/examples/tenant.tokens.json
+```

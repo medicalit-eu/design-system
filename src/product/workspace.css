@@ -1,9 +1,8 @@
 .ng-workspace {
   container: workspace / inline-size;
-  color-scheme: only light;
   color: var(--ng-app-text);
-  background: var(--ng-app-surface);
-  font: var(--ng-app-weight-regular) 1rem/1.5 var(--ng-app-font);
+  background: var(--ng-app-canvas);
+  font: var(--ng-app-weight-regular) var(--ng-app-body-size)/1.5 var(--ng-app-font);
   overflow-wrap: anywhere;
 }
 .ng-workspace *,
@@ -15,7 +14,7 @@
 .ng-workspace :is(h2, h3, h4, p, ul) {
   margin: 0;
 }
-.ng-workspace :is(button, input, select) {
+.ng-workspace :is(button:not(.ng-button), select) {
   font: inherit;
   max-inline-size: 100%;
 }
@@ -23,35 +22,8 @@
   outline: 3px solid var(--ng-app-focus);
   outline-offset: 3px;
 }
-.ng-workspace .ng-field {
-  color: var(--ng-app-text);
-  font: inherit;
-}
-.ng-workspace .ng-field label {
-  font-weight: var(--ng-app-weight-semibold);
-}
-.ng-workspace .ng-button {
-  background: var(--ng-app-action);
-  border-color: var(--ng-app-action);
-  color: var(--ng-app-on-action);
-  font-weight: var(--ng-app-weight-semibold);
-  min-block-size: var(--ng-app-button-height);
-  line-height: var(--ng-app-button-line-height);
-  border-radius: var(--ng-app-button-radius);
-}
-.ng-workspace .ng-button--secondary {
-  background: var(--ng-app-surface);
-  border-color: var(--ng-app-control);
-  color: var(--ng-app-text);
-}
-.ng-workspace .ng-button:enabled:hover:not([aria-busy]) {
-  background: var(--ng-app-action-hover);
-  border-color: var(--ng-app-action-hover);
-  color: var(--ng-app-on-action);
-}
-.ng-workspace .ng-field input,
 .work-options select {
-  padding: var(--ng-space-1) var(--ng-app-gap);
+  padding: var(--ng-app-step) var(--ng-app-gap);
   background: var(--ng-app-surface);
   color: var(--ng-app-text);
   border: 1px solid var(--ng-app-control);
@@ -62,22 +34,22 @@
 .work-shell {
   background: var(--ng-app-surface);
   border: 1px solid var(--ng-app-border);
-  border-radius: var(--ng-radius-md);
+  border-radius: var(--ng-app-panel-radius);
 }
 .work-header {
   display: flex;
-  gap: var(--ng-space-3);
+  gap: var(--ng-app-inset);
   align-items: center;
-  padding: var(--ng-app-spacer) var(--ng-space-5);
+  padding: var(--ng-app-spacer) calc(5 * var(--ng-app-step));
   background: var(--ng-app-header);
   color: var(--ng-app-on-header);
-  border-radius: var(--ng-radius-md) var(--ng-radius-md) 0 0;
+  border-radius: var(--ng-app-panel-radius) var(--ng-app-panel-radius) 0 0;
 }
 .work-header img {
   flex: none;
-  padding: var(--ng-space-1);
-  background: var(--ng-app-surface);
-  border-radius: var(--ng-radius-sm);
+  padding: var(--ng-app-step);
+  background: var(--ng-app-on-header);
+  border-radius: var(--ng-app-badge-radius);
 }
 .work-header h2 {
   font-size: 1.125rem;
@@ -90,6 +62,8 @@
   grid-template-columns: minmax(16rem, 36%) 1fr;
 }
 .work-list {
+  background: var(--ng-app-navigation);
+  border-end-start-radius: var(--ng-app-panel-radius);
   padding: var(--ng-app-spacer);
 }
 .work-list:only-child {
@@ -98,8 +72,8 @@
 .work-list [role='status'],
 .work-detail .work-meta {
   color: var(--ng-app-muted);
-  font-size: 0.875rem;
-  margin-block: var(--ng-space-3);
+  font-size: var(--ng-app-label-size);
+  margin-block: var(--ng-app-inset);
 }
 .work-list ul {
   list-style: none;
@@ -108,19 +82,25 @@
 .work-list button:not(.ng-button) {
   display: flex;
   align-items: center;
-  gap: var(--ng-space-3);
+  gap: var(--ng-app-inset);
   inline-size: 100%;
   text-align: start;
-  background: var(--ng-app-surface);
+  background: transparent;
   color: var(--ng-app-text);
+  border-radius: var(--ng-app-segment-radius);
   border: 0;
-  border-inline-start: var(--ng-space-1) solid transparent;
+  border-inline-start: var(--ng-app-step) solid transparent;
   cursor: pointer;
-  padding: var(--ng-space-3);
+  padding: var(--ng-app-inset);
 }
-.work-list button:not(.ng-button):is(:hover, [aria-current]) {
-  border-color: var(--ng-app-action);
-  background: var(--ng-app-surface-subtle);
+.work-list button:not(.ng-button):hover {
+  background: var(--ng-app-hover);
+}
+.work-list button:not(.ng-button)[aria-current] {
+  background: var(--ng-app-selected);
+}
+.work-list button:not(.ng-button):focus-visible {
+  outline-offset: -3px;
 }
 .work-list [aria-current] span {
   font-weight: var(--ng-app-weight-semibold);
@@ -132,37 +112,38 @@
 }
 .work-list svg {
   flex: none;
-  color: var(--ng-app-action);
+  color: var(--ng-app-action-text);
 }
 .work-list svg:last-child {
   margin-inline-start: auto;
 }
 .work-detail {
-  padding: var(--ng-space-6);
+  padding: calc(2 * var(--ng-app-inset));
   border-inline-start: 1px solid var(--ng-app-border);
 }
 .work-detail h3 {
-  font-size: 1.75rem;
+  font-size: var(--ng-app-heading-size);
   font-weight: var(--ng-app-weight-semibold);
   line-height: 1.2;
   margin-bottom: var(--ng-app-spacer);
 }
 .work-detail h4 {
   border-top: 1px solid var(--ng-app-border);
-  margin: var(--ng-space-5) 0 var(--ng-app-gap);
-  padding-top: var(--ng-space-5);
+  margin: calc(5 * var(--ng-app-step)) 0 var(--ng-app-gap);
+  padding-top: calc(5 * var(--ng-app-step));
   font-weight: var(--ng-app-weight-semibold);
 }
 .work-detail ul {
-  padding-inline-start: var(--ng-space-5);
+  padding-inline-start: calc(5 * var(--ng-app-step));
 }
 .work-detail li + li {
   margin-top: var(--ng-app-gap);
 }
 .work-message {
-  padding: var(--ng-space-6);
+  padding: calc(2 * var(--ng-app-inset));
 }
 .work-message p {
+  border-radius: var(--ng-app-field-radius);
   background: var(--ng-app-info-subtle);
   color: var(--ng-app-info-text);
   padding: var(--ng-app-spacer);
@@ -178,18 +159,18 @@
   align-items: center;
   flex-wrap: wrap;
   gap: var(--ng-app-gap);
-  font-size: 0.875rem;
+  font-size: var(--ng-app-label-size);
   color: var(--ng-app-text);
 }
 .work-options {
   justify-content: space-between;
-  padding-top: var(--ng-space-3);
+  padding-top: var(--ng-app-inset);
 }
 .work-options input {
   margin: 0;
   width: 1.1rem;
   height: 1.1rem;
-  accent-color: var(--ng-app-action);
+  accent-color: var(--ng-app-action-text);
 }
 .work-options label,
 .work-options :is(input, select) {

@@ -53,7 +53,7 @@ test('offline examples and gallery frames use the packaged brand fonts', async (
       await test.step(path, async () => {
         await page.goto(path)
         if (id === 'app') {
-          await expect(page.locator('body')).toHaveCSS('font-family', /^"Open Sans"/)
+          await expect(page.locator('body')).toHaveCSS('font-family', /^"NG-SOS Sans"/)
           return
         }
         const css = await page.locator('style[id$="-font"]').allTextContents()

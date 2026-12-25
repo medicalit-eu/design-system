@@ -17,7 +17,7 @@ export const Example: StoryObj<typeof meta> = {
     return (
       <Frame
         title="Alerts and badges"
-        use="Name the state in text. Keep a badge beside the item it describes. Reserve an assertive alert for an error that needs attention."
+        use="Name the state in text. Pair neutral text with a distinct icon and a subtle status tint. Reserve an assertive alert for an error that needs attention."
         keys="The alert and badge are passive. Tab to Retry preview and activate it to replace the error with a polite status. Messages wrap at narrow widths."
         code={'<Badge>Draft</Badge>\n<Alert tone="error">Preview failed. Try again.</Alert>'}
       >

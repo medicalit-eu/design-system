@@ -3,7 +3,7 @@ import { useId, useRef } from 'react'
 import type { ComponentProps, KeyboardEvent, ReactNode } from 'react'
 
 type ButtonProps = ComponentProps<'button'> & {
-  variant?: 'primary' | 'secondary'
+  variant?: 'primary' | 'secondary' | 'danger'
   busy?: boolean
 }
 
@@ -60,9 +60,9 @@ export function Input({ label, hint, error, id, ...props }: InputProps) {
   )
 }
 
-type FeedbackProps = { children: ReactNode; tone?: 'info' | 'error' }
+type FeedbackProps = { children: ReactNode; tone?: 'neutral' | 'info' | 'success' | 'warning' | 'error' }
 
-export function Badge({ children, tone = 'info' }: FeedbackProps) {
+export function Badge({ children, tone = 'neutral' }: FeedbackProps) {
   return (
     <span className="ng-badge" data-tone={tone}>
       {children}
@@ -188,12 +188,14 @@ export function Dialog({
   title,
   children,
   confirm,
+  destructive = false,
   onConfirm,
 }: {
   trigger: string
   title: string
   children: ReactNode
   confirm: string
+  destructive?: boolean
   onConfirm: () => void
 }) {
   const ref = useRef<HTMLDialogElement>(null)
@@ -202,7 +204,12 @@ export function Dialog({
   const bodyId = useId()
   return (
     <>
-      <Button ref={opener} aria-haspopup="dialog" onClick={() => ref.current?.showModal()}>
+      <Button
+        variant={destructive ? 'secondary' : 'primary'}
+        ref={opener}
+        aria-haspopup="dialog"
+        onClick={() => ref.current?.showModal()}
+      >
         {trigger}
       </Button>
       <dialog
@@ -220,6 +227,7 @@ export function Dialog({
             Cancel
           </Button>
           <Button
+            variant={destructive ? 'danger' : 'primary'}
             onClick={() => {
               ref.current?.close()
               onConfirm()

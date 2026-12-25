@@ -87,7 +87,10 @@ for (const item of templates) {
     continue
   }
   if (item.id === 'app') {
-    await writeWorkspace(path, item, tokens, master)
+    await writeWorkspace(path, item, tokens, master, await familyStyle('Sans', [
+      ['regular', 400],
+      ['semibold', 600],
+    ]))
     continue
   }
   function compose({ css, html, script }) {

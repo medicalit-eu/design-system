@@ -119,33 +119,59 @@ const luminance = (hex) => {
   return 0.2126 * r + 0.7152 * g + 0.0722 * b
 }
 function contrast(values) {
+  const checks = []
   function pair(fg, bg, min = 4.5) {
     const a = luminance(values.get(fg)),
       b = luminance(values.get(bg))
     const ratio = (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05)
+    checks.push({ foreground: fg, background: bg, ratio, minimum: min })
     assert(
       ratio >= min,
       'Contrast below ' + min + ':1 for ' + fg + ' on ' + bg + ' (' + ratio.toFixed(3) + ':1)',
+    )
+  }
+  const actionStates = ['', '-hover', '-pressed']
+  const reserved = new Set([
+    values.get('color.primary-red'),
+    values.get('color.dark-red'),
+    ...actionStates.map((suffix) => values.get('app.danger' + suffix)),
+  ])
+  for (const suffix of actionStates) {
+    pair('app.on-action', 'app.action' + suffix)
+    if (suffix) pair('app.on-danger', 'app.danger' + suffix)
+    assert(
+      !reserved.has(values.get('app.action' + suffix)),
+      'Primary and destructive actions must be distinct',
     )
   }
   for (const surface of ['surface', 'surface-subtle']) {
     for (const text of ['text', 'accent', 'accent-hover', 'status-info', 'status-error'])
       pair('role.' + text, 'role.' + surface)
     pair('role.focus', 'role.' + surface, 3)
-    for (const text of ['text', 'muted', 'action', 'action-hover']) pair('app.' + text, 'app.' + surface)
-    for (const control of ['focus', 'control']) pair('app.' + control, 'app.' + surface, 3)
+  }
+  for (const surface of ['surface', 'surface-subtle', 'canvas', 'navigation', 'hover', 'selected']) {
+    for (const text of ['text', 'muted', 'action-text']) {
+      const secondaryLabel = text === 'muted' && surface === 'surface-subtle'
+      pair('app.' + text, 'app.' + surface, secondaryLabel ? 7 : 4.5)
+    }
+    for (const control of ['focus', 'control', 'action-border']) pair('app.' + control, 'app.' + surface, 3)
+  }
+  for (const surface of ['surface', 'surface-subtle', 'canvas']) {
     for (const state of ['success', 'warning', 'info', 'danger'])
       pair('app.' + state + '-text', 'app.' + surface)
   }
-  for (const suffix of ['', '-hover']) {
-    pair('role.on-accent', 'role.accent' + suffix)
-    pair('app.on-action', 'app.action' + suffix)
-  }
+  for (const suffix of ['', '-hover']) pair('role.on-accent', 'role.accent' + suffix)
+  for (const color of ['teal', 'violet', 'amber']) pair('app.on-avatar', 'app.avatar-' + color)
+  pair('app.badge-text', 'app.surface-subtle', 7)
+  pair('app.text', 'app.danger-subtle')
   pair('app.on-header', 'app.header')
   for (const state of ['success', 'warning', 'info', 'danger']) {
     pair('app.on-' + state, 'app.' + state)
-    pair('app.' + state + '-text', 'app.' + state + '-subtle')
+    pair('app.badge-text', 'app.badge-' + state, 7)
+    pair('app.' + state + '-text', 'app.badge-' + state, 3)
+    pair('app.' + state + '-text', 'app.' + state + '-subtle', 7)
   }
+  return checks
 }
 
 // The authority always comes from the core, never from an overlay.
@@ -157,9 +183,10 @@ export function validate(core, app, tenant) {
     assert(['none', 'app', 'tenant'].includes(override), 'Invalid override at ' + path)
     permissions.set(path, override)
   }
+  let checks
   function check() {
     const values = resolveAll(entries)
-    contrast(values)
+    checks = contrast(values)
     return values
   }
   let values = check()
@@ -197,5 +224,5 @@ export function validate(core, app, tenant) {
     }
     values = check()
   }
-  return { entries, values, permissions }
+  return { entries, values, permissions, checks }
 }

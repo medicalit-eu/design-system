@@ -10,6 +10,7 @@ export function validate(
   entries: Map<string, { type: string; token: Record<string, unknown> }>
   values: Map<string, TokenValue>
   permissions: Map<string, Override>
+  checks: Array<{ foreground: string; background: string; ratio: number; minimum: number }>
 }
 
 export function meta(node: object): Record<string, unknown>

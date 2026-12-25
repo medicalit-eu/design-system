@@ -14,6 +14,7 @@ which already includes the app theme.
 .action {
   color: var(--ng-app-on-action);
   background: var(--ng-app-action);
+  border: 1px solid var(--ng-app-action-border);
   border-radius: var(--ng-app-button-radius);
 }
 ```
@@ -35,7 +36,7 @@ danger background from the danger colour to retain its tint precision. Its
 spacing scale, horizontal padding, breakpoints and compact sizes stay local.
 
 With a 16px root, 1.5 field line height and 1px borders the default field is
-38px high. Its padding remains in rem so it scales with the root. The normal
+34px high. Its padding remains in rem so it scales with the root. The normal
 button uses the app button height and line height. For an approved application
 override that retains Bootstrap's relative button sizing, replace the first
 line above with this configuration.
@@ -105,3 +106,69 @@ import example from './example.tokens.json' with { type: 'json' }
 const { values } = validate(core, example)
 const submit = values.get('example.submit')
 ```
+
+## App appearance in 2.1
+
+Use NG-SOS Sans 400 and 600 from the brand font release. Include its OFL.
+Set `data-ng-theme` on the app root to `light`, `dark` or `auto`. The last
+option follows the operating system. For static platforms, resolve the supplied
+dark overlay as the app layer with `validate(core, dark, tenant)`. Keep both
+the dark overlay and the core at the same version.
+
+### Shift work
+
+Use the Portal slate fill and white text for primary buttons. Keep the lighter
+edge in dark mode. Use `--ng-app-action-text` for links, active icons and labels
+directly on app surfaces. Reserve red confirmations
+for destructive actions. Keep labels and status text at 14 px semibold, body
+and editable text at 15 px regular, with scalable units. Pair text with icons.
+Normal text needs 4.5:1 and essential field edges and focus indicators need 3:1.
+The validator enforces 7:1 for `app.badge-text` on neutral and status fills,
+and 3:1 for the corresponding status icon. Keep the text neutral. Pair an
+eye with In review, a clock with Due today, a check with Approved and a warning
+triangle with Overdue. Give Overdue a stronger edge. Keep Draft neutral.
+For example, the Overdue badge uses `app.badge-danger` for its background,
+`app.badge-text` for its label and `app.danger-text` for its icon.
+Inspect the resolved ratios in `validate(core, overlay).checks`. Check the
+rendered controls after applying framework styles and test on shift displays.
+
+Compact is the default across formats. Fields and buttons have 34 px minimum
+heights with a 6 px gap, 8 px inset and 12 px group spacing. Honor the user's
+existing density preference independently of theme. Set `data-ng-density="regular"`
+for 38 px fields, 42 px buttons and wider spacing. Remove it or set `compact` to
+restore the default. Static platforms can opt into `regular-*` dimensions. Preserve
+text size, line spacing and icons. Use at least 44 px for touch controls.
+Use minimum heights so controls can grow with text. Keep focus and entered
+values through changes of density or appearance.
+
+### Tailwind v4 and shadcn
+
+```css
+@import 'tailwindcss';
+@import '@ng-sos/design-tokens/app.css';
+@import '@ng-sos/design-tokens/shadcn.css';
+```
+
+Replace previous theme aliases in the application stylesheet. Keep component
+library files intact. Match any existing dark variant selector to the same
+appearance choice. Use the role variables in wrappers for state-specific
+overrides. Inspect the final computed style, including variants that set
+opacity or a fixed border radius.
+
+| Element | Mapping |
+| --- | --- |
+| Density | `min-h-control`, `min-h-button`, `gap-related`, `p-inset` and `p-group` follow the app root. Override the minimum for touch. |
+| Identity area | `bg-header text-header-foreground` with the white app mark |
+| Navigation | `bg-sidebar text-sidebar-foreground`, `hover:bg-accent`, current item `bg-sidebar-accent font-semibold rounded-md` |
+| Primary | `bg-primary text-primary-foreground border border-primary-border hover:bg-primary-hover active:bg-primary-pressed rounded-lg` |
+| Inline action | `text-action-text` for actions on app surfaces |
+| Secondary | `bg-card text-card-foreground border border-input hover:bg-accent rounded-lg` |
+| Destructive confirmation | `bg-danger text-danger-foreground hover:bg-danger-hover active:bg-danger-pressed rounded-lg` |
+| Badge | `text-badge-foreground border rounded-sm`. Choose `bg-badge-info`, `bg-badge-warning`, `bg-badge-success` or `bg-badge-error` with the matching `text-status-*` icon. Use `bg-muted` for neutral metadata. |
+| Errors | Use `--ng-app-danger-text` on `--ng-app-danger-subtle` with a label. The default tinted destructive variant uses the text role. |
+| Field | `bg-card border border-input rounded-field` and a solid 3 px focus outline with a 2 px offset |
+| Card, panel, modal | `rounded-xl`, `rounded-2xl`, `rounded-3xl` respectively. Use `border-border` for decorative edges. |
+
+Use `--ng-app-focus` at full opacity on work surfaces. Within the identity area
+use `--ng-app-on-header` for focus. Keep a visible label or symbol for status.
+Check both themes, keyboard focus, 200% zoom, narrow widths and longer labels.

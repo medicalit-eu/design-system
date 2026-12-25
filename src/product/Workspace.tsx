@@ -84,6 +84,7 @@ export function Workspace({ initial = 'list', documents = sampleDocuments }: Pro
   return (
     <section
       className={tenant ? 'ng-workspace sample-tenant' : 'ng-workspace'}
+      data-ng-theme="auto"
       aria-label="Document library"
       onKeyDown={(event) => {
         if (event.key === 'Escape' && detail) showList()

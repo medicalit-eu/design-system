@@ -70,7 +70,8 @@ test('the published brand type stacks and 1.3.0 downloads remain available', () 
     signal: '"NG-SOS Signal", var(--ng-font-sans)',
     compact: '"NG-SOS Compact", var(--ng-font-sans)',
     mono: '"Space Mono", ui-monospace, monospace',
-  })) assert.equal(declarations['--ng-font-' + family], stack)
+  }))
+    assert.equal(declarations['--ng-font-' + family], stack)
   for (const [name, hash] of Object.entries({
     'tokens.css': 'b344b3060693f85ad05c59e9c91972a06e0a7727838699826aa0e021b4b3ca7f',
     'ng-sos.tokens.json': '8cc24e11bf115705f8946b98224883936364da961b0418e727fd82b9946b9ea9',
@@ -93,7 +94,7 @@ test('every leaf declares its boundary, including the two header roles', () => {
     [...permissions].filter(([, p]) => p === 'tenant').map(([key]) => key),
     ['app.header', 'app.on-header'],
   )
-  assert.equal(values.get('app.header'), '#D82F36')
+  assert.equal(values.get('app.header'), '#50000D')
   assert.equal(values.get('example.padding').value, 12)
   const missing = structuredClone(source)
   delete meta(missing.space[1]).override
@@ -140,11 +141,11 @@ test('app and tenant overlays cannot change the core permissions or shadow primi
 })
 
 test('test resolved values and hover at 4.5:1, focus and control boundaries at 3:1', () => {
-  for (const id of ['text', 'control', 'action-hover', 'success-text']) {
+  for (const id of ['text', 'control', 'action-hover', 'action-text', 'action-border', 'success-text']) {
     assert.throws(() => validate(source, change({ [id]: color('{palette.gray-300}') })), /Contrast below/)
   }
   assert.throws(() => validate(source, app, change({ header: color('{palette.white}') })), /Contrast below/)
-  assert.throws(() => validate(source, change({ 'on-danger': color('{color.white}') })), /4.5:1/)
+  assert.throws(() => validate(source, change({ 'on-danger': color('{palette.black}') })), /4.5:1/)
   const broken = structuredClone(source)
   broken.app.focus.$value = '{palette.gray-300}'
   assert.throws(() => validate(broken), /3:1 for app.focus/)
@@ -159,13 +160,98 @@ test('the standalone app formats expose the same resolved roles and no demo dime
   const application = JSON.parse(read(publicDir + 'app.json'))
   assert.equal(application.action, '#384951')
   assert.doesNotMatch(read(publicDir + 'app.tokens.json'), /"\{[a-z]+\./)
-  assert.deepEqual(application.font, ['Open Sans', 'sans-serif'])
-  assert.equal(application['button-height'].value, 42)
+  assert.deepEqual(application.font, ['NG-SOS Sans', 'Arial', 'sans-serif'])
+  assert.equal(application['button-height'].value, 34)
+  assert.equal(application['control-height'].value, 34)
+  assert.equal(application['regular-button-height'].value, 42)
+  assert.equal(application['regular-control-height'].value, 38)
+  for (const id of ['gap', 'inset', 'spacer']) {
+    assert.deepEqual(application[id], application['compact-' + id])
+  }
   for (const [k, v] of Object.entries(application)) assert.deepEqual(v, resolved['app.' + k])
   for (const name of ['app.css', '_app.scss', 'app.json', 'app.ts']) {
     const file = read(publicDir + name)
     assert.match(file, /#384951/)
-    assert.doesNotMatch(file, /#D82F36|row-height|var\(--ng-color/)
+    assert.match(file, /#D82F36/)
+    assert.doesNotMatch(file, /#50000D|row-height|var\(--ng-color/)
   }
-  assert.match(read('src/generated/tenant.css'), /\.sample-tenant[\s\S]*--ng-app-header: #D82F36/)
+  assert.match(read('src/generated/tenant.css'), /\.sample-tenant[\s\S]*--ng-app-header: #50000D/)
+})
+
+test('both app appearances keep identity, navigation and actions separate', () => {
+  const dark = JSON.parse(read('tokens/app-dark.tokens.json'))
+  const css = read(publicDir + 'app.css')
+  const night = validate(source, dark)
+  assert.deepEqual(JSON.parse(read(publicDir + 'app-dark.tokens.json')), dark)
+  for (const id of Object.keys(dark.app)) {
+    const declaration = '--ng-app-' + id + ': ' + night.values.get('app.' + id) + ';'
+    assert.ok(css.split('[data-ng-theme="dark"] {')[1].split('}')[0].includes(declaration))
+  }
+  for (const overlay of [undefined, dark]) {
+    const { values } = validate(source, overlay)
+    const role = (id) => values.get('app.' + id)
+    assert.equal(role('header'), '#D82F36')
+    assert.equal(role('action'), values.get('palette.slate'))
+    assert.equal(role('on-action'), '#FFFFFF')
+    assert.notEqual(role('header'), role('navigation'))
+    assert.notEqual(role('selected'), role('hover'))
+    assert.notEqual(role('action'), values.get('role.accent'))
+    assert.notEqual(role('action'), role('danger'))
+    assert.deepEqual(
+      ['badge', 'segment', 'field', 'button', 'card', 'panel', 'modal'].map(
+        (kind) => role(kind + '-radius').value,
+      ),
+      [4, 5, 7, 7, 10, 12, 14],
+    )
+    validate(source, overlay, tenant)
+  }
+  assert.throws(() => validate(source, change({ action: color('{app.danger}') })), /must be distinct/)
+  assert.throws(
+    () => validate(source, change({ 'action-hover': color('{color.dark-red}') })),
+    /must be distinct/,
+  )
+  assert.throws(
+    () => validate(source, change({ 'danger-hover': color('{palette.white}') })),
+    /Contrast below/,
+  )
+  assert.throws(() => validate(source, change({ selected: color('{palette.gray-700}') })), /Contrast below/)
+})
+
+test('v2.0.0 files stay available to pinned consumers', () => {
+  for (const suffix of ['app', 'tokens']) {
+    for (const name of [
+      suffix + '.css',
+      '_' + suffix + '.scss',
+      suffix + '.json',
+      suffix + '.ts',
+      suffix === 'app' ? 'app.tokens.json' : 'ng-sos.tokens.json',
+    ]) {
+      const file = 'v2.0.0/' + name
+      assert.equal(read('public/tokens/' + file), read('tokens/releases/' + file))
+    }
+  }
+  assert.match(read('public/tokens/v2.0.0/app.css'), /--ng-app-button-radius: 3px;/)
+})
+
+test('badges and alerts enforce enhanced contrast and compact mode only changes spacing and minimum heights', () => {
+  const prior = { colorSpace: 'srgb', components: [17, 99, 68].map((n) => n / 255), hex: '#116344' }
+  assert.throws(() => validate(source, change({ 'success-text': color(prior) })), /7:1 for app.success-text/)
+  assert.throws(() => validate(source, change({ 'badge-text': color(prior) })), /7:1 for app.badge-text/)
+  for (const state of ['info', 'success', 'warning', 'danger']) {
+    assert.throws(
+      () => validate(source, change({ ['badge-' + state]: color('{app.badge-text}') })),
+      /7:1 for app.badge-text on app.badge-/,
+    )
+  }
+  for (const output of ['app.css', 'tokens.css']) {
+    const file = read(publicDir + output)
+    const regular = file.split('[data-ng-density="regular"] {')[1].split('}')[0]
+    const css = file.split('[data-ng-density="compact"] {')[1].split('}')[0]
+    assert.equal(css.match(/--ng-app-[\w-]+:/g)?.length, 5)
+    for (const id of ['control-height', 'button-height', 'gap', 'inset', 'spacer']) {
+      assert.ok(regular.includes('--ng-app-' + id + ': var(--ng-app-regular-' + id + ');'))
+      const role = id.endsWith('height') ? 'height' : id
+      assert.ok(css.includes('--ng-app-' + id + ': var(--ng-app-compact-' + role + ');'))
+    }
+  }
 })

@@ -2,11 +2,7 @@
   "app": {
     "header": {
       "$type": "color",
-      "$value": {
-        "colorSpace": "srgb",
-        "components": [0.8470588235294118, 0.1843137254901961, 0.21176470588235294],
-        "hex": "#D82F36"
-      },
+      "$value": "{color.maroon}",
       "$description": "Fictional header background",
       "$extensions": {
         "dev.ng-sos": {

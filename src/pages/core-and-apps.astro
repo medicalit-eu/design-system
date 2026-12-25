@@ -1,10 +1,35 @@
 ---
 import Layout from '../layouts/Layout.astro'
-import { brand } from '../data/content.mjs'
+import { appAppearance, brand } from '../data/content.mjs'
+import { Appearance } from '../product/Appearance'
+import press from '../generated/press.json'
 import { to } from '../data/site.mjs'
+import checks from '../generated/app-contrast.json'
 import { permissions, version } from '../generated/catalog.json'
 import { ArrowRight } from '@lucide/astro'
 
+const base = 'tokens/v' + version + '/'
+const logo = press.logos.find((mark) => mark.id === 'white-on-dark')!
+const examples = [
+  ['Body text', 'text', 'surface'],
+  ['Secondary labels', 'muted', 'surface'],
+  ['Draft', 'badge-text', 'surface-subtle'],
+  ['In review', 'badge-text', 'badge-info'],
+  ['Due today', 'badge-text', 'badge-warning'],
+  ['Approved', 'badge-text', 'badge-success'],
+  ['Overdue', 'badge-text', 'badge-danger'],
+  ['Errors', 'danger-text', 'danger-subtle'],
+  ['Primary action', 'on-action', 'action'],
+  ['Primary edge', 'action-border', 'surface'],
+  ['Delete', 'on-danger', 'danger'],
+  ['Header', 'on-header', 'header'],
+  ['Field edge', 'control', 'surface'],
+  ['Focus', 'focus', 'surface'],
+].map(([label, fg, bg]) => {
+  const match = (row: typeof checks.light[number]) =>
+    row.foreground === 'app.' + fg && row.background === 'app.' + bg
+  return { label, day: checks.light.find(match)!, night: checks.dark.find(match)! }
+})
 const layers = [
   ['none', 'Fixed', 'Only a new core release can change the value.'],
   ['app', 'Application', 'The app can override the default in its versioned theme.'],
@@ -35,7 +60,67 @@ const guidance = [
   title="Core and apps"
   lead="Use the brand theme for public pages, documents and print. Start every application with the app theme, then check which values the app or a customer can change."
 >
-  <div class="inline">
+  <section id="appearance">
+    <div class="inline">
+      <h2>Application appearance</h2>
+      <span class="tag">Proposed · v{version}</span>
+    </div>
+    <p>
+      Try the shift handover form in the default compact view or switch to regular spacing.
+      Save with an incomplete checklist to see validation. Switch between cards and rows to compare statuses in both themes. Reload to reset the
+      sample data. Keep your own screen layout when applying these styles.
+    </p>
+    <Appearance client:load logo={to(logo.svg)} />
+    <div class="actions">
+      <a class="action secondary" href={to(base + 'app.css')} download>
+        App CSS
+      </a>
+      <a class="action secondary" href={to(base + 'shadcn.css')} download>
+        Tailwind and shadcn
+      </a>
+      <a class="text-link" href={to('downloads/type-lab/v1/sans.zip')}>
+        NG-SOS Sans
+      </a>
+      <a class="text-link" href={to('storybook/?path=/story/patterns-appearance--app')}>
+        Storybook
+      </a>
+    </div>
+    <details class="ratios">
+      <summary>Contrast in light and dark modes</summary>
+      <p>These ratios use resolved tokens. The validator checks {checks.light.length} app pairs per mode
+        before rounding. Check the actual rendering again after applying local styles.</p>
+      <table class="guide">
+        <caption>Contrast ratio to 1</caption>
+        <thead>
+          <tr><th scope="col">Pair</th><th scope="col">Light</th><th scope="col">Dark</th><th scope="col">Target</th></tr>
+        </thead>
+        <tbody>
+          {examples.map(({label, day, night}) => (
+            <tr><th scope="row">{label}</th><td>{day.ratio.toFixed(2)}</td><td>{night.ratio.toFixed(2)}</td><td>{day.minimum}</td></tr>
+          ))}
+        </tbody>
+      </table>
+      <p>
+        See WCAG 2.2 guidance for <a href="https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html">text</a>,
+        <a href="https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html">controls</a> and
+        <a href="https://www.w3.org/WAI/WCAG22/Understanding/contrast-enhanced.html">enhanced contrast</a>.
+      </p>
+    </details>
+    <div class="entries">
+      {appAppearance.map(([title, detail]) => (
+        <div class="entry">
+          <h3>{title}</h3>
+          <p>{detail}</p>
+        </div>
+      ))}
+    </div>
+    <p class="notice">
+      Set <code>data-ng-theme</code> on the app root to <code>light</code>, <code>dark</code> or
+      <code>auto</code> to follow the system. The app CSS includes both palettes. For other platforms apply
+      the <a href={to(base + 'app-dark.tokens.json')}>dark overlay</a> to the same core version.
+    </p>
+  </section>
+  <div class="inline block">
     <h2>Override permissions</h2>
     <a class="text-link" href={to('tokens/')}>
       Tokens v{version} <ArrowRight size={17} />
@@ -141,6 +226,14 @@ const guidance = [
   </section>
 </Layout>
 <style>
+  .ratios { margin-block: var(--ng-space-5); }
+  .ratios p { margin-block: var(--ng-space-3); }
+  .ratios table { font-variant-numeric: tabular-nums; }
+  .ratios :is(td, th) { padding: var(--ng-space-2); }
+  .ratios th:first-child { width: 36%; }
+  #appearance > p {
+    margin-block: var(--ng-space-4);
+  }
   table.guide {
     margin-top: var(--ng-space-5);
     table-layout: fixed;

@@ -38,6 +38,32 @@ export const Example: Story = {
   },
 }
 
+export const Delete: Story = {
+  args: {
+    trigger: 'Delete draft',
+    title: 'Permanently delete this draft?',
+    children: 'You cannot restore the draft after deleting it.',
+    confirm: 'Delete permanently',
+    destructive: true,
+  },
+  render: function DeleteDraft(args) {
+    const [deleted, setDeleted] = useState(false)
+    return (
+      <Frame
+        title="Destructive action"
+        use="Keep the opener neutral. Use red for the irreversible action and name its consequence."
+        keys="Cancel receives initial focus. Escape returns to the opener."
+        code={
+          '<Dialog destructive trigger="Delete draft" title="Permanently delete this draft?" confirm="Delete permanently" onConfirm={remove}>You cannot restore this draft.</Dialog>'
+        }
+      >
+        <Dialog {...args} onConfirm={() => setDeleted(true)} />
+        <span role="status">{deleted && 'Sample draft deleted.'}</span>
+      </Frame>
+    )
+  },
+}
+
 export const Keyboard: Story = {
   ...Example,
   parameters: { controls: { disable: true } },

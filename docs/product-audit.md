@@ -2,6 +2,14 @@
 
 The visual manual defines the identity. Core tokens provide roles and scales for brand and application themes. Product teams own their implementations and describe their screens in their own Storybooks. See [Core and apps](https://design.ng-sos.dev/core-and-apps/) for permissions and [Applications](https://design.ng-sos.dev/applications/) for cleared entries.
 
+## Application appearance · proposed 2.1
+
+The 2.0 app theme specified a charcoal header, a 3 px button radius, square fields and dialogs, Open Sans and a field edge as dark as the secondary text. It gave consumers no separate navigation surface, card radius or dark palette. The generic button reference also used the red website accent. This made a literal implementation look different from the brand examples and left several important choices to each framework.
+
+The [visual reference](../src/product/Appearance.tsx) now uses the same controls as the individual stories. Give the app mark one recognizable red surface and use a neutral navigation background. Use the Portal slate fill for primary actions in both themes. Add a lighter edge on dark surfaces. The [shift handover](../src/product/ShiftHandover.tsx) demonstrates the same roles on editable values, a checklist and inline errors. Compact spacing is the default and preserves font size. Test both densities during day and night shifts with dispatchers before operational adoption. A permanent deletion has a dedicated red confirmation. Distinguish selection from hover with a persistent shape or label weight. Keep ordinary dates and IDs quiet. Use a distinct symbol and a subtle fill for each state. A clock marks a deadline today and a warning triangle marks an overdue item. Reserve circular initials for identity.
+
+For adoption, capture the same populated sample, empty result and confirmation in both appearances. Inspect computed names, sizes, colors, radius, icon strokes and boundaries. A token import alone cannot reveal an overriding class or a missing font. Keep the existing screen structure, behaviors, data and product terminology. The Portal pilot and its typography specimens retain their 2.0 baseline.
+
 ## App patterns
 
 The [guide](https://design.ng-sos.dev/portal/), [editable HTML](https://design.ng-sos.dev/templates/v1/app.html) and **Patterns → Workspace** stories render the same fictional document library. This example replaces a product reconstruction at the existing URLs. All example documents are synthetic and changes stay in memory.
@@ -42,8 +50,6 @@ Record the reviewed version, product surface, platform, browser, assistive techn
 
 ## Local verification
 
-In a disposable copy, build an Astro page importing the guide stylesheet, generated tokens and React examples alongside the static Storybook. Change only `role.accent` from `{color.dark-red}` to `{color.maroon}` in the token source, regenerate and rebuild. The local Chromium check on 18 December 2026 confirmed that the guide action, React button and Buttons story all changed from Dark Red to Maroon. The source branch kept Dark Red.
+Run `npm run check`, `npm run build` and `npm test`. The app tests compare the rendered primary action to the app theme, keep the brand accent separate, exercise creation and deletion, compare both appearances at narrow widths and test keyboard focus. The Storybook suite covers loading, validation, disabled and busy controls, focus recovery, zoom and automated accessibility checks. Verify assistive technology and product-specific states separately with the product team.
 
-Run `npm run build` and `npm test -- tests/storybook.spec.ts` to compare the homepage accent to the rendered button on each build. The suite also checks the nested Storybook URL, progress, dialog focus, Escape, document filtering, validation and rename. It runs axe on the story examples at a width of 360 CSS pixels. These checks cover sample interactions. Product review, assistive technology testing and confirmation of operating states remain open.
-
-Storybook ships Nunito Sans 3.006 in its manager. Space Mono is used in the example frame and Open Sans in the workspace. All three carry the [SIL Open Font License](https://openfontlicense.org/open-font-license-official-text/) and their notices are served in `storybook/OFL.txt`. The manager theme uses the same generated colors and type stack as the guide.
+Storybook uses Nunito Sans in the manager and the NG-SOS families and Space Mono in the example frame. Keep the font license notices with the assets.

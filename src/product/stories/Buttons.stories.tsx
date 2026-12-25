@@ -21,7 +21,7 @@ export const Example: Story = {
     return (
       <Frame
         title="Buttons"
-        use="Give the primary action a short verb and object. Keep secondary actions visually quieter."
+        use="Give the primary action a short verb and object. Keep secondary actions quieter. Reserve danger for destructive actions such as permanent deletion."
         keys="Tab to the button. Enter or Space starts a simulated save. Focus stays on the button and repeated activation is blocked while saving."
         code={'<Button busy={saving} onClick={save}>\n  {saving ? "Saving…" : "Save draft"}\n</Button>'}
       >

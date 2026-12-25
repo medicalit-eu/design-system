@@ -12,6 +12,8 @@ const expected = [
   'README.md',
   'LICENSE',
   '_bootstrap.scss',
+  'shadcn.css',
+  'tokens/app-dark.tokens.json',
   'tokens/ng-sos.tokens.json',
   'tokens/app.tokens.json',
   'scripts/token-model.mjs',
@@ -66,7 +68,7 @@ test('the isolated token tarball installs offline with both module formats, type
     assert.deepEqual(require('@ng-sos/design-tokens/app.json'), app)
     assert.equal(tokens['app.action'], app.action)
     assert.ok(app.action)
-    for (const path of ['ng-sos.tokens.json','app.tokens.json','tokens.css','app.css','tokens.scss','app.scss','bootstrap.scss']) {
+    for (const path of ['ng-sos.tokens.json','app.tokens.json','app-dark.tokens.json','shadcn.css','tokens.css','app.css','tokens.scss','app.scss','bootstrap.scss']) {
       require.resolve('@ng-sos/design-tokens/' + path)
     }
   `,

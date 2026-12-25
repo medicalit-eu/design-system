@@ -25,7 +25,8 @@ export function stagePackage(target) {
     copyFileSync(from, join(target, name))
   }
   for (const dir of ['scripts', 'tokens']) mkdirSync(join(target, dir), { recursive: true })
-  for (const file of ['LICENSE', 'README.md', '_bootstrap.scss']) copy(join(source, file), file)
+  for (const file of ['LICENSE', 'README.md', '_bootstrap.scss', 'shadcn.css']) copy(join(source, file), file)
+  copy('tokens/app-dark.tokens.json', 'tokens/app-dark.tokens.json')
   for (const file of ['scripts/validate.mjs', 'scripts/token-model.mjs', 'tokens/ng-sos.tokens.json']) {
     copy(file, file)
   }

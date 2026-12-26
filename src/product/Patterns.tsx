@@ -1,15 +1,119 @@
-import { useEffect, useRef, useState } from 'react'
+import { SlidersHorizontal, X } from 'lucide-react'
+import { useEffect, useId, useRef, useState } from 'react'
 import { useDemoReady } from './useDemoReady'
 import { Badge, Button, Input, Table } from './controls'
 
 const drafts = [
-  { id: 'a', title: 'Field guide', format: 'A4' },
-  { id: 'b', title: 'Team briefing', format: 'Slides' },
-  { id: 'c', title: 'Workshop notes', format: 'A4' },
+  { id: 'a', title: 'Field guide', format: 'A4', owner: 'Alex Rivera' },
+  { id: 'b', title: 'Team briefing', format: 'Slides', owner: 'Alex Rivera' },
+  { id: 'c', title: 'Workshop notes', format: 'A4', owner: 'Sam Lee' },
 ]
+
+const fields = [
+  { key: 'format', label: 'Format' },
+  { key: 'owner', label: 'Owner' },
+] as const
+type Field = (typeof fields)[number]['key']
+type Selection = Record<Field, string[]>
+const choices = fields.map(({ key, label }) => ({
+  key,
+  label,
+  values: [...new Set(drafts.map((file) => file[key]))],
+}))
+
+function DraftFilters({
+  selected,
+  onChange,
+  disabled,
+}: {
+  selected: Selection
+  onChange: (next: Selection) => void
+  disabled: boolean
+}) {
+  const [open, setOpen] = useState(false)
+  const id = useId()
+  const toggle = useRef<HTMLButtonElement>(null)
+  const active = fields.flatMap(({ key, label }) => selected[key].map((value) => ({ key, label, value })))
+  const change = (key: Field, value: string, checked: boolean) => {
+    const values = checked ? [...selected[key], value] : selected[key].filter((item) => item !== value)
+    onChange({ ...selected, [key]: values })
+  }
+
+  return (
+    <div className="ng-stack">
+      <div className="ng-actions ng-filters">
+        <Button
+          variant="secondary"
+          ref={toggle}
+          disabled={disabled}
+          aria-expanded={open}
+          aria-controls={id}
+          onClick={() => setOpen(!open)}
+        >
+          <SlidersHorizontal aria-hidden="true" /> Filters
+        </Button>
+        {active.map(({ key, label, value }, index) => (
+          <Button
+            key={key + value}
+            className="ng-filter"
+            variant="secondary"
+            disabled={disabled}
+            aria-label={`Remove ${label}: ${value}`}
+            onClick={({ currentTarget }) => {
+              const next =
+                index < active.length - 1
+                  ? currentTarget.nextElementSibling
+                  : currentTarget.previousElementSibling
+              if (next instanceof HTMLElement) next.focus()
+              change(key, value, false)
+            }}
+          >
+            <span>
+              <span className="ng-filter-label">{label} · </span>
+              {value}
+            </span>
+            <X aria-hidden="true" />
+          </Button>
+        ))}
+        {active.length > 1 && (
+          <Button
+            variant="secondary"
+            disabled={disabled}
+            onClick={() => {
+              toggle.current?.focus()
+              onChange({ format: [], owner: [] })
+            }}
+          >
+            Clear filters
+          </Button>
+        )}
+      </div>
+      <div id={id} hidden={!open}>
+        <div className="ng-actions ng-filter-fields">
+          {choices.map(({ key, label, values }) => (
+            <fieldset key={key}>
+              <legend>{label}</legend>
+              {values.map((value) => (
+                <label key={value}>
+                  <input
+                    type="checkbox"
+                    checked={selected[key].includes(value)}
+                    onChange={(event) => change(key, value, event.target.checked)}
+                  />
+                  {value}
+                </label>
+              ))}
+            </fieldset>
+          ))}
+        </div>
+      </div>
+    </div>
+  )
+}
 
 export function Patterns() {
   const ready = useDemoReady()
+  const [selected, setSelected] = useState<Selection>({ format: ['A4'], owner: ['Alex Rivera'] })
   const [query, setQuery] = useState('')
   const [editing, setEditing] = useState('')
   const [name, setName] = useState('')
@@ -25,11 +129,13 @@ export function Patterns() {
 
   const rows = files
     .filter((file) => file.title.toLowerCase().includes(query.trim().toLowerCase()))
+    .filter((file) => fields.every(({ key }) => !selected[key].length || selected[key].includes(file[key])))
     .map((file) => ({
       id: file.id,
       cells: [
         file.title,
         file.format,
+        file.owner,
         <Button
           variant="secondary"
           ref={returning === file.id ? trigger : undefined}
@@ -106,11 +212,19 @@ export function Patterns() {
               setNotice('')
             }}
           />
+          <DraftFilters
+            disabled={!ready}
+            selected={selected}
+            onChange={(next) => {
+              setSelected(next)
+              setNotice('')
+            }}
+          />
           <Table
             caption="Drafts"
-            columns={['Title', 'Format', 'Action']}
+            columns={['Title', 'Format', 'Owner', 'Action']}
             rows={rows}
-            empty="No matching drafts. Try a shorter search."
+            empty="No matching drafts. Change the search or remove a filter."
           />
         </>
       )}

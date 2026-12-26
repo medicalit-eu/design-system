@@ -35,7 +35,9 @@ import { ArrowUpRight, Download } from '@lucide/astro'
     </p>
     <p>
       Search for “guide” and press Enter on a result. Choose <strong>Back to list</strong> or press Escape.
-      Check the search term and focus. {brand.appSizing}
+      Check the search term and focus. If a list has filters, keep
+      <a href={to('components/#filters')}>each selected value visible</a> when the controls close.
+      {brand.appSizing}
     </p>
     <p class="notice">
       {brand.app} Find published version information in <a href={to('applications/')}>Applications</a>.

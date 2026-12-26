@@ -1,7 +1,7 @@
 ---
 import Layout from '../layouts/Layout.astro'
 import { to } from '../data/site.mjs'
-import { brand, examples } from '../data/content.mjs'
+import { activeFilters, brand, examples } from '../data/content.mjs'
 import { Patterns } from '../product'
 import '../product/controls.css'
 import { ArrowUpRight } from '@lucide/astro'
@@ -24,15 +24,21 @@ import { ArrowUpRight } from '@lucide/astro'
     <a href={to('core-and-apps/#appearance')}>Compare app controls in light and dark</a>.
     Use a neutral primary button and reserve red buttons for destructive actions. {brand.product}
   </p>
-  <section class="block">
-    <h2>Search and rename</h2>
+  <section class="block" id="filters">
+    <h2>Active filters</h2>
+    <p>{activeFilters}</p>
     <p>
-      Filter the drafts, select Rename and press Enter to save. Tab through the row actions. On small screens
-      the table scrolls horizontally. Reload to reset the sample.
+      Search for “briefing”. Remove <strong>Format · A4</strong> to reveal the matching draft.
+      When several values are active, <strong>Clear filters</strong> removes them together and keeps your search.
+      Keep the sort order and layout unchanged. Only the table should scroll sideways.
     </p>
     <div class="demo reference-surface">
       <Patterns client:load />
     </div>
+    <p>
+      Select <strong>Rename</strong> and press Enter to save. Reload to reset the sample.
+      <a href={to('storybook/?path=/story/reference-patterns--example')}>Try this example in Storybook</a>.
+    </p>
   </section>
   <section class="block">
     <h2>Component stories</h2>

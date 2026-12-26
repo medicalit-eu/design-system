@@ -10,6 +10,11 @@ export const agentWorkflow = [
   'Return the editable source, a rendered preview and any checks or decisions still needed.',
 ]
 
+export const activeFilters =
+  'Show the field and full value of every active filter above the results, even when the controls are closed or nothing matches. A count alone cannot tell people what is hidden. Show each selected value separately. Let long names wrap on phones and at 200% zoom. Keep the search term in its field.'
+export const filterCheck =
+  'Close the filters on a phone. Check that you can read and remove each value and clear all filters without losing your search or sort order.'
+
 export const recipes = [
   {
     title: 'Word document',
@@ -40,16 +45,16 @@ export const recipes = [
     icon: 'web',
     path: 'design/',
     description: 'Use the brand theme, released artwork and the responsive web example.',
-    check: 'Measure logo clear space. Check contrast, keyboard focus, text enlargement and narrow layouts.',
-    assets: [['Web starter · HTML', 'templates/v1/web.html'], ['Design and development', 'design/'], ['Brand specification', 'team/']],
+    check: 'Measure logo clear space. Check contrast, keyboard focus, text enlargement and narrow layouts. ' + filterCheck,
+    assets: [['Web starter · HTML', 'templates/v1/web.html'], ['Design and development', 'design/'], ['Brand specification', 'team/'], ['Active filters', 'components/#filters']],
   },
   {
     title: 'Application interface',
     icon: 'app',
     path: 'core-and-apps/',
     description: 'Start with the app theme and the application’s own guide. Use a neutral primary action. Reserve red buttons for destructive actions.',
-    check: 'Compare the rendered controls with the app appearance sample in light and dark. Verify the pinned version, overrides, interaction states and responsiveness in the owning application’s Storybook.',
-    assets: [['Core and apps', 'core-and-apps/'], ['Application registry', 'applications/'], ['Application guide template', 'application-guide.md']],
+    check: 'Compare the rendered controls with the app appearance sample in light and dark. Verify the pinned version, overrides, interaction states and responsiveness in the owning application’s Storybook. ' + filterCheck,
+    assets: [['Core and apps', 'core-and-apps/'], ['Application registry', 'applications/'], ['Application guide template', 'application-guide.md'], ['Active filters', 'components/#filters']],
   },
 ]
 
@@ -97,7 +102,7 @@ export const menu = [
         'Components',
         'components/',
         'components',
-        'inputs buttons alerts status badges cards dialogs tables keyboard accessibility',
+        'inputs buttons alerts status badges cards dialogs tables keyboard accessibility active filters chips search filtry',
       ],
     ],
   },
@@ -170,6 +175,11 @@ export const workspaceStates = [
 ]
 export const examples = [
   [
+    'Active filters and search',
+    'patterns',
+    'Use a removable button for each selection. Name the action, field and value for screen readers. On removal, move focus to a remaining selection or the Filters button. Keep touch targets at least 44 px high.',
+  ],
+  [
     'Buttons',
     'buttons',
     'Name the action. Keep focus during progress and prevent duplicate activation. Enter and Space activate the button.',
@@ -216,6 +226,7 @@ export const steps = [
 ]
 
 export const appAppearance = [
+  ['Active filters', activeFilters],
   ['Identity and navigation', 'Use app.header behind the white product mark or app title. When the mark sits in a sidebar, limit the red to its identity area. Use app.navigation for the rest. Pair app.selected with a stronger label or a check. Give hover its own quieter app.hover fill.'],
   ['Actions', 'Use app.action with app.on-action for one main decision per task. Use a short verb and object such as Save handover. Keep the Portal slate fill and white label in both modes. Apply app.action-border for the edge and app.action-text to standalone links and active icons. Keep secondary buttons neutral through hover and press. Reserve filled red app.danger buttons for destructive confirmations. Name the consequence and focus Cancel. Keep brand accents out of app controls.'],
   ['Type and icons', 'Use NG-SOS Sans with Czech glyphs and scalable rem sizes. Use regular 400 at 15 px for values and body copy with 1.5 line spacing. Use semibold 600 at 14 px for labels, badges and buttons, 16 px for group titles and 20 px for detail headings. Reserve 13 px for secondary metadata. Use tabular figures for times, IDs and counts. Keep operational readouts at 14 px or larger. Use sentence case and 16–18 px outline icons. Preserve the existing Portal typography until its separate review.'],

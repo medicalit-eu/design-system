@@ -8,9 +8,9 @@ export default meta
 export const Example: StoryObj<typeof meta> = {
   render: () => (
     <Frame
-      title="Search and rename"
-      use="Filter an example document library. Select Rename, edit the title, then save or cancel. All changes stay in this example until you reload."
-      keys="Tab from search to the scrollable table and its row actions. Enter saves a new name. Focus returns to the selected row. At narrow widths only the table scrolls sideways."
+      title="Active filters, search and rename"
+      use="Search for “briefing”. Remove Format · A4 to see the matching draft. Open Filters to select multiple owners. Close it and check that every choice stays visible."
+      keys="Use Tab to reach each choice and Enter to remove it. Clear filters keeps the search term. Choose Rename and press Enter to save and return focus to the row. At narrow widths only the table scrolls sideways."
       code={'<Patterns />'}
     >
       <Patterns />

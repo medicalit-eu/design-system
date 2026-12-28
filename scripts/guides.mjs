@@ -1,4 +1,6 @@
-import { readFileSync, writeFileSync } from 'node:fs'
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
+import { dirname } from 'node:path'
+import { zipSync } from 'fflate'
 import {
   agentWorkflow,
   appAppearance,
@@ -15,7 +17,7 @@ import {
   productKit,
   standKit,
 } from '../src/data/content.mjs'
-import { url, version, contact } from '../src/data/site.mjs'
+import { agentSkillName, agentSkillZip, url, version, contact } from '../src/data/site.mjs'
 import { templates } from '../src/templates/index.mjs'
 import { contrast } from '../src/data/contrast.mjs'
 import { brandGradient } from '../src/data/gradient.mjs'
@@ -383,7 +385,7 @@ const guide = [
 ].join('\n\n')
 const skill = [
   '---',
-  'name: ng-sos-design',
+  `name: ${agentSkillName}`,
   'description: Apply the NG-SOS visual identity to Word documents, web pages, app screens, printed materials, slide decks, videos, Reels, social posts and merchandise using the public versioned reference.',
   '---',
   '',
@@ -459,3 +461,13 @@ for (const [file, text] of [
   ['SKILL.md', skill],
 ])
   writeFileSync('public/' + file, text + '\n')
+
+const skillArchive = 'public/' + agentSkillZip
+mkdirSync(dirname(skillArchive), { recursive: true })
+writeFileSync(
+  skillArchive,
+  zipSync(
+    { [`${agentSkillName}/SKILL.md`]: readFileSync('public/SKILL.md') },
+    { mtime: new Date(2000, 0, 1) },
+  ),
+)

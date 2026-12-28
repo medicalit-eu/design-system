@@ -5,3 +5,5 @@ export const to = (path = '') => site.pathname + path
 export const version = '0.18.0'
 export const repo = 'https://github.com/medicalit-eu/design-system'
 export const contact = 'info@ng-sos.com'
+export const agentSkillName = 'ng-sos-design'
+export const agentSkillZip = `downloads/skills/${agentSkillName}.zip`

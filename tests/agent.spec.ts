@@ -1,3 +1,4 @@
+import { readFile } from 'node:fs/promises'
 import { expect, test } from '@playwright/test'
 import { strFromU8, unzipSync } from 'fflate'
 
@@ -66,6 +67,31 @@ test('the homepage alone leads to the brand rules and editable sources for Word,
       )
   }
   await page.close()
+})
+
+test('the agent page offers the current Claude skill ZIP and installation docs', async ({
+  page,
+  request,
+}) => {
+  await page.goto('agents/')
+  const [download] = await Promise.all([
+    page.waitForEvent('download'),
+    page.getByRole('link', { name: 'Download Claude skill (ZIP)' }).click(),
+  ])
+  expect(download.suggestedFilename()).toBe('ng-sos-design.zip')
+  const files = unzipSync(await readFile(await download.path()))
+  expect(Object.keys(files)).toEqual(['ng-sos-design/SKILL.md'])
+  const skill = await request.get('SKILL.md')
+  expect(skill.ok()).toBe(true)
+  expect(Buffer.from(files['ng-sos-design/SKILL.md'])).toEqual(await skill.body())
+  await expect(page.getByRole('link', { name: 'Claude skills documentation' })).toHaveAttribute(
+    'href',
+    'https://support.claude.com/en/articles/12512180-use-skills-in-claude',
+  )
+  await expect(page.getByRole('link', { name: 'Codex skills documentation' })).toHaveAttribute(
+    'href',
+    'https://learn.chatgpt.com/docs/build-skills#where-codex-loads-local-skills',
+  )
 })
 
 test('the public core leads an agent to a separate application guide', async ({ request, baseURL }) => {

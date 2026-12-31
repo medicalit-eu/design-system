@@ -193,8 +193,10 @@ test('photos switch people on and off and the rest opens behind the last circle'
   expect(await ring(0)).not.toBe(await ring(1))
   await expect(sample.getByRole('button', { name: 'Remove Person: ' + name })).toBeVisible()
   const cards = sample.locator('.flow-card')
-  for (const card of await cards.all())
+  for (const card of await cards.all()) {
     await expect(card.locator('.flow-face')).toHaveAttribute('title', name)
+    await expect(card.locator('.flow-face')).toHaveCSS('width', '28px')
+  }
   const more = people.getByRole('button', { name: /^3 more people/ })
   await expect(more).toHaveText('+3')
   await more.click()
@@ -361,11 +363,13 @@ for (const story of stories)
     await expect(bar.getByRole('button')).toHaveCount(2)
     await expect(sample.getByRole('button', { name: /^Project/ })).toHaveCount(0)
     const before = await layout(page)
+    await expect(sample.locator('.flow-card .flow-face').first()).toHaveCSS('width', '32px')
 
     const opener = sample.getByRole('button', { name: 'Filters', exact: true })
     await opener.tap()
     const sheet = sample.getByRole('dialog', { name: 'Filters' })
     await expect(sheet).toBeVisible()
+    await expect(sheet.locator('.flow-face').first()).toHaveCSS('width', '32px')
     const box = (await sheet.boundingBox())!
     expect(Math.round(box.y + box.height)).toBe(780)
     expect(Math.round(box.width)).toBe(360)
@@ -528,9 +532,14 @@ test('one field holds the whole deadline: a day, a release or as soon as possibl
 
   // Arrows move by a day and a week.
   await deadline.press('Enter')
-  await page.keyboard.press('ArrowRight')
-  await page.keyboard.press('ArrowDown')
-  await page.keyboard.press('Enter')
+  for (const [day, key] of [
+    [/ 9 June 2027/, 'ArrowRight'],
+    [/ 10 June 2027/, 'ArrowDown'],
+    [/ 17 June 2027/, 'Enter'],
+  ] as const) {
+    await expect(panel.getByRole('button', { name: day })).toBeFocused()
+    await page.keyboard.press(key)
+  }
   await expect(deadline).toHaveAccessibleName('Deadline, 17 Jun')
   await expect(deadline).toBeFocused()
 
@@ -539,7 +548,7 @@ test('one field holds the whole deadline: a day, a release or as soon as possibl
   const typed = panel.getByRole('textbox', { name: 'Type a date' })
   await typed.fill('31 2')
   await typed.press('Enter')
-  await expect(panel.getByRole('alert')).toHaveText('There is no such day.')
+  await expect(panel.getByRole('alert')).toHaveText('No such day. Write it as 15 Jul.')
   expect(await size()).toEqual(open_)
   await typed.fill('15. 7. 2028')
   await typed.press('Enter')

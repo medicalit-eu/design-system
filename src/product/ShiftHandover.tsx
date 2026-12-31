@@ -39,7 +39,7 @@ export function ShiftHandover() {
   const complete = count === checks.length
   const attempted = feedback === 'invalid'
   const errors: Partial<Record<Exclude<keyof typeof draft, 'checked'> | 'checks', string | false>> = {
-    date: !draft.date && 'Choose a date.',
+    date: !draft.date && 'Pick a day.',
     incoming: draft.incoming === draft.outgoing && 'Pick another.',
     due: !draft.due && 'Enter a time.',
     note: !draft.note.trim() && 'Add the next step.',

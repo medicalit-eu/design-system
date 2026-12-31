@@ -50,7 +50,8 @@ screens in both densities and on a phone before adoption.
 
 - `meta-size` is 14 px. Below 48 rem `meta-size`, `label-size` and `body-size` are
   16 px and `title-size` 18 px, so iOS never zooms into a field.
-- The regular density has clearly wider gaps. `section` and `step` are new members of
+- The regular density has clearly wider gaps. Its fields grow from 38 to 42 px, the
+  height of buttons, because a field and its button stand in one row. `section` and `step` are new members of
   both densities. The regular step of 5 px widens every margin and padding that a
   utility framework derives from it. Sizes that must stay need a value outside of
   that scale, such as `icon-size`.

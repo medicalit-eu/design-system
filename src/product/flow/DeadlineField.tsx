@@ -46,7 +46,7 @@ function readDay(text: string) {
     const found = new Date(Date.UTC(next, number - 1, +date))
     if (found.getUTCMonth() === number - 1 && (year || toDay(found) >= today)) return { found: toDay(found) }
   }
-  return { problem: 'There is no such day.' }
+  return { problem: 'No such day. Write it as 15 Jul.' }
 }
 
 /** The dot and the line repeat what the color says. */

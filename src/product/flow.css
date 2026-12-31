@@ -146,8 +146,8 @@
   flex: none;
   display: grid;
   place-items: center;
-  inline-size: var(--face, 28px);
-  block-size: var(--face, 28px);
+  inline-size: var(--face, 2em);
+  block-size: var(--face, 2em);
   border-radius: 50%;
   overflow: hidden;
   background: var(--ng-app-selected);
@@ -309,7 +309,7 @@
 
 /* What a button opens lies above the page. */
 .flow-popover {
-  --face: 28px;
+  --face: 2em;
   inline-size: 17rem;
   max-inline-size: calc(100vw - 2 * var(--ng-app-spacer));
   padding: var(--ng-app-inset);
@@ -524,7 +524,6 @@
   .flow-app[data-menu] > .flow-menu > :is(nav, .flow-create, .flow-me) { display: none; }
   .ng-flow [data-menu] > .flow-menu > .flow-narrow { display: inline-flex; align-items: center; --fill: transparent; border-color: transparent; color: inherit; }
   .flow-long { display: none; }
-  .flow-face { --face: 36px; }
   /* One column at a time with the edge of the next one. */
   .flow-columns {
     grid-auto-columns: 88%;

@@ -164,7 +164,7 @@ test('the standalone app formats expose the same resolved roles and no demo dime
   assert.equal(application['button-height'].value, 34)
   assert.equal(application['control-height'].value, 34)
   assert.equal(application['regular-button-height'].value, 42)
-  assert.equal(application['regular-control-height'].value, 38)
+  assert.equal(application['regular-control-height'].value, 42)
   for (const id of ['gap', 'inset', 'spacer']) {
     assert.deepEqual(application[id], application['compact-' + id])
   }

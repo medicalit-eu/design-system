@@ -2198,7 +2198,7 @@
     "regular-control-height": {
       "$type": "dimension",
       "$value": {
-        "value": 38,
+        "value": 42,
         "unit": "px"
       },
       "$description": "Minimum single-line field height in regular mode",

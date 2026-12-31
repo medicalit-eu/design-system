@@ -137,7 +137,7 @@ rendered controls after applying framework styles and test on shift displays.
 Compact is the default across formats. Fields and buttons have 34 px minimum
 heights with a 6 px gap, 8 px inset and 12 px group spacing. Honor the user's
 existing density preference independently of theme. Set `data-ng-density="regular"`
-for 38 px fields, 42 px buttons and clearly wider spacing. Gaps grow to 10 px,
+for 42 px fields and buttons and clearly wider spacing. Gaps grow to 10 px,
 insets to 14 px, groups to 20 px, sections to 28 px and the base step to 5 px.
 Remove it or set `compact` to restore the default. Static platforms can opt into `regular-*` dimensions. Preserve
 text size, line spacing and icons. Use at least 44 px for touch controls.

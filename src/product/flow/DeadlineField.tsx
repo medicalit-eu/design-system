@@ -85,8 +85,11 @@ export function DeadlineField({
   const [month, setMonth] = useState(toInstant(today))
   const [text, setText] = useState('')
   const [problem, setProblem] = useState('')
+  /** The written day that nobody has confirmed. It counts when people go on elsewhere. */
+  const written = useRef<string>(undefined)
 
   function choose(next: Deadline) {
+    written.current = undefined
     onChange(next)
     panel.current?.closest<HTMLElement>('[popover]')?.hidePopover()
   }
@@ -94,6 +97,7 @@ export function DeadlineField({
     setMonth(toInstant(value?.day ?? today))
     setText('')
     setProblem('')
+    written.current = undefined
   }
 
   // The legend names what the six visible weeks show, also in the days of the months around.
@@ -111,6 +115,7 @@ export function DeadlineField({
       aria-label={['Deadline', spoken(value)].filter(Boolean).join(', ')}
       focus={`[data-day='${value?.day ?? today}'] button`}
       onOpen={start}
+      onClose={(isTakenBack) => !isTakenBack && written.current && onChange({ day: written.current })}
       opener={
         <>
           <CalendarDays aria-hidden="true" />
@@ -130,6 +135,7 @@ export function DeadlineField({
               value={text}
               onChange={(event) => {
                 const { found } = readDay(event.target.value)
+                written.current = found
                 setText(event.target.value)
                 setProblem('')
                 if (found) setMonth(toInstant(found))

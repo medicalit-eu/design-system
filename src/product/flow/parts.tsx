@@ -1,6 +1,6 @@
 import { X } from 'lucide-react'
 import { useId, useRef } from 'react'
-import type { ComponentProps, ReactNode } from 'react'
+import type { ComponentProps, FocusEvent, KeyboardEvent, ReactNode } from 'react'
 import { Button, wrapDialogFocus } from '../controls'
 import { people } from './data'
 
@@ -30,6 +30,7 @@ export function Popover({
   wide,
   focus = 'input, button',
   onOpen,
+  onClose,
   ...props
 }: OpenerProps & {
   title: string
@@ -38,21 +39,47 @@ export function Popover({
   /** What gets the focus first. */
   focus?: string
   onOpen?: () => void
+  /** With true, Escape has closed it, which takes back what nobody has confirmed. */
+  onClose?: (isTakenBack: boolean) => void
 }) {
   const id = useId()
+  const panel = useRef<HTMLDivElement>(null)
+  const isTakenBack = useRef(false)
+  /** For the panel and its opener, which are one control for the keyboard. */
+  const leaving = {
+    onBlur: ({ relatedTarget }: FocusEvent) => {
+      const next = relatedTarget as Element | null
+      // The opener closes the panel by itself.
+      if (next && !panel.current!.contains(next) && next.getAttribute('popovertarget') !== id) {
+        panel.current!.hidePopover()
+      }
+    },
+    onKeyDown: (event: KeyboardEvent) => {
+      isTakenBack.current = event.key === 'Escape'
+    },
+  }
   return (
     <>
-      <Button variant="secondary" {...props} aria-haspopup="dialog" popoverTarget={id}>
+      <Button variant="secondary" {...props} {...leaving} aria-haspopup="dialog" popoverTarget={id}>
         {opener}
       </Button>
       <div
+        ref={panel}
         className="flow-popover"
         data-wide={wide}
         id={id}
         popover="auto"
         role="dialog"
         aria-label={title}
-        onBeforeToggle={(event) => event.newState === 'open' && onOpen?.()}
+        // A click on a text inside keeps the focus here, so that Escape is still heard.
+        tabIndex={-1}
+        {...leaving}
+        onBeforeToggle={(event) => {
+          if (event.newState === 'open') {
+            isTakenBack.current = false
+            onOpen?.()
+          } else onClose?.(isTakenBack.current)
+        }}
         onToggle={(event) => {
           if (event.newState === 'open') event.currentTarget.querySelector<HTMLElement>(focus)?.focus()
         }}

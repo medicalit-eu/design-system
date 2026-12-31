@@ -15,6 +15,22 @@ import catalog from '../generated/catalog.json'
   <section class="block copy">
     <h2>Guide v{version}</h2>
     <p>
+      The first application built on the app theme showed what was missing. Proposed app tokens
+      v{catalog.version} raise the smallest text to 14 px, or 16 px on a phone, and give the regular density
+      clearly wider gaps. The look of <a href={to('tokens/v' + catalog.version + '/shadcn-components.css')}>shadcn/ui
+      parts</a> is now a part of the package. Tokens v2.1.0 stay available.
+    </p>
+    <p>
+      New rules on <a href={to('core-and-apps/#flow')}>leading people through the work</a> cover the top and
+      the side menu, a layout that never moves, one control per decision, dates, headings, words, filters,
+      adding in place, links and drag and drop. Try them in the
+      <a href={to('storybook/?path=/story/patterns-flow--side-menu')}>Flow example</a>. People have their profile
+      photo, required fields are marked in advance and an error stands beside the label.
+    </p>
+  </section>
+  <section class="block copy">
+    <h2>Guide v0.18.0</h2>
+    <p>
       The <a href={to('components/#filters')}>active filters example</a> shows how to keep selected
       values visible on websites and in apps. Try removing a single value with the controls closed.
       The agent instructions and application guide now include this check.
@@ -23,7 +39,7 @@ import catalog from '../generated/catalog.json'
   <section class="block copy">
     <h2>Guide v0.17.0</h2>
     <p>
-      Proposed app tokens v{catalog.version} separate the red identity area, neutral navigation, primary
+      Proposed app tokens v2.1.0 separate the red identity area, neutral navigation, primary
       actions and destructive confirmations. Compare <a href={to('core-and-apps/#appearance')}>light and dark
       appearances</a> in the shift handover form. Compact spacing is the default.
       Primary actions use Portal slate in both themes. Each status pairs a distinct icon with a subtle

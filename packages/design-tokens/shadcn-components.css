@@ -1,0 +1,543 @@
+/*
+ * The look of shadcn/ui parts on Base UI (style base-nova). Import after shadcn.css and keep the files of the library as they come.
+ * The rules have no layer, because every utility class of a part would win over a layer.
+ * It also brings the text sizes, the shadows and a few utilities that every application needs.
+ */
+
+/* The classes of the library with `dark:` follow the same choice as the tokens. */
+@custom-variant dark {
+  @media (prefers-color-scheme: dark) {
+    &:where([data-ng-theme='auto'] *) {
+      @slot;
+    }
+  }
+  &:where([data-ng-theme='dark'] *) {
+    @slot;
+  }
+}
+
+@theme inline {
+  /* 14 px for secondary data and labels, 15 for texts and values, 16 for groups and 20 for a heading. A phone starts at 16 px. */
+  --text-xs: var(--ng-app-meta-size);
+  --text-xs--line-height: 1.4;
+  --text-sm: var(--ng-app-label-size);
+  --text-sm--line-height: 1.43;
+  --text-base: var(--ng-app-body-size);
+  --text-base--line-height: 1.5;
+  --text-lg: var(--ng-app-title-size);
+  --text-lg--line-height: 1.4;
+  --text-xl: var(--ng-app-heading-size);
+  --text-xl--line-height: 1.3;
+
+  /* The font has two weights. A browser would show 500, which the library uses for its labels, as the regular one. */
+  --font-weight-medium: var(--ng-app-weight-semibold);
+  --font-weight-semibold: var(--ng-app-weight-semibold);
+  --font-weight-bold: var(--ng-app-weight-semibold);
+}
+
+@theme {
+  --shadow-card: 0 1px 2px rgb(16 24 40 / 5%);
+  --shadow-raised: 0 1px 3px rgb(16 24 40 / 8%);
+  --shadow-floating: 0 4px 16px rgb(16 24 40 / 14%);
+  --shadow-dialog: 0 12px 40px rgb(16 24 40 / 18%);
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background font-sans text-base text-foreground;
+  }
+
+  /* Solid, because a transparent ring has too little contrast. */
+  :focus-visible {
+    outline: 3px solid var(--ng-app-focus);
+    outline-offset: 2px;
+  }
+
+  time,
+  table,
+  dl {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Outline icons of Lucide. A regular density has wider gaps, never larger icons. */
+.lucide {
+  max-width: var(--ng-app-icon-size);
+  max-height: var(--ng-app-icon-size);
+  stroke-width: 1.8;
+}
+
+/* Buttons, also links that look like one. The library writes the variant and the size only as classes. */
+.group\/button {
+  line-height: var(--ng-app-button-line-height);
+
+  /* A place that sets another gap keeps it. */
+  &.gap-1\.5 {
+    gap: var(--ng-app-gap);
+  }
+
+  /* Also the button of a hidden field for files. */
+  &:focus-visible,
+  &:has(:focus-visible),
+  .peer:focus-visible ~ & {
+    outline: 3px solid var(--ng-app-focus);
+    outline-offset: 2px;
+    box-shadow: none;
+  }
+
+  &.bg-primary {
+    border-color: var(--ng-app-action-border);
+  }
+
+  /* The outline variant. */
+  &.bg-background {
+    border-color: var(--ng-app-control);
+    background-color: var(--ng-app-surface);
+  }
+
+  /* The answer that destroys something. */
+  &.text-destructive {
+    background-color: var(--ng-app-danger);
+    color: var(--ng-app-on-danger);
+  }
+
+  /* The link variant. */
+  &.text-primary {
+    color: var(--ng-app-action-text);
+  }
+
+  /* The pointer changes only a button that does something now. */
+  &:where(:not([aria-disabled='true'])) {
+    &.bg-primary {
+      &:hover,
+      &[aria-expanded='true'] {
+        background-color: var(--ng-app-action-hover);
+      }
+
+      &:active {
+        background-color: var(--ng-app-action-pressed);
+      }
+    }
+
+    &:is(.bg-background, .bg-secondary, .hover\:bg-muted) {
+      &:hover,
+      &[aria-expanded='true'] {
+        background-color: var(--ng-app-hover);
+        color: var(--ng-app-text);
+      }
+
+      &:active {
+        background-color: var(--ng-app-selected);
+      }
+    }
+
+    &.text-destructive {
+      &:hover {
+        background-color: var(--ng-app-danger-hover);
+      }
+
+      &:active {
+        background-color: var(--ng-app-danger-pressed);
+      }
+    }
+  }
+
+  &:is(:disabled, [aria-disabled='true']) {
+    border-color: var(--ng-app-border);
+    background-color: var(--ng-app-surface-subtle);
+    color: var(--ng-app-muted);
+    opacity: 1;
+
+    &:not(.bg-primary, .bg-background, .bg-secondary, .text-destructive) {
+      border-color: transparent;
+      background-color: transparent;
+    }
+  }
+}
+
+/* One of several choices in `segments`. The one that is on is raised and has a stronger text. */
+.group\/button.segment {
+  border-radius: var(--ng-app-segment-radius);
+  color: var(--ng-app-muted);
+  font-weight: var(--ng-app-weight-regular);
+
+  &[aria-pressed='true'] {
+    background-color: var(--ng-app-surface);
+    box-shadow:
+      inset 0 0 0 1px var(--ng-app-action-text),
+      var(--shadow-raised),
+      /* A place to drop a card marks itself with a ring. */ var(--tw-ring-shadow);
+    color: var(--ng-app-action-text);
+    font-weight: var(--ng-app-weight-semibold);
+  }
+}
+
+/* A button that stays on. */
+.group\/button.bg-background[aria-pressed='true'] {
+  border-color: var(--ng-app-action-text);
+  background-color: var(--ng-app-selected);
+}
+
+/* Fields. A field inside of a group has the edge of the group. */
+[data-slot='input'],
+[data-slot='textarea'],
+[data-slot='native-select'],
+[data-slot='input-group'],
+[data-slot='combobox-chips'] {
+  /* The library writes a value as small as a label. A phone has one size for both. */
+  --ng-app-label-size: var(--ng-app-body-size);
+  border-radius: var(--ng-app-field-radius);
+  font-variant-numeric: tabular-nums;
+
+  border-color: var(--ng-app-control);
+  background-color: var(--ng-app-surface);
+
+  /* Reads as a text until somebody points at it. */
+  &[data-quiet] {
+    border-color: transparent;
+    background-color: transparent;
+  }
+
+  &:hover {
+    border-color: var(--ng-app-muted);
+  }
+
+  &:focus-visible,
+  &:has(
+    [data-slot='input-group-control']:focus-visible,
+    [data-slot='combobox-chip-input']:focus-visible
+  ) {
+    border-color: var(--ng-app-focus);
+    outline: 3px solid var(--ng-app-focus);
+    outline-offset: 2px;
+    box-shadow: none;
+  }
+
+  &[aria-invalid='true'],
+  &:has([aria-invalid='true']) {
+    border-color: var(--ng-app-danger-text);
+    background-color: var(--ng-app-danger-subtle);
+    box-shadow: none;
+  }
+
+  &:disabled,
+  &:has(:disabled) {
+    border-color: var(--ng-app-border);
+    background-color: var(--ng-app-surface-subtle);
+    color: var(--ng-app-muted);
+    opacity: 1;
+  }
+}
+
+[data-slot='native-select-wrapper'] {
+  opacity: 1;
+}
+
+[data-slot='input-group-control'],
+[data-slot='combobox-chip-input'] {
+  outline: none;
+}
+
+[data-slot='field'][data-invalid='true'] {
+  color: inherit;
+}
+
+[data-slot='field-description'] {
+  font-size: var(--ng-app-meta-size);
+}
+
+[data-slot='field-error'] {
+  font-weight: var(--ng-app-weight-semibold);
+}
+
+/* A required field says so before anybody fills it in. The field itself tells a screen reader. */
+[data-slot='field']:is([data-required], :has(:required, [aria-required='true']))
+  [data-slot='field-label']::after,
+[data-slot='field-legend'][data-required]::after {
+  /* Older browsers know no text for a screen reader. */
+  content: '*';
+  content: '*' / '';
+  color: var(--ng-app-danger-text);
+}
+
+[data-slot='checkbox'],
+[data-slot='switch'] {
+  border-color: var(--ng-app-control);
+
+  &:focus-visible {
+    outline: 3px solid var(--ng-app-focus);
+    outline-offset: 2px;
+    box-shadow: none;
+  }
+
+  &[data-checked] {
+    border-color: var(--ng-app-action-border);
+    background-color: var(--ng-app-action);
+  }
+
+  &[data-disabled] {
+    opacity: 1;
+    filter: saturate(0);
+  }
+}
+
+[data-slot='checkbox']:not([data-checked]) {
+  background-color: var(--ng-app-surface);
+}
+
+[data-slot='switch']:not([data-checked]) {
+  background-color: var(--ng-app-control);
+}
+
+[data-slot='switch-thumb'] {
+  background-color: var(--ng-app-on-action);
+
+  &:not([data-checked]) {
+    background-color: var(--ng-app-surface);
+  }
+}
+
+/* Menus and lists of choices. */
+[data-slot='dropdown-menu-content'],
+[data-slot='dropdown-menu-sub-content'],
+[data-slot='context-menu-content'],
+[data-slot='combobox-content'] {
+  border-radius: var(--ng-app-card-radius);
+  box-shadow:
+    0 0 0 1px var(--ng-app-border),
+    var(--shadow-floating);
+}
+
+[data-slot='dropdown-menu-item'],
+[data-slot='dropdown-menu-radio-item'],
+[data-slot='dropdown-menu-checkbox-item'],
+[data-slot='dropdown-menu-sub-trigger'],
+[data-slot='context-menu-item'],
+[data-slot='combobox-item'] {
+  gap: var(--ng-app-inset);
+  padding-inline-start: var(--ng-app-inset);
+
+  &:focus-visible {
+    outline: 3px solid var(--ng-app-focus);
+    outline-offset: -3px;
+  }
+
+  &[data-checked],
+  &[data-selected] {
+    font-weight: var(--ng-app-weight-semibold);
+  }
+}
+
+/* The focus stays in the field, so the line shows what the Enter key chooses. */
+[data-slot='combobox-item'][data-highlighted] {
+  box-shadow: inset 3px 0 0 var(--ng-app-focus);
+}
+
+[data-slot='combobox-chip'] {
+  background-color: var(--ng-app-selected);
+}
+
+/* Dialogs. */
+[data-slot='dialog-overlay'],
+[data-slot='alert-dialog-overlay'],
+[data-slot='sheet-overlay'] {
+  background-color: rgb(10 15 24 / 42%);
+  backdrop-filter: none;
+}
+
+[data-slot='dialog-content'],
+[data-slot='alert-dialog-content'] {
+  border-radius: var(--ng-app-modal-radius);
+  box-shadow:
+    0 0 0 1px var(--ng-app-border),
+    var(--shadow-dialog);
+
+  /* A form fills the whole display of a phone. */
+  @media (width < 40rem) {
+    &.max-sm\:rounded-none {
+      border-radius: 0;
+    }
+  }
+}
+
+[data-slot='dialog-title'],
+[data-slot='alert-dialog-title'] {
+  font-size: var(--ng-app-heading-size);
+  font-weight: var(--ng-app-weight-semibold);
+  line-height: 1.3;
+}
+
+[data-slot='alert-dialog-description'] {
+  font-size: var(--ng-app-body-size);
+  line-height: 1.5;
+}
+
+[data-slot='dialog-footer'],
+[data-slot='alert-dialog-footer'] {
+  border-radius: 0 0 var(--ng-app-modal-radius) var(--ng-app-modal-radius);
+  background-color: var(--ng-app-surface-subtle);
+}
+
+/* The heights have a layer, so that a class can change them where somebody uses the part. */
+@layer components {
+  .group\/button.h-8 {
+    min-height: var(--ng-app-button-height);
+  }
+
+  [data-slot='input'],
+  [data-slot='textarea'],
+  [data-slot='native-select'],
+  [data-slot='input-group'],
+  [data-slot='combobox-chips'],
+  [data-slot='dropdown-menu-item'],
+  [data-slot='dropdown-menu-radio-item'],
+  [data-slot='dropdown-menu-checkbox-item'],
+  [data-slot='dropdown-menu-sub-trigger'],
+  [data-slot='context-menu-item'],
+  [data-slot='combobox-item'] {
+    min-height: var(--ng-app-control-height);
+  }
+
+  /* For a finger. A narrow window may be a phone that reports a mouse. */
+  @media (pointer: coarse), (width < 48rem) {
+    .group\/button.h-8,
+    [data-slot='input'],
+    [data-slot='textarea'],
+    [data-slot='native-select'],
+    [data-slot='input-group'],
+    [data-slot='combobox-chips'],
+    [data-slot='dropdown-menu-item'],
+    [data-slot='dropdown-menu-radio-item'],
+    [data-slot='dropdown-menu-checkbox-item'],
+    [data-slot='dropdown-menu-sub-trigger'],
+    [data-slot='context-menu-item'],
+    [data-slot='combobox-item'] {
+      min-height: var(--ng-app-touch-height);
+    }
+
+    .group\/button.h-8 {
+      min-width: var(--ng-app-touch-height);
+    }
+  }
+}
+
+/* The library fixes the height, but a larger text has to fit. */
+.group\/button.h-8,
+[data-slot='input'],
+[data-slot='native-select'],
+[data-slot='input-group'] {
+  height: auto;
+}
+
+/* Safari zooms into a field with a smaller text. */
+@media (pointer: coarse) {
+  [data-slot='input'],
+  [data-slot='input-group-control'],
+  [data-slot='textarea']:not(.text-xl),
+  [data-slot='native-select'],
+  [data-slot='combobox-chip-input'] {
+    font-size: max(1rem, var(--ng-app-body-size));
+  }
+}
+
+/* What a control opens over the page. */
+[data-slot='popover-content'] {
+  border-radius: var(--ng-app-card-radius);
+  box-shadow:
+    0 0 0 1px var(--ng-app-border),
+    var(--shadow-floating);
+}
+
+/* The calendar. The range between two days has to be stronger than the shade of a weekend. */
+[data-slot='calendar'] {
+  --muted: var(--ng-app-selected);
+}
+
+/* The library draws a transparent ring also for the mouse. The solid outline of the buttons is enough. */
+[data-slot='calendar'] td button {
+  border: 0;
+  box-shadow: none;
+
+  &:is([data-selected-single='true'], [data-range-start='true'], [data-range-end='true']) {
+    border: 1px solid var(--ng-app-action-border);
+  }
+
+  &:disabled {
+    color: var(--ng-app-control);
+  }
+}
+
+/* The system replaces all colors, so the state needs an edge. */
+@media (forced-colors: active) {
+  [aria-pressed='true']:not(:focus-visible),
+  [aria-current='page']:not(:focus-visible) {
+    outline: 2px solid Highlight;
+    outline-offset: -2px;
+  }
+}
+
+/* A group of related content on the canvas, for example a list or a small form. */
+@utility card {
+  border-width: 1px;
+  border-radius: var(--ng-app-card-radius);
+  background-color: var(--card);
+  color: var(--card-foreground);
+  box-shadow: var(--shadow-card);
+}
+
+/* A row of a card fills it, so its outline has to be inside. The first and the last row follow the corners of the card. */
+@utility card-row {
+  outline-offset: -3px;
+
+  .card > :first-child > &,
+  .card > &:first-child {
+    border-top-left-radius: calc(var(--ng-app-card-radius) - 1px);
+    border-top-right-radius: calc(var(--ng-app-card-radius) - 1px);
+  }
+
+  .card > :last-child > &,
+  .card > &:last-child {
+    border-bottom-left-radius: calc(var(--ng-app-card-radius) - 1px);
+    border-bottom-right-radius: calc(var(--ng-app-card-radius) - 1px);
+  }
+}
+
+@utility link {
+  border-radius: var(--ng-app-badge-radius);
+  color: var(--ng-app-action-text);
+  text-decoration-line: underline;
+  text-underline-offset: 4px;
+
+  &:hover {
+    text-decoration-line: none;
+  }
+}
+
+/* What went wrong, beside the place where the person can correct it. */
+@utility problem {
+  color: var(--ng-app-danger-text);
+  font-size: var(--ng-app-label-size);
+  font-weight: var(--ng-app-weight-semibold);
+}
+
+/* The track under buttons of which one is on. */
+@utility segments {
+  gap: 0;
+  padding: var(--ng-app-step);
+  border-radius: var(--ng-app-button-radius);
+  background-color: var(--muted);
+}
+
+/* A shade at the edge behind which more rows wait. Many systems hide the scrollbar until somebody scrolls. */
+@utility scroll-hint {
+  --shade: color-mix(in srgb, var(--ng-app-text) 16%, transparent);
+  background:
+    linear-gradient(var(--popover) 50%, transparent) center top -1px / calc(100% + 4px) 24px local no-repeat,
+    linear-gradient(transparent, var(--popover) 50%) center bottom -1px / calc(100% + 4px) 24px local no-repeat,
+    linear-gradient(var(--shade), transparent) center top / 100% 8px scroll no-repeat,
+    linear-gradient(transparent, var(--shade)) center bottom / 100% 8px scroll no-repeat;
+}

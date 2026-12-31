@@ -75,13 +75,24 @@ const darkColors = Object.fromEntries(
 // Density is independent of the palette. Keep text, icons and coarse-pointer targets at full size.
 const density = (mode) => {
   const declarations = {}
-  for (const key of ['control-height', 'button-height', 'gap', 'inset', 'spacer']) {
+  for (const key of ['control-height', 'button-height', 'gap', 'inset', 'spacer', 'section', 'step']) {
     const size = mode === 'compact' && key.endsWith('-height') ? 'height' : key
     declarations['--ng-app-' + key] = 'var(--ng-app-' + mode + '-' + size + ')'
   }
   return css(declarations, '[data-ng-density="' + mode + '"]')
 }
+// iOS zooms into a field with less than 16 px, and people hold a phone farther than they lean to a display.
+const phone =
+  '@media (max-width: 47.99rem) {\n:root {\n' +
+  [
+    ...['meta-size', 'label-size', 'body-size'].map((id) => [id, 'touch-text-size']),
+    ['title-size', 'touch-title-size'],
+  ]
+    .map(([id, role]) => '  --ng-app-' + id + ': var(--ng-app-' + role + ');\n')
+    .join('') +
+  '}\n}\n'
 const appearance =
+  phone +
   density('compact') +
   density('regular') +
   css({ 'color-scheme': 'light' }, '[data-ng-theme="light"], [data-ng-theme="auto"]') +
@@ -177,7 +188,8 @@ for (const group of ['tokens', 'app']) {
 }
 copyFileSync('src/generated/app.tokens.json', out + '/app.tokens.json')
 copyFileSync('tokens/app-dark.tokens.json', out + '/app-dark.tokens.json')
-copyFileSync('packages/design-tokens/shadcn.css', out + '/shadcn.css')
+for (const file of ['shadcn.css', 'shadcn-components.css'])
+  copyFileSync('packages/design-tokens/' + file, out + '/' + file)
 copyFileSync(input, out + '/ng-sos.tokens.json')
 copyFileSync('node_modules/@fontsource/space-mono/LICENSE', 'public/licenses/space-mono.txt')
 copyFileSync('node_modules/@fontsource/open-sans/LICENSE', 'public/licenses/open-sans.txt')

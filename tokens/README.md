@@ -43,6 +43,21 @@ neutral so consumers can reproduce it without CSS color mixing. Audit those
 values and compare the affected screens before adoption. Keep older versioned
 downloads unchanged in `releases/`.
 
+## From 2.1 to 2.2
+
+The change comes from Nexus, the first application built on 2.1. Compare the same
+screens in both densities and on a phone before adoption.
+
+- `meta-size` is 14 px. Below 48 rem `meta-size`, `label-size` and `body-size` are
+  16 px and `title-size` 18 px, so iOS never zooms into a field.
+- The regular density has clearly wider gaps. `section` and `step` are new members of
+  both densities. The regular step of 5 px widens every margin and padding that a
+  utility framework derives from it. Sizes that must stay need a value outside of
+  that scale, such as `icon-size`.
+- `shadcn-components.css` is new. It carries the look of the shadcn/ui parts, the
+  text sizes, shadows and base styles that Nexus kept for itself. Import it after
+  `shadcn.css` and delete the local copy.
+
 ## From the 2.0 pilot to 2.1
 
 The proposed 2.1 application theme changes visual defaults. Pin the version and

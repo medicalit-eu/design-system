@@ -55,3 +55,10 @@ body.sb-show-main {
 
 .story-layout:has(.ng-appearance) { max-width: 60rem; }
 .story-preview:has(> .ng-appearance) { background: transparent; padding: 0; border: 0; }
+
+.story-layout:has(.ng-flow:not(.ng-library)) { max-width: 82rem; }
+.story-preview:has(> .ng-flow:not(.ng-library)) { background: transparent; padding: 0; border: 0; }
+/* On a phone the sample takes the whole width, as the application does. */
+@media (max-width: 47.99rem) {
+  .story-preview:has(> .ng-flow:not(.ng-library)) { margin-inline: calc(-1 * clamp(1rem, 5vw, 4rem)); }
+}

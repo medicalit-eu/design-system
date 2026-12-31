@@ -107,7 +107,7 @@ const { values } = validate(core, example)
 const submit = values.get('example.submit')
 ```
 
-## App appearance in 2.1
+## App appearance in 2.2
 
 Use NG-SOS Sans 400 and 600 from the brand font release. Include its OFL.
 Set `data-ng-theme` on the app root to `light`, `dark` or `auto`. The last
@@ -121,7 +121,9 @@ Use the Portal slate fill and white text for primary buttons. Keep the lighter
 edge in dark mode. Use `--ng-app-action-text` for links, active icons and labels
 directly on app surfaces. Reserve red confirmations
 for destructive actions. Keep labels and status text at 14 px semibold, body
-and editable text at 15 px regular, with scalable units. Pair text with icons.
+and editable text at 15 px regular, with scalable units. No text is smaller than
+14 px. Below 48 rem the smallest text is 16 px, because iOS zooms into a field with
+a smaller one. Pair text with icons.
 Normal text needs 4.5:1 and essential field edges and focus indicators need 3:1.
 The validator enforces 7:1 for `app.badge-text` on neutral and status fills,
 and 3:1 for the corresponding status icon. Keep the text neutral. Pair an
@@ -135,8 +137,9 @@ rendered controls after applying framework styles and test on shift displays.
 Compact is the default across formats. Fields and buttons have 34 px minimum
 heights with a 6 px gap, 8 px inset and 12 px group spacing. Honor the user's
 existing density preference independently of theme. Set `data-ng-density="regular"`
-for 38 px fields, 42 px buttons and wider spacing. Remove it or set `compact` to
-restore the default. Static platforms can opt into `regular-*` dimensions. Preserve
+for 38 px fields, 42 px buttons and clearly wider spacing. Gaps grow to 10 px,
+insets to 14 px, groups to 20 px, sections to 28 px and the base step to 5 px.
+Remove it or set `compact` to restore the default. Static platforms can opt into `regular-*` dimensions. Preserve
 text size, line spacing and icons. Use at least 44 px for touch controls.
 Use minimum heights so controls can grow with text. Keep focus and entered
 values through changes of density or appearance.
@@ -147,7 +150,17 @@ values through changes of density or appearance.
 @import 'tailwindcss';
 @import '@ng-sos/design-tokens/app.css';
 @import '@ng-sos/design-tokens/shadcn.css';
+@import '@ng-sos/design-tokens/shadcn-components.css';
 ```
+
+`shadcn.css` maps the variables. `shadcn-components.css` gives the parts of
+shadcn/ui on Base UI (style `base-nova`) the look of the design system: buttons,
+fields, menus, dialogs, checkboxes, text sizes, shadows and icon strokes. It also
+marks required fields and defines the `dark:` variant and the utilities `card`,
+`card-row`, `link`, `problem`, `segments` and `scroll-hint`. Give the buttons
+inside of `segments` the class `segment`. `scroll-hint` shades the edge of a list
+behind which more rows wait. The rules have no layer, because every utility class
+of a part would win over a layer. Omit the file for another component library.
 
 Replace previous theme aliases in the application stylesheet. Keep component
 library files intact. Match any existing dark variant selector to the same

@@ -1,6 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro'
-import { appAppearance, brand } from '../data/content.mjs'
+import { appAppearance, appFlow, brand } from '../data/content.mjs'
 import { Appearance } from '../product/Appearance'
 import press from '../generated/press.json'
 import { to } from '../data/site.mjs'
@@ -120,6 +120,22 @@ const guidance = [
       <code>auto</code> to follow the system. The app CSS includes both palettes. For other platforms apply
       the <a href={to(base + 'app-dark.tokens.json')}>dark overlay</a> to the same core version.
     </p>
+  </section>
+  <section class="block" id="flow">
+    <h2>Leading people through the work</h2>
+    <p>
+      Try the same application with a <a href={to('storybook/?path=/story/patterns-flow--side-menu')}>side menu</a>
+      and with a <a href={to('storybook/?path=/story/patterns-flow--top-menu')}>top menu</a>. Choose several filters,
+      add a task at the end of a column and pick its deadline. Nothing else on the page moves.
+    </p>
+    <div class="entries">
+      {appFlow.map(([title, detail]) => (
+        <div class="entry">
+          <h3>{title}</h3>
+          <p>{detail}</p>
+        </div>
+      ))}
+    </div>
   </section>
   <div class="inline block">
     <h2>Override permissions</h2>

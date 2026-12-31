@@ -3,7 +3,7 @@ import { ArrowLeft, ChevronRight, FileText } from 'lucide-react'
 import { workspaceStates } from '../data/content.mjs'
 import logo from '../generated/app-icon.json'
 import '../generated/tenant.css'
-import { Button, Input } from './controls'
+import { Button, Search } from './controls'
 import { useDemoReady } from './useDemoReady'
 import './controls.css'
 import './workspace.css'
@@ -116,14 +116,14 @@ export function Workspace({ initial = 'list', documents = sampleDocuments }: Pro
         ) : (
           <div className="work-body" data-detail={detail}>
             <div className="work-list">
-              <Input
+              <Search
                 label="Search documents"
-                type="search"
+                placeholder="Title"
                 ref={search}
                 value={query}
                 disabled={!ready}
-                onChange={(event) => {
-                  setQuery(event.target.value)
+                onChange={(next) => {
+                  setQuery(next)
                   setState('list')
                 }}
               />

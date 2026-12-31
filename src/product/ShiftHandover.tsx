@@ -8,7 +8,7 @@ import {
   Save,
   TriangleAlert,
 } from 'lucide-react'
-import { Badge, Button } from './controls'
+import { Badge, Button, FieldHead } from './controls'
 
 const staff = ['Jana Malá', 'Filip Novák', 'Marek Černý']
 const checks = [
@@ -39,11 +39,11 @@ export function ShiftHandover() {
   const complete = count === checks.length
   const attempted = feedback === 'invalid'
   const errors: Partial<Record<Exclude<keyof typeof draft, 'checked'> | 'checks', string | false>> = {
-    date: !draft.date && 'Choose a shift date.',
-    incoming: draft.incoming === draft.outgoing && 'Choose a different colleague.',
-    due: !draft.due && 'Enter a follow-up time.',
-    note: !draft.note.trim() && 'Describe the next step.',
-    checks: !complete && 'Confirm the remaining checks before saving.',
+    date: !draft.date && 'Choose a date.',
+    incoming: draft.incoming === draft.outgoing && 'Pick another.',
+    due: !draft.due && 'Enter a time.',
+    note: !draft.note.trim() && 'Add the next step.',
+    checks: !complete && 'Confirm all checks',
   }
   function update(change: Partial<typeof draft>) {
     setDraft({ ...draft, ...change })
@@ -63,7 +63,7 @@ export function ShiftHandover() {
     }
     return (
       <div className="ng-field">
-        <label htmlFor={props.id}>{label}</label>
+        <FieldHead id={props.id} label={label} error={error} />
         {options ? (
           <>
             <select {...props}>
@@ -77,11 +77,6 @@ export function ShiftHandover() {
           <textarea {...props} rows={3} />
         ) : (
           <input {...props} type={key === 'date' ? 'date' : 'time'} />
-        )}
-        {error && (
-          <span id={props['aria-describedby']} role="alert">
-            {error}
-          </span>
         )}
       </div>
     )
@@ -130,7 +125,7 @@ export function ShiftHandover() {
               {field('topic', 'Topic', ['Equipment', 'Scheduling', 'Team briefing'])}
               {field('due', 'Follow up at')}
             </div>
-            {field('note', 'Note for the next colleague')}
+            {field('note', 'Note')}
           </fieldset>
         </div>
         <fieldset className="ng-checks">
@@ -138,11 +133,20 @@ export function ShiftHandover() {
             <ClipboardCheck aria-hidden="true" />
             Handover checklist
           </legend>
+          {/* The badge has a constant height, so the message has its place in advance. */}
           <div className="ng-progress" role="status">
-            <Badge tone={complete ? 'success' : 'warning'}>
-              {complete ? <CheckCircle2 aria-hidden="true" /> : <Clock3 aria-hidden="true" />}
-              {complete ? 'Complete' : 'Pending'}
-            </Badge>
+            <span id={id + 'checks'}>
+              <Badge tone={complete ? 'success' : attempted ? 'error' : 'warning'}>
+                {complete ? (
+                  <CheckCircle2 aria-hidden="true" />
+                ) : attempted ? (
+                  <TriangleAlert aria-hidden="true" />
+                ) : (
+                  <Clock3 aria-hidden="true" />
+                )}
+                {complete ? 'Complete' : (attempted && errors.checks) || 'Pending'}
+              </Badge>
+            </span>
             <span>
               {count} / {checks.length}
             </span>
@@ -164,12 +168,6 @@ export function ShiftHandover() {
               </span>
             </label>
           ))}
-          {attempted && errors.checks && (
-            <div className="ng-result" role="alert" id={id + 'checks'}>
-              <TriangleAlert aria-hidden="true" />
-              {errors.checks}
-            </div>
-          )}
         </fieldset>
       </div>
       <div className="ng-actions">
@@ -179,10 +177,8 @@ export function ShiftHandover() {
               <CheckCircle2 aria-hidden="true" />
               Saved in this example.
             </>
-          ) : feedback === 'restored' ? (
-            'Changes reverted.'
           ) : (
-            'All fields are required.'
+            feedback === 'restored' && 'Changes reverted.'
           )}
         </span>
         <Button

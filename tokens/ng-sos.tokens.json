@@ -2,7 +2,7 @@
   "$description": "NG-SOS v2.0 foundations and proposed implementation choices",
   "$extensions": {
     "dev.ng-sos": {
-      "version": "2.1.0",
+      "version": "2.2.0",
       "reference": "NG-SOS manual 2.0, April 2026"
     }
   },
@@ -1662,6 +1662,17 @@
         }
       }
     },
+    "section": {
+      "$type": "dimension",
+      "$value": "{app.compact-section}",
+      "$description": "Spacing between sections, columns and the edge of a page. Compact by default.",
+      "$extensions": {
+        "dev.ng-sos": {
+          "status": "Proposed",
+          "override": "app"
+        }
+      }
+    },
     "canvas": {
       "$type": "color",
       "$value": {
@@ -1846,10 +1857,10 @@
     "meta-size": {
       "$type": "dimension",
       "$value": {
-        "value": 0.8125,
+        "value": 0.875,
         "unit": "rem"
       },
-      "$description": "Secondary metadata only. Use label-size for statuses and readouts.",
+      "$description": "Secondary metadata. The smallest text of an application, 14 px.",
       "$extensions": {
         "dev.ng-sos": {
           "status": "Proposed",
@@ -1913,6 +1924,34 @@
         }
       }
     },
+    "touch-text-size": {
+      "$type": "dimension",
+      "$value": {
+        "value": 1,
+        "unit": "rem"
+      },
+      "$description": "The smallest text on a phone, 16 px. iOS zooms into a field with a smaller text.",
+      "$extensions": {
+        "dev.ng-sos": {
+          "status": "Proposed",
+          "override": "app"
+        }
+      }
+    },
+    "touch-title-size": {
+      "$type": "dimension",
+      "$value": {
+        "value": 1.125,
+        "unit": "rem"
+      },
+      "$description": "Card title or group heading size on a phone",
+      "$extensions": {
+        "dev.ng-sos": {
+          "status": "Proposed",
+          "override": "app"
+        }
+      }
+    },
     "compact-height": {
       "$type": "dimension",
       "$value": {
@@ -1968,8 +2007,8 @@
     },
     "step": {
       "$type": "dimension",
-      "$value": "{space.1}",
-      "$description": "Base spacing step",
+      "$value": "{app.compact-step}",
+      "$description": "Base spacing step, from which a utility framework derives its scale. Compact by default.",
       "$extensions": {
         "dev.ng-sos": {
           "status": "Proposed",
@@ -2087,6 +2126,34 @@
         }
       }
     },
+    "compact-section": {
+      "$type": "dimension",
+      "$value": {
+        "value": 16,
+        "unit": "px"
+      },
+      "$description": "Spacing between sections in compact mode",
+      "$extensions": {
+        "dev.ng-sos": {
+          "status": "Proposed",
+          "override": "app"
+        }
+      }
+    },
+    "compact-step": {
+      "$type": "dimension",
+      "$value": {
+        "value": 4,
+        "unit": "px"
+      },
+      "$description": "Base spacing step in compact mode",
+      "$extensions": {
+        "dev.ng-sos": {
+          "status": "Proposed",
+          "override": "app"
+        }
+      }
+    },
     "badge-text": {
       "$type": "color",
       "$value": {
@@ -2158,7 +2225,10 @@
     },
     "regular-gap": {
       "$type": "dimension",
-      "$value": "{space.2}",
+      "$value": {
+        "value": 10,
+        "unit": "px"
+      },
       "$description": "Spacing between related items in regular mode",
       "$extensions": {
         "dev.ng-sos": {
@@ -2169,7 +2239,10 @@
     },
     "regular-inset": {
       "$type": "dimension",
-      "$value": "{space.3}",
+      "$value": {
+        "value": 14,
+        "unit": "px"
+      },
       "$description": "Card and row padding in regular mode",
       "$extensions": {
         "dev.ng-sos": {
@@ -2180,8 +2253,39 @@
     },
     "regular-spacer": {
       "$type": "dimension",
-      "$value": "{space.4}",
+      "$value": {
+        "value": 20,
+        "unit": "px"
+      },
       "$description": "Group spacing in regular mode",
+      "$extensions": {
+        "dev.ng-sos": {
+          "status": "Proposed",
+          "override": "app"
+        }
+      }
+    },
+    "regular-section": {
+      "$type": "dimension",
+      "$value": {
+        "value": 28,
+        "unit": "px"
+      },
+      "$description": "Spacing between sections in regular mode",
+      "$extensions": {
+        "dev.ng-sos": {
+          "status": "Proposed",
+          "override": "app"
+        }
+      }
+    },
+    "regular-step": {
+      "$type": "dimension",
+      "$value": {
+        "value": 5,
+        "unit": "px"
+      },
+      "$description": "Base spacing step in regular mode. Every margin, padding and gap of a utility framework grows with it.",
       "$extensions": {
         "dev.ng-sos": {
           "status": "Proposed",

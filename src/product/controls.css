@@ -58,8 +58,8 @@
 .ng-button:active:enabled:not([aria-busy='true']) { background: var(--down); }
 .ng-button[aria-busy='true'] { cursor: progress; }
 .ng-button svg, .ng-badge svg, .ng-result svg { flex: none; }
-.ng-badge[data-tone] svg { width: 1.15em; height: 1.15em; stroke-width: 2.2; }
-.ng-button svg { width: var(--ng-app-icon-size); height: var(--ng-app-icon-size); }
+.ng-badge[data-tone] svg { width: 1.15em; height: 1.15em; stroke-width: 1.8; }
+.ng-button svg { width: var(--ng-app-icon-size); height: var(--ng-app-icon-size); stroke-width: 1.8; }
 
 .ng-spinner {
   inline-size: 0.9em;
@@ -84,7 +84,24 @@
 
 .ng-field { gap: var(--ng-app-step); }
 .ng-field label { font-size: var(--ng-app-label-size); font-weight: var(--ng-app-weight-semibold); }
-.ng-field span:empty { display: none; }
+.ng-field:has(> :required) label::after {
+  content: '*';
+  content: '*' / '';
+  margin-inline-start: 3px;
+  color: var(--ng-app-danger-text);
+}
+.ng-field-head { display: flex; align-items: center; gap: var(--ng-app-gap); min-block-size: calc(1.5 * var(--ng-app-label-size)); }
+.ng-field-head label { flex: none; max-inline-size: 100%; }
+.ng-field-head [role='alert'] { display: flex; align-items: center; gap: 4px; min-inline-size: 0; }
+.ng-field .ng-field-head [role='alert'] span {
+  overflow: hidden;
+  color: var(--ng-app-danger-text);
+  font-size: var(--ng-app-label-size);
+  font-weight: var(--ng-app-weight-semibold);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.ng-field-head svg { flex: none; inline-size: 16px; block-size: 16px; stroke-width: 1.8; color: var(--ng-app-danger-text); }
 .ng-field span, .ng-note { font-size: var(--ng-app-meta-size); color: var(--ng-app-muted); }
 
 .ng-field :is(input, select, textarea) {
@@ -99,6 +116,20 @@
   border-color: var(--ng-app-control);
   border-radius: var(--ng-app-field-radius);
 }
+.ng-search { position: relative; }
+.ng-search svg {
+  position: absolute;
+  inset-block-start: calc(50% - var(--ng-app-icon-size) / 2);
+  inset-inline-start: var(--ng-app-inset);
+  inline-size: var(--ng-app-icon-size);
+  block-size: var(--ng-app-icon-size);
+  stroke-width: 1.8;
+  color: var(--ng-app-muted);
+  pointer-events: none;
+}
+/* An empty field needs no room for the cross that clears it. */
+.ng-search input:placeholder-shown::-webkit-search-cancel-button { display: none; }
+.ng-field.ng-search input { text-overflow: ellipsis; padding-inline-start: calc(var(--ng-app-icon-size) + 2 * var(--ng-app-inset)); }
 .ng-field textarea { resize: vertical; padding-block: var(--ng-app-gap); }
 .ng-field :is(input, select, textarea):enabled:hover { border-color: var(--ng-app-muted); }
 .ng-field :is(input, select, textarea):enabled:focus { border-color: var(--ng-app-focus); }
@@ -107,7 +138,6 @@
   border-color: var(--ng-app-danger-text);
   background: var(--ng-app-danger-subtle);
 }
-.ng-field :is(input, select, textarea)[aria-invalid='true'] ~ span,
 .ng-result[role='alert'] {
   color: var(--ng-app-danger-text);
   font-size: var(--ng-app-label-size);
@@ -180,7 +210,6 @@
 .ng-alert[data-tone='error'] { background: var(--ng-app-danger-subtle); }
 .ng-alert, .ng-badge svg { color: var(--status-ink, var(--ng-app-muted)); }
 .ng-badge[data-tone='error'] { border-color: color-mix(in srgb, var(--status-ink) 32%, transparent); }
-.ng-badge[data-tone='success'] svg { stroke-width: 2.75; }
 
 .ng-card,
 .ng-library,
@@ -250,33 +279,9 @@
   font-size: var(--ng-app-heading-size);
 }
 
-.ng-filters { gap: var(--ng-app-gap); }
-.ng-filter {
-  --fill: var(--ng-app-selected);
-  text-align: start;
-}
-.ng-filter-label { font-weight: var(--ng-app-weight-regular); }
-.ng-filter-fields { align-items: start; }
-.ng-filter-fields fieldset {
-  min-inline-size: 0;
-  flex: 1 1 10rem;
-  padding: var(--ng-app-gap) var(--ng-app-inset);
-  border: 1px solid var(--ng-app-border);
-  border-radius: var(--ng-app-field-radius);
-}
-.ng-filter-fields legend { font-weight: var(--ng-app-weight-semibold); }
-.ng-filter-fields label {
-  display: flex;
-  align-items: center;
-  gap: var(--ng-app-gap);
-  min-block-size: var(--ng-app-control-height);
-  cursor: pointer;
-}
-.ng-filter-fields input { accent-color: var(--ng-app-action); }
-.ng-filter-fields input:focus-visible { outline: 3px solid var(--ng-app-focus); outline-offset: 2px; }
-@media (pointer: coarse), (max-width: 32rem) {
-  .ng-filters .ng-button, .ng-filter-fields label { min-block-size: var(--ng-app-touch-height); }
-}
+/* The main action is the last one on the right. */
+form > .ng-actions { justify-content: end; }
+.ng-actions > [role='status'] { min-block-size: 1.5em; }
 
 @media (pointer: coarse) {
   .ng-button, .ng-field :is(input, select, textarea), .ng-table td .ng-button { min-block-size: var(--ng-app-touch-height); }
@@ -284,5 +289,5 @@
 }
 @media (max-width: 32rem) {
   .ng-table th, .ng-table td { padding-inline: var(--ng-app-gap); }
-  .ng-dialog .ng-actions { flex-direction: column; align-items: stretch; }
+  :is(.ng-dialog, form) > .ng-actions, .ng-dialog .ng-actions { flex-direction: column; align-items: stretch; }
 }

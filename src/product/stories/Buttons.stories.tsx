@@ -57,8 +57,8 @@ export const States: Story = {
       }
     >
       <div className="ng-actions">
-        <Button>Save</Button>
         <Button variant="secondary">Cancel</Button>
+        <Button>Save</Button>
         <Button busy>Saving…</Button>
         <Button disabled aria-describedby="export-help">
           Export

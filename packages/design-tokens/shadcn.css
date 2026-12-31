@@ -42,6 +42,7 @@
   --spacing-button: var(--ng-app-button-height);
   --spacing-inset: var(--ng-app-inset);
   --spacing-group: var(--ng-app-spacer);
+  --spacing-section: var(--ng-app-section);
   --spacing-related: var(--ng-app-gap);
   --color-background: var(--background);
   --color-foreground: var(--foreground);

@@ -137,7 +137,7 @@ test('busy controls stay reachable and disabled controls are skipped with forced
   await page.setViewportSize({ width: 320, height: 720 })
   await page.goto(story('buttons--states'))
   const progress = page.getByRole('button', { name: 'Saving…' })
-  await page.getByRole('button', { name: 'Cancel' }).focus()
+  await page.getByRole('button', { name: 'Save', exact: true }).focus()
   await page.keyboard.press('Tab')
   await expect(progress).toBeFocused()
   await expect(progress).toHaveAttribute('aria-busy', 'true')
@@ -157,19 +157,23 @@ test('busy controls stay reachable and disabled controls are skipped with forced
   await page.keyboard.press('Tab')
   const title = page.getByLabel('Title', { exact: true })
   await expect(title).toBeFocused()
-  await expect(title).toHaveAccessibleDescription('Error: Enter a title.')
+  await expect(title).toHaveAccessibleDescription('Enter a title.')
   await expect(page.getByLabel('Format', { exact: true })).toBeDisabled()
   await page.keyboard.press('Tab')
   await expect(page.locator('.story-code summary')).toBeFocused()
 })
 
-test('correction restores the field hint and retry changes alert to polite status', async ({ page }) => {
+test('an error stands beside the label without moving the form and retry changes alert to polite status', async ({
+  page,
+}) => {
   await page.goto(story('inputs--example'))
   const name = page.getByRole('textbox', { name: 'Document name' })
+  const place = await name.boundingBox()
   await page.getByRole('button', { name: 'Check name' }).press('Enter')
   await expect(name).toBeFocused()
+  expect(await name.boundingBox()).toEqual(place)
   await expect(name).toHaveAttribute('aria-invalid', 'true')
-  await expect(name).toHaveAccessibleDescription('Error: Enter a name.')
+  await expect(name).toHaveAccessibleDescription('Enter a name. Use up to 60 characters.')
   await name.fill('Conference brief')
   await expect(name).not.toHaveAttribute('aria-invalid', 'true')
   await expect(name).toHaveAccessibleDescription('Use up to 60 characters.')
@@ -212,17 +216,25 @@ test('cards toggle from the keyboard and tables preserve headers in all three st
 
 test('filter, validate a rename and return to the changed row', async ({ page }) => {
   await page.goto(story('patterns--example'))
-  const search = page.getByLabel('Search drafts')
+  const search = page.getByRole('searchbox', { name: 'Search drafts' })
   await search.fill('zz')
   await expect(page.getByText('No matching drafts.', { exact: false })).toBeVisible()
   await search.fill('field')
   await page.getByRole('button', { name: 'Rename Field guide' }).click()
   const field = page.getByLabel('Document name')
   await expect(field).toBeFocused()
+  const mark = await field.evaluate(
+    (node: HTMLInputElement) => getComputedStyle(node.labels![0], '::after').content,
+  )
+  expect(mark, 'a required field is marked before anybody types').toContain('*')
+  const [cancel, save] = await Promise.all(
+    ['Cancel', 'Save changes'].map((name) => page.getByRole('button', { name }).boundingBox()),
+  )
+  expect(save!.x, 'the main action is the last one on the right').toBeGreaterThan(cancel!.x)
   await field.fill('  ')
   await field.press('Enter')
   await expect(field).toHaveAttribute('aria-invalid', 'true')
-  await expect(field).toHaveAccessibleDescription('Error: Enter a document name.')
+  await expect(field).toHaveAccessibleDescription('Enter a document name. Use up to 60 characters.')
   await field.fill('Annual report')
   await field.press('Enter')
   await expect(page.getByRole('button', { name: 'Rename Annual report' })).toBeFocused()

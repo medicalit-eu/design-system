@@ -1,4 +1,4 @@
-import { CircleAlert, Hourglass, SearchX } from 'lucide-react'
+import { CircleAlert, Hourglass, Search as Magnifier, SearchX } from 'lucide-react'
 import { useId, useRef } from 'react'
 import type { ComponentProps, KeyboardEvent, ReactNode } from 'react'
 
@@ -32,6 +32,21 @@ export function Button({
   )
 }
 
+/** The line above a control. An error has its place beside the label, so the form never moves. */
+export function FieldHead({ id, label, error }: { id: string; label: string; error?: string | false }) {
+  return (
+    <div className="ng-field-head">
+      <label htmlFor={id}>{label}</label>
+      {error && (
+        <span id={`${id}-error`} role="alert" title={error}>
+          <CircleAlert aria-hidden="true" />
+          <span>{error}</span>
+        </span>
+      )}
+    </div>
+  )
+}
+
 type InputProps = ComponentProps<'input'> & {
   label: string
   hint?: string
@@ -43,19 +58,39 @@ export function Input({ label, hint, error, id, ...props }: InputProps) {
   const field = id ?? localId
   return (
     <div className="ng-field">
-      <label htmlFor={field}>{label}</label>
+      <FieldHead id={field} label={label} error={error} />
       <input
         {...props}
         id={field}
         aria-invalid={error ? true : props['aria-invalid']}
         aria-describedby={
-          [props['aria-describedby'], (error || hint) && `${field}-help`].filter(Boolean).join(' ') ||
-          undefined
+          [props['aria-describedby'], error && `${field}-error`, hint && `${field}-help`]
+            .filter(Boolean)
+            .join(' ') || undefined
         }
       />
-      <span id={`${field}-help`} aria-live="polite">
-        {error ? `Error: ${error}` : hint}
-      </span>
+      {hint && <span id={`${field}-help`}>{hint}</span>}
+    </div>
+  )
+}
+
+/** The one field without a visible label. The magnifier and the placeholder say more than the word. */
+export function Search({
+  label,
+  placeholder = label,
+  onChange,
+  ...props
+}: Omit<ComponentProps<'input'>, 'onChange'> & { label: string; onChange: (value: string) => void }) {
+  return (
+    <div className="ng-field ng-search">
+      <Magnifier aria-hidden="true" />
+      <input
+        {...props}
+        type="search"
+        aria-label={label}
+        placeholder={placeholder}
+        onChange={(event) => onChange(event.target.value)}
+      />
     </div>
   )
 }
@@ -165,7 +200,7 @@ export function Table({
 
 // showModal makes the document inert, but an embedded story can still tab into
 // the parent frame. Keep the two boundaries inside the open dialog.
-function wrapDialogFocus(event: KeyboardEvent<HTMLDialogElement>) {
+export function wrapDialogFocus(event: KeyboardEvent<HTMLDialogElement>) {
   if (event.key !== 'Tab' || event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey) return
   const controls = Array.from(event.currentTarget.querySelectorAll<HTMLElement>('*')).filter(
     (node) =>

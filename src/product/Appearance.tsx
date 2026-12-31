@@ -7,14 +7,12 @@ import {
   FileText,
   LayoutGrid,
   List,
-  Moon,
   Plus,
-  Search,
-  Sun,
   Trash2,
   TriangleAlert,
 } from 'lucide-react'
-import { Badge, Button, Input } from './controls'
+import { AppearanceSwitches, useAppearance } from './AppearanceSwitches'
+import { Badge, Button, Input, Search } from './controls'
 import { ShiftHandover } from './ShiftHandover'
 import { useDemoReady } from './useDemoReady'
 import './controls.css'
@@ -38,8 +36,7 @@ const examples: Sample[] = [
 
 export function Appearance({ logo }: { logo: string }) {
   const ready = useDemoReady()
-  const [dark, setDark] = useState(false)
-  const [compact, setCompact] = useState(true)
+  const appearance = useAppearance()
   const [view, setView] = useState<'cards' | 'list' | 'handover'>('cards')
   const handover = view === 'handover'
   const [query, setQuery] = useState('')
@@ -57,28 +54,10 @@ export function Appearance({ logo }: { logo: string }) {
   }, [remove])
 
   return (
-    <div
-      className="ng-appearance"
-      data-ng-density={compact ? 'compact' : 'regular'}
-      data-ng-theme={dark ? 'dark' : 'light'}
-    >
+    <div className="ng-appearance" {...appearance.attributes}>
       <div className="ng-identity">
         <img src={logo} alt="NG-SOS" width="100" />
-        <button
-          className="ng-density"
-          type="button"
-          role="switch"
-          aria-checked={compact}
-          disabled={!ready}
-          onClick={() => setCompact(!compact)}
-        >
-          <span aria-hidden="true" />
-          Compact view
-        </button>
-        <button type="button" disabled={!ready} onClick={() => setDark(!dark)}>
-          {dark ? <Sun aria-hidden="true" /> : <Moon aria-hidden="true" />}
-          {dark ? 'Light mode' : 'Dark mode'}
-        </button>
+        <AppearanceSwitches {...appearance} ready={ready} />
       </div>
       <div className="ng-tools">
         <div className="ng-segments" role="group" aria-label="Sample view">
@@ -104,18 +83,14 @@ export function Appearance({ logo }: { logo: string }) {
         </div>
         {!handover && (
           <>
-            <label className="ng-field">
-              <Search aria-hidden="true" />
-              <input
-                type="search"
-                ref={search}
-                disabled={!ready}
-                aria-label="Find a draft"
-                placeholder="Find a draft"
-                value={query}
-                onChange={(event) => setQuery(event.target.value)}
-              />
-            </label>
+            <Search
+              label="Find a draft"
+              placeholder="Title"
+              ref={search}
+              disabled={!ready}
+              value={query}
+              onChange={setQuery}
+            />
             <Button disabled={!ready} aria-haspopup="dialog" onClick={() => setRemove(null)}>
               <Plus aria-hidden="true" />
               New draft

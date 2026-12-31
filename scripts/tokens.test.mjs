@@ -217,7 +217,7 @@ test('both app appearances keep identity, navigation and actions separate', () =
   assert.throws(() => validate(source, change({ selected: color('{palette.gray-700}') })), /Contrast below/)
 })
 
-test('v2.0.0 files stay available to pinned consumers', () => {
+test('released files stay available to pinned consumers', () => {
   for (const suffix of ['app', 'tokens']) {
     for (const name of [
       suffix + '.css',
@@ -231,6 +231,9 @@ test('v2.0.0 files stay available to pinned consumers', () => {
     }
   }
   assert.match(read('public/tokens/v2.0.0/app.css'), /--ng-app-button-radius: 3px;/)
+  for (const name of ['app.css', 'tokens.css', 'shadcn.css', 'app-dark.tokens.json', 'ng-sos.tokens.json'])
+    assert.equal(read('public/tokens/v2.1.0/' + name), read('tokens/releases/v2.1.0/' + name))
+  assert.match(read('public/tokens/v2.1.0/app.css'), /--ng-app-regular-gap: 8px;/)
 })
 
 test('badges and alerts enforce enhanced contrast and compact mode only changes spacing and minimum heights', () => {
@@ -247,11 +250,42 @@ test('badges and alerts enforce enhanced contrast and compact mode only changes 
     const file = read(publicDir + output)
     const regular = file.split('[data-ng-density="regular"] {')[1].split('}')[0]
     const css = file.split('[data-ng-density="compact"] {')[1].split('}')[0]
-    assert.equal(css.match(/--ng-app-[\w-]+:/g)?.length, 5)
-    for (const id of ['control-height', 'button-height', 'gap', 'inset', 'spacer']) {
+    assert.equal(css.match(/--ng-app-[\w-]+:/g)?.length, 7)
+    for (const id of ['control-height', 'button-height', 'gap', 'inset', 'spacer', 'section', 'step']) {
       assert.ok(regular.includes('--ng-app-' + id + ': var(--ng-app-regular-' + id + ');'))
       const role = id.endsWith('height') ? 'height' : id
       assert.ok(css.includes('--ng-app-' + id + ': var(--ng-app-compact-' + role + ');'))
     }
+  }
+})
+
+test('regular mode is clearly airier, not only taller', () => {
+  const { values } = validate(source)
+  const size = (id) => values.get('app.' + id).value
+  for (const id of ['gap', 'inset', 'spacer', 'section'])
+    assert.ok(size('regular-' + id) >= 1.6 * size('compact-' + id), id)
+  assert.ok(size('regular-step') >= 1.25 * size('compact-step'))
+})
+
+test('no text is smaller than 14 px, or 16 px on a phone', () => {
+  const { values } = validate(source)
+  for (const id of ['meta-size', 'label-size', 'body-size', 'title-size', 'heading-size']) {
+    const { value, unit } = values.get('app.' + id)
+    assert.ok(unit === 'rem' && value >= 0.875, id)
+  }
+  assert.deepEqual(values.get('app.touch-text-size'), { value: 1, unit: 'rem' })
+  const phone = read(publicDir + 'app.css')
+    .split('@media (max-width: 47.99rem) {')[1]
+    .split('\n}\n')[0]
+  for (const id of ['meta-size', 'label-size', 'body-size'])
+    assert.ok(phone.includes('--ng-app-' + id + ': var(--ng-app-touch-text-size);'), id)
+})
+
+test('the shadcn/ui files use only roles that the app theme has', () => {
+  const theme = read(publicDir + 'app.css')
+  for (const file of ['shadcn.css', 'shadcn-components.css']) {
+    const used = new Set(read(publicDir + file).match(/var\(--ng-app-[a-z0-9-]+/g))
+    assert.ok(used.size > 20, file)
+    for (const role of used) assert.ok(theme.includes(role.slice(4) + ':'), role.slice(4) + ' in ' + file)
   }
 })

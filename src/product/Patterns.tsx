@@ -1,7 +1,9 @@
-import { SlidersHorizontal, X } from 'lucide-react'
-import { useEffect, useId, useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useDemoReady } from './useDemoReady'
-import { Badge, Button, Input, Table } from './controls'
+import { Badge, Button, Input, Search, Table } from './controls'
+import { ActiveFilters, FilterSheet, ListFilter, valuesOf, type Chosen } from './flow/Filters'
+import './controls.css'
+import './flow.css'
 
 const drafts = [
   { id: 'a', title: 'Field guide', format: 'A4', owner: 'Alex Rivera' },
@@ -9,111 +11,17 @@ const drafts = [
   { id: 'c', title: 'Workshop notes', format: 'A4', owner: 'Sam Lee' },
 ]
 
-const fields = [
-  { key: 'format', label: 'Format' },
-  { key: 'owner', label: 'Owner' },
-] as const
-type Field = (typeof fields)[number]['key']
-type Selection = Record<Field, string[]>
-const choices = fields.map(({ key, label }) => ({
-  key,
-  label,
-  values: [...new Set(drafts.map((file) => file[key]))],
-}))
-
-function DraftFilters({
-  selected,
-  onChange,
-  disabled,
-}: {
-  selected: Selection
-  onChange: (next: Selection) => void
-  disabled: boolean
-}) {
-  const [open, setOpen] = useState(false)
-  const id = useId()
-  const toggle = useRef<HTMLButtonElement>(null)
-  const active = fields.flatMap(({ key, label }) => selected[key].map((value) => ({ key, label, value })))
-  const change = (key: Field, value: string, checked: boolean) => {
-    const values = checked ? [...selected[key], value] : selected[key].filter((item) => item !== value)
-    onChange({ ...selected, [key]: values })
-  }
-
-  return (
-    <div className="ng-stack">
-      <div className="ng-actions ng-filters">
-        <Button
-          variant="secondary"
-          ref={toggle}
-          disabled={disabled}
-          aria-expanded={open}
-          aria-controls={id}
-          onClick={() => setOpen(!open)}
-        >
-          <SlidersHorizontal aria-hidden="true" /> Filters
-        </Button>
-        {active.map(({ key, label, value }, index) => (
-          <Button
-            key={key + value}
-            className="ng-filter"
-            variant="secondary"
-            disabled={disabled}
-            aria-label={`Remove ${label}: ${value}`}
-            onClick={({ currentTarget }) => {
-              const next =
-                index < active.length - 1
-                  ? currentTarget.nextElementSibling
-                  : currentTarget.previousElementSibling
-              if (next instanceof HTMLElement) next.focus()
-              change(key, value, false)
-            }}
-          >
-            <span>
-              <span className="ng-filter-label">{label} · </span>
-              {value}
-            </span>
-            <X aria-hidden="true" />
-          </Button>
-        ))}
-        {active.length > 1 && (
-          <Button
-            variant="secondary"
-            disabled={disabled}
-            onClick={() => {
-              toggle.current?.focus()
-              onChange({ format: [], owner: [] })
-            }}
-          >
-            Clear filters
-          </Button>
-        )}
-      </div>
-      <div id={id} hidden={!open}>
-        <div className="ng-actions ng-filter-fields">
-          {choices.map(({ key, label, values }) => (
-            <fieldset key={key}>
-              <legend>{label}</legend>
-              {values.map((value) => (
-                <label key={value}>
-                  <input
-                    type="checkbox"
-                    checked={selected[key].includes(value)}
-                    onChange={(event) => change(key, value, event.target.checked)}
-                  />
-                  {value}
-                </label>
-              ))}
-            </fieldset>
-          ))}
-        </div>
-      </div>
-    </div>
-  )
+const fields = {
+  format: { label: 'Format', values: ['A4', 'Slides'] },
+  owner: { label: 'Owner', values: ['Alex Rivera', 'Sam Lee'] },
 }
 
 export function Patterns() {
   const ready = useDemoReady()
-  const [selected, setSelected] = useState<Selection>({ format: ['A4'], owner: ['Alex Rivera'] })
+  const [selected, setSelected] = useState<Chosen>([
+    { field: 'format', value: 'A4' },
+    { field: 'owner', value: 'Alex Rivera' },
+  ])
   const [query, setQuery] = useState('')
   const [editing, setEditing] = useState('')
   const [name, setName] = useState('')
@@ -122,6 +30,7 @@ export function Patterns() {
   const [error, setError] = useState('')
   const [returning, setReturning] = useState('')
   const trigger = useRef<HTMLButtonElement>(null)
+  const toolbar = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
     if (!editing) trigger.current?.focus()
@@ -129,7 +38,12 @@ export function Patterns() {
 
   const rows = files
     .filter((file) => file.title.toLowerCase().includes(query.trim().toLowerCase()))
-    .filter((file) => fields.every(({ key }) => !selected[key].length || selected[key].includes(file[key])))
+    .filter((file) =>
+      (['format', 'owner'] as const).every((field) => {
+        const values = valuesOf(selected, field)
+        return !values.length || values.includes(file[field])
+      }),
+    )
     .map((file) => ({
       id: file.id,
       cells: [
@@ -153,14 +67,26 @@ export function Patterns() {
       ],
     }))
 
+  const result = `${rows.length} ${rows.length === 1 ? 'draft' : 'drafts'}`
+  const filters = {
+    fields,
+    chosen: selected,
+    disabled: !ready,
+    onChange: (next: Chosen) => {
+      setSelected(next)
+      setNotice('')
+    },
+  }
+
   return (
-    <div className="ng-library">
+    <div className="ng-library ng-flow">
       <div className="ng-heading">
         Document library <Badge>Sample drafts</Badge>
       </div>
       {editing ? (
         <form
           className="ng-stack"
+          noValidate
           onSubmit={(event) => {
             event.preventDefault()
             const title = name.trim()
@@ -177,6 +103,7 @@ export function Patterns() {
         >
           <Input
             autoFocus
+            required
             label="Document name"
             value={name}
             maxLength={60}
@@ -188,7 +115,6 @@ export function Patterns() {
             }}
           />
           <div className="ng-actions">
-            <Button type="submit">Save changes</Button>
             <Button
               variant="secondary"
               onClick={() => {
@@ -198,27 +124,34 @@ export function Patterns() {
             >
               Cancel
             </Button>
+            <Button type="submit">Save changes</Button>
           </div>
         </form>
       ) : (
-        <>
-          <Input
-            label="Search drafts"
-            disabled={!ready}
-            type="search"
-            value={query}
-            onChange={(event) => {
-              setQuery(event.target.value)
-              setNotice('')
-            }}
-          />
-          <DraftFilters
-            disabled={!ready}
-            selected={selected}
-            onChange={(next) => {
-              setSelected(next)
-              setNotice('')
-            }}
+        <div className="flow-work">
+          <div className="flow-toolbar" ref={toolbar}>
+            <Search
+              label="Search drafts"
+              placeholder="Title"
+              disabled={!ready}
+              value={query}
+              onChange={(next) => {
+                setQuery(next)
+                setNotice('')
+              }}
+            />
+            <ListFilter field="format" {...filters} />
+            <ListFilter field="owner" {...filters} />
+            <FilterSheet {...filters} result={result} />
+          </div>
+          <ActiveFilters
+            {...filters}
+            result={result}
+            onEmpty={() =>
+              [...toolbar.current!.querySelectorAll<HTMLElement>('.flow-filter, .flow-filters')]
+                .find((button) => button.getClientRects().length)
+                ?.focus()
+            }
           />
           <Table
             caption="Drafts"
@@ -226,11 +159,10 @@ export function Patterns() {
             rows={rows}
             empty="No matching drafts. Change the search or remove a filter."
           />
-        </>
+        </div>
       )}
       <span className="ng-note" role="status">
-        {notice ||
-          (editing ? 'Changes last until you reload this page.' : `${rows.length} of ${files.length} drafts`)}
+        {notice}
       </span>
     </div>
   )

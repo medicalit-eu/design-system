@@ -26,6 +26,7 @@
     "./app.css": "./app.css",
     "./app-dark.tokens.json": "./tokens/app-dark.tokens.json",
     "./shadcn.css": "./shadcn.css",
+    "./shadcn-components.css": "./shadcn-components.css",
     "./bootstrap": { "sass": "./_bootstrap.scss" },
     "./tokens.scss": "./_tokens.scss",
     "./app.scss": "./_app.scss",

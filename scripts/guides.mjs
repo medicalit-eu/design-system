@@ -4,6 +4,7 @@ import { zipSync } from 'fflate'
 import {
   agentWorkflow,
   appAppearance,
+  appFlow,
   appGuide,
   filterCheck,
   recipes,
@@ -80,6 +81,7 @@ const keyFiles = [
   ['App appearance', 'core-and-apps/#appearance'],
   ['Dark app overlay', tokenBase + 'app-dark.tokens.json'],
   ['Tailwind v4 and shadcn adapter', tokenBase + 'shadcn.css'],
+  ['Look of the shadcn/ui parts', tokenBase + 'shadcn-components.css'],
   ['Application roles · JSON', tokenBase + 'app.json'],
   ['App patterns', 'portal/'],
   ['App patterns · offline example', app.file],
@@ -121,9 +123,13 @@ const appearance = [
   link('Visual reference', 'core-and-apps/#appearance') + ' · ' +
     link('App CSS', tokenBase + 'app.css') + ' · ' +
     link('NG-SOS Sans', fonts + 'sans.zip') + ' · ' +
-    link('Tailwind v4 and shadcn adapter', tokenBase + 'shadcn.css'),
+    link('Tailwind v4 and shadcn adapter', tokenBase + 'shadcn.css') +
+    ' · ' +
+    link('shadcn/ui parts', tokenBase + 'shadcn-components.css'),
   'Use --ng-app-* variables. Set data-ng-theme="light", "dark" or "auto" on the application root. Both palettes ship in app.css. Preserve the product’s screen layout. Verify the same populated and empty views in both modes.',
   list(appAppearance, ([name, rule]) => '**' + name + '** — ' + rule),
+  '### Leading people through the work',
+  list(appFlow, ([name, rule]) => '**' + name + '** — ' + rule),
 ].join('\n\n')
 const guide = [
   '# NG-SOS Design System · v' + version,

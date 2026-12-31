@@ -21,16 +21,16 @@ import { ArrowUpRight } from '@lucide/astro'
     <span class="tag">Proposed</span>
   </div>
   <p class="notice">
-    <a href={to('core-and-apps/#appearance')}>Compare app controls in light and dark</a>.
-    Use a neutral primary button and reserve red buttons for destructive actions. {brand.product}
+    <a href={to('core-and-apps/#appearance')}>Compare app controls in light and dark</a>. Use a neutral
+    primary button and reserve red buttons for destructive actions. {brand.product}
   </p>
   <section class="block" id="filters">
     <h2>Active filters</h2>
     <p>{activeFilters}</p>
     <p>
       Search for “briefing”. Remove <strong>Format · A4</strong> to reveal the matching draft.
-      When several values are active, <strong>Clear filters</strong> removes them together and keeps your search.
-      Keep the sort order and layout unchanged. Only the table should scroll sideways.
+      <strong>Clear filters</strong> removes all values together and keeps your search. It always has its
+      place, so nothing moves. Only the chips and the table scroll sideways.
     </p>
     <div class="demo reference-surface">
       <Patterns client:load />

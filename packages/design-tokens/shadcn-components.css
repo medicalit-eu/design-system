@@ -340,6 +340,77 @@
   background-color: var(--ng-app-selected);
 }
 
+/*
+ * The edges of a display: rounded corners, the camera and the home indicator. They are zero unless the page has viewport-fit=cover.
+ * Without it, an iPhone shows an application from the home screen over the whole display and does not say where the edges are.
+ */
+:root {
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
+}
+
+/* A sheet reaches to the edges. Its content keeps away, and so does the cross of the library, which has a fixed place. */
+@layer components {
+  [data-slot='sheet-content'] {
+    padding: var(--safe-top) var(--safe-right) var(--safe-bottom) var(--safe-left);
+
+    &[data-side='bottom'] {
+      padding-top: 0;
+    }
+
+    &[data-side='top'] {
+      padding-bottom: 0;
+    }
+
+    &[data-side='left'] {
+      padding-right: 0;
+    }
+
+    &[data-side='right'] {
+      padding-left: 0;
+    }
+
+    > [data-slot='sheet-close'] {
+      margin-top: var(--safe-top);
+      margin-right: var(--safe-right);
+    }
+
+    &[data-side='bottom'] > [data-slot='sheet-close'] {
+      margin-top: 0;
+    }
+
+    &[data-side='left'] > [data-slot='sheet-close'] {
+      margin-right: 0;
+    }
+  }
+}
+
+/*
+ * What opens beside a control. The library places the outer box, so its lower margin keeps the panel above the home indicator. A panel
+ * above its control moves down by the same margin and stays beside it.
+ */
+[data-slot='popover-content'],
+[data-slot='dropdown-menu-content'],
+[data-slot='dropdown-menu-sub-content'],
+[data-slot='context-menu-content'],
+[data-slot='combobox-content'] {
+  position: relative;
+  margin-bottom: var(--safe-bottom);
+
+  &[data-side='top'] {
+    top: var(--safe-bottom);
+  }
+}
+
+[data-slot='dropdown-menu-content'],
+[data-slot='dropdown-menu-sub-content'],
+[data-slot='context-menu-content'],
+[data-slot='combobox-content'] {
+  max-height: calc(var(--available-height) - var(--safe-bottom));
+}
+
 /* Dialogs. */
 [data-slot='dialog-overlay'],
 [data-slot='alert-dialog-overlay'],
@@ -539,4 +610,53 @@
     linear-gradient(transparent, var(--popover) 50%) center bottom -1px / calc(100% + 4px) 24px local no-repeat,
     linear-gradient(var(--shade), transparent) center top / 100% 8px scroll no-repeat,
     linear-gradient(transparent, var(--shade)) center bottom / 100% 8px scroll no-repeat;
+}
+
+/* The usual space, but never less than the edge of the display needs. For everything that reaches to an edge. */
+@utility pt-safe-* {
+  padding-top: max(calc(var(--spacing) * --value(number)), var(--safe-top));
+}
+
+@utility pb-safe-* {
+  padding-bottom: max(calc(var(--spacing) * --value(number)), var(--safe-bottom));
+}
+
+@utility px-safe-* {
+  padding-right: max(calc(var(--spacing) * --value(number)), var(--safe-right));
+  padding-left: max(calc(var(--spacing) * --value(number)), var(--safe-left));
+}
+
+/* For a bar that reaches over the padding of its frame. */
+@utility -mb-safe-* {
+  margin-bottom: min(calc(var(--spacing) * --value(number) * -1), var(--safe-bottom) * -1);
+}
+
+/* For a form over the whole display. */
+@utility p-safe {
+  padding: var(--safe-top) var(--safe-right) var(--safe-bottom) var(--safe-left);
+}
+
+/* For a dialog in the middle of the display, with the same space above and below. */
+@utility h-safe-* {
+  height: calc(100dvh - 2 * max(calc(var(--spacing) * --value(number)), var(--safe-top), var(--safe-bottom)));
+}
+
+@utility max-h-safe-* {
+  max-height: calc(100dvh - 2 * max(calc(var(--spacing) * --value(number)), var(--safe-top), var(--safe-bottom)));
+}
+
+/* For what floats over the page. */
+@utility bottom-safe-* {
+  bottom: calc(var(--spacing) * --value(number) + var(--safe-bottom));
+}
+
+/* The red bar on top of an application, and on a phone of everything that covers the whole display. Quiet buttons stay legible on it. */
+@utility on-header {
+  --ng-app-text: var(--header-foreground);
+  --ng-app-muted: color-mix(in srgb, var(--header-foreground) 70%, var(--header));
+  --ng-app-focus: var(--header-foreground);
+  --ng-app-hover: var(--header-active);
+  --ng-app-selected: var(--header-active);
+  background-color: var(--header);
+  color: var(--header-foreground);
 }

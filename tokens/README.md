@@ -43,6 +43,15 @@ neutral so consumers can reproduce it without CSS color mixing. Audit those
 values and compare the affected screens before adoption. Keep older versioned
 downloads unchanged in `releases/`.
 
+## From 2.2 to 2.3
+
+All values stay the same. `shadcn-components.css` keeps the content of sheets away from the
+camera and the home indicator of a phone, popovers and menus away from the home indicator,
+and adds utilities for bars, dialogs and notices. Set `viewport-fit=cover` in the viewport meta element and give every own bar,
+notice and dialog over the whole display its `*-safe-*` utility. Without the setting the
+edges are zero and nothing changes. See
+[the adapter guide](../packages/design-tokens/README.md#edges-of-a-display-since-23).
+
 ## From 2.1 to 2.2
 
 The change comes from Nexus, the first application built on 2.1. Compare the same

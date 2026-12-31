@@ -2,7 +2,7 @@
   "$description": "NG-SOS v2.0 foundations and proposed implementation choices",
   "$extensions": {
     "dev.ng-sos": {
-      "version": "2.2.0",
+      "version": "2.3.0",
       "reference": "NG-SOS manual 2.0, April 2026"
     }
   },

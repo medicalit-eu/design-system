@@ -107,7 +107,7 @@ const { values } = validate(core, example)
 const submit = values.get('example.submit')
 ```
 
-## App appearance in 2.2
+## App appearance since 2.2
 
 Use NG-SOS Sans 400 and 600 from the brand font release. Include its OFL.
 Preload both files in the head of the page with
@@ -188,3 +188,30 @@ opacity or a fixed border radius.
 Use `--ng-app-focus` at full opacity on work surfaces. Within the identity area
 use `--ng-app-on-header` for focus. Keep a visible label or symbol for status.
 Check both themes, keyboard focus, 200% zoom, narrow widths and longer labels.
+
+### Edges of a display, since 2.3
+
+Set `viewport-fit=cover` in the viewport meta element. An application on the home
+screen of an iPhone covers the whole display anyway, and without the setting the
+browser says that there are no edges.
+
+```html
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+```
+
+`shadcn-components.css` then keeps the content of a sheet and its cross away from every
+edge that the sheet touches, and popovers and menus away from the home indicator. For
+everything else that reaches to an edge it has utilities.
+
+| Utility | Use |
+| --- | --- |
+| `pt-safe-4`, `pb-safe-4`, `px-safe-4` | A padding, but never less than the edge needs. For bars and the end of a page. |
+| `-mb-safe-4` | A bar that reaches over the padding of its frame. |
+| `p-safe` | A form over the whole display. |
+| `h-safe-4`, `max-h-safe-4` | A dialog in the middle with the same space above and below. |
+| `bottom-safe-4` | What floats over the page, such as a notice. |
+| `on-header` | The red bar, also the one of a record on a phone. Quiet buttons stay legible on it. |
+
+Everything reads `--safe-top`, `--safe-right`, `--safe-bottom` and `--safe-left`.
+In a test set them on the root, for example to 59, 0, 34 and 0 px, or let Chromium
+simulate the edges with `Emulation.setSafeAreaInsetsOverride`.

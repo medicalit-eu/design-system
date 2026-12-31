@@ -15,9 +15,25 @@ import catalog from '../generated/catalog.json'
   <section class="block copy">
     <h2>Guide v{version}</h2>
     <p>
+      New rules on <a href={to('core-and-apps/#flow')}>leading people through the work</a> make a detail simple:
+      a bar that says where people are and holds the actions, one menu for everything rare, no empty sections,
+      a click into the text to edit it and a dialog for rare changes. On a phone an open record covers the whole
+      display and its bar takes the color of the app header. A choice of one person is a single control with
+      photos in it.
+    </p>
+    <p>
+      Nothing may lie under the camera or the home indicator of a phone. The look of <a
+        href={to('tokens/v' + catalog.version + '/shadcn-components.css')}>shadcn/ui parts</a> in proposed app
+      tokens v{catalog.version} keeps sheets away from the edges of the display and menus away from the home
+      indicator, and brings utilities for bars, dialogs and notices. The values of the tokens are the same as in v2.2.0, which stays available.
+    </p>
+  </section>
+  <section class="block copy">
+    <h2>Guide v0.19.0 · 31 December 2026</h2>
+    <p>
       The first application built on the app theme showed what was missing. Proposed app tokens
-      v{catalog.version} raise the smallest text to 14 px, or 16 px on a phone, and give the regular density
-      clearly wider gaps. The look of <a href={to('tokens/v' + catalog.version + '/shadcn-components.css')}>shadcn/ui
+      v2.2.0 raise the smallest text to 14 px, or 16 px on a phone, and give the regular density
+      clearly wider gaps. The look of <a href={to('tokens/v2.2.0/shadcn-components.css')}>shadcn/ui
       parts</a> is now a part of the package. A chosen option among several keeps the weight of its text, so
       the others stay in their place. Tokens v2.1.0 stay available.
     </p>

@@ -234,6 +234,16 @@ test('released files stay available to pinned consumers', () => {
   for (const name of ['app.css', 'tokens.css', 'shadcn.css', 'app-dark.tokens.json', 'ng-sos.tokens.json'])
     assert.equal(read('public/tokens/v2.1.0/' + name), read('tokens/releases/v2.1.0/' + name))
   assert.match(read('public/tokens/v2.1.0/app.css'), /--ng-app-regular-gap: 8px;/)
+  for (const name of [
+    'app.css',
+    'tokens.css',
+    'shadcn.css',
+    'shadcn-components.css',
+    'app-dark.tokens.json',
+    'ng-sos.tokens.json',
+  ])
+    assert.equal(read('public/tokens/v2.2.0/' + name), read('tokens/releases/v2.2.0/' + name))
+  assert.doesNotMatch(read('public/tokens/v2.2.0/shadcn-components.css'), /safe-area/)
 })
 
 test('badges and alerts enforce enhanced contrast and compact mode only changes spacing and minimum heights', () => {
@@ -279,6 +289,22 @@ test('no text is smaller than 14 px, or 16 px on a phone', () => {
     .split('\n}\n')[0]
   for (const id of ['meta-size', 'label-size', 'body-size'])
     assert.ok(phone.includes('--ng-app-' + id + ': var(--ng-app-touch-text-size);'), id)
+})
+
+test('one place reads the edges of the display and the guide names every utility for them', () => {
+  const css = read(publicDir + 'shadcn-components.css')
+  for (const side of ['top', 'right', 'bottom', 'left'])
+    assert.ok(css.includes(`--safe-${side}: env(safe-area-inset-${side}, 0px);`), side)
+  // One place reads the edges, so an application can simulate them in its tests.
+  assert.equal(css.match(/env\(safe-area-inset-/g).length, 4)
+  const guide = read('packages/design-tokens/README.md')
+  for (const name of [
+    ...['pt-safe-*', 'pb-safe-*', 'px-safe-*', '-mb-safe-*', 'p-safe'],
+    ...['h-safe-*', 'max-h-safe-*', 'bottom-safe-*', 'on-header'],
+  ]) {
+    assert.ok(css.includes('@utility ' + name + ' {'), name)
+    assert.ok(guide.includes('`' + name.replace('*', '4') + '`'), name)
+  }
 })
 
 test('the shadcn/ui files use only roles that the app theme has', () => {

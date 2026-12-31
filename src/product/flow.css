@@ -412,7 +412,7 @@
 :is(.flow-option, .flow-deadline) span:not(:last-of-type), .flow-deadline span:only-of-type { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .flow-option span:last-of-type { flex: none; margin-inline-start: auto; color: var(--ng-app-muted); font-variant-numeric: tabular-nums; }
 .flow-deadline span:last-of-type:not(:only-of-type) { flex: none; }
-.ng-flow .flow-option[aria-pressed='true'] { background: var(--ng-app-selected); font-weight: var(--ng-app-weight-semibold); }
+.ng-flow .flow-option[aria-pressed='true'] { background: var(--ng-app-selected); }
 
 /* The sheet of a phone */
 .flow-sheet[open] { display: flex; flex-direction: column; }

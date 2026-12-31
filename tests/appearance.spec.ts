@@ -230,3 +230,26 @@ test('handover supports touch size, zoom, forced colors and accessible validatio
   await expect(sample.locator('.ng-segments [aria-pressed=true]')).toHaveCSS('outline-style', 'solid')
   await context.close()
 })
+
+test('a chosen view moves no other view', async ({ page }) => {
+  await page.goto('core-and-apps/#appearance')
+  const views = page.locator('.ng-appearance .ng-segments').getByRole('button')
+  await expect(views.first()).toBeEnabled()
+  await page.evaluate(() => document.fonts.ready)
+  const places = () =>
+    views.evaluateAll((all) =>
+      all.map((view) => {
+        const { x, width } = view.getBoundingClientRect()
+        return [x, width].map((value) => value.toFixed(1)).join(' ')
+      }),
+    )
+  const before = await places()
+  expect(before.length).toBeGreaterThan(2)
+  for (const [index] of before.entries()) {
+    await views.nth(index).click()
+    await expect(views.nth(index)).toHaveAttribute('aria-pressed', 'true')
+    // Longer than a transition of a button.
+    await page.waitForTimeout(300)
+    expect(await places(), `view ${index + 1}`).toEqual(before)
+  }
+})

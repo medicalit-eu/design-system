@@ -110,6 +110,9 @@ const submit = values.get('example.submit')
 ## App appearance in 2.2
 
 Use NG-SOS Sans 400 and 600 from the brand font release. Include its OFL.
+Preload both files in the head of the page with
+`<link rel="preload" as="font" type="font/woff2" crossorigin>`. Otherwise the
+browser asks for them only after it has drawn the text, which then moves.
 Set `data-ng-theme` on the app root to `light`, `dark` or `auto`. The last
 option follows the operating system. For static platforms, resolve the supplied
 dark overlay as the app layer with `validate(core, dark, tenant)`. Keep both

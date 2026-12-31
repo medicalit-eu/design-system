@@ -159,7 +159,7 @@
   }
 }
 
-/* One of several choices in `segments`. The one that is on is raised and has a stronger text. */
+/* One of several choices in `segments`. The one that is on is raised. A bolder text would be wider and move the others. */
 .group\/button.segment {
   border-radius: var(--ng-app-segment-radius);
   color: var(--ng-app-muted);
@@ -172,7 +172,6 @@
       var(--shadow-raised),
       /* A place to drop a card marks itself with a ring. */ var(--tw-ring-shadow);
     color: var(--ng-app-action-text);
-    font-weight: var(--ng-app-weight-semibold);
   }
 }
 

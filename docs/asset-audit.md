@@ -14,6 +14,7 @@ The owner cleared the three SVGs, transparent PNG exports and ZIP for NG-SOS mat
 | [White](../assets/press/ng-sos-white-on-dark.svg) | Dark or brand red backgrounds | Approved v2.2 artwork, White from p. 10 |
 | [Dark](../assets/press/ng-sos-dark-on-light.svg) | Single-color layouts on white | Approved v2.2 artwork, Text Primary from p. 10 |
 | [Original Czech manual](../assets/press/ng-sos-manual-v2.0.pdf) | Historical reference, v2.0, April 2026, 19 pages | Designed by NG-SOS. The unchanged PDF retains its historical X Production imprint. |
+| [White application icon](../public/app-icon-white.svg) | Directly on the red header of an app | The favicon with its eight paths in white, as in the Portal |
 | [Application icon](../public/favicon.svg) | Favicon only in this guide | Exact copy of the [documentation favicon](https://ng-sos.dev/img/favicon.svg) |
 
 The filename `dark-on-light` denotes Text Primary. For a black-only print job, request a proof before conversion. The kit contains no black master. NG-SOS designated [info@ng-sos.com](mailto:info@ng-sos.com) for press inquiries. The press release excludes partner marks, photos, testimonials, personal contact details outside the original document and any standalone font files from the PDF. No approved press boilerplate was supplied.
@@ -32,7 +33,7 @@ Kit v2.1 used the larger hyphen from pages 3 and 4 of manual v2.0. Those pages, 
 
 The [documentation header](https://ng-sos.dev/) and Portal use the same eight phone paths. The [documentation logo](https://ng-sos.dev/img/logo.svg) matches its source file byte for byte. Its red phone is on a transparent ground. The Portal version reverses the phone to white on opaque red. Both use the existing product red `#D82F36` and 48 × 40 frames. The phone extends slightly below those frames. The 48 × 48 documentation favicon fits the full phone and preserves those eight paths. Its SHA-256 starts with `5ba8a5557116`.
 
-The icon is a documented product exception. The app example uses the unchanged favicon on a light tile next to the application name. Keep the sample tenant theme separate from the manual palette. Use the full released logo for editorial and brand applications. The phone is excluded from the press ZIP.
+The icon is a documented product exception. The app example places the white version directly on the red header next to the application name, as the Portal does. Never put the red phone on a white tile within a red area. Keep the sample tenant theme separate from the manual palette. Use the full released logo for editorial and brand applications. The phone is excluded from the press ZIP.
 
 ## Source register
 

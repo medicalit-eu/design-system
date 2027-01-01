@@ -5,8 +5,8 @@ import { renderToString } from 'react-dom/server'
 
 // The guide, downloadable workspace and Storybook all render the same component.
 export async function writeWorkspace(path, item, tokens, master, fonts) {
-  // Pair the existing application icon with a visible example name. Press marks are distributed separately.
-  const glyph = await readFile('public/favicon.svg')
+  // The white icon sits directly on the red header beside a visible example name. Press marks are distributed separately.
+  const glyph = await readFile('public/app-icon-white.svg')
   await writeFile(
     'src/generated/app-icon.json',
     JSON.stringify({ src: 'data:image/svg+xml;base64,' + glyph.toString('base64') }),

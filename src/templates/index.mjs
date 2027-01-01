@@ -25,7 +25,7 @@ export const templates = [
     format: 'Responsive HTML',
     width: 1280,
     height: 720,
-    logo: 'The application icon sits beside a visible app name. Use the complete approved logo for brand materials.',
+    logo: 'The white application icon sits directly on the red header beside a visible app name. Use the complete approved logo for brand materials.',
     typography: 'The example loads NG-SOS Sans at 400 and 600. Allow names and descriptions to wrap when text grows.',
     spacing: 'Use the available space for a readable detail view. Show one pane at a time in a narrow container.',
     exportGuide: 'Edit the fictional items in the sample-documents JSON block. Keep IDs unique and reopen the file with JavaScript enabled. Search by title, open a result and check that Back to list restores focus.',
@@ -65,7 +65,7 @@ export const templates = [
   },
   {
     id: 'roll-up',
-    masters: ['white-on-dark', 'primary-on-light'],
+    masters: ['white-on-dark'],
     title: 'Roll-up',
     summary:
       'The Platform roll-up from Benešov, with the original Czech copy, updated NG-SOS logo, type and colors. Switch to English for a translation.',

@@ -57,9 +57,9 @@ test('the homepage alone leads to the brand rules and editable sources for Word,
     await expect(page.locator('h1')).toContainText('Open')
     if (name === 'roll-up') await expect(page.locator('.stand-lead [lang]:visible')).toContainText('Hall 2')
     expect(await page.locator('main').evaluate((el) => el.scrollWidth <= el.clientWidth + 1)).toBe(true)
-    const preferred = name === 'web' ? ['primary-on-light'] : ['white-on-dark', 'primary-on-light']
-    const variant = preferred.find((id) => vectors.some((url) => url.endsWith(id + '.svg')))
-    if (variant) await expect(page.locator('.mark')).toHaveAttribute('data-variant', variant)
+    const variant = name === 'web' ? 'primary-on-light' : 'white-on-dark'
+    if (vectors.some((url) => url.endsWith(variant + '.svg')))
+      await expect(page.locator('.mark')).toHaveAttribute('data-variant', variant)
     else await expect(page.locator('.mark')).toHaveCount(0)
     if (name === 'roll-up')
       expect((await page.pdf({ preferCSSPageSize: true, printBackground: true })).length).toBeGreaterThan(

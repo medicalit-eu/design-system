@@ -47,9 +47,6 @@
 }
 .work-header img {
   flex: none;
-  padding: var(--ng-app-step);
-  background: var(--ng-app-on-header);
-  border-radius: var(--ng-app-badge-radius);
 }
 .work-header h2 {
   font-size: 1.125rem;
@@ -209,6 +206,11 @@
   }
 }
 @media (forced-colors: active) {
+  /* The white icon keeps its red when the system replaces the color of the header. */
+  .work-header img {
+    background: var(--ng-app-header);
+    forced-color-adjust: none;
+  }
   .work-list button[aria-current] {
     border-color: Highlight;
   }

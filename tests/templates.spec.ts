@@ -87,7 +87,7 @@ test('each embedded logo is the unchanged released variant', async ({ page, requ
     await page.goto(file)
     const release =
       id === 'app'
-        ? { id: 'app', svg: 'favicon.svg' }
+        ? { id: 'app', svg: 'app-icon-white.svg' }
         : masters.map((id) => logos.find((logo) => logo.id === id)).find(Boolean)
     const merchandise = id === 'mug' || id === 't-shirt'
     const image = page.locator(id === 'app' ? '.work-header img' : merchandise ? 'image.mark' : 'img.mark')
@@ -100,6 +100,11 @@ test('each embedded logo is the unchanged released variant', async ({ page, requ
       'data:image/svg+xml;base64,' + (await response.body()).toString('base64'),
     )
     if (id === 'app') {
+      // The white icon has the paths of the favicon and sits directly on the red header.
+      const favicon = await (await request.get('favicon.svg')).text()
+      expect(await response.text()).toBe(favicon.replaceAll('#D82F36', '#FFFFFF'))
+      await expect(image).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)')
+      await expect(page.locator('.work-header')).toHaveCSS('background-color', 'rgb(216, 47, 54)')
       await expect(image).toHaveAttribute('alt', '')
       await expect(page.getByRole('heading', { name: 'NG-SOS Library', exact: true })).toBeVisible()
       await expect(image).toBeVisible()

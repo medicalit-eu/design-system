@@ -15,8 +15,8 @@ export const App: StoryObj<typeof meta> = {
   render: (args) => (
     <Example
       title="Application appearance"
-      use="Compact is the default. Compare both densities in light and dark. Only destructive actions use red buttons."
-      keys="Use Space to switch density. Try saving a shift handover with missing checks. Compare creating a draft with deleting it. Escape dismisses the dialog."
+      use="Compact is the default. Compare both densities in light and dark. Only a loss that cannot wait has a red button."
+      keys="Use Space to switch density. Try saving a shift handover with missing checks. Create a draft in the dialog, which Escape dismisses. Delete one and take it back before the time runs out."
       code={'<Appearance logo={whiteLogo} />'}
     >
       <Appearance {...args} />

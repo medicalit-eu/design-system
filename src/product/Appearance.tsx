@@ -1,4 +1,4 @@
-import { useId, useLayoutEffect, useRef, useState } from 'react'
+import { useId, useRef, useState } from 'react'
 import {
   Check,
   Clock3,
@@ -10,9 +10,12 @@ import {
   Plus,
   Trash2,
   TriangleAlert,
+  Undo2,
 } from 'lucide-react'
 import { AppearanceSwitches, useAppearance } from './AppearanceSwitches'
 import { Badge, Button, Input, Search } from './controls'
+import { DeferredNotices } from './deferred/DeferredNotices'
+import { useDeferred } from './deferred/useDeferred'
 import { ShiftHandover } from './ShiftHandover'
 import { useDemoReady } from './useDemoReady'
 import './controls.css'
@@ -41,17 +44,22 @@ export function Appearance({ logo }: { logo: string }) {
   const handover = view === 'handover'
   const [query, setQuery] = useState('')
   const [items, setItems] = useState(examples)
-  const [remove, setRemove] = useState<Sample | null>()
+  const deferred = useDeferred()
   const nextId = useRef(Math.max(...examples.map((item) => item.id)) + 1)
   const dialog = useRef<HTMLDialogElement>(null)
   const search = useRef<HTMLInputElement>(null)
   const titleId = useId()
   const matches = items.filter((item) => item.title.toLowerCase().includes(query.trim().toLowerCase()))
-
-  // Mount the correct controls before the browser chooses the first focus target.
-  useLayoutEffect(() => {
-    if (remove !== undefined) dialog.current?.showModal()
-  }, [remove])
+  const remove = ({ id, title }: Sample) =>
+    deferred.defer({
+      key: String(id),
+      message: `${title} will be deleted.`,
+      perform: () => {
+        setItems((all) => all.filter((item) => item.id !== id))
+        // The button that had the focus is gone.
+        if (document.activeElement === document.body) search.current?.focus()
+      },
+    })
 
   return (
     <div className="ng-appearance" {...appearance.attributes}>
@@ -91,7 +99,7 @@ export function Appearance({ logo }: { logo: string }) {
               value={query}
               onChange={setQuery}
             />
-            <Button disabled={!ready} aria-haspopup="dialog" onClick={() => setRemove(null)}>
+            <Button disabled={!ready} aria-haspopup="dialog" onClick={() => dialog.current?.showModal()}>
               <Plus aria-hidden="true" />
               New draft
             </Button>
@@ -105,20 +113,23 @@ export function Appearance({ logo }: { logo: string }) {
         <ul className={view === 'list' ? 'ng-rows' : 'ng-tiles'} aria-label="Example documents">
           {matches.map((item) => {
             const { icon: Icon, tone, label } = states[item.state]
+            const key = String(item.id)
+            const isWaiting = deferred.isWaiting(key)
+            const action = `${isWaiting ? 'Undo: ' : ''}Delete ${item.title}`
             return (
-              <li key={item.id}>
+              <li key={key} {...deferred.attributesOf(key)}>
                 <span className="ng-id">DOC-{item.id}</span>
                 <button
                   type="button"
                   className="ng-remove"
                   disabled={!ready}
-                  aria-label={'Delete ' + item.title}
-                  aria-haspopup="dialog"
-                  onClick={() => setRemove(item)}
+                  aria-label={action}
+                  title={action}
+                  onClick={() => (isWaiting ? deferred.undo(key) : remove(item))}
                 >
-                  <Trash2 aria-hidden="true" />
+                  {isWaiting ? <Undo2 aria-hidden="true" /> : <Trash2 aria-hidden="true" />}
                 </button>
-                <strong>{item.title}</strong>
+                <strong className="deferred-name">{item.title}</strong>
                 <div className="ng-byline">
                   <span className="ng-person">
                     <span aria-hidden="true" data-color={item.color}>
@@ -141,44 +152,29 @@ export function Appearance({ logo }: { logo: string }) {
           )}
         </ul>
       )}
-      <dialog
-        className="ng-dialog"
-        ref={dialog}
-        aria-labelledby={titleId}
-        onClose={() => setRemove(undefined)}
-      >
+      <DeferredNotices {...deferred} />
+      <dialog className="ng-dialog" ref={dialog} aria-labelledby={titleId}>
         <form
           method="dialog"
           onSubmit={(event) => {
             event.preventDefault()
-            if (remove) {
-              setItems(items.filter((item) => item.id !== remove.id))
-            } else {
-              const title = String(new FormData(event.currentTarget).get('title')).trim()
-              setItems([
-                { id: nextId.current++, title, author: 'Jana', color: 'teal', state: 'draft' },
-                ...items,
-              ])
-              setQuery('')
-              event.currentTarget.reset()
-            }
+            const title = String(new FormData(event.currentTarget).get('title')).trim()
+            setItems([
+              { id: nextId.current++, title, author: 'Jana', color: 'teal', state: 'draft' },
+              ...items,
+            ])
+            setQuery('')
+            event.currentTarget.reset()
             dialog.current?.close()
-            if (remove) search.current?.focus()
           }}
         >
-          <h2 id={titleId}>{remove ? 'Delete draft?' : 'New draft'}</h2>
-          {remove ? (
-            <>“{remove.title}” will be removed from this example. Reload to restore the sample.</>
-          ) : (
-            <Input required label="Draft name" name="title" pattern=".*\S.*" />
-          )}
+          <h2 id={titleId}>New draft</h2>
+          <Input required label="Draft name" name="title" pattern=".*\S.*" />
           <div className="ng-actions">
             <Button variant="secondary" onClick={() => dialog.current?.close()}>
               Cancel
             </Button>
-            <Button type="submit" variant={remove ? 'danger' : 'primary'}>
-              {remove ? 'Delete draft' : 'Create draft'}
-            </Button>
+            <Button type="submit">Create draft</Button>
           </div>
         </form>
       </dialog>

@@ -2,7 +2,7 @@ import { createHash } from 'node:crypto'
 import { meta, validate } from './token-model.mjs'
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { readFileSync } from 'node:fs'
+import { readdirSync, readFileSync } from 'node:fs'
 import { contrast } from '../src/data/contrast.mjs'
 
 const read = (file) => readFileSync(file, 'utf8')
@@ -244,6 +244,9 @@ test('released files stay available to pinned consumers', () => {
   ])
     assert.equal(read('public/tokens/v2.2.0/' + name), read('tokens/releases/v2.2.0/' + name))
   assert.doesNotMatch(read('public/tokens/v2.2.0/shadcn-components.css'), /safe-area/)
+  for (const name of readdirSync(new URL('../tokens/releases/v2.3.0/', import.meta.url)))
+    assert.equal(read('public/tokens/v2.3.0/' + name), read('tokens/releases/v2.3.0/' + name))
+  assert.doesNotMatch(read('public/tokens/v2.3.0/shadcn-components.css'), /@utility struck/)
 })
 
 test('badges and alerts enforce enhanced contrast and compact mode only changes spacing and minimum heights', () => {
@@ -304,6 +307,16 @@ test('one place reads the edges of the display and the guide names every utility
   ]) {
     assert.ok(css.includes('@utility ' + name + ' {'), name)
     assert.ok(guide.includes('`' + name.replace('*', '4') + '`'), name)
+  }
+})
+
+test('the look of deferred actions needs no animation and the guide names every utility for it', () => {
+  const css = read(publicDir + 'shadcn-components.css')
+  const guide = read('packages/design-tokens/README.md')
+  for (const name of ['struck', 'rises', 'countdown']) {
+    const utility = css.split('@utility ' + name + ' {')[1].split('\n}\n')[0]
+    assert.ok(!utility.split('@media (prefers-reduced-motion: no-preference)')[0].includes('animation'), name)
+    assert.ok(guide.includes('| `' + name + '` |'), name)
   }
 })
 

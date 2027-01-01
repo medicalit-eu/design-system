@@ -15,6 +15,20 @@ import catalog from '../generated/catalog.json'
   <section class="block copy">
     <h2>Guide v{version}</h2>
     <p>
+      Applications no longer ask whether people are sure. What takes something away waits a few seconds,
+      strikes the item through and can be taken back before anything has happened. Read the rule under <a
+        href={to('core-and-apps/#flow')}>leading people through the work</a> and try the
+      <a href={to('storybook/?path=/story/patterns-deferred-actions--remove-and-undo')}>Deferred actions example</a>.
+    </p>
+    <p>
+      The look of <a href={to('tokens/v' + catalog.version + '/shadcn-components.css')}>shadcn/ui parts</a> in
+      proposed app tokens v{catalog.version} brings the utilities for it. The values of the tokens are the same
+      as in v2.3.0, which stays available.
+    </p>
+  </section>
+  <section class="block copy">
+    <h2>Guide v0.20.0</h2>
+    <p>
       New rules on <a href={to('core-and-apps/#flow')}>leading people through the work</a> make a detail simple:
       a bar that says where people are and holds the actions, one menu for everything rare, no empty sections,
       a click into the text to edit it and a dialog for rare changes. On a phone an open record covers the whole
@@ -23,8 +37,7 @@ import catalog from '../generated/catalog.json'
     </p>
     <p>
       Nothing may lie under the camera or the home indicator of a phone. The look of <a
-        href={to('tokens/v' + catalog.version + '/shadcn-components.css')}>shadcn/ui parts</a> in proposed app
-      tokens v{catalog.version} keeps sheets away from the edges of the display and menus away from the home
+        href={to('tokens/v2.3.0/shadcn-components.css')}>shadcn/ui parts</a> in proposed app tokens v2.3.0 keeps sheets away from the edges of the display and menus away from the home
       indicator, and brings utilities for bars, dialogs and notices. The values of the tokens are the same as in v2.2.0, which stays available.
     </p>
   </section>

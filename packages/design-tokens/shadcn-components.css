@@ -650,6 +650,56 @@
   bottom: calc(var(--spacing) * --value(number) + var(--safe-bottom));
 }
 
+/* What a deferred action takes away. The element or one around it has `data-deferred` from the press until the record is gone. */
+@utility struck {
+  &:is([data-deferred], [data-deferred] *) {
+    /* Together with a link its own line under the text would win otherwise. */
+    &:is(*, :hover) {
+      color: var(--ng-app-muted);
+      text-decoration: line-through;
+      text-decoration-thickness: 1.5px;
+      @media (prefers-reduced-motion: no-preference) {
+        animation: struck 200ms ease-out;
+      }
+    }
+  }
+}
+
+@keyframes struck {
+  from {
+    color: var(--ng-app-text);
+    text-decoration-color: transparent;
+  }
+}
+
+/* The ring around the seconds that are left. Give the circle `pathLength={100}` and the duration. */
+@utility countdown {
+  stroke-dasharray: 100;
+  @media (prefers-reduced-motion: no-preference) {
+    animation: countdown linear forwards;
+  }
+}
+
+@keyframes countdown {
+  to {
+    stroke-dashoffset: 100;
+  }
+}
+
+/* A notice that comes by itself. */
+@utility rises {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: rises 200ms ease-out;
+  }
+}
+
+@keyframes rises {
+  from {
+    opacity: 0;
+    translate: 0 0.75rem;
+  }
+}
+
 /* The red bar on top of an application, and on a phone of everything that covers the whole display. Quiet buttons stay legible on it. */
 @utility on-header {
   --ng-app-text: var(--header-foreground);

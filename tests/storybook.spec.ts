@@ -98,9 +98,9 @@ test('dialog supports keyboard entry, dismissal, confirmation and focus return',
   const opener = page.getByRole('button', { name: 'Open dialog' })
   await opener.focus()
   await opener.press('Enter')
-  const dialog = page.getByRole('dialog', { name: 'Archive this draft?' })
+  const dialog = page.getByRole('dialog', { name: 'Keep working without a connection?' })
   await expect(dialog).toHaveAccessibleDescription(
-    'Move the sample draft to the archive. You can restore it later.',
+    'New texts stay only on this device until the connection is back.',
   )
   await expect(page.getByRole('button', { name: 'Cancel' })).toBeFocused()
   await page.keyboard.press('Tab')
@@ -110,7 +110,7 @@ test('dialog supports keyboard entry, dismissal, confirmation and focus return',
   await expect(opener).toBeFocused()
   await opener.click()
   await page.getByRole('button', { name: 'Confirm' }).click()
-  await expect(page.getByRole('status')).toHaveText('Draft archived.')
+  await expect(page.getByRole('status')).toHaveText('Working on this device.')
   await expect(opener).toBeFocused()
 })
 
@@ -240,14 +240,14 @@ test('filter, validate a rename and return to the changed row', async ({ page })
   await expect(page.getByRole('button', { name: 'Rename Annual report' })).toBeFocused()
 })
 
-test('permanent deletion has an explicit red confirmation and a safe default', async ({ page }) => {
-  await page.goto(story('dialogs--delete'))
-  const opener = page.getByRole('button', { name: 'Delete draft' })
+test('a loss that cannot wait has an explicit red confirmation and a safe default', async ({ page }) => {
+  await page.goto(story('dialogs--loss'))
+  const opener = page.getByRole('button', { name: 'Sign out' })
   await expect(opener).toHaveCSS('background-color', 'rgb(255, 255, 255)')
   await opener.press('Enter')
-  const dialog = page.getByRole('dialog', { name: 'Permanently delete this draft?' })
+  const dialog = page.getByRole('dialog', { name: 'Sign out without your note?' })
   await expect(dialog.getByRole('button', { name: 'Cancel' })).toBeFocused()
-  await expect(dialog.getByRole('button', { name: 'Delete permanently' })).toHaveCSS(
+  await expect(dialog.getByRole('button', { name: 'Sign out and lose it' })).toHaveCSS(
     'background-color',
     'rgb(198, 27, 53)',
   )

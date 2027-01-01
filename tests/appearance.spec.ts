@@ -12,7 +12,7 @@ const rgb = (hex: string) =>
     .join(', ') +
   ')'
 
-test('the same app roles style cards, rows, primary actions and confirmations in both themes', async ({
+test('the same app roles style cards, rows, primary actions and deferred actions in both themes', async ({
   page,
 }) => {
   await page.goto('core-and-apps/#appearance')
@@ -54,17 +54,15 @@ test('the same app roles style cards, rows, primary actions and confirmations in
     await expect(add).toHaveCSS('color', rgb(app['on-action']))
     if (mode === 'Dark mode') await expect(add).not.toHaveCSS('border-color', rgb(app.action))
     else await expect(add).toHaveCSS('border-color', rgb(app['action-border']))
-    const opener = item.getByRole('button', { name: /Delete/ })
-    await opener.press('Enter')
-    await expect(modal.getByRole('button', { name: 'Cancel' })).toBeFocused()
-    const confirm = modal.getByRole('button', { name: 'Delete draft' })
-    await expect(confirm).toHaveCSS('background-color', rgb(app.danger))
-    await confirm.hover()
-    await expect(confirm).toHaveCSS('background-color', rgb(app['danger-hover']))
+    const name = item.locator('strong')
+    await item.getByRole('button', { name: /^Delete/ }).press('Enter')
+    await expect(name).toHaveCSS('text-decoration-line', 'line-through')
+    const notice = sample.getByRole('region', { name: 'Waiting actions' })
+    await expect(notice).toContainText('Příprava školení pro dispečery will be deleted.')
     if (mode === 'Dark mode') {
-      await page.keyboard.press('Escape')
-      await expect(opener).toBeFocused()
-    } else await confirm.click()
+      await notice.getByRole('button', { name: 'Undo', exact: true }).click()
+      await expect(name).toHaveCSS('text-decoration-line', 'none')
+    } else await notice.getByRole('button', { name: 'Do it now' }).click()
   }
   await expect(field).toBeFocused()
   await expect(item).not.toContainText('Příprava školení')

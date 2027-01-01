@@ -1,5 +1,6 @@
 .ng-appearance {
   container: sample / inline-size;
+  position: relative;
   background: var(--ng-app-surface);
   color: var(--ng-app-text);
   font: var(--ng-app-weight-regular) var(--ng-app-body-size)/1.45 var(--ng-app-font);
@@ -158,6 +159,10 @@
     display: grid;
     grid-template-columns: 4.5rem minmax(0, 1fr) 5rem 8rem auto;
   }
+}
+/* A tile fades. Its neighbours take its place only when it is gone. */
+@media (prefers-reduced-motion: no-preference) {
+  .ng-appearance li[data-leaving] { opacity: 0; transition: opacity 200ms ease-in-out; }
 }
 .ng-no-match { grid-column: 1 / -1; color: var(--ng-app-muted); }
 @container sample (max-width: 36rem) {

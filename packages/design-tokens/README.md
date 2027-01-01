@@ -122,8 +122,9 @@ the dark overlay and the core at the same version.
 
 Use the Portal slate fill and white text for primary buttons. Keep the lighter
 edge in dark mode. Use `--ng-app-action-text` for links, active icons and labels
-directly on app surfaces. Reserve red confirmations
-for destructive actions. Keep labels and status text at 14 px semibold, body
+directly on app surfaces. Actions that take
+something away are deferred and need no question. Keep red for a loss that cannot
+wait. Keep labels and status text at 14 px semibold, body
 and editable text at 15 px regular, with scalable units. No text is smaller than
 14 px. Below 48 rem the smallest text is 16 px, because iOS zooms into a field with
 a smaller one. Pair text with icons.
@@ -179,7 +180,7 @@ opacity or a fixed border radius.
 | Primary | `bg-primary text-primary-foreground border border-primary-border hover:bg-primary-hover active:bg-primary-pressed rounded-lg` |
 | Inline action | `text-action-text` for actions on app surfaces |
 | Secondary | `bg-card text-card-foreground border border-input hover:bg-accent rounded-lg` |
-| Destructive confirmation | `bg-danger text-danger-foreground hover:bg-danger-hover active:bg-danger-pressed rounded-lg` |
+| Confirmation of a loss that cannot wait | `bg-danger text-danger-foreground hover:bg-danger-hover active:bg-danger-pressed rounded-lg` |
 | Badge | `text-badge-foreground border rounded-sm`. Choose `bg-badge-info`, `bg-badge-warning`, `bg-badge-success` or `bg-badge-error` with the matching `text-status-*` icon. Use `bg-muted` for neutral metadata. |
 | Errors | Use `--ng-app-danger-text` on `--ng-app-danger-subtle` with a label. The default tinted destructive variant uses the text role. |
 | Field | `bg-card border border-input rounded-field` and a solid 3 px focus outline with a 2 px offset |
@@ -215,3 +216,20 @@ everything else that reaches to an edge it has utilities.
 Everything reads `--safe-top`, `--safe-right`, `--safe-bottom` and `--safe-left`.
 In a test set them on the root, for example to 59, 0, 34 and 0 px, or let Chromium
 simulate the edges with `Emulation.setSafeAreaInsetsOverride`.
+
+### Deferred actions, since 2.4
+
+An action that takes something away happens a few seconds after the press instead of
+asking first. Put `data-deferred` on the item, or on an element around it, from the
+press until the item is gone. `shadcn-components.css` has the look.
+
+| Utility | Use |
+| --- | --- |
+| `struck` | The name that goes away. It is struck through only with `data-deferred` on it or around it. |
+| `rises` | A notice that comes by itself. |
+| `countdown` | The circle around the seconds that are left. Give it `pathLength={100}` and the time as `animation-duration`. Stop it with `animation-play-state`. |
+
+Without animations the notice stands there at once and the seconds still count down.
+The package has no component for it, because the action, its failure and its keys
+belong to the application. The Storybook sample Patterns/Deferred actions shows the look,
+the countdown and the ways to take an action back.

@@ -359,7 +359,8 @@ const guide = [
   appearance,
   link('Dark app overlay', tokenBase + 'app-dark.tokens.json') + ' · ' +
     link('Cards, rows and shift handover', 'storybook/?path=/story/patterns-appearance--app') + ' · ' +
-    link('Delete confirmation', 'storybook/?path=/story/reference-dialogs--delete'),
+    link('Deferred actions', 'storybook/?path=/story/patterns-deferred-actions--remove-and-undo') + ' · ' +
+    link('Question before a loss', 'storybook/?path=/story/reference-dialogs--loss'),
   appGuide.review,
   'For an exception, record the reason, affected rule, evidence, owner and review date in your ' +
     link('application guide', 'application-guide.md') +

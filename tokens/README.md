@@ -43,6 +43,13 @@ neutral so consumers can reproduce it without CSS color mixing. Audit those
 values and compare the affected screens before adoption. Keep older versioned
 downloads unchanged in `releases/`.
 
+## From 2.3 to 2.4
+
+All values stay the same. `shadcn-components.css` adds the utilities `struck`, `rises`
+and `countdown` for actions that wait a few seconds instead of asking first. Nothing
+changes until an application uses them. See
+[the adapter guide](../packages/design-tokens/README.md#deferred-actions-since-24).
+
 ## From 2.2 to 2.3
 
 All values stay the same. `shadcn-components.css` keeps the content of sheets away from the

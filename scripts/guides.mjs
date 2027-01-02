@@ -168,6 +168,7 @@ const guide = [
   brand.logoSource,
   brand.clear,
   'On the 116 × 30 master this means at least 15.36 units on each side and 15.56 units above and below. ' + link('Clear-space diagram', 'foundations/logo/#protective-space') + '.',
+  brand.clearProduct,
   brand.minimum,
   list(brand.avoid, (t) => t),
   press.variants
@@ -248,7 +249,7 @@ const guide = [
   brand.typeTrials,
   typeLink('Archived typography specimens', 'portal'),
   typeLink('Product lettering', 'logotype') +
-    ' — use the product set for AI, Portal and Admin. For Nexus or a custom name, use the ' +
+    ' — use the product set for AI, Portal and Admin. For another product name, use the ' +
     link('product logo generator', 'foundations/logo/#generator') +
     ' to export a transparent SVG with outlined lettering. Keep both internal gaps at 6.60 units on a base width of 116. For articles use the ' +
     link('released logo files', 'press/') +

@@ -6,9 +6,13 @@ import ProtectiveSpace from '../../components/ProtectiveSpace.astro'
 import Manual from '../../components/Manual.astro'
 import { brand } from '../../data/content.mjs'
 import { to } from '../../data/site.mjs'
+import { productLogo } from '../../logo/product'
 import press from '../../generated/press.json'
 const logos: { id: string; svg: string }[] = press.logos
 const primary = logos.find((logo) => logo.id === 'primary-on-light')
+const portal = productLogo('Portal', false)
+// The product file is the artwork with one N of clear space on each side.
+const portalWidth = portal.width! * (1 - 2 * portal.marginX!)
 ---
 
 <Layout group="Foundations" title="Logo" lead={brand.logo}>
@@ -26,7 +30,24 @@ const primary = logos.find((logo) => logo.id === 'primary-on-light')
   <section class="block" id="protective-space">
     <h2>Protective space</h2>
     <p>{brand.clear}</p>
-    {primary && <ProtectiveSpace src={to(primary.svg)} />}
+    {primary && (
+      <ProtectiveSpace src={to(primary.svg)}>
+        Each red N is a 1:1 copy of the N in the logo. At a logo width of <strong>116 mm</strong>, leave{' '}
+        <strong>15.36 mm</strong> on each side and <strong>15.56 mm</strong> above and below.
+      </ProtectiveSpace>
+    )}
+    <h3>Product logos</h3>
+    <p>{brand.clearProduct}</p>
+    <ProtectiveSpace
+      src={to('type-examples/lettering/NG-SOS-Portal-red.svg')}
+      name="NG-SOS Portal"
+      width={portalWidth}
+      padded
+    >
+      With NG-SOS at the same <strong>116 mm</strong>, the whole NG-SOS Portal logo is{' '}
+      <strong>{portalWidth.toFixed(2)} mm</strong> wide. The space around it stays at{' '}
+      <strong>15.36 mm</strong> and <strong>15.56 mm</strong>.
+    </ProtectiveSpace>
   </section>
   <section class="block">
     <h2>Minimum size</h2>
@@ -60,3 +81,9 @@ const primary = logos.find((logo) => logo.id === 'primary-on-light')
   </section>
   <Manual />
 </Layout>
+
+<style>
+  #protective-space h3 {
+    margin-top: 40px;
+  }
+</style>

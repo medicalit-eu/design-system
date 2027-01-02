@@ -1,14 +1,21 @@
 ---
 interface Props {
   src: string
+  name?: string
+  /** Width of the artwork without its clear space, in units of the 116 × 30 master. */
+  width?: number
+  /** Product files already include the clear space. Master files end at the artwork. */
+  padded?: boolean
 }
-const { src } = Astro.props
+const { src, name = 'NG-SOS', width = 116, padded = false } = Astro.props
 
 // The ink bounds and horizontal lean of the N in the 116 × 30 master.
 const n = { x: 39.24, y: 6.22, w: 15.35572, h: 15.56, lean: 3.16572 }
 const crop = [n.x, n.y, n.w, n.h].join(' ')
-const side = (100 * n.w) / (116 + 2 * n.w)
+const side = (100 * n.w) / (width + 2 * n.w)
 const end = (100 * n.h) / (30 + 2 * n.h)
+const pad = padded ? 1 : 0
+const file = { x: -pad * n.w, y: -pad * n.h, width: width + 2 * pad * n.w, height: 30 + 2 * pad * n.h }
 // Continue the two sloping stems through the upper and lower margins.
 const top = n.x + (n.lean * (n.y + n.h)) / n.h
 const bottom = n.x - (n.lean * (30 - n.y)) / n.h
@@ -16,17 +23,17 @@ const positions = [
   { edge: 'north', x: top, y: -n.h, label: 'N height' },
   { edge: 'south', x: bottom, y: 30 },
   { edge: 'west', x: -n.w, y: n.y, label: 'N width' },
-  { edge: 'east', x: 116, y: n.y },
+  { edge: 'east', x: width, y: n.y },
 ]
 ---
 
 <figure>
   <div
     class="zone"
-    style={{ '--side': side + '%', '--end': end + '%', aspectRatio: (116 + 2 * n.w) / (30 + 2 * n.h) }}
+    style={{ '--side': side + '%', '--end': end + '%', aspectRatio: (width + 2 * n.w) / (30 + 2 * n.h) }}
   >
-    <div class="lockup">
-      <img src={src} width="116" height="30" alt="NG-SOS" />
+    <div class:list={['lockup', { padded }]}>
+      <img src={src} width={Math.round(file.width)} height={Math.round(file.height)} alt={name} />
     </div>
     {positions.map(({ edge, x, y, label }) => (
       <div
@@ -34,15 +41,14 @@ const positions = [
         style={{ left: (1 + x / n.w) * side + '%', top: (1 + y / n.h) * end + '%' }}
       >
         <svg viewBox={crop} aria-hidden="true">
-          <image href={src} width="116" height="30" />
+          <image href={src} {...file} />
         </svg>
         {label && <span>{label}</span>}
       </div>
     ))}
   </div>
   <figcaption class="small">
-    Each red N is a 1:1 copy of the N in the logo. At a logo width of <strong>116 mm</strong>, leave{' '}
-    <strong>15.36 mm</strong> on each side and <strong>15.56 mm</strong> above and below.
+    <slot />
   </figcaption>
 </figure>
 
@@ -65,6 +71,9 @@ const positions = [
     position: absolute;
     inset: var(--end) var(--side);
     opacity: 0.16;
+  }
+  .lockup.padded {
+    inset: 0;
   }
   .lockup img,
   .unit svg {
@@ -118,7 +127,7 @@ const positions = [
     max-width: 760px;
     text-wrap: balance;
   }
-  strong {
+  figcaption :global(strong) {
     white-space: nowrap;
     color: var(--ui-text);
   }

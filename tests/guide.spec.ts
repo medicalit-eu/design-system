@@ -108,10 +108,11 @@ test('logo guidance uses the released artwork and the N in the current master', 
   const logo = press.logos.find((item) => item.id === 'primary-on-light')
   if (!logo) return
   await page.goto('foundations/logo/')
-  await expect(page.locator('.lockup img')).toHaveAttribute('src', new RegExp(logo.svg + '$'))
+  const figure = page.locator('#protective-space figure').first()
+  await expect(figure.locator('.lockup img')).toHaveAttribute('src', new RegExp(logo.svg + '$'))
   await expect(page.locator('main')).toContainText('Version ' + manifest.manual.version + ', April 2026')
   await expect(page.locator('main')).toContainText('press kit v' + press.version)
-  const copies = page.locator('.zone .unit svg')
+  const copies = figure.locator('.zone .unit svg')
   await expect(copies).toHaveCount(4)
   for (const copy of await copies.all()) {
     await expect(copy).toHaveAttribute('viewBox', '39.24 6.22 15.35572 15.56')
@@ -119,9 +120,9 @@ test('logo guidance uses the released artwork and the N in the current master', 
   }
   for (const width of [320, 360, 1280]) {
     await page.setViewportSize({ width, height: 900 })
-    await expect(page.getByText('N width', { exact: true })).toBeVisible()
-    await expect(page.getByText('N height', { exact: true })).toBeVisible()
-    const { zone, mark, units } = await page.locator('.zone').evaluate((element) => ({
+    await expect(figure.getByText('N width', { exact: true })).toBeVisible()
+    await expect(figure.getByText('N height', { exact: true })).toBeVisible()
+    const { zone, mark, units } = await figure.locator('.zone').evaluate((element) => ({
       zone: element.getBoundingClientRect().toJSON(),
       mark: element.querySelector('.lockup img')!.getBoundingClientRect().toJSON(),
       units: [...element.querySelectorAll('.unit svg')].map((unit) => unit.getBoundingClientRect().toJSON()),

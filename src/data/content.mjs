@@ -132,6 +132,8 @@ export const brand = {
     'Let the available space and the content determine when to stack a list and its detail. Keep search terms, selection and keyboard focus when switching views. Allow controls to grow with longer labels and larger text.',
   clear:
     'Measure the N in the master at its final size. Leave at least one N width on each side and one N height above and below. Keep text, images and the edge of the finished piece outside that zone.',
+  clearProduct:
+    'A product logo keeps the same space. Measure the N in NG-SOS and start the right side at the end of the product name. The product set and the generator export files that already include the space.',
   minimum:
     'The manual specifies no minimum size. Check readability at the final size on the intended screen or a physical proof. Request a smaller approved variant if necessary. Use the plain name NG-SOS until a suitable master is available.',
   avoid: [

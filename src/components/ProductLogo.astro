@@ -34,7 +34,7 @@ import { productKit } from '../data/content.mjs'
             <input
               id="product-name"
               type="text"
-              value="Nexus"
+              value="Portal"
               spellcheck="false"
               autocomplete="off"
               autocapitalize="off"
@@ -45,8 +45,8 @@ import { productKit } from '../data/content.mjs'
         <div class="samples" role="group" aria-labelledby="presets">
           <span id="presets">Examples</span>
           <div class="choices">
-            {['Nexus', 'Portal', 'Admin', 'AI'].map((name) => (
-              <button type="button" aria-pressed={name === 'Nexus'}>
+            {['Portal', 'Admin', 'AI'].map((name) => (
+              <button type="button" aria-pressed={name === 'Portal'}>
                 {name}
               </button>
             ))}

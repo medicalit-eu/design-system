@@ -17,11 +17,14 @@ async function save(page: Page) {
 test('product presets preserve the master, ink gaps and one N of clear space', async ({ page }) => {
   await page.goto('foundations/logo/#generator')
   const generator = page.locator('#generator')
-  await expect(generator.locator('.output svg')).toBeVisible()
+  await expect(generator.locator('.output svg')).toHaveAccessibleName('NG-SOS Portal')
+  await expect(generator.getByRole('button', { name: 'Portal', exact: true })).toHaveAttribute(
+    'aria-pressed',
+    'true',
+  )
   const master = await readFile('assets/press/ng-sos-primary-on-light.svg', 'utf8')
   const artwork = master.slice(master.indexOf('>') + 1, master.lastIndexOf('</svg>')).trim()
   for (const [name, width] of Object.entries({
-    Nexus: 213.09716,
     AI: 175.19716,
     Portal: 213.09716,
     Admin: 215.18238,
@@ -77,4 +80,21 @@ test('custom Czech names export only transparent outlines, including in dark mod
   await expect(action).toBeEnabled()
   await expect(generator.locator('.output svg')).toHaveAccessibleName('NG-SOS Žilina')
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320)
+})
+
+test('the protective space of a product logo is one N beyond the product name', async ({ page }) => {
+  await page.goto('foundations/logo/#protective-space')
+  const figure = page.locator('#protective-space figure').filter({ has: page.getByAltText('NG-SOS Portal') })
+  const box = async (selector: string) => (await figure.locator(selector).boundingBox())!
+  const zone = await box('.zone')
+  const file = await box('.lockup img')
+  const east = await box('.east')
+  const west = await box('.west')
+  const scale = zone.width / 213.09716
+  // The file holds the artwork and the space, so it fills the zone.
+  expect(file.width).toBeCloseTo(zone.width, 0)
+  expect(file.height).toBeCloseTo(61.12 * scale, 0)
+  expect(west.x).toBeCloseTo(zone.x, 0)
+  expect(east.x - zone.x).toBeCloseTo((213.09716 - 15.35572) * scale, 0)
+  expect(east.width).toBeCloseTo(15.35572 * scale, 0)
 })
